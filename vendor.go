@@ -14,6 +14,9 @@ import (
 var Vendor = &rest.Vendor{
 	Name:           "cloudflare",
 	DefaultBaseURL: "https://api.cloudflare.com/client/v4",
+	// AllowedHosts: under the "public" endpoint policy (--endpoints),
+	// only these. The API's one host.
+	AllowedHosts:   []string{"api.cloudflare.com"},
 	CredentialKeys: []string{"apiToken"},
 	Authorize:      func(r *http.Request, c map[string]string) { r.Header.Set("Authorization", "Bearer "+c["apiToken"]) },
 	NotFound:       notFound,
