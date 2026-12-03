@@ -20,6 +20,10 @@ var Vendor = &rest.Vendor{
 	CredentialKeys: []string{"apiToken"},
 	Authorize:      func(r *http.Request, c map[string]string) { r.Header.Set("Authorization", "Bearer "+c["apiToken"]) },
 	NotFound:       notFound,
+	// Cloudflare allows a user 1,200 requests in five minutes, and refuses
+	// every request for the next five once they are spent: 3.5 a second
+	// is 1,050, and 1,070 with the burst.
+	RateLimit: rest.RateLimit{QPS: 3.5, Burst: 20},
 }
 
 // notFoundCodes are Cloudflare error codes that mean "no such object" but
