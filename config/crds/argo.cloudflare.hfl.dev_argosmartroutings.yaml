@@ -52,7 +52,6 @@ spec:
                 type: string
                 description: Fills {zone_id} in /zones/{zone_id}/argo/smart_routing.
               value:
-                description: Specifies the enablement value of Argo Smart Routing.
                 type: string
                 enum:
                 - "on"

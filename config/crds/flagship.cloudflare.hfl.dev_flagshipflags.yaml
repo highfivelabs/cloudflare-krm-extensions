@@ -55,32 +55,25 @@ spec:
                 type: string
                 description: Fills {app_id} in /accounts/{account_id}/flagship/apps/{app_id}/flags/{flag_key}.
               default_variation:
-                description: Variation the API serves when the flag is off, or when it's on but no rule matches the context. Must be a key in `variations`.
                 type: string
               description:
-                description: Optional operator-facing description. It does not affect flag evaluation.
                 nullable: true
                 type: string
               enabled:
-                description: When false, the flag bypasses all rules and always serves `default_variation`.
                 type: boolean
               key:
-                description: Unique identifier for the flag within an app. Used in all evaluation and SDK calls.
                 type: string
               metadata:
-                description: Key-value metadata associated with the flag. `null` or an empty object clears existing metadata; omission semantics depend on the endpoint (PUT clears it, PATCH preserves it).
                 nullable: true
                 type: object
                 additionalProperties:
                   x-kubernetes-preserve-unknown-fields: true
               rules:
-                description: Targeting rules evaluated in ascending `priority`; the first matching rule wins. An empty array means the flag always serves `default_variation`.
                 type: array
                 items:
                   type: object
                   properties:
                     conditions:
-                      description: Conditions the context must satisfy for this rule to match. An empty array matches all contexts.
                       type: array
                       items:
                         type: object
@@ -126,28 +119,23 @@ spec:
                             - AND
                             - OR
                     priority:
-                      description: "Evaluation order: the API evaluates rules with lower numbers first. Must be unique across the flag's rules."
                       type: integer
                     rollout:
                       type: object
                       properties:
                         attribute:
-                          description: Context attribute used for sticky bucketing. Defaults to `targetingKey`. If absent at evaluation time, bucketing is random per request.
                           type: string
                         percentage:
-                          description: Percentage of matching traffic (0–100, up to 2 decimal places) served this variation. For multi-way splits, use cumulative upper bounds across rules (e.g. 30, 70, 100).
                           type: number
                       required:
                       - percentage
                     serve_variation:
-                      description: Variation the API serves when this rule matches. Must be a key in `variations`.
                       type: string
                   required:
                   - conditions
                   - priority
                   - serve_variation
               type:
-                description: Deprecated compatibility field. Omit it; the API ignores this value and infers the type from the flag's variations.
                 type: string
                 enum:
                 - boolean
@@ -155,7 +143,6 @@ spec:
                 - number
                 - json
               variations:
-                description: Map of variation name to value. All values share the same type (boolean, string, number, or JSON object/array), and each serialized value stays within 10KB.
                 type: object
                 additionalProperties:
                   x-kubernetes-preserve-unknown-fields: true

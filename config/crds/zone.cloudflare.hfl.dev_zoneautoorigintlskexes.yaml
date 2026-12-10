@@ -52,7 +52,6 @@ spec:
                 type: string
                 description: Fills {zone_id} in /zones/{zone_id}/settings/auto_origin_tls_kex.
               enabled:
-                description: Controls enablement of Auto-Origin TLS KEX selection for the zone.
                 type: boolean
               connectionRef:
                 type: object

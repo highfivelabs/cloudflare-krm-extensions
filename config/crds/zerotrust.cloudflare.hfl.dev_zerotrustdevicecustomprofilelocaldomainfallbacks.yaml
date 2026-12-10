@@ -60,16 +60,12 @@ spec:
                   type: object
                   properties:
                     description:
-                      description: A description of the fallback domain, displayed in the client UI.
                       type: string
                     dns_server:
-                      description: A list of IP addresses to handle domain resolution.
                       type: array
                       items:
-                        description: IPv4 or IPv6 address.
                         type: string
                     suffix:
-                      description: The domain suffix to match when resolving locally.
                       type: string
                   required:
                   - suffix

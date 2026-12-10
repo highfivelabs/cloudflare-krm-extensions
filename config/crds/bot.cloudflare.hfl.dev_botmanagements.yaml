@@ -52,63 +52,53 @@ spec:
                 type: string
                 description: Fills {zone_id} in /zones/{zone_id}/bot_management.
               ai_agents:
-                description: Configure blocking behavior for supported personal AI agents.
                 type: object
                 properties:
                   anthropic_agent:
-                    description: Action to apply to one supported personal AI agent.
                     type: string
                     enum:
                     - disabled
                     - block
                     - only_on_ad_pages
                   google_agent:
-                    description: Action to apply to one supported personal AI agent.
                     type: string
                     enum:
                     - disabled
                     - block
                     - only_on_ad_pages
                   instinct:
-                    description: Action to apply to one supported personal AI agent.
                     type: string
                     enum:
                     - disabled
                     - block
                     - only_on_ad_pages
                   muse:
-                    description: Action to apply to one supported personal AI agent.
                     type: string
                     enum:
                     - disabled
                     - block
                     - only_on_ad_pages
                   openai_agent:
-                    description: Action to apply to one supported personal AI agent.
                     type: string
                     enum:
                     - disabled
                     - block
                     - only_on_ad_pages
               ai_bots_migration_opt_out:
-                description: Temporary migration flag tracking zones opted out of AI bots managed-rule updates.
                 type: boolean
               ai_bots_protection:
-                description: Enable rule to block AI Scrapers and Crawlers.
                 type: string
                 enum:
                 - block
                 - disabled
                 - only_on_ad_pages
               ai_search:
-                description: Configure robots.txt policy for AI search bots.
                 type: string
                 enum:
                 - disabled
                 - block
                 - only_on_ad_pages
               ai_training:
-                description: Configure robots.txt policy for AI model training bots.
                 type: string
                 enum:
                 - disabled
@@ -116,85 +106,62 @@ spec:
                 - block
                 - only_on_ad_pages
               ai_user:
-                description: Configure robots.txt policy for AI assistant and agent bots.
                 type: string
                 enum:
                 - disabled
                 - block
                 - only_on_ad_pages
               bot_preference_sync_enabled:
-                description: Enable Bot Preference Sync for this zone. When enabled, Cloudflare can serve robots.txt content derived from the zone's AI Search, AI User, and AI Training preferences.
                 type: boolean
               cf_robots_variant:
-                description: Specifies the Robots Access Control License variant to use.
                 type: string
                 enum:
                 - "off"
                 - policy_only
               content_bots_protection:
-                description: Enable rule to block content bots. When enabled, blocks automated traffic with low bot scores, excluding safe verified bot categories. Exceptions should be managed via skip rules.
                 type: string
                 enum:
                 - block
                 - disabled
               crawler_protection:
-                description: Enable rule to punish AI Scrapers and Crawlers via a link maze.
                 type: string
                 enum:
                 - enabled
                 - disabled
               enable_js:
-                description: Use lightweight, invisible JavaScript detections to improve Bot Management. [Learn more about JavaScript Detections](https://developers.cloudflare.com/bots/reference/javascript-detections/).
                 type: boolean
               is_robots_txt_managed:
-                description: Enable cloudflare managed robots.txt. If an existing robots.txt is detected, then managed robots.txt will be prepended to the existing robots.txt.
                 type: boolean
               jsd_api_results_enabled:
-                description: Whether to use JavaScript Detection results submitted through the API for this zone.
                 type: boolean
               fight_mode:
-                description: Whether to enable Bot Fight Mode.
                 type: boolean
               optimize_wordpress:
-                description: Whether to optimize Super Bot Fight Mode protections for Wordpress.
                 type: boolean
               sbfm_definitely_automated:
-                description: Super Bot Fight Mode (SBFM) action to take on definitely automated requests.
                 type: string
                 enum:
                 - allow
                 - block
                 - managed_challenge
               sbfm_static_resource_protection:
-                description: 'Super Bot Fight Mode (SBFM) to enable static resource protection.
-
-                  Enable if static resources on your application need bot protection.
-
-                  Note: Static resource protection can also result in legitimate traffic being blocked.
-
-                  '
                 type: boolean
               sbfm_verified_bots:
-                description: Super Bot Fight Mode (SBFM) action to take on verified bots requests.
                 type: string
                 enum:
                 - allow
                 - block
               sbfm_likely_automated:
-                description: Super Bot Fight Mode (SBFM) action to take on likely automated requests.
                 type: string
                 enum:
                 - allow
                 - block
                 - managed_challenge
               auto_update_model:
-                description: Automatically update to the newest bot detection models created by Cloudflare as they are released. [Learn more.](https://developers.cloudflare.com/bots/reference/machine-learning-models#model-versions-and-release-notes)
                 type: boolean
               bm_cookie_enabled:
-                description: Indicates that the bot management cookie can be placed on end user devices accessing the site. Defaults to true
                 type: boolean
               suppress_session_score:
-                description: Whether to disable tracking the highest bot score for a session in the Bot Management cookie.
                 type: boolean
               connectionRef:
                 type: object

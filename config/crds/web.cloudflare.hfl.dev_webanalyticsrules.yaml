@@ -57,10 +57,8 @@ spec:
               host:
                 type: string
               inclusive:
-                description: Whether the rule includes or excludes traffic from being measured.
                 type: boolean
               is_paused:
-                description: Whether the rule is paused or not.
                 type: boolean
               paths:
                 type: array

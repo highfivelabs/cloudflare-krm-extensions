@@ -52,61 +52,49 @@ spec:
                 type: string
                 description: Fills {zone_id} in /zones/{zone_id}/cache/variants.
               value:
-                description: Value of the zone setting.
                 type: object
                 properties:
                   avif:
-                    description: List of strings with the MIME types of all the variants that should be served for avif.
                     type: array
                     items:
                       type: string
                   bmp:
-                    description: List of strings with the MIME types of all the variants that should be served for bmp.
                     type: array
                     items:
                       type: string
                   gif:
-                    description: List of strings with the MIME types of all the variants that should be served for gif.
                     type: array
                     items:
                       type: string
                   jp2:
-                    description: List of strings with the MIME types of all the variants that should be served for jp2.
                     type: array
                     items:
                       type: string
                   jpeg:
-                    description: List of strings with the MIME types of all the variants that should be served for jpeg.
                     type: array
                     items:
                       type: string
                   jpg:
-                    description: List of strings with the MIME types of all the variants that should be served for jpg.
                     type: array
                     items:
                       type: string
                   jpg2:
-                    description: List of strings with the MIME types of all the variants that should be served for jpg2.
                     type: array
                     items:
                       type: string
                   png:
-                    description: List of strings with the MIME types of all the variants that should be served for png.
                     type: array
                     items:
                       type: string
                   tif:
-                    description: List of strings with the MIME types of all the variants that should be served for tif.
                     type: array
                     items:
                       type: string
                   tiff:
-                    description: List of strings with the MIME types of all the variants that should be served for tiff.
                     type: array
                     items:
                       type: string
                   webp:
-                    description: List of strings with the MIME types of all the variants that should be served for webp.
                     type: array
                     items:
                       type: string

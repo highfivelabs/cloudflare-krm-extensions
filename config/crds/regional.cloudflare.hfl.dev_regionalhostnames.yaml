@@ -52,13 +52,10 @@ spec:
                 type: string
                 description: Fills {zone_id} in /zones/{zone_id}/addressing/regional_hostnames/{hostname}.
               hostname:
-                description: DNS hostname to be regionalized, must be a subdomain of the zone. Wildcards are supported for one level, e.g `*.example.com`
                 type: string
               region_key:
-                description: Identifying key for the region
                 type: string
               routing:
-                description: Configure which routing method to use for the regional hostname
                 type: string
               connectionRef:
                 type: object

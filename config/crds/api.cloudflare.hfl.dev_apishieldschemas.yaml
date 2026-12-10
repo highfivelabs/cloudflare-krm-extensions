@@ -52,7 +52,6 @@ spec:
                 type: string
                 description: Fills {zone_id} in /zones/{zone_id}/api_gateway/user_schemas/{schema_id}.
               file:
-                description: Schema file bytes
                 type: object
                 properties:
                   name:
@@ -68,15 +67,12 @@ spec:
                     description: MIME type for the multipart part.
                     type: string
               kind:
-                description: Kind of schema
                 type: string
                 enum:
                 - openapi_v3
               name:
-                description: Name of the schema
                 type: string
               validation_enabled:
-                description: Flag whether schema is enabled for validation.
                 type: string
                 enum:
                 - "true"

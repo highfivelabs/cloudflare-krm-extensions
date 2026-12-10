@@ -52,7 +52,6 @@ spec:
                 type: string
                 description: Fills {zone_id} in /zones/{zone_id}/cache/regional_tiered_cache.
               value:
-                description: Value of the Regional Tiered Cache zone setting.
                 type: string
                 enum:
                 - "on"

@@ -50,15 +50,11 @@ spec:
             properties:
               zone_id:
                 type: string
-                description: Identifier.
               hostname:
-                description: The hostname on the origin for which the client certificate uploaded will be used.
                 type: string
               cert_id:
-                description: Certificate identifier tag.
                 type: string
               enabled:
-                description: Indicates whether hostname-level authenticated origin pulls is enabled. A null value voids the association.
                 type: boolean
               connectionRef:
                 type: object

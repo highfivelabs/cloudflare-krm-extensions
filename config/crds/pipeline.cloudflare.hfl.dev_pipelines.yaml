@@ -58,19 +58,15 @@ spec:
                     type: object
                     properties:
                       max_bytes:
-                        description: Specifies rough maximum size of files.
                         type: integer
                       max_duration_s:
-                        description: Specifies duration to wait to aggregate batches files.
                         type: number
                       max_rows:
-                        description: Specifies rough maximum number of rows per file.
                         type: integer
                   compression:
                     type: object
                     properties:
                       type:
-                        description: Specifies the desired compression algorithm and format.
                         type: string
                         enum:
                         - none
@@ -80,20 +76,16 @@ spec:
                     type: object
                     properties:
                       access_key_id:
-                        description: Specifies the R2 Bucket Access Key Id.
                         type: string
                       endpoint:
-                        description: Specifies the R2 Endpoint.
                         type: string
                       secret_access_key:
-                        description: Specifies the R2 Bucket Secret Access Key.
                         type: string
                     required:
                     - access_key_id
                     - endpoint
                     - secret_access_key
                   format:
-                    description: Specifies the format of data to deliver.
                     type: string
                     enum:
                     - json
@@ -101,21 +93,16 @@ spec:
                     type: object
                     properties:
                       bucket:
-                        description: Specifies the R2 Bucket to store files.
                         type: string
                       filename:
-                        description: Specifies the name pattern to for individual data files.
                         type: string
                       filepath:
-                        description: Specifies the name pattern for directory.
                         type: string
                       prefix:
-                        description: Specifies the base directory within the bucket.
                         type: string
                     required:
                     - bucket
                   type:
-                    description: Specifies the type of destination.
                     type: string
                     enum:
                     - r2
@@ -127,7 +114,6 @@ spec:
                 - path
                 - type
               name:
-                description: Defines the name of the pipeline.
                 type: string
               source:
                 type: array
@@ -135,18 +121,15 @@ spec:
                   type: object
                   properties:
                     authentication:
-                      description: Specifies whether authentication is required to send to this pipeline via HTTP.
                       type: boolean
                     cors:
                       type: object
                       properties:
                         origins:
-                          description: Specifies allowed origins to allow Cross Origin HTTP Requests.
                           type: array
                           items:
                             type: string
                     format:
-                      description: Specifies the format of source data.
                       type: string
                       enum:
                       - json

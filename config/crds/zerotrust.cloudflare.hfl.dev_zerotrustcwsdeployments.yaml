@@ -52,44 +52,35 @@ spec:
                 type: string
                 description: Fills {account_id} in /accounts/{account_id}/cws/deployments/{deployment_id}.
               basic_auth_credential_ids:
-                description: IDs of basic-auth credentials to attach
                 nullable: true
                 type: array
                 items:
                   type: string
               default_mode:
-                description: "Default traffic mode: ALLOW or BLOCK"
                 type: string
                 enum:
                 - ALLOW
                 - BLOCK
               description:
-                description: Optional free-form description.
                 type: string
               domain_acl_id:
-                description: ID of the domain ACL to attach (omit or null for none)
                 nullable: true
                 type: string
               name:
-                description: Name of the deployment
                 type: string
               on_error_action:
-                description: Action for runtime Rego errors. Omit to use BLOCK.
                 type: string
                 enum:
                 - BLOCK
                 - SKIP
               policy_set_ids:
-                description: IDs of policy sets to attach
                 nullable: true
                 type: array
                 items:
                   type: string
               rego_raise_error:
-                description: Whether OPA builtin failures are raised as runtime evaluation errors. Omit to use the default true value.
                 type: boolean
               tags:
-                description: Tags to attach. Keys are limited to 256 UTF-8 bytes and values to 1024 UTF-8 bytes.
                 type: object
                 additionalProperties:
                   type: string

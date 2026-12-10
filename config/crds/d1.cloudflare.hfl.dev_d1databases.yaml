@@ -52,17 +52,14 @@ spec:
                 type: string
                 description: Fills {account_id} in /accounts/{account_id}/d1/database/{database_id}.
               jurisdiction:
-                description: Specify the location to restrict the D1 database to run and store data. If this option is present, the location hint is ignored.
                 type: string
                 enum:
                 - eu
                 - fedramp
                 - us
               name:
-                description: D1 database name.
                 type: string
               primary_location_hint:
-                description: Specify the region to create the D1 primary, if available. If this option is omitted, the D1 will be created as close as possible to the current user.
                 type: string
                 enum:
                 - wnam
@@ -72,11 +69,9 @@ spec:
                 - apac
                 - oc
               read_replication:
-                description: Configuration for D1 read replication.
                 type: object
                 properties:
                   mode:
-                    description: The read replication mode for the database. Use 'auto' to create replicas and allow D1 automatically place them around the world, or 'disabled' to not use any database replicas (it can take a few hours for all replicas to be deleted).
                     type: string
                     enum:
                     - auto

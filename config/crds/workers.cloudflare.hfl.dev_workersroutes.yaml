@@ -52,10 +52,8 @@ spec:
                 type: string
                 description: Fills {zone_id} in /zones/{zone_id}/workers/routes/{route_id}.
               pattern:
-                description: Pattern to match incoming requests against. [Learn more](https://developers.cloudflare.com/workers/configuration/routing/routes/#matching-behavior).
                 type: string
               script:
-                description: Name of the script to run if the route matches.
                 type: string
               connectionRef:
                 type: object

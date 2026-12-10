@@ -52,13 +52,10 @@ spec:
                 type: string
                 description: Fills {account_id} in /accounts/{account_id}/data-security/posture/finding_types/{finding_type_id}.
               applies_to_all_integrations:
-                description: When true, this finding type applies to every current and future integration of the vendor.
                 type: boolean
               asset_class:
-                description: Asset class this finding type applies to (PascalCase, e.g. GoogleWorkspaceFile)
                 type: string
               asset_vendor:
-                description: Vendors whose assets a finding type can evaluate.
                 type: string
                 enum:
                 - ANTHROPIC
@@ -78,21 +75,16 @@ spec:
                 - SLACK
                 - ZOOM
               description:
-                description: Human-readable description of the finding type. Cannot be empty. Maximum 4096 characters.
                 type: string
               expression:
-                description: Rego expression body for the policy. `package cloudflare.casb.custom` and `import rego.v1` are added automatically. Do not include package or import declarations. This field cannot be changed after creation. Maximum 4096 characters.
                 type: string
               integration_ids:
-                description: Required and non-empty when applies_to_all_integrations is false; omit when it is true.
                 type: array
                 items:
                   type: string
               name:
-                description: Human-readable name for the finding type. Maximum 256 characters.
                 type: string
               severity:
-                description: The severity level of a finding.
                 type: string
                 enum:
                 - Critical

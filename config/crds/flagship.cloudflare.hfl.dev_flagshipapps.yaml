@@ -52,7 +52,6 @@ spec:
                 type: string
                 description: Fills {account_id} in /accounts/{account_id}/flagship/apps/{app_id}.
               name:
-                description: Name of the Flagship app (1–64 letters, numbers, hyphens, or underscores).
                 type: string
               connectionRef:
                 type: object

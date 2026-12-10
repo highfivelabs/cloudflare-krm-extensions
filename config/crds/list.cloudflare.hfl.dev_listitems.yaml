@@ -50,38 +50,29 @@ spec:
             properties:
               account_id:
                 type: string
-                description: The Account ID for this resource.
               list_id:
                 type: string
-                description: The unique ID of the list.
               ip:
-                description: An IPv4 address, an IPv4 CIDR, an IPv6 address, or an IPv6 CIDR.
                 type: string
               asn:
-                description: Defines a non-negative 32 bit integer.
                 type: integer
               comment:
-                description: Defines an informative summary of the list item.
                 type: string
               hostname:
                 type: object
                 properties:
                   url_hostname:
-                    description: The hostname.
                     type: string
                   exclude_exact_hostname:
                     type: boolean
                 required:
                 - url_hostname
               redirect:
-                description: The definition of the redirect.
                 type: object
                 properties:
                   source_url:
-                    description: The URL redirected from.
                     type: string
                   target_url:
-                    description: The URL redirected to.
                     type: string
                   include_subdomains:
                     type: boolean

@@ -65,7 +65,6 @@ spec:
               sensitivity_levels:
                 type: array
                 items:
-                  description: A reference pairing a sensitivity group with a specific level within that group.
                   type: object
                   properties:
                     group_id:

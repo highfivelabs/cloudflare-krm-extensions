@@ -55,7 +55,6 @@ spec:
                 type: string
                 description: Fills {request_id} in /accounts/{account_id}/cloudforce-one/requests/{request_id}/asset/{asset_id}.
               source:
-                description: Asset file to upload.
                 type: string
               connectionRef:
                 type: object

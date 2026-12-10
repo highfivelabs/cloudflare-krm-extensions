@@ -55,79 +55,58 @@ spec:
                 type: string
                 description: Fills {site_id} in /accounts/{account_id}/magic/sites/{site_id}/acls/{acl_id}.
               description:
-                description: Description for the ACL.
                 type: string
               forward_locally:
-                description: The desired forwarding action for this ACL policy. If set to "false", the policy will forward traffic to Cloudflare. If set to "true", the policy will forward traffic locally on the Magic Connector. If not included in request, will default to false.
                 type: boolean
               lan_1:
                 type: object
                 properties:
                   lan_id:
-                    description: The identifier for the LAN you want to create an ACL policy with.
                     type: string
                   lan_name:
-                    description: The name of the LAN based on the provided lan_id.
                     type: string
                   port_ranges:
-                    description: Array of port ranges on the provided LAN that will be included in the ACL. If no ports or port rangess are provided, communication on any port on this LAN is allowed.
                     type: array
                     items:
-                      description: A valid port range value.
                       type: string
                   ports:
-                    description: Array of ports on the provided LAN that will be included in the ACL. If no ports or port ranges are provided, communication on any port on this LAN is allowed.
                     type: array
                     items:
                       type: integer
                   subnets:
-                    description: Array of subnet IPs within the LAN that will be included in the ACL. If no subnets are provided, communication on any subnets on this LAN are allowed.
                     type: array
                     items:
                       x-kubernetes-preserve-unknown-fields: true
-                required:
-                - lan_id
               lan_2:
                 type: object
                 properties:
                   lan_id:
-                    description: The identifier for the LAN you want to create an ACL policy with.
                     type: string
                   lan_name:
-                    description: The name of the LAN based on the provided lan_id.
                     type: string
                   port_ranges:
-                    description: Array of port ranges on the provided LAN that will be included in the ACL. If no ports or port rangess are provided, communication on any port on this LAN is allowed.
                     type: array
                     items:
-                      description: A valid port range value.
                       type: string
                   ports:
-                    description: Array of ports on the provided LAN that will be included in the ACL. If no ports or port ranges are provided, communication on any port on this LAN is allowed.
                     type: array
                     items:
                       type: integer
                   subnets:
-                    description: Array of subnet IPs within the LAN that will be included in the ACL. If no subnets are provided, communication on any subnets on this LAN are allowed.
                     type: array
                     items:
                       x-kubernetes-preserve-unknown-fields: true
-                required:
-                - lan_id
               name:
-                description: The name of the ACL.
                 type: string
               protocols:
                 type: array
                 items:
-                  description: Array of allowed communication protocols between configured LANs. If no protocols are provided, all protocols are allowed.
                   type: string
                   enum:
                   - tcp
                   - udp
                   - icmp
               unidirectional:
-                description: The desired traffic direction for this ACL policy. If set to "false", the policy will allow bidirectional traffic. If set to "true", the policy will only allow traffic in one direction. If not included in request, will default to false.
                 type: boolean
               connectionRef:
                 type: object
@@ -179,6 +158,10 @@ spec:
               message: spec.name is required (or set it from spec.fieldRefs.name or spec.secretRefs.name)
             - rule: has(self.siteID) || (has(self.fieldRefs) && 'siteID' in self.fieldRefs)
               message: spec.siteID is required (or set it from spec.fieldRefs.siteID)
+            - rule: "!has(self.lan_1) || has(self.lan_1.lan_id) || (has(self.fieldRefs) && 'lan_1.lan_id' in self.fieldRefs)"
+              message: spec.lan_1.lan_id is required (or set it from spec.fieldRefs.lan_1.lan_id)
+            - rule: "!has(self.lan_2) || has(self.lan_2.lan_id) || (has(self.fieldRefs) && 'lan_2.lan_id' in self.fieldRefs)"
+              message: spec.lan_2.lan_id is required (or set it from spec.fieldRefs.lan_2.lan_id)
           status:
             type: object
             x-kubernetes-preserve-unknown-fields: true

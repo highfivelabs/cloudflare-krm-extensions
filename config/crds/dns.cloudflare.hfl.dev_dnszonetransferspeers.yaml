@@ -52,7 +52,6 @@ spec:
                 type: string
                 description: Fills {account_id} in /accounts/{account_id}/secondary_dns/peers/{peer_id}.
               name:
-                description: The name of the peer.
                 type: string
               connectionRef:
                 type: object

@@ -52,40 +52,32 @@ spec:
                 type: string
                 description: Fills {account_id} in /accounts/{account_id}/cws/policy-sets/{policy_set_id}.
               description:
-                description: Optional free-form description.
                 type: string
               exclude_workload_ids:
-                description: Workload IDs that exclude matching requests. Exclusions take precedence.
                 nullable: true
                 type: array
                 items:
                   type: string
               include_workload_ids:
-                description: Workload IDs that include matching requests. Empty or omitted includes all requests before exclusions.
                 nullable: true
                 type: array
                 items:
                   type: string
               name:
-                description: Name of the policy set
                 type: string
               policies:
-                description: Policies to include with per-membership enforcement mode
                 nullable: true
                 type: array
                 items:
                   type: object
                   properties:
                     enforce:
-                      description: Whether this policy should enforce when it matches. Defaults to true; false keeps the policy attached for non-enforcing evaluation.
                       type: boolean
                     policy_id:
-                      description: ID of the member policy
                       type: string
                   required:
                   - policy_id
               tags:
-                description: Tags to attach. Keys are limited to 256 UTF-8 bytes and values to 1024 UTF-8 bytes.
                 type: object
                 additionalProperties:
                   type: string

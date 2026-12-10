@@ -52,7 +52,6 @@ spec:
                 type: string
                 description: Fills {account_id} in /accounts/{account_id}/access/tags/{tag_name}.
               name:
-                description: The name of the tag
                 type: string
               connectionRef:
                 type: object

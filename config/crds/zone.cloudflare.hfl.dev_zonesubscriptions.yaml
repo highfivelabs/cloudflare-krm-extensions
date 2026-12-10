@@ -52,43 +52,32 @@ spec:
                 type: string
                 description: Fills {zone_id} in /zones/{zone_id}/subscription.
               app:
-                description: Cloudflare Apps Marketplace is sunset. This field is retained for legacy grandfathered app subscriptions only.
                 type: object
                 properties:
                   install_id:
-                    description: app install id.
                     type: string
               component_values:
-                description: Configurable component values for the subscription.
                 type: array
                 items:
-                  description: A component value for a subscription.
                   type: object
                   properties:
                     default:
-                      description: The default amount assigned.
                       type: number
                     display_name:
-                      description: A human-readable version of the component name.
                       type: string
                     kind:
-                      description: The type of component value. "enum" for discrete values (including boolean on/off toggles where 0=off and 1=on), "sum" for countable quantities, "usage" for metered billing components.
                       type: string
                       enum:
                       - enum
                       - sum
                       - usage
                     name:
-                      description: The name of the component value.
                       type: string
                     price:
-                      description: The unit price for the component value.
                       type: number
                     value:
-                      description: The amount of the component value assigned.
                       type: number
               frequency:
-                description: How often the subscription is renewed automatically.
                 type: string
                 enum:
                 - weekly
@@ -96,29 +85,21 @@ spec:
                 - quarterly
                 - yearly
               rate_plan:
-                description: The rate plan applied to the subscription.
                 type: object
                 properties:
                   currency:
-                    description: The currency applied to the rate plan subscription.
                     type: string
                   externally_managed:
-                    description: Whether this rate plan is managed externally from Cloudflare.
                     type: boolean
                   id:
-                    description: The ID of the rate plan.
                     type: string
                   is_contract:
-                    description: Whether a rate plan is enterprise-based (or newly adopted term contract).
                     type: boolean
                   public_name:
-                    description: The full name of the rate plan.
                     type: string
                   scope:
-                    description: The scope that this rate plan applies to.
                     type: string
                   sets:
-                    description: The list of sets this rate plan applies to. Returns array of strings.
                     type: array
                     items:
                       type: string

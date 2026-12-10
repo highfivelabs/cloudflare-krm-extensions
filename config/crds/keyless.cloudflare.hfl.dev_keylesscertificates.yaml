@@ -52,38 +52,29 @@ spec:
                 type: string
                 description: Fills {zone_id} in /zones/{zone_id}/keyless_certificates/{keyless_certificate_id}.
               bundle_method:
-                description: A ubiquitous bundle has the highest probability of being verified everywhere, even by clients using outdated or unusual trust stores. An optimal bundle uses the shortest chain and newest intermediates. And the force bundle verifies the chain, but does not otherwise modify it.
                 type: string
                 enum:
                 - ubiquitous
                 - optimal
                 - force
               certificate:
-                description: The zone's SSL certificate or SSL certificate and intermediate(s).
                 type: string
               host:
-                description: The keyless SSL name.
                 type: string
               name:
-                description: The keyless SSL name.
                 type: string
               port:
-                description: The keyless SSL port used to communicate between Cloudflare and the client's Keyless SSL server.
                 type: number
                 default: 24008
               tunnel:
-                description: Configuration for using Keyless SSL through a Cloudflare Tunnel.
                 type: object
                 properties:
                   private_ip:
-                    description: Private IP of the Key Server Host.
                     type: string
                   vnet_id:
-                    description: Cloudflare Tunnel Virtual Network ID.
                     type: string
                 required:
                 - private_ip
-                - vnet_id
               connectionRef:
                 type: object
                 description: The Connection to use; default "default" in the same namespace.
@@ -128,6 +119,8 @@ spec:
               message: spec.host is required (or set it from spec.fieldRefs.host or spec.secretRefs.host)
             - rule: has(self.zoneID) || (has(self.fieldRefs) && 'zoneID' in self.fieldRefs)
               message: spec.zoneID is required (or set it from spec.fieldRefs.zoneID)
+            - rule: "!has(self.tunnel) || has(self.tunnel.vnet_id) || (has(self.fieldRefs) && 'tunnel.vnet_id' in self.fieldRefs)"
+              message: spec.tunnel.vnet_id is required (or set it from spec.fieldRefs.tunnel.vnet_id)
           status:
             type: object
             x-kubernetes-preserve-unknown-fields: true

@@ -52,7 +52,6 @@ spec:
                 type: string
                 description: Fills {account_id} in /accounts/{account_id}/email/routing/addresses/{destination_address_identifier}.
               email:
-                description: The contact email address of the user.
                 type: string
               connectionRef:
                 type: object

@@ -52,33 +52,25 @@ spec:
                 type: string
                 description: Fills {zone_id} in /zones/{zone_id}/custom_csrs/{custom_csr_id}.
               common_name:
-                description: The common name (domain) for the CSR. Must be at most 64 characters.
                 type: string
               country:
-                description: Two-letter ISO 3166-1 alpha-2 country code.
                 type: string
               key_type:
-                description: Key algorithm to use for the CSR. Defaults to rsa2048 if not specified.
                 type: string
                 enum:
                 - rsa2048
                 - p256v1
               locality:
-                description: City or locality name.
                 type: string
               organization:
-                description: Organization name.
                 type: string
               organizational_unit:
-                description: Organizational unit name.
                 type: string
               sans:
-                description: Subject Alternative Names for the CSR. At least one SAN is required. The list should include the common name.
                 type: array
                 items:
                   type: string
               state:
-                description: State or province name.
                 type: string
               connectionRef:
                 type: object

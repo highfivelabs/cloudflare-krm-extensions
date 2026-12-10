@@ -52,41 +52,26 @@ spec:
                 type: string
                 description: Fills {account_id} in /accounts/{account_id}/shares/{share_id}.
               excluded_recipients:
-                description: Accounts to exclude from an organization-targeted share. Only allowed when `recipients` contains no account entries. The share owner cannot be excluded. Duplicate entries are ignored.
                 type: array
                 items:
                   type: object
                   properties:
                     account_id:
-                      description: The account to exclude from the organization-targeted share.
                       type: string
                   required:
                   - account_id
               name:
-                description: The name of the share.
                 type: string
               recipients:
                 type: array
                 items:
-                  description: 'Optionally specify `recipient_account_id` to target a specific account, or `organization_id` to target the caller''s whole organization. If neither is provided, the caller''s organization is used.
-
-                    The legacy field `account_id` is accepted as a synonym for `recipient_account_id` during the deprecation period (see `x-sunset` on that field).
-
-                    '
                   type: object
                   properties:
                     account_id:
-                      description: 'Deprecated alias for `recipient_account_id`. Use `recipient_account_id` instead.
-
-                        The body field collided with the URL path parameter of the same name, which prevented SDK generators from distinguishing the source account (in the URL) from the recipient account (in the body). Both names will continue to be accepted until 2027-05-26 (see `x-sunset`).
-
-                        '
                       type: string
                     organization_id:
-                      description: Organization identifier.
                       type: string
                     recipient_account_id:
-                      description: The account that will receive the share.
                       type: string
               resources:
                 type: array
@@ -94,17 +79,13 @@ spec:
                   type: object
                   properties:
                     meta:
-                      description: Resource Metadata.
                       type: object
                       x-kubernetes-preserve-unknown-fields: true
                     resource_account_id:
-                      description: The account that owns the resource. Must match the `account_id` in the path.
                       type: string
                     resource_id:
-                      description: Identifier assigned by the service that owns the shared resource.
                       type: string
                     resource_type:
-                      description: Resource Type.
                       type: string
                       enum:
                       - custom-ruleset
@@ -120,7 +101,6 @@ spec:
                   - resource_id
                   - resource_type
               tags:
-                description: Tags associated with the share.
                 type: object
                 additionalProperties:
                   type: string

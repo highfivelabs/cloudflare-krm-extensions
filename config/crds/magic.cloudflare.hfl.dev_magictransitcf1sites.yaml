@@ -52,22 +52,17 @@ spec:
                 type: string
                 description: Fills {account_id} in /accounts/{account_id}/magic/cf1_sites/{cf1_site_id}.
               description:
-                description: A human-provided description of the CF1 Site.
                 type: string
               location:
                 type: object
                 properties:
                   lat:
-                    description: Latitude of the CF1 Site.
                     type: number
                   long:
-                    description: Longitude of the CF1 Site.
                     type: number
                   name:
-                    description: Name of nearest town, city, or village.
                     type: string
               name:
-                description: A human-provided name describing the CF1 Site that should be unique within the account.
                 type: string
               connectionRef:
                 type: object

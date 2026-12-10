@@ -52,16 +52,12 @@ spec:
                 type: string
                 description: Fills {account_id} in /accounts/{account_id}/zerotrust/subnets/warp/{subnet_id}.
               comment:
-                description: An optional description of the subnet.
                 type: string
               is_default_network:
-                description: If `true`, this is the default subnet for the account. There can only be one default subnet per account.
                 type: boolean
               name:
-                description: A user-friendly name for the subnet.
                 type: string
               network:
-                description: The private IPv4 or IPv6 range defining the subnet, in CIDR notation.
                 type: string
               connectionRef:
                 type: object

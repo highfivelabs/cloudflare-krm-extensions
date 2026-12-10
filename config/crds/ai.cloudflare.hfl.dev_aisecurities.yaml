@@ -52,7 +52,6 @@ spec:
                 type: string
                 description: Fills {zone_id} in /zones/{zone_id}/ai-security/settings.
               enabled:
-                description: Whether AI Security for Apps is enabled on the zone.
                 type: boolean
               connectionRef:
                 type: object

@@ -75,13 +75,10 @@ spec:
                       required:
                       - type
                     enabled:
-                      description: Whether or not this rule is in effect.
                       type: boolean
                     id:
-                      description: Unique identifier for this rule.
                       type: string
                     prefix:
-                      description: Rule will only apply to objects/uploads in the bucket that start with the given prefix, an empty prefix can be provided to scope rule to all objects/uploads.
                       type: string
                   required:
                   - condition

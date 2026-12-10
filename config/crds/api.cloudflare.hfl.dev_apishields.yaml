@@ -57,10 +57,8 @@ spec:
                   type: object
                   properties:
                     name:
-                      description: The name of the characteristic field, i.e., the header or cookie name.
                       type: string
                     type:
-                      description: The type of characteristic.
                       type: string
                       enum:
                       - header

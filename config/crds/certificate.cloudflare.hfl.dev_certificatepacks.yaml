@@ -52,34 +52,28 @@ spec:
                 type: string
                 description: Fills {zone_id} in /zones/{zone_id}/ssl/certificate_packs/{certificate_pack_id}.
               certificate_authority:
-                description: Certificate Authority selected for the order.  For information on any certificate authority specific details or restrictions [see this page for more details](https://developers.cloudflare.com/ssl/reference/certificate-authorities).
                 type: string
                 enum:
                 - google
                 - lets_encrypt
                 - ssl_com
               cloudflare_branding:
-                description: Whether or not to add Cloudflare Branding for the order.  This will add a subdomain of sni.cloudflaressl.com as the Common Name if set to true.
                 type: boolean
               hosts:
-                description: Comma separated list of valid host names for the certificate packs. Must contain the zone apex, may not contain more than 50 hosts, and may not be empty.
                 type: array
                 items:
                   type: string
               type:
-                description: Type of certificate pack.
                 type: string
                 enum:
                 - advanced
               validation_method:
-                description: Validation Method selected for the order.
                 type: string
                 enum:
                 - txt
                 - http
                 - email
               validity_days:
-                description: Validity Days selected for the order.
                 type: integer
               connectionRef:
                 type: object

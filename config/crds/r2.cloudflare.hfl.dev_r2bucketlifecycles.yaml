@@ -60,7 +60,6 @@ spec:
                   type: object
                   properties:
                     abortMultipartUploadsTransition:
-                      description: Transition to abort ongoing multipart uploads.
                       type: object
                       properties:
                         condition:
@@ -77,16 +76,13 @@ spec:
                           - maxAge
                           - type
                     conditions:
-                      description: Conditions that apply to all transitions of this rule.
                       type: object
                       properties:
                         prefix:
-                          description: Transitions will only apply to objects/uploads in the bucket that start with the given prefix, an empty prefix can be provided to scope rule to all objects/uploads.
                           type: string
                       required:
                       - prefix
                     deleteObjectsTransition:
-                      description: Transition to delete objects.
                       type: object
                       properties:
                         condition:
@@ -104,13 +100,10 @@ spec:
                           required:
                           - type
                     enabled:
-                      description: Whether or not this rule is in effect.
                       type: boolean
                     id:
-                      description: Unique identifier for this rule.
                       type: string
                     storageClassTransitions:
-                      description: Transitions to change the storage class of objects.
                       type: array
                       items:
                         type: object

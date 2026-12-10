@@ -50,7 +50,6 @@ spec:
             properties:
               zone_id:
                 type: string
-                description: Identifier.
               connectionRef:
                 type: object
                 description: The Connection to use; default "default" in the same namespace.

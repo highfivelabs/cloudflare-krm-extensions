@@ -65,14 +65,11 @@ spec:
                     id:
                       type: string
                     parameters:
-                      description: Parameters of Cloud Connector Rule
                       type: object
                       properties:
                         host:
-                          description: Host to perform Cloud Connection to
                           type: string
                     provider:
-                      description: Cloud Provider type
                       type: string
                       enum:
                       - aws_s3

@@ -52,42 +52,19 @@ spec:
                 type: string
                 description: Fills {account_id} in /accounts/{account_id}/dlp/validators/proximity_words/{validator_id}.
               name:
-                description: A name for this validator, at most 50 characters.
                 type: string
               words:
-                description: 'The words that raise confidence when found near a match, at most 100 per validator. Matching
-
-                  ignores case, so the list may not contain the same word twice with different capitalisation.
-
-                  Words are stored as sent.
-
-
-                  For example, a validator for medical record numbers might use
-
-                  `[{"word": "patient", "weight": "strong"}, {"word": "diagnosis", "weight": "moderate"},
-
-                  {"word": "mrn", "weight": "weak"}]`.'
                 type: array
                 items:
-                  description: A word that raises a match's confidence when it appears near the match.
                   type: object
                   properties:
                     weight:
-                      description: 'How much a word contributes to a match''s confidence when it is found nearby.
-
-
-                        Separate from a profile''s high/medium/low confidence threshold: this describes how telling the
-
-                        word is, not how confident the resulting match is.'
                       type: string
                       enum:
                       - strong
                       - moderate
                       - weak
                     word:
-                      description: 'The word or phrase to look for. Must contain 1–128 characters and is matched
-
-                        case-insensitively.'
                       type: string
                   required:
                   - weight

@@ -52,62 +52,40 @@ spec:
                 type: string
                 description: Fills {zone_id} in /zones/{zone_id}/email/routing/rules/catch_all.
               actions:
-                description: List actions for the catch-all routing rule.
                 type: array
                 items:
-                  description: Action for the catch-all routing rule.
                   type: object
                   properties:
                     type:
-                      description: Type of action for catch-all rule.
                       type: string
                       enum:
                       - drop
                       - forward
                       - worker
                     value:
-                      description: List of values for the action. Currently limited to a single value.
                       type: array
                       items:
-                        description: Input value for action.
                         type: string
                   required:
                   - type
               enabled:
-                description: Routing rule status.
                 type: boolean
               matchers:
-                description: List of matchers for the catch-all routing rule.
                 type: array
                 items:
-                  description: Matcher for catch-all routing rule.
                   type: object
                   properties:
                     type:
-                      description: Type of matcher. Default is 'all'.
                       type: string
                       enum:
                       - all
                   required:
                   - type
               name:
-                description: Routing rule name.
                 type: string
               owner_worker_tag:
-                description: 'Public tag (script_tag) of the Worker that owns this rule. Required when
-
-                  `source` is `wrangler`.
-
-                  '
                 type: string
               source:
-                description: 'Who manages the rule. `api` covers dashboard, generic API, and Terraform;
-
-                  `wrangler` means the rule is managed by a Worker''s wrangler.jsonc. Defaults
-
-                  to `api` when omitted on write.
-
-                  '
                 type: string
                 enum:
                 - api

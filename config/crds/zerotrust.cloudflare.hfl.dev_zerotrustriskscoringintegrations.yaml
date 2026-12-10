@@ -56,13 +56,9 @@ spec:
                 enum:
                 - Okta
               reference_id:
-                description: 'A reference id that can be supplied by the client. Currently this should be set to the Access-Okta IDP ID (a UUIDv4).
-
-                  https://developers.cloudflare.com/api/operations/access-identity-providers-get-an-access-identity-provider'
                 nullable: true
                 type: string
               tenant_url:
-                description: The base url of the tenant, e.g. "https://tenant.okta.com".
                 type: string
               connectionRef:
                 type: object

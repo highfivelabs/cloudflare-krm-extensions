@@ -52,13 +52,6 @@ spec:
                 type: string
                 description: Fills {zone_id} in /zones/{zone_id}/hold.
               include_subdomains:
-                description: 'If provided, the zone hold will extend to block any subdomain of the given zone, as well
-
-                  as SSL4SaaS Custom Hostnames. For example, a zone hold on a zone with the hostname
-
-                  ''example.com'' and include_subdomains=true will block ''example.com'',
-
-                  ''staging.example.com'', ''api.staging.example.com'', etc.'
                 type: boolean
               connectionRef:
                 type: object

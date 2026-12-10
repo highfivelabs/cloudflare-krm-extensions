@@ -52,20 +52,17 @@ spec:
                 type: string
                 description: Fills {account_id} in /accounts/{account_id}/magic/connectors/{connector_id}.
               device:
-                description: Exactly one of id, serial_number, or provision_license must be provided.
                 type: object
                 properties:
                   id:
                     type: string
                   provision_license:
-                    description: When true, create and provision a new licence key for the connector.
                     type: boolean
                   serial_number:
                     type: string
               activated:
                 type: boolean
               interrupt_window_days_of_week:
-                description: Allowed days of the week for upgrades. Default is all days.
                 type: array
                 items:
                   type: string
@@ -80,7 +77,6 @@ spec:
               interrupt_window_duration_hours:
                 type: number
               interrupt_window_embargo_dates:
-                description: List of dates (YYYY-MM-DD) when upgrades are blocked.
                 type: array
                 items:
                   type: string
