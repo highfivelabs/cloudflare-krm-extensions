@@ -57,7 +57,6 @@ spec:
               name:
                 type: string
               tags:
-                description: Tags to create with the category. Mutually exclusive with `template_id`.
                 type: array
                 items:
                   type: object

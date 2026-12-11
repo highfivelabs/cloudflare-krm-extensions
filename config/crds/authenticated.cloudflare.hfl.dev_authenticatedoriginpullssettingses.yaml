@@ -52,7 +52,6 @@ spec:
                 type: string
                 description: Fills {zone_id} in /zones/{zone_id}/origin_tls_client_auth/settings.
               enabled:
-                description: Indicates whether zone-level authenticated origin pulls is enabled.
                 type: boolean
               connectionRef:
                 type: object

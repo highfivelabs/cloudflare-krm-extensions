@@ -52,14 +52,12 @@ spec:
                 type: string
                 description: Fills {zone_id} in /zones/{zone_id}/url_normalization.
               scope:
-                description: The scope of the URL normalization.
                 type: string
                 enum:
                 - incoming
                 - both
                 - none
               type:
-                description: The type of URL normalization performed by Cloudflare.
                 type: string
                 enum:
                 - cloudflare

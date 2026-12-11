@@ -52,29 +52,23 @@ spec:
                 type: string
                 description: Fills {account_id} in /accounts/{account_id}/addressing/address_maps/{address_map_id}.
               description:
-                description: An optional description field which may be used to describe the types of IPs or zones on the map.
                 nullable: true
                 type: string
               enabled:
-                description: Whether the Address Map is enabled or not. Cloudflare's DNS will not respond with IP addresses on an Address Map until the map is enabled.
                 nullable: true
                 type: boolean
               ips:
                 type: array
                 items:
-                  description: An IPv4 or IPv6 address.
                   type: string
               memberships:
-                description: Zones and Accounts which will be assigned IPs on this Address Map. A zone membership will take priority over an account membership.
                 type: array
                 items:
                   type: object
                   properties:
                     identifier:
-                      description: The identifier for the membership (eg. a zone or account tag).
                       type: string
                     kind:
-                      description: The type of the membership.
                       type: string
                       enum:
                       - zone

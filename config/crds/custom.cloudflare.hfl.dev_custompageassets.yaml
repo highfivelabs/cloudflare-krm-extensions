@@ -52,13 +52,10 @@ spec:
                 type: string
                 description: Fills {zone_id} in /zones/{zone_id}/custom_pages/assets/{asset_name}.
               description:
-                description: A short description of the custom asset.
                 type: string
               name:
-                description: The unique name of the custom asset. Can only contain letters (A-Z, a-z), numbers (0-9), and underscores (_).
                 type: string
               url:
-                description: The URL where the asset content is fetched from.
                 type: string
               connectionRef:
                 type: object

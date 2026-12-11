@@ -52,25 +52,20 @@ spec:
                 type: string
                 description: Fills {account_id} in /accounts/{account_id}/devices/deployment-groups/{group_id}.
               name:
-                description: A user-friendly name for the deployment group.
                 type: string
               policy_ids:
-                description: Contains an optional list of policy IDs assigned to a group.
                 type: array
                 items:
                   type: string
               version_config:
-                description: Contains at least one version configuration.
                 type: array
                 items:
                   type: object
                   properties:
                     target_environment:
-                      description: The target environment for the client version (e.g., windows, macos).
                       nullable: true
                       type: string
                     version:
-                      description: The specific client version to deploy.
                       type: string
                   required:
                   - target_environment

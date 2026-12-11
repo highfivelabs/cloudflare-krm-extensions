@@ -52,14 +52,11 @@ spec:
                 type: string
                 description: Fills {zone_id} in /zones/{zone_id}/healthchecks/{healthcheck_id}.
               address:
-                description: The hostname or IP address of the origin server to run health checks on.
                 type: string
               check_regions:
-                description: A list of regions from which to run health checks. Null means Cloudflare will pick a default region.
                 nullable: true
                 type: array
                 items:
-                  description: "WNAM: Western North America, ENAM: Eastern North America, WEU: Western Europe, EEU: Eastern Europe, NSAM: Northern South America, SSAM: Southern South America, OC: Oceania, ME: Middle East, NAF: North Africa, SAF: South Africa, IN: India, SEAS: South East Asia, NEAS: North East Asia, ALL_REGIONS: all regions (BUSINESS and ENTERPRISE customers only)."
                   type: string
                   enum:
                   - WNAM
@@ -77,36 +74,27 @@ spec:
                   - NEAS
                   - ALL_REGIONS
               consecutive_fails:
-                description: The number of consecutive fails required from a health check before changing the health to unhealthy.
                 type: integer
               consecutive_successes:
-                description: The number of consecutive successes required from a health check before changing the health to healthy.
                 type: integer
               description:
-                description: A human-readable description of the health check.
                 type: string
               http_config:
-                description: Parameters specific to an HTTP or HTTPS health check.
                 nullable: true
                 type: object
                 properties:
                   allow_insecure:
-                    description: Do not validate the certificate when the health check uses HTTPS.
                     type: boolean
                   expected_body:
-                    description: A case-insensitive sub-string to look for in the response body. If this string is not found, the origin will be marked as unhealthy.
                     type: string
                   expected_codes:
-                    description: The expected HTTP response codes (e.g. "200") or code ranges (e.g. "2xx" for all codes starting with 2) of the health check.
                     nullable: true
                     type: array
                     items:
                       type: string
                   follow_redirects:
-                    description: Follow redirects if the origin returns a 3xx status code.
                     type: boolean
                   header:
-                    description: The HTTP request headers to send in the health check. It is recommended you set a Host header by default. The User-Agent header cannot be overridden.
                     nullable: true
                     type: object
                     additionalProperties:
@@ -114,47 +102,35 @@ spec:
                       items:
                         type: string
                   method:
-                    description: The HTTP method to use for the health check.
                     type: string
                     enum:
                     - GET
                     - HEAD
                   path:
-                    description: The endpoint path to health check against.
                     type: string
                   port:
-                    description: Port number to connect to for the health check. Defaults to 80 if type is HTTP or 443 if type is HTTPS.
                     type: integer
               interval:
-                description: The interval between each health check. Shorter intervals may give quicker notifications if the origin status changes, but will increase load on the origin as we check from multiple locations.
                 type: integer
               name:
-                description: A short name to identify the health check. Only alphanumeric characters, hyphens and underscores are allowed.
                 type: string
               retries:
-                description: The number of retries to attempt in case of a timeout before marking the origin as unhealthy. Retries are attempted immediately.
                 type: integer
               suspended:
-                description: If suspended, no health checks are sent to the origin.
                 type: boolean
               tcp_config:
-                description: Parameters specific to TCP health check.
                 nullable: true
                 type: object
                 properties:
                   method:
-                    description: The TCP connection method to use for the health check.
                     type: string
                     enum:
                     - connection_established
                   port:
-                    description: Port number to connect to for the health check. Defaults to 80.
                     type: integer
               timeout:
-                description: The timeout (in seconds) before marking the health check as failed.
                 type: integer
               type:
-                description: The protocol to use for the health check. Currently supported protocols are 'HTTP', 'HTTPS' and 'TCP'.
                 type: string
               connectionRef:
                 type: object

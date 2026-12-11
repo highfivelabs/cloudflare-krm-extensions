@@ -3,32 +3,26 @@ shape: crud
 envelope: result
 params:
   account_id:
-    description: The Account ID for this resource.
   list_id:
-    description: The unique ID of the list.
 fields:
   ip:
     type: string
-    description: An IPv4 address, an IPv4 CIDR, an IPv6 address, or an IPv6 CIDR.
   asn:
     type: integer
-    description: Defines a non-negative 32 bit integer.
   comment:
     type: string
-    description: Defines an informative summary of the list item.
   hostname:
     type: object
     required: [url_hostname]
     properties:
-      url_hostname: {type: string, description: The hostname.}
+      url_hostname: {type: string}
       exclude_exact_hostname: {type: boolean}
   redirect:
     type: object
     required: [source_url, target_url]
-    description: The definition of the redirect.
     properties:
-      source_url: {type: string, description: The URL redirected from.}
-      target_url: {type: string, description: The URL redirected to.}
+      source_url: {type: string}
+      target_url: {type: string}
       include_subdomains: {type: boolean}
       preserve_path_suffix: {type: boolean}
       preserve_query_string: {type: boolean}

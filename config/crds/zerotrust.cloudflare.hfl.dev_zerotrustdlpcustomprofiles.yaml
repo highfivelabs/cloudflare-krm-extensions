@@ -54,7 +54,6 @@ spec:
               ai_context_enabled:
                 type: boolean
               allowed_match_count:
-                description: Related DLP policies will trigger when the match count exceeds the number set.
                 type: integer
               confidence_threshold:
                 nullable: true
@@ -63,14 +62,11 @@ spec:
                 type: object
                 properties:
                   enabled:
-                    description: If true, scan the context of predefined entries to only return matches surrounded by keywords.
                     type: boolean
                   skip:
-                    description: Content types to exclude from context analysis and return all matches.
                     type: object
                     properties:
                       files:
-                        description: If the content type is a file, skip context analysis and return all matches.
                         type: boolean
                     required:
                     - files
@@ -78,17 +74,14 @@ spec:
                 - enabled
                 - skip
               data_classes:
-                description: Data class IDs to associate with the profile.
                 type: array
                 items:
                   type: string
               data_tags:
-                description: Data tag IDs to associate with the profile.
                 type: array
                 items:
                   type: string
               description:
-                description: The description of the profile.
                 nullable: true
                 type: string
               entries:
@@ -126,10 +119,8 @@ spec:
               ocr_enabled:
                 type: boolean
               sensitivity_levels:
-                description: Sensitivity levels to associate with the profile.
                 type: array
                 items:
-                  description: A reference pairing a sensitivity group with a specific level within that group.
                   type: object
                   properties:
                     group_id:
@@ -140,7 +131,6 @@ spec:
                   - group_id
                   - level_id
               shared_entries:
-                description: Entries from other profiles (e.g. pre-defined Cloudflare profiles, or your Microsoft Information Protection profiles).
                 type: array
                 items:
                   type: object

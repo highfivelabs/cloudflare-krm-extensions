@@ -50,10 +50,8 @@ spec:
             properties:
               account_id:
                 type: string
-                description: Use this to identify the account.
               bucket_name:
                 type: string
-                description: Specifies the R2 bucket name.
               credential:
                 type: object
                 properties:

@@ -52,14 +52,12 @@ spec:
                 type: string
                 description: Fills {zone_id} in /zones/{zone_id}/acm/total_tls.
               certificate_authority:
-                description: The Certificate Authority that Total TLS certificates will be issued through. Not returned in responses when Total TLS is disabled.
                 type: string
                 enum:
                 - google
                 - lets_encrypt
                 - ssl_com
               enabled:
-                description: If enabled, Total TLS will order a hostname specific TLS certificate for any proxied A, AAAA, or CNAME record in your zone.
                 type: boolean
               connectionRef:
                 type: object

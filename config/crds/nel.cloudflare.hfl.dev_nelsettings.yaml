@@ -52,13 +52,9 @@ spec:
                 type: string
                 description: Fills {zone_id} in /zones/{zone_id}/settings/nel.
               value:
-                description: The NEL configuration value.
                 type: object
                 properties:
                   enabled:
-                    description: 'Whether Network Error Logging is enabled for the zone. When enabled, browsers report network errors to Cloudflare''s NEL endpoint.
-
-                      '
                     type: boolean
                 required:
                 - enabled

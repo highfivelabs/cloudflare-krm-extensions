@@ -52,16 +52,12 @@ spec:
                 type: string
                 description: Fills {account_id} in /accounts/{account_id}/gateway/pacfiles/{pacfile_id}.
               contents:
-                description: Actual contents of the PAC file
                 type: string
               description:
-                description: Detailed description of the PAC file.
                 type: string
               name:
-                description: Name of the PAC file.
                 type: string
               slug:
-                description: URL-friendly version of the PAC file name. If not provided, it will be auto-generated
                 type: string
               connectionRef:
                 type: object

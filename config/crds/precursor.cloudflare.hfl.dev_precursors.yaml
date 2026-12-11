@@ -52,49 +52,28 @@ spec:
                 type: string
                 description: Fills {zone_id} in /zones/{zone_id}/precursor.
               mode:
-                description: 'Controls Precursor detection for the zone. `off` disables detection,
-
-                  `monitor` records detections without affecting bot scores, and `arm`
-
-                  allows detections to affect bot scores.
-
-                  '
                 type: string
                 enum:
                 - "off"
                 - monitor
                 - arm
               rules:
-                description: The ordered list of Precursor rules for the zone.
                 type: array
                 items:
                   type: object
                   properties:
                     description:
-                      description: An informative description of the rule.
                       type: string
                     enabled:
-                      description: Whether the rule is active.
                       type: boolean
                     expression:
-                      description: The filter expression that determines which requests the rule matches.
                       type: string
                     show_interstitial:
-                      description: 'Whether Precursor shows an interstitial when it takes action on a
-
-                        request.
-
-                        '
                       type: boolean
                   required:
                   - expression
                   - show_interstitial
               show_interstitial:
-                description: 'Whether Precursor shows an interstitial when it takes action on a
-
-                  request.
-
-                  '
                 type: boolean
               connectionRef:
                 type: object

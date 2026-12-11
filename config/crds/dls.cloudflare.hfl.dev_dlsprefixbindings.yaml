@@ -52,13 +52,10 @@ spec:
                 type: string
                 description: Fills {account_id} in /accounts/{account_id}/dls/regional_services/prefix_bindings/{binding_id}.
               cidr:
-                description: IP prefix in CIDR notation to bind.
                 type: string
               prefix_id:
-                description: The ID of the parent IP prefix that contains the CIDR.
                 type: string
               region_key:
-                description: Region key from managed regions (e.g., "us", "eu").
                 type: string
               connectionRef:
                 type: object

@@ -49,17 +49,13 @@ spec:
             type: object
             properties:
               name:
-                description: The Organization name, limited to 65 UTF-8 bytes.
                 type: string
               parent:
                 type: object
                 properties:
                   id:
                     type: string
-                required:
-                - id
               profile:
-                description: Optional profile fields, each limited to 1,000 UTF-8 bytes. An empty profile is ignored.
                 type: object
                 properties:
                   business_address:
@@ -114,6 +110,8 @@ spec:
             x-kubernetes-validations:
             - rule: has(self.name) || (has(self.fieldRefs) && 'name' in self.fieldRefs) || (has(self.secretRefs) && 'name' in self.secretRefs)
               message: spec.name is required (or set it from spec.fieldRefs.name or spec.secretRefs.name)
+            - rule: "!has(self.parent) || has(self.parent.id) || (has(self.fieldRefs) && 'parent.id' in self.fieldRefs)"
+              message: spec.parent.id is required (or set it from spec.fieldRefs.parent.id)
           status:
             type: object
             x-kubernetes-preserve-unknown-fields: true

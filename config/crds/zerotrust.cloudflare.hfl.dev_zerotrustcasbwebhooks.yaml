@@ -52,7 +52,6 @@ spec:
                 type: string
                 description: Fills {account_id} in /accounts/{account_id}/data-security/posture/webhooks/{webhook_id}.
               authentication_type:
-                description: Type of authentication used for the webhook.
                 type: string
                 enum:
                 - Basic Auth
@@ -61,32 +60,24 @@ spec:
                 - Static Headers
                 - HMAC-Signing
               destination_url:
-                description: Target URL for the webhook configuration. Where resulting data will be sent.
                 type: string
               headers:
-                description: List of custom headers to include in webhook requests.
                 type: array
                 items:
-                  description: A header to include in webhook requests. On Create/Evaluate, both key and value are required. On Update, omitting value means "keep existing value".
                   type: object
                   properties:
                     key:
-                      description: Header key name.
                       type: string
                     value:
-                      description: Header value. Required on Create and Evaluate. On Update, omit or set to null to keep existing value.
                       nullable: true
                       type: string
                   required:
                   - key
               label:
-                description: Account-specified display label for the webhook configuration.
                 type: string
               signing_secret:
-                description: Secret key used for HMAC signing when authentication_type is "HMAC-Signing".
                 type: string
               status:
-                description: Status of the webhook configuration. Defaults to enabled when omitted.
                 type: string
                 enum:
                 - enabled

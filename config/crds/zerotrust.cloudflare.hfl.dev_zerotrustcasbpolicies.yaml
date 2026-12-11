@@ -52,54 +52,37 @@ spec:
                 type: string
                 description: Fills {account_id} in /accounts/{account_id}/data-security/posture/policies/{policy_id}.
               actions:
-                description: 'Actions to execute when this policy is triggered, grouped by action type.
-
-                  A policy must contain at least one action across all groups and may include
-
-                  at most one remediation.'
                 type: object
                 properties:
                   remediation_types:
-                    description: Remediation actions to execute (at most one).
                     type: array
                     items:
-                      description: A remediation action to be executed.
                       type: object
                       properties:
                         remediation_type_id:
-                          description: The ID of the remediation type to execute.
                           type: string
                       required:
                       - remediation_type_id
                   webhook_configs:
-                    description: Webhook actions to execute.
                     type: array
                     items:
-                      description: A webhook action to be executed.
                       type: object
                       properties:
                         webhook_config_id:
-                          description: The ID of the webhook configuration to use.
                           type: string
                       required:
                       - webhook_config_id
               applies_to_all_integrations:
-                description: When true, the policy applies to all integrations for the account. When false, integration_ids must be provided.
                 type: boolean
               description:
-                description: Optional description of what this policy does.
                 type: string
               display_name:
-                description: Display name for the policy configuration.
                 type: string
               enabled:
-                description: Boolean specifying if the policy is enabled or disabled.
                 type: boolean
               finding_type_id:
-                description: The finding type this policy is associated with. All remediation actions must match this finding type.
                 type: string
               integration_ids:
-                description: The integrations this policy applies to. Required when applies_to_all_integrations is false.
                 type: array
                 items:
                   type: string

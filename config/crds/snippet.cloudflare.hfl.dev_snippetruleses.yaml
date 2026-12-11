@@ -52,23 +52,17 @@ spec:
                 type: string
                 description: Fills {zone_id} in /zones/{zone_id}/snippets/snippet_rules.
               rules:
-                description: Lists snippet rules.
                 type: array
                 items:
-                  description: Define a snippet rule.
                   type: object
                   properties:
                     description:
-                      description: Provide an informative description of the rule.
                       type: string
                     enabled:
-                      description: Indicate whether to execute the rule.
                       type: boolean
                     expression:
-                      description: Define the expression that determines which traffic matches the rule.
                       type: string
                     snippet_name:
-                      description: Identify the snippet.
                       type: string
                   required:
                   - expression

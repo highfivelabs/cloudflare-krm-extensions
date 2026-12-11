@@ -3,7 +3,6 @@ shape: upsert
 envelope: result
 params:
   zone_id:
-    description: Identifier.
 sample: {zone_id: example-zone-id}
 serverFields:
   enabled: true

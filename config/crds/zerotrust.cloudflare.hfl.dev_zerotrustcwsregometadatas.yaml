@@ -53,12 +53,9 @@ spec:
                 description: Fills {account_id} in /accounts/{account_id}/cws/rego-metadata/{rego_metadata_id}.
               data:
                 x-kubernetes-preserve-unknown-fields: true
-                description: Arbitrary non-null JSON payload with at most 100 nesting levels. Nested null values are supported. PostgreSQL-normalized JSON must not exceed 65536 bytes; exponent-form numbers count at expanded decimal size.
               import_path:
-                description: Unique Rego import path in the form metadata.<segment>, with one alphanumeric or underscore segment. Reference it as data.<import_path>.
                 type: string
               name:
-                description: Name of the rego metadata document (unique per account)
                 type: string
               connectionRef:
                 type: object

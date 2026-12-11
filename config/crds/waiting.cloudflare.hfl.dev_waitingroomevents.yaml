@@ -55,60 +55,45 @@ spec:
                 type: string
                 description: Fills {waiting_room_id} in /zones/{zone_id}/waiting_rooms/{waiting_room_id}/events/{event_id}.
               custom_page_html:
-                description: If set, the event will override the waiting room's `custom_page_html` property while it is active. If null, the event will inherit it.
                 nullable: true
                 type: string
               description:
-                description: A note that you can use to add more details about the event.
                 type: string
               disable_session_renewal:
-                description: If set, the event will override the waiting room's `disable_session_renewal` property while it is active. If null, the event will inherit it.
                 nullable: true
                 type: boolean
               event_end_time:
-                description: An ISO 8601 timestamp that marks the end of the event.
                 type: string
               event_start_time:
-                description: An ISO 8601 timestamp that marks the start of the event. At this time, queued users will be processed with the event's configuration. The start time must be at least one minute before `event_end_time`.
                 type: string
               name:
-                description: A unique name to identify the event. Only alphanumeric characters, hyphens and underscores are allowed.
                 type: string
               new_users_per_minute:
-                description: If set, the event will override the waiting room's `new_users_per_minute` property while it is active. If null, the event will inherit it. This can only be set if the event's `total_active_users` property is also set.
                 nullable: true
                 type: integer
               prequeue_start_time:
-                description: An ISO 8601 timestamp that marks when to begin queueing all users before the event starts. The prequeue must start at least five minutes before `event_start_time`.
                 nullable: true
                 type: string
               queueing_method:
-                description: If set, the event will override the waiting room's `queueing_method` property while it is active. If null, the event will inherit it.
                 nullable: true
                 type: string
               session_duration:
-                description: If set, the event will override the waiting room's `session_duration` property while it is active. If null, the event will inherit it.
                 nullable: true
                 type: integer
               shuffle_at_event_start:
-                description: If enabled, users in the prequeue will be shuffled randomly at the `event_start_time`. Requires that `prequeue_start_time` is not null. This is useful for situations when many users will join the event prequeue at the same time and you want to shuffle them to ensure fairness. Naturally, it makes the most sense to enable this feature when the `queueing_method` during the event respects ordering suc
                 type: boolean
               suspended:
-                description: Suspends or allows an event. If set to `true`, the event is ignored and traffic will be handled based on the waiting room configuration.
                 type: boolean
               total_active_users:
-                description: If set, the event will override the waiting room's `total_active_users` property while it is active. If null, the event will inherit it. This can only be set if the event's `new_users_per_minute` property is also set.
                 nullable: true
                 type: integer
               turnstile_action:
-                description: If set, the event will override the waiting room's `turnstile_action` property while it is active. If null, the event will inherit it.
                 nullable: true
                 type: string
                 enum:
                 - log
                 - infinite_queue
               turnstile_mode:
-                description: If set, the event will override the waiting room's `turnstile_mode` property while it is active. If null, the event will inherit it.
                 nullable: true
                 type: string
                 enum:

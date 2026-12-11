@@ -86,26 +86,11 @@ spec:
                 type: object
                 properties:
                   cert_verification_mode:
-                    description: 'TLS certificate verification mode for the connection to the origin.
-
-
-                      - `"verify_full"` — verify certificate chain and hostname (default)
-
-                      - `"verify_ca"` — verify certificate chain only, skip hostname check
-
-                      - `"disabled"` — do not verify the server certificate at all
-
-
-                      `disabled` cannot be combined with `certificate_authority`: a custom CA is
-
-                      only used to verify the server certificate.'
                     type: string
                   certificate_authority:
-                    description: UUID of the custom CA certificate or chain.
                     nullable: true
                     type: string
                   client_certificate:
-                    description: UUID of the mTLS client certificate and private key.
                     nullable: true
                     type: string
                 required:

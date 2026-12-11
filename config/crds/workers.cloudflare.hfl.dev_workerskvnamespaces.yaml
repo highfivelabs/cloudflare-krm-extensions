@@ -52,19 +52,16 @@ spec:
                 type: string
                 description: Fills {account_id} in /accounts/{account_id}/storage/kv/namespaces/{namespace_id}.
               jurisdiction:
-                description: Specify the jurisdiction to restrict the KV namespace to durably store data within. Can only be set at namespace creation time.
                 type: string
                 enum:
                 - eu
                 - fedramp
                 - us
               mode:
-                description: The mode of the Workers KV namespace. Specify `instant` when creating a namespace to create a KV Instant namespace. Omit this field when creating a namespace to create a classic namespace. Currently, `instant` is the only supported explicit value.
                 type: string
                 enum:
                 - instant
               title:
-                description: Human-readable string name for a Workers KV namespace.
                 type: string
               connectionRef:
                 type: object

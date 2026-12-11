@@ -52,7 +52,6 @@ spec:
                 type: string
               identifier:
                 type: string
-                description: A Cloudflare-generated unique identifier for a media item.
               connectionRef:
                 type: object
                 description: The Connection to use; default "default" in the same namespace.

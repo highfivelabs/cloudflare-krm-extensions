@@ -52,81 +52,36 @@ spec:
                 type: string
                 description: Fills {account_id} in /accounts/{account_id}/dns_firewall/{dns_firewall_id}.
               attack_mitigation:
-                description: Attack mitigation settings
                 nullable: true
                 type: object
                 properties:
                   enabled:
-                    description: When enabled, automatically mitigate random-prefix attacks to protect upstream DNS servers
                     type: boolean
                   only_when_upstream_unhealthy:
-                    description: Only mitigate attacks when upstream servers seem unhealthy
                     type: boolean
               deprecate_any_requests:
-                description: Whether to refuse to answer queries for the ANY type
                 type: boolean
               ecs_fallback:
-                description: Whether to forward client IP (resolver) subnet if no EDNS Client Subnet is sent
                 type: boolean
               maximum_cache_ttl:
-                description: 'By default, Cloudflare attempts to cache responses for as long as
-
-                  indicated by the TTL received from upstream nameservers. This setting
-
-                  sets an upper bound on this duration. For caching purposes, higher TTLs
-
-                  will be decreased to the maximum value defined by this setting.
-
-
-                  This setting does not affect the TTL value in the DNS response
-
-                  Cloudflare returns to clients. Cloudflare will always forward th'
                 type: number
               minimum_cache_ttl:
-                description: 'By default, Cloudflare attempts to cache responses for as long as
-
-                  indicated by the TTL received from upstream nameservers. This setting
-
-                  sets a lower bound on this duration. For caching purposes, lower TTLs
-
-                  will be increased to the minimum value defined by this setting.
-
-
-                  This setting does not affect the TTL value in the DNS response
-
-                  Cloudflare returns to clients. Cloudflare will always forward the '
                 type: number
               name:
-                description: DNS Firewall cluster name
                 type: string
               negative_cache_ttl:
-                description: 'This setting controls how long DNS Firewall should cache negative
-
-                  responses (e.g., NXDOMAIN) from the upstream servers.
-
-
-                  This setting does not affect the TTL value in the DNS response
-
-                  Cloudflare returns to clients. Cloudflare will always forward the TTL
-
-                  value received from upstream nameservers.
-
-                  '
                 nullable: true
                 type: number
               ratelimit:
-                description: Maximum number of DNS queries per second that will be forwarded to your upstream nameservers. The limit is enforced per server, where each server receives a fraction of the configured value. The actual aggregate rate for a data center may vary depending on how many servers are present. Responses served from cache do not count toward this limit. Set to null to disable rate limiting.
                 nullable: true
                 type: number
               retries:
-                description: Number of retries for fetching DNS responses from upstream nameservers (not counting the initial attempt)
                 type: number
               upstream_ips:
                 type: array
                 items:
                   x-kubernetes-preserve-unknown-fields: true
               dns_firewall_ip_count:
-                description: Number of IPv4 addresses to assign to the DNS Firewall cluster. Only used during cluster creation and cannot be changed later.
                 type: integer
               connectionRef:
                 type: object

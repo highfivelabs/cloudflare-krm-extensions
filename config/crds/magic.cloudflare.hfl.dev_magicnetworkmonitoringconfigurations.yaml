@@ -52,31 +52,24 @@ spec:
                 type: string
                 description: Fills {account_id} in /accounts/{account_id}/mnm/config.
               default_sampling:
-                description: Fallback sampling rate of flow messages being sent in packets per second. This should match the packet sampling rate configured on the router.
                 type: number
                 default: 1
               name:
-                description: The account name.
                 type: string
               router_ips:
                 type: array
                 items:
-                  description: IPv4 CIDR of the router sourcing flow data. Only /32 addresses are currently supported.
                   type: string
               warp_devices:
                 type: array
                 items:
-                  description: Object representing a warp device with an ID and name.
                   type: object
                   properties:
                     id:
-                      description: Unique identifier for the warp device.
                       type: string
                     name:
-                      description: Name of the warp device.
                       type: string
                     router_ip:
-                      description: IPv4 CIDR of the router sourcing flow data associated with this warp device. Only /32 addresses are currently supported.
                       type: string
                   required:
                   - id

@@ -52,7 +52,6 @@ spec:
                 type: string
                 description: Fills {account_id} in /accounts/{account_id}/moq/relays/{relay_id}.
               name:
-                description: Human-readable name for the relay.
                 type: string
               connectionRef:
                 type: object

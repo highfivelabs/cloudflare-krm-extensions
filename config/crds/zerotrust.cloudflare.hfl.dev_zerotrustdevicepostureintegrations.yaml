@@ -55,37 +55,26 @@ spec:
                 type: object
                 properties:
                   api_url:
-                    description: The Workspace One API URL provided in the Workspace One Admin Dashboard.
                     type: string
                   auth_url:
-                    description: The Workspace One Authorization URL depending on your region.
                     type: string
                   client_id:
-                    description: The Workspace One client ID provided in the Workspace One Admin Dashboard.
                     type: string
                   client_secret:
-                    description: The Workspace One client secret provided in the Workspace One Admin Dashboard.
                     type: string
                   customer_id:
-                    description: The Crowdstrike customer ID.
                     type: string
                   client_key:
-                    description: The Uptycs client secret.
                     type: string
                   access_client_id:
-                    description: If present, this id will be passed in the `CF-Access-Client-ID` header when hitting the `api_url`.
                     type: string
                   access_client_secret:
-                    description: If present, this secret will be passed in the `CF-Access-Client-Secret` header when hitting the `api_url`.
                     type: string
               interval:
-                description: The interval between each posture check with the third-party API. Use `m` for minutes (e.g. `5m`) and `h` for hours (e.g. `12h`).
                 type: string
               name:
-                description: The name of the device posture integration.
                 type: string
               type:
-                description: The type of device posture integration.
                 type: string
                 enum:
                 - workspace_one

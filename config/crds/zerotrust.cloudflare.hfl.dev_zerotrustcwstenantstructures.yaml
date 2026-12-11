@@ -52,16 +52,13 @@ spec:
                 type: string
                 description: Fills {account_id} in /accounts/{account_id}/cws/tenant-structures/{structure_id}.
               application:
-                description: Platform this structure models. Immutable after creation.
                 type: string
                 enum:
                 - aws
                 - cloudflare
               import_path:
-                description: Optional unique Rego mount path in the form tenant.<application>.<name>; application must match. Omit to leave unmounted.
                 type: string
               name:
-                description: Human-readable name; unique per account
                 type: string
               connectionRef:
                 type: object

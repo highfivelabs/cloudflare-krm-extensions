@@ -52,28 +52,22 @@ spec:
                 type: string
                 description: Fills {zone_id} in /zones/{zone_id}/observability/tracing/settings.
               destinations:
-                description: Up to 100 OpenTelemetry destination identifiers that receive traces.
                 type: array
                 items:
                   type: string
               enabled:
-                description: Whether Cloudflare Traces is enabled for the zone.
                 type: boolean
               forward_context:
-                description: Whether trace context is sent externally or across a zone boundary.
                 type: boolean
               persist:
-                description: Whether traces are persisted in Cloudflare.
                 type: boolean
               propagation_policy:
-                description: When inbound trace context may be continued. Authenticated propagation is not supported yet.
                 type: string
                 enum:
                 - accept
                 - authenticated
                 - reject
               sampling_ratio:
-                description: The ratio of requests sampled for tracing, from 0 to 1.
                 type: number
               connectionRef:
                 type: object

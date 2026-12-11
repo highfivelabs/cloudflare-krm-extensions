@@ -52,7 +52,6 @@ spec:
                 type: string
                 description: Fills {zone_id} in /zones/{zone_id}/argo/tiered_caching.
               value:
-                description: Enables or disables Tiered Cache.
                 type: string
                 enum:
                 - "on"

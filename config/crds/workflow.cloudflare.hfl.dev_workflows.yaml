@@ -60,20 +60,15 @@ spec:
                 type: object
                 properties:
                   limit:
-                    description: Maximum number of instances of this workflow that can run concurrently. Additional instances are queued and started as running instances complete. Must not exceed the account concurrency limit.
                     type: integer
               default_retention:
-                description: Default retention applied to instances of this version when they do not set their own retention.
                 type: object
                 properties:
                   error_retention:
                     x-kubernetes-preserve-unknown-fields: true
-                    description: Specifies the duration in milliseconds or as a string like '5 minutes'.
                   success_retention:
                     x-kubernetes-preserve-unknown-fields: true
-                    description: Specifies the duration in milliseconds or as a string like '5 minutes'.
               jurisdiction:
-                description: Jurisdiction where instances of this workflow run and store data. Can only be set when the workflow is created and cannot be changed afterwards; omit it to keep the existing jurisdiction.
                 type: string
                 enum:
                 - eu

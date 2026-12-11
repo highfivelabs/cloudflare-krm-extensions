@@ -52,7 +52,6 @@ spec:
                 type: string
                 description: Fills {zone_id} in /zones/{zone_id}/cache/tiered_cache_smart_topology_enable.
               value:
-                description: Enable or disable the Smart Tiered Cache.
                 type: string
                 enum:
                 - "on"
