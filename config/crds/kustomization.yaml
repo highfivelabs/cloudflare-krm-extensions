@@ -140,6 +140,8 @@ resources:
 - schema.cloudflare.hfl.dev_schemavalidationsettingses.yaml
 - secrets.cloudflare.hfl.dev_secretsstores.yaml
 - secrets.cloudflare.hfl.dev_secretsstoresecrets.yaml
+- security.cloudflare.hfl.dev_securityinsightsconfigurations.yaml
+- security.cloudflare.hfl.dev_securitytxts.yaml
 - share.cloudflare.hfl.dev_sharerecipients.yaml
 - share.cloudflare.hfl.dev_shareresources.yaml
 - share.cloudflare.hfl.dev_shares.yaml
@@ -169,6 +171,8 @@ resources:
 - vulnerability.cloudflare.hfl.dev_vulnerabilityscannercredentials.yaml
 - vulnerability.cloudflare.hfl.dev_vulnerabilityscannercredentialsets.yaml
 - vulnerability.cloudflare.hfl.dev_vulnerabilityscannertargetenvironments.yaml
+- waf.cloudflare.hfl.dev_wafaccountpayloadloggingkeys.yaml
+- waf.cloudflare.hfl.dev_wafzonepayloadloggingkeys.yaml
 - waiting.cloudflare.hfl.dev_waitingroomevents.yaml
 - waiting.cloudflare.hfl.dev_waitingroomruleses.yaml
 - waiting.cloudflare.hfl.dev_waitingrooms.yaml

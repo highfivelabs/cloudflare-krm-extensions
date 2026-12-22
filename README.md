@@ -3,10 +3,10 @@
 Kubernetes kinds for the Cloudflare configuration that Terraform's
 `cloudflare/cloudflare` provider manages and Cloudflare's operators do not. Cloudflare publishes no Kubernetes operator for its configuration. Community operators (StringKe's, adyanth's) cover Zero Trust, tunnels, DNS records, R2 and Pages.
 
-By the numbers: `cloudflare/cloudflare` is the #21 Terraform provider by downloads
-(395,685,520); version 5.29.0 has 289 resources. Operators
-cover 25. This repository adds **258 kinds** standing in for
-**260 more**. Each gap kind is listed below with its Terraform equivalent.
+The [generated kind report](zz_generated.report.md) counts Terraform equivalents
+from the tracked inventory, including resource names added on provider main
+after 5.29.0. The [API coverage report](docs/coverage/README.md) counts paths
+from the pinned Cloudflare OpenAPI spec.
 
 **Readiness: most kinds are proven against a fake Cloudflare API only.** Every
 kind passes create, update, drift repair and delete against a fake built from
@@ -194,6 +194,8 @@ and pass `--groups` to the manager.
 | `schema.cloudflare.hfl.dev/v1alpha1` `SchemaValidationSettings` | `cloudflare_schema_validation_settings` | settings | `GET /zones/{zone_id}/schema_validation/settings` |
 | `secrets.cloudflare.hfl.dev/v1alpha1` `SecretsStore` | `cloudflare_secrets_store` | crud | `GET /accounts/{account_id}/secrets_store/stores/{store_id}` |
 | `secrets.cloudflare.hfl.dev/v1alpha1` `SecretsStoreSecret` | `cloudflare_secrets_store_secret` | crud | `GET /accounts/{account_id}/secrets_store/stores/{store_id}/secrets/{secret_id}` |
+| `security.cloudflare.hfl.dev/v1alpha1` `SecurityInsightsConfiguration` | `cloudflare_security_insights_configuration` | settings | `GET /accounts/{account_id}/security-center/state` |
+| `security.cloudflare.hfl.dev/v1alpha1` `SecurityTxt` | `cloudflare_security_txt` | upsert | `GET /zones/{zone_id}/security-center/securitytxt` |
 | `share.cloudflare.hfl.dev/v1alpha1` `Share` | `cloudflare_share` | crud | `GET /accounts/{account_id}/shares/{share_id}` |
 | `share.cloudflare.hfl.dev/v1alpha1` `ShareRecipient` | `cloudflare_share_recipient` | crud | `GET /accounts/{account_id}/shares/{share_id}/recipients/{recipient_id}` |
 | `share.cloudflare.hfl.dev/v1alpha1` `ShareResource` | `cloudflare_share_resource` | crud | `GET /accounts/{account_id}/shares/{share_id}/resources/{share_resource_id}` |
@@ -223,6 +225,8 @@ and pass `--groups` to the manager.
 | `vulnerability.cloudflare.hfl.dev/v1alpha1` `VulnerabilityScannerCredential` | `cloudflare_vulnerability_scanner_credential` | crud | `GET /accounts/{account_id}/vuln_scanner/credential_sets/{credential_set_id}/credentials/{credential_id}` |
 | `vulnerability.cloudflare.hfl.dev/v1alpha1` `VulnerabilityScannerCredentialSet` | `cloudflare_vulnerability_scanner_credential_set` | crud | `GET /accounts/{account_id}/vuln_scanner/credential_sets/{credential_set_id}` |
 | `vulnerability.cloudflare.hfl.dev/v1alpha1` `VulnerabilityScannerTargetEnvironment` | `cloudflare_vulnerability_scanner_target_environment` | crud | `GET /accounts/{account_id}/vuln_scanner/target_environments/{target_environment_id}` |
+| `waf.cloudflare.hfl.dev/v1alpha1` `WafAccountPayloadLoggingKey` | `cloudflare_waf_payload_logging_key` | upsert | `GET /accounts/{account_id}/firewall/payload_logging/key` |
+| `waf.cloudflare.hfl.dev/v1alpha1` `WafZonePayloadLoggingKey` | `cloudflare_waf_payload_logging_key` | upsert | `GET /zones/{zone_id}/firewall/payload_logging/key` |
 | `waiting.cloudflare.hfl.dev/v1alpha1` `WaitingRoom` | `cloudflare_waiting_room` | crud | `GET /zones/{zone_id}/waiting_rooms/{waiting_room_id}` |
 | `waiting.cloudflare.hfl.dev/v1alpha1` `WaitingRoomEvent` | `cloudflare_waiting_room_event` | crud | `GET /zones/{zone_id}/waiting_rooms/{waiting_room_id}/events/{event_id}` |
 | `waiting.cloudflare.hfl.dev/v1alpha1` `WaitingRoomRules` | `cloudflare_waiting_room_rules` | settings | `GET /zones/{zone_id}/waiting_rooms/{waiting_room_id}/rules` |
@@ -319,7 +323,7 @@ and pass `--groups` to the manager.
 ## Not covered
 
 <!-- BEGIN generated: not covered (krmgen.py, from vendor.yaml hardBlocks and draftNotes) -->
-4 of the 264 Terraform gap types have no kind: 4 are not built (`hardBlocks` in `hack/gen/vendor.yaml`).
+4 of the 267 Terraform gap types have no kind: 4 are not built (`hardBlocks` in `hack/gen/vendor.yaml`).
 
 | Terraform | Status | Why |
 | --- | --- | --- |

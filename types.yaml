@@ -4826,6 +4826,54 @@ kinds:
     status: pending
     store_id: 023e105f4ecef8ad9ca31a8372d0c353
   readiness: fake
+- kind: SecurityInsightsConfiguration
+  group: security.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: securityinsightsconfigurations
+  shape: settings
+  read:
+    method: GET
+    path: /accounts/{account_id}/security-center/state
+  update:
+    method: PUT
+    path: /accounts/{account_id}/security-center/state
+  params:
+  - name: account_id
+    field: accountID
+  envelope: result
+  terraform:
+  - cloudflare_security_insights_configuration
+  sample:
+    accountID: example-account-id
+    scans_enabled: true
+  serverFields:
+    recent_dormant_reactivation: false
+  readiness: fake
+- kind: SecurityTxt
+  group: security.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: securitytxts
+  shape: upsert
+  read:
+    method: GET
+    path: /zones/{zone_id}/security-center/securitytxt
+  update:
+    method: PUT
+    path: /zones/{zone_id}/security-center/securitytxt
+  delete:
+    method: DELETE
+    path: /zones/{zone_id}/security-center/securitytxt
+  params:
+  - name: zone_id
+    field: zoneID
+  envelope: result
+  terraform:
+  - cloudflare_security_txt
+  sample:
+    zoneID: example-zone-id
+    contact: []
+    expires: '2027-12-31T23:59:59Z'
+  readiness: fake
 - kind: Share
   group: share.cloudflare.hfl.dev
   version: v1alpha1
@@ -5801,6 +5849,54 @@ kinds:
     target:
       type: zone
       zone_tag: d8e8fca2dc0f896fd7cb4cb0031ba249
+  readiness: fake
+- kind: WafAccountPayloadLoggingKey
+  group: waf.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: wafaccountpayloadloggingkeys
+  shape: upsert
+  read:
+    method: GET
+    path: /accounts/{account_id}/firewall/payload_logging/key
+  update:
+    method: PUT
+    path: /accounts/{account_id}/firewall/payload_logging/key
+  delete:
+    method: DELETE
+    path: /accounts/{account_id}/firewall/payload_logging/key
+  params:
+  - name: account_id
+    field: accountID
+  envelope: result
+  terraform:
+  - cloudflare_waf_payload_logging_key
+  sample:
+    accountID: example-account-id
+    public_key: Ycig/Zr/pZmklmFUN99nr+taURlYItL91g+NcHGYpB8=
+  readiness: fake
+- kind: WafZonePayloadLoggingKey
+  group: waf.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: wafzonepayloadloggingkeys
+  shape: upsert
+  read:
+    method: GET
+    path: /zones/{zone_id}/firewall/payload_logging/key
+  update:
+    method: PUT
+    path: /zones/{zone_id}/firewall/payload_logging/key
+  delete:
+    method: DELETE
+    path: /zones/{zone_id}/firewall/payload_logging/key
+  params:
+  - name: zone_id
+    field: zoneID
+  envelope: result
+  terraform:
+  - cloudflare_waf_payload_logging_key
+  sample:
+    zoneID: example-zone-id
+    public_key: Ycig/Zr/pZmklmFUN99nr+taURlYItL91g+NcHGYpB8=
   readiness: fake
 - kind: WaitingRoom
   group: waiting.cloudflare.hfl.dev

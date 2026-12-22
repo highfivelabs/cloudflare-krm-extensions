@@ -1,9 +1,10 @@
 {
  "cloudflare/cloudflare": {
   "tf_version": "5.29.0",
+  "tf_main_commit": "0e040ec1e5f26a6b56da37802cb05bc3457ec65b",
   "downloads": 395685520,
   "rank": 21,
-  "total": 289,
+  "total": 292,
   "covered_by_operators": [
    "cloudflare_dns_record",
    "cloudflare_origin_ca_certificate",
@@ -173,6 +174,8 @@
    "cloudflare_schema_validation_settings",
    "cloudflare_secrets_store",
    "cloudflare_secrets_store_secret",
+   "cloudflare_security_insights_configuration",
+   "cloudflare_security_txt",
    "cloudflare_share",
    "cloudflare_share_recipient",
    "cloudflare_share_resource",
@@ -203,6 +206,7 @@
    "cloudflare_vulnerability_scanner_credential",
    "cloudflare_vulnerability_scanner_credential_set",
    "cloudflare_vulnerability_scanner_target_environment",
+   "cloudflare_waf_payload_logging_key",
    "cloudflare_waiting_room",
    "cloudflare_waiting_room_event",
    "cloudflare_waiting_room_rules",
