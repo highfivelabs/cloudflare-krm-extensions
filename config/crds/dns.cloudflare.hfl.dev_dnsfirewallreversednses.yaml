@@ -54,8 +54,10 @@ spec:
                 type: string
                 description: Fills {dns_firewall_id} in /accounts/{account_id}/dns_firewall/{dns_firewall_id}/reverse_dns.
               ptr:
+                description: Map of cluster IP addresses to PTR record contents
                 type: object
                 additionalProperties:
+                  description: PTR record content
                   type: string
               connectionRef:
                 type: object

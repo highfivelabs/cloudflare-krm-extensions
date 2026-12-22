@@ -54,6 +54,7 @@ spec:
                 type: string
                 description: Fills {bucket_name} in /accounts/{account_id}/r2/buckets/{bucket_name}/local-uploads.
               enabled:
+                description: Whether to enable local uploads for this bucket.
                 type: boolean
               connectionRef:
                 type: object
