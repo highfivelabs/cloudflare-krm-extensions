@@ -55,14 +55,18 @@ spec:
                 type: object
                 properties:
                   target:
+                    description: The configuration target. You must set the target to `ua` when specifying a user agent in the rule.
                     type: string
                     enum:
                     - ua
                   value:
+                    description: the user agent to exactly match
                     type: string
               description:
+                description: An informative summary of the rule. This value is sanitized and any tags will be removed.
                 type: string
               mode:
+                description: The action to apply to a matched request.
                 type: string
                 enum:
                 - block
@@ -71,6 +75,7 @@ spec:
                 - js_challenge
                 - managed_challenge
               paused:
+                description: When true, indicates that the rule is currently paused.
                 type: boolean
               connectionRef:
                 type: object

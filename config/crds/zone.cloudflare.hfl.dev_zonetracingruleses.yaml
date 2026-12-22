@@ -52,6 +52,7 @@ spec:
                 type: string
                 description: Fills {zone_id} in /zones/{zone_id}/observability/tracing/rules.
               rules:
+                description: Trace rules in evaluation order.
                 type: array
                 items:
                   type: object
@@ -64,6 +65,7 @@ spec:
                       type: object
                       properties:
                         sampling_ratio:
+                          description: The ratio of requests sampled for tracing, from 0 to 1.
                           type: number
                       required:
                       - sampling_ratio
@@ -72,6 +74,7 @@ spec:
                     enabled:
                       type: boolean
                     expression:
+                      description: A Rules language expression that selects requests.
                       type: string
                   required:
                   - action
