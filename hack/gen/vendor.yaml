@@ -32,11 +32,25 @@ overrides:
     /accounts/{account_id}/dns_settings/nameserver_sets/{nameserver_set_id}: DnsNameserverSet
     /accounts/{account_id}/r2/buckets/{bucket_name}/local-uploads: R2BucketLocalUploadConfiguration
     /accounts/{account_id}/workflows/concurrency/{key_id}: WorkflowConcurrencyKey
+    /accounts/{account_id}/workers/account-settings: WorkersAccountConfiguration
+    /accounts/{account_id}/workflows/settings: WorkflowRetentionConfiguration
   apiSamples:
+    /accounts/{account_id}/workers/account-settings:
+      green_compute: false
+    /accounts/{account_id}/workflows/settings:
+      default_retention: {error_retention: 604800000, success_retention: 86400000}
     /accounts/{account_id}/dns_firewall/{dns_firewall_id}/reverse_dns:
       ptr: {192.0.2.1: resolver.example.com}
     /accounts/{account_id}/dns_settings/nameserver_sets/{nameserver_set_id}:
       nameservers: [{name: ns1.example.com, ip_count: 2}]
+  extraFields:
+    # Use milliseconds, the representation Cloudflare reads back.
+    /accounts/{account_id}/workflows/settings:
+      default_retention:
+        type: object
+        properties:
+          error_retention: {type: integer}
+          success_retention: {type: integer}
   map:
     cloudflare_zone_hold: /zones/{zone_id}/hold
     cloudflare_workers_custom_domain: /accounts/{account_id}/workers/domains/{domain_id}

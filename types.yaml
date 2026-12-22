@@ -9086,6 +9086,27 @@ kinds:
     bucketName: example-bucket-name
     enabled: true
   readiness: fake
+- kind: WorkersAccountConfiguration
+  group: workers.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: workersaccountconfigurations
+  shape: settings
+  read:
+    method: GET
+    path: /accounts/{account_id}/workers/account-settings
+  update:
+    method: PUT
+    path: /accounts/{account_id}/workers/account-settings
+  params:
+  - name: account_id
+    field: accountID
+  envelope: result
+  terraform: []
+  sample:
+    accountID: example-account-id
+    green_compute: false
+    default_usage_model: example-default-usage-model
+  readiness: fake
 - kind: WorkflowConcurrencyKey
   group: workflow.cloudflare.hfl.dev
   version: v1alpha1
@@ -9120,6 +9141,28 @@ kinds:
   serverFields:
     created_on: '2000-01-01T00:00:00Z'
     referencing_workflows: []
+  readiness: fake
+- kind: WorkflowRetentionConfiguration
+  group: workflow.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: workflowretentionconfigurations
+  shape: settings
+  read:
+    method: GET
+    path: /accounts/{account_id}/workflows/settings
+  update:
+    method: PATCH
+    path: /accounts/{account_id}/workflows/settings
+  params:
+  - name: account_id
+    field: accountID
+  envelope: result
+  terraform: []
+  sample:
+    accountID: example-account-id
+    default_retention:
+      error_retention: 604800000
+      success_retention: 86400000
   readiness: fake
 - kind: AuthenticatedOriginPulls
   group: authenticated.cloudflare.hfl.dev

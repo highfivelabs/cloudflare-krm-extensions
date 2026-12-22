@@ -516,13 +516,23 @@ rules:
   verbs: [update]
 - apiGroups: &workflowGroup
   - workflow.cloudflare.hfl.dev
-  resources: [workflowconcurrencykeys]
+  resources: [workflowconcurrencykeys, workflowretentionconfigurations]
   verbs: [get, list, watch, update, patch]
 - apiGroups: *workflowGroup
-  resources: [workflowconcurrencykeys/status]
+  resources: [workflowconcurrencykeys/status, workflowretentionconfigurations/status]
   verbs: [get, update, patch]
 - apiGroups: *workflowGroup
-  resources: [workflowconcurrencykeys/finalizers]
+  resources: [workflowconcurrencykeys/finalizers, workflowretentionconfigurations/finalizers]
+  verbs: [update]
+- apiGroups: &workersGroup
+  - workers.cloudflare.hfl.dev
+  resources: [workersaccountconfigurations]
+  verbs: [get, list, watch, update, patch]
+- apiGroups: *workersGroup
+  resources: [workersaccountconfigurations/status]
+  verbs: [get, update, patch]
+- apiGroups: *workersGroup
+  resources: [workersaccountconfigurations/finalizers]
   verbs: [update]
 - apiGroups:
   - core.cloudflare.hfl.dev

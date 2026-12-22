@@ -1,0 +1,47 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "version": "rehearsal-version",
+    "worker": "rehearsal-worker"
+  },
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/workflows/settings",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/workflows/settings",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{}}\n"
+    },
+    {
+      "method": "PATCH",
+      "path": "/accounts/example-account-id/workflows/settings",
+      "body": "{\"default_retention\":{\"error_retention\":604800000,\"success_retention\":86400000}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"default_retention\":{\"error_retention\":604800000,\"success_retention\":86400000}}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/workflows/settings",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"default_retention\":{\"error_retention\":604800000,\"success_retention\":86400000}}}\n"
+    },
+    {
+      "method": "PATCH",
+      "path": "/accounts/example-account-id/workflows/settings",
+      "body": "{}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"default_retention\":{\"error_retention\":604800000,\"success_retention\":86400000}}}\n"
+    }
+  ]
+}

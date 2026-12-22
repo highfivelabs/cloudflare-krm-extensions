@@ -294,7 +294,7 @@ accounts,/accounts/{account_id}/vuln_scanner/scans/{scan_id},crud,,,
 accounts,/accounts/{account_id}/vuln_scanner/target_environments/{target_environment_id},crud,cloudflare_vulnerability_scanner_target_environment,,VulnerabilityScannerTargetEnvironment
 accounts,/accounts/{account_id}/warp_connector/{tunnel_id},crud,,,
 accounts,/accounts/{account_id}/warp_connector/{tunnel_id}/configurations,settings,cloudflare_zero_trust_tunnel_warp_connector_config,,ZeroTrustTunnelWarpConnectorConfig
-accounts,/accounts/{account_id}/workers/account-settings,settings,,,
+accounts,/accounts/{account_id}/workers/account-settings,settings,,,WorkersAccountConfiguration
 accounts,/accounts/{account_id}/workers/dispatch/namespaces/{dispatch_namespace},crud,cloudflare_workers_for_platforms_dispatch_namespace,,WorkersForPlatformsDispatchNamespace
 accounts,/accounts/{account_id}/workers/dispatch/namespaces/{dispatch_namespace}/scripts/{script_name},upsert,,,
 accounts,/accounts/{account_id}/workers/dispatch/namespaces/{dispatch_namespace}/scripts/{script_name}/content,settings,,,
@@ -323,7 +323,7 @@ accounts,/accounts/{account_id}/workers/workers/{worker_id}/previews/{preview_id
 accounts,/accounts/{account_id}/workers/workers/{worker_id}/versions/latest,settings,,,
 accounts,/accounts/{account_id}/workers/workers/{worker_id}/versions/{version_id},crud,cloudflare_worker_version,,WorkerVersion
 accounts,/accounts/{account_id}/workflows/concurrency/{key_id},crud,,,WorkflowConcurrencyKey
-accounts,/accounts/{account_id}/workflows/settings,settings,,,
+accounts,/accounts/{account_id}/workflows/settings,settings,,,WorkflowRetentionConfiguration
 accounts,/accounts/{account_id}/workflows/{workflow_name},upsert,cloudflare_workflow,,Workflow
 accounts,/accounts/{account_id}/workflows/{workflow_name}/instances/{instance_id},crud,,,
 accounts,/accounts/{account_id}/zerotrust/connectivity_settings,settings,cloudflare_zero_trust_connectivity_settings,,ZeroTrustConnectivitySettings
