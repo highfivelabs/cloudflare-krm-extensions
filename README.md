@@ -242,6 +242,7 @@ and pass `--groups` to the manager.
 | `web3.cloudflare.hfl.dev/v1alpha1` `Web3Hostname` | `cloudflare_web3_hostname` | crud | `GET /zones/{zone_id}/web3/hostnames/{identifier}` |
 | `worker.cloudflare.hfl.dev/v1alpha1` `Worker` | `cloudflare_worker` | crud | `GET /accounts/{account_id}/workers/workers/{worker_id}` |
 | `worker.cloudflare.hfl.dev/v1alpha1` `WorkerVersion` | `cloudflare_worker_version` | crud | `GET /accounts/{account_id}/workers/workers/{worker_id}/versions/{version_id}` |
+| `workers.cloudflare.hfl.dev/v1alpha1` `WorkersAccountConfiguration` | — | settings | `GET /accounts/{account_id}/workers/account-settings` |
 | `workers.cloudflare.hfl.dev/v1alpha1` `WorkersCronTrigger` | `cloudflare_workers_cron_trigger` | settings | `GET /accounts/{account_id}/workers/scripts/{script_name}/schedules` |
 | `workers.cloudflare.hfl.dev/v1alpha1` `WorkersCustomDomain` | `cloudflare_workers_custom_domain` | crud | `GET /accounts/{account_id}/workers/domains/{domain_id}` |
 | `workers.cloudflare.hfl.dev/v1alpha1` `WorkersDeployment` | `cloudflare_workers_deployment` | crud | `GET /accounts/{account_id}/workers/scripts/{script_name}/deployments/{deployment_id}` |
@@ -253,6 +254,7 @@ and pass `--groups` to the manager.
 | `workers.cloudflare.hfl.dev/v1alpha1` `WorkersScriptSubdomain` | `cloudflare_workers_script_subdomain` | upsert | `GET /accounts/{account_id}/workers/scripts/{script_name}/subdomain` |
 | `workflow.cloudflare.hfl.dev/v1alpha1` `Workflow` | `cloudflare_workflow` | upsert | `GET /accounts/{account_id}/workflows/{workflow_name}` |
 | `workflow.cloudflare.hfl.dev/v1alpha1` `WorkflowConcurrencyKey` | — | crud | `GET /accounts/{account_id}/workflows/concurrency/{key_id}` |
+| `workflow.cloudflare.hfl.dev/v1alpha1` `WorkflowRetentionConfiguration` | — | settings | `GET /accounts/{account_id}/workflows/settings` |
 | `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustAccessAiControlsMcpPortal` | `cloudflare_zero_trust_access_ai_controls_mcp_portal` | crud | `GET /accounts/{account_id}/access/ai-controls/mcp/portals/{id}` |
 | `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustAccessAiControlsMcpServer` | `cloudflare_zero_trust_access_ai_controls_mcp_server` | crud | `GET /accounts/{account_id}/access/ai-controls/mcp/servers/{id}` |
 | `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustAccessCustomPage` | `cloudflare_zero_trust_access_custom_page` | crud | `GET /accounts/{account_id}/access/custom_pages/{custom_page_id}` |

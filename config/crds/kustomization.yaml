@@ -185,6 +185,7 @@ resources:
 - web3.cloudflare.hfl.dev_web3hostnames.yaml
 - worker.cloudflare.hfl.dev_workers.yaml
 - worker.cloudflare.hfl.dev_workerversions.yaml
+- workers.cloudflare.hfl.dev_workersaccountconfigurations.yaml
 - workers.cloudflare.hfl.dev_workerscrontriggers.yaml
 - workers.cloudflare.hfl.dev_workerscustomdomains.yaml
 - workers.cloudflare.hfl.dev_workersdeployments.yaml
@@ -195,6 +196,7 @@ resources:
 - workers.cloudflare.hfl.dev_workersscripts.yaml
 - workers.cloudflare.hfl.dev_workersscriptsubdomains.yaml
 - workflow.cloudflare.hfl.dev_workflowconcurrencykeys.yaml
+- workflow.cloudflare.hfl.dev_workflowretentionconfigurations.yaml
 - workflow.cloudflare.hfl.dev_workflows.yaml
 - zerotrust.cloudflare.hfl.dev_zerotrustaccessaicontrolsmcpportals.yaml
 - zerotrust.cloudflare.hfl.dev_zerotrustaccessaicontrolsmcpservers.yaml
