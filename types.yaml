@@ -9001,6 +9001,64 @@ kinds:
     zoneID: example-zone-id
     rules: []
   readiness: live
+- kind: R2BucketLocalUploadConfiguration
+  group: r2.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: r2bucketlocaluploadconfigurations
+  shape: settings
+  read:
+    method: GET
+    path: /accounts/{account_id}/r2/buckets/{bucket_name}/local-uploads
+  update:
+    method: PUT
+    path: /accounts/{account_id}/r2/buckets/{bucket_name}/local-uploads
+  params:
+  - name: account_id
+    field: accountID
+  - name: bucket_name
+    field: bucketName
+  envelope: result
+  terraform: []
+  sample:
+    accountID: example-account-id
+    bucketName: example-bucket-name
+    enabled: true
+  readiness: fake
+- kind: WorkflowConcurrencyKey
+  group: workflow.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: workflowconcurrencykeys
+  shape: crud
+  create:
+    method: POST
+    path: /accounts/{account_id}/workflows/concurrency
+  read:
+    method: GET
+    path: /accounts/{account_id}/workflows/concurrency/{key_id}
+  update:
+    method: PATCH
+    path: /accounts/{account_id}/workflows/concurrency/{key_id}
+  delete:
+    method: DELETE
+    path: /accounts/{account_id}/workflows/concurrency/{key_id}
+  params:
+  - name: account_id
+    field: accountID
+  id:
+    param: key_id
+    from: id
+  createOnly:
+  - name
+  envelope: result
+  terraform: []
+  sample:
+    accountID: example-account-id
+    name: example-name
+    limit: 1
+  serverFields:
+    created_on: '2000-01-01T00:00:00Z'
+    referencing_workflows: []
+  readiness: fake
 - kind: AuthenticatedOriginPulls
   group: authenticated.cloudflare.hfl.dev
   version: v1alpha1

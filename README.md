@@ -21,8 +21,8 @@ firewall, Spectrum), which have only run on the fake.
 The kinds are generated, not hand-written. `hack/gen/vendor.yaml` pins
 Cloudflare's OpenAPI spec; [krm-rest-runtime](https://github.com/highfivelabs/krm-rest-runtime)'s
 generator finds every resource the API exposes in a create/read/update/delete
-shape, keeps those that stand in for a Terraform resource in the gap list
-(`hack/gen/terraform-gaps.json`), and writes:
+shape and keeps paths that match `hack/gen/terraform-gaps.json` or are explicitly
+selected in `overrides.apiKinds`. The generator writes:
 
 - `types.yaml`: per kind, its API calls, path parameters and Terraform equivalents
 - `config/crds/`: one CRD per kind, its spec the API's request body
@@ -36,6 +36,9 @@ applies field for field. Path parameters are spec fields too.
 
 Hand corrections to the automatic matching (a Terraform type matched to
 the wrong API path, or not matched) are in `vendor.yaml`'s `overrides`.
+For paths without a Terraform resource, `hack/gen/api-kinds.patch` extends a
+temporary copy of the pinned shared generator. It uses the same OpenAPI
+operation pairing and schema generation as Terraform-matched kinds.
 
 ## Install
 
@@ -183,6 +186,7 @@ and pass `--groups` to the manager.
 | `queue.cloudflare.hfl.dev/v1alpha1` `QueueConsumer` | `cloudflare_queue_consumer` | crud | `GET /accounts/{account_id}/queues/{queue_id}/consumers/{consumer_id}` |
 | `r2.cloudflare.hfl.dev/v1alpha1` `R2BucketCors` | `cloudflare_r2_bucket_cors` | upsert | `GET /accounts/{account_id}/r2/buckets/{bucket_name}/cors` |
 | `r2.cloudflare.hfl.dev/v1alpha1` `R2BucketLifecycle` | `cloudflare_r2_bucket_lifecycle` | settings | `GET /accounts/{account_id}/r2/buckets/{bucket_name}/lifecycle` |
+| `r2.cloudflare.hfl.dev/v1alpha1` `R2BucketLocalUploadConfiguration` | — | settings | `GET /accounts/{account_id}/r2/buckets/{bucket_name}/local-uploads` |
 | `r2.cloudflare.hfl.dev/v1alpha1` `R2BucketLock` | `cloudflare_r2_bucket_lock` | upsert | `GET /accounts/{account_id}/r2/buckets/{bucket_name}/lock` |
 | `r2.cloudflare.hfl.dev/v1alpha1` `R2BucketSippy` | `cloudflare_r2_bucket_sippy` | upsert | `GET /accounts/{account_id}/r2/buckets/{bucket_name}/sippy` |
 | `r2.cloudflare.hfl.dev/v1alpha1` `R2DataCatalog` | `cloudflare_r2_data_catalog` | upsert | `GET /accounts/{account_id}/r2-catalog/{bucket_name}` |
@@ -246,6 +250,7 @@ and pass `--groups` to the manager.
 | `workers.cloudflare.hfl.dev/v1alpha1` `WorkersScript` | `cloudflare_workers_script` | upsert | `GET /accounts/{account_id}/workers/scripts/{script_name}` |
 | `workers.cloudflare.hfl.dev/v1alpha1` `WorkersScriptSubdomain` | `cloudflare_workers_script_subdomain` | upsert | `GET /accounts/{account_id}/workers/scripts/{script_name}/subdomain` |
 | `workflow.cloudflare.hfl.dev/v1alpha1` `Workflow` | `cloudflare_workflow` | upsert | `GET /accounts/{account_id}/workflows/{workflow_name}` |
+| `workflow.cloudflare.hfl.dev/v1alpha1` `WorkflowConcurrencyKey` | — | crud | `GET /accounts/{account_id}/workflows/concurrency/{key_id}` |
 | `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustAccessAiControlsMcpPortal` | `cloudflare_zero_trust_access_ai_controls_mcp_portal` | crud | `GET /accounts/{account_id}/access/ai-controls/mcp/portals/{id}` |
 | `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustAccessAiControlsMcpServer` | `cloudflare_zero_trust_access_ai_controls_mcp_server` | crud | `GET /accounts/{account_id}/access/ai-controls/mcp/servers/{id}` |
 | `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustAccessCustomPage` | `cloudflare_zero_trust_access_custom_page` | crud | `GET /accounts/{account_id}/access/custom_pages/{custom_page_id}` |

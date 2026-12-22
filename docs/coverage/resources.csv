@@ -242,7 +242,7 @@ accounts,/accounts/{account_id}/r2/buckets/{bucket_name}/cors,upsert,cloudflare_
 accounts,/accounts/{account_id}/r2/buckets/{bucket_name}/domains/custom/{domain},crud,,,
 accounts,/accounts/{account_id}/r2/buckets/{bucket_name}/domains/managed,settings,cloudflare_r2_managed_domain,,R2ManagedDomain
 accounts,/accounts/{account_id}/r2/buckets/{bucket_name}/lifecycle,settings,cloudflare_r2_bucket_lifecycle,,R2BucketLifecycle
-accounts,/accounts/{account_id}/r2/buckets/{bucket_name}/local-uploads,settings,,,
+accounts,/accounts/{account_id}/r2/buckets/{bucket_name}/local-uploads,settings,,,R2BucketLocalUploadConfiguration
 accounts,/accounts/{account_id}/r2/buckets/{bucket_name}/lock,upsert,cloudflare_r2_bucket_lock,,R2BucketLock
 accounts,/accounts/{account_id}/r2/buckets/{bucket_name}/objects/{object_key},upsert,,,
 accounts,/accounts/{account_id}/r2/buckets/{bucket_name}/sippy,upsert,cloudflare_r2_bucket_sippy,,R2BucketSippy
@@ -322,7 +322,7 @@ accounts,/accounts/{account_id}/workers/workers/{worker_id}/previews/{preview_id
 accounts,/accounts/{account_id}/workers/workers/{worker_id}/previews/{preview_id}/deployments/{deployment_id},crud,,,
 accounts,/accounts/{account_id}/workers/workers/{worker_id}/versions/latest,settings,,,
 accounts,/accounts/{account_id}/workers/workers/{worker_id}/versions/{version_id},crud,cloudflare_worker_version,,WorkerVersion
-accounts,/accounts/{account_id}/workflows/concurrency/{key_id},crud,,,
+accounts,/accounts/{account_id}/workflows/concurrency/{key_id},crud,,,WorkflowConcurrencyKey
 accounts,/accounts/{account_id}/workflows/settings,settings,,,
 accounts,/accounts/{account_id}/workflows/{workflow_name},upsert,cloudflare_workflow,,Workflow
 accounts,/accounts/{account_id}/workflows/{workflow_name}/instances/{instance_id},crud,,,
