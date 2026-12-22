@@ -1,0 +1,47 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "version": "rehearsal-version",
+    "worker": "rehearsal-worker"
+  },
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/security-center/state",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"recent_dormant_reactivation\":false}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/security-center/state",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"recent_dormant_reactivation\":false}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/accounts/example-account-id/security-center/state",
+      "body": "{\"scans_enabled\":true}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"recent_dormant_reactivation\":false,\"scans_enabled\":true}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/security-center/state",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"recent_dormant_reactivation\":false,\"scans_enabled\":true}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/accounts/example-account-id/security-center/state",
+      "body": "{}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"recent_dormant_reactivation\":false,\"scans_enabled\":true}}\n"
+    }
+  ]
+}

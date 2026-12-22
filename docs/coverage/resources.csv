@@ -164,7 +164,7 @@ accounts,/accounts/{account_id}/event_notifications/r2/{bucket_name}/configurati
 accounts,/accounts/{account_id}/event_subscriptions/subscriptions/{subscription_id},crud,,,
 accounts,/accounts/{account_id}/field_extractors/{extractor},upsert,cloudflare_field_extractor,,FieldExtractor
 accounts,/accounts/{account_id}/firewall/access_rules/rules/{rule_id},crud,cloudflare_access_rule,,AccessRule
-accounts,/accounts/{account_id}/firewall/payload_logging/key,upsert,,,
+accounts,/accounts/{account_id}/firewall/payload_logging/key,upsert,cloudflare_waf_payload_logging_key,,WafAccountPayloadLoggingKey;WafZonePayloadLoggingKey
 accounts,/accounts/{account_id}/flagship/apps/{app_id},crud,cloudflare_flagship_app,,FlagshipApp
 accounts,/accounts/{account_id}/flagship/apps/{app_id}/flags/{flag_key},crud,cloudflare_flagship_flag,,FlagshipFlag
 accounts,/accounts/{account_id}/gateway/apps/review_status,settings,,,
@@ -263,7 +263,7 @@ accounts,/accounts/{account_id}/secondary_dns/peers/{peer_id},crud,cloudflare_dn
 accounts,/accounts/{account_id}/secondary_dns/tsigs/{tsig_id},crud,cloudflare_dns_zone_transfers_tsig,,DnsZoneTransfersTsig
 accounts,/accounts/{account_id}/secrets_store/stores/{store_id},crud,cloudflare_secrets_store,,SecretsStore
 accounts,/accounts/{account_id}/secrets_store/stores/{store_id}/secrets/{secret_id},crud,cloudflare_secrets_store_secret,,SecretsStoreSecret
-accounts,/accounts/{account_id}/security-center/state,settings,,,
+accounts,/accounts/{account_id}/security-center/state,settings,cloudflare_security_insights_configuration,,SecurityInsightsConfiguration
 accounts,/accounts/{account_id}/settings/ut-billing,settings,,,
 accounts,/accounts/{account_id}/shares/{share_id},crud,cloudflare_share,,Share
 accounts,/accounts/{account_id}/shares/{share_id}/excluded-recipients/{excluded_recipient_id},crud,,,
@@ -401,7 +401,7 @@ zones,/zones/{zone_id}/email/routing/rules/{rule_identifier},crud,cloudflare_ema
 zones,/zones/{zone_id}/email/sending/subdomains/{subdomain_id},crud,cloudflare_email_sending_subdomain,,EmailSendingSubdomain
 zones,/zones/{zone_id}/filters/{filter_id},crud,,,
 zones,/zones/{zone_id}/firewall/lockdowns/{lock_downs_id},crud,cloudflare_zone_lockdown,,ZoneLockdown
-zones,/zones/{zone_id}/firewall/payload_logging/key,upsert,,,
+zones,/zones/{zone_id}/firewall/payload_logging/key,upsert,cloudflare_waf_payload_logging_key,,WafAccountPayloadLoggingKey;WafZonePayloadLoggingKey
 zones,/zones/{zone_id}/firewall/rules/{rule_id},crud,,,
 zones,/zones/{zone_id}/firewall/ua_rules/{ua_rule_id},crud,cloudflare_user_agent_blocking_rule,,UserAgentBlockingRule
 zones,/zones/{zone_id}/firewall/waf/overrides/{overrides_id},crud,,,
@@ -445,7 +445,7 @@ zones,/zones/{zone_id}/schema_validation/settings/operations,settings,cloudflare
 zones,/zones/{zone_id}/schema_validation/settings/operations/{operation_id},upsert,,,
 zones,/zones/{zone_id}/secondary_dns/incoming,upsert,cloudflare_dns_zone_transfers_incoming,,DnsZoneTransfersIncoming
 zones,/zones/{zone_id}/secondary_dns/outgoing,upsert,cloudflare_dns_zone_transfers_outgoing,,DnsZoneTransfersOutgoing
-zones,/zones/{zone_id}/security-center/securitytxt,upsert,,,
+zones,/zones/{zone_id}/security-center/securitytxt,upsert,cloudflare_security_txt,,SecurityTxt
 zones,/zones/{zone_id}/settings,settings,,,
 zones,/zones/{zone_id}/settings/auto_origin_tls_kex,settings,cloudflare_zone_auto_origin_tls_kex,,ZoneAutoOriginTlsKex
 zones,/zones/{zone_id}/settings/automatic_platform_optimization,settings,,,

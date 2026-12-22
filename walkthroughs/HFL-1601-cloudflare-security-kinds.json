@@ -1,0 +1,51 @@
+{
+  "summary": "Manage Cloudflare Security Insights, security.txt, and WAF payload-logging public keys from Kubernetes.",
+  "primer": {
+    "question": "How should the existing Cloudflare manager reconcile account and zone security settings?",
+    "use_cases": [
+      {
+        "name": "Publish a zone's vulnerability disclosure contacts",
+        "teams": ["Security operations"],
+        "resources": ["SecurityTxt", "Connection"],
+        "decided": ["The zone is named in the object and the namespace's Connection supplies the Cloudflare credential."],
+        "open_rows": []
+      },
+      {
+        "name": "Set the public key for WAF payload logging",
+        "teams": ["Platform operations"],
+        "resources": ["WafAccountPayloadLoggingKey", "WafZonePayloadLoggingKey"],
+        "decided": ["Each kind names one scope and accepts the public key for that scope."],
+        "open_rows": []
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "title": "Represent Cloudflare security.txt directly",
+      "rationale": "The API has one disclosure file per zone. Its contact list and expiration are expressed as fields on the Kubernetes object.",
+      "example": "A zone operator publishes a security contact using the Kubernetes object and updates the expiration when renewing it.",
+      "eli5": "The object tells visitors where to report a security problem and when the information expires.",
+      "artifacts": [{"kind": "code", "language": "yaml", "title": "Zone security.txt", "code": "apiVersion: security.cloudflare.hfl.dev/v1alpha1\nkind: SecurityTxt\nmetadata:\n  name: disclosure\nspec:\n  zoneID: example-zone-id\n  contact: ['mailto:security@example.com']\n  enabled: true\n  expires: '2027-12-31T23:59:59Z'"}]
+    },
+    {
+      "title": "Use separate account and zone WAF kinds",
+      "rationale": "The API has one endpoint per scope. Each kind requires its own path identifier, so the reconciler always knows which endpoint to read, update, and delete.",
+      "example": "A zone operator applies WafZonePayloadLoggingKey with zoneID. The manager manages the public key at that zone's endpoint.",
+      "eli5": "An account and a zone each have their own key slot. The kind says which slot to use.",
+      "artifacts": [{"kind": "code", "language": "yaml", "title": "Zone key fields", "code": "apiVersion: waf.cloudflare.hfl.dev/v1alpha1\nkind: WafZonePayloadLoggingKey\nmetadata:\n  name: zone-key\nspec:\n  zoneID: example-zone-id\n  public_key: example-public-key"}]
+    },
+    {
+      "title": "Grant Kubernetes permissions per new API group",
+      "rationale": "The manager watches the new resources and updates their status and finalizers. Separate explicit rules keep the permissions scoped to the kinds in each group.",
+      "example": "The manager can watch SecurityTxt objects and patch their status using the security group's rules.",
+      "eli5": "The manager gets access to the four new types of record it needs to keep in sync.",
+      "artifacts": [{"kind": "code", "language": "yaml", "title": "Security status rule", "code": "apiGroups: [security.cloudflare.hfl.dev]\nresources: [securityinsightsconfigurations/status, securitytxts/status]\nverbs: [get, update, patch]"}]
+    }
+  ],
+  "questions": [],
+  "risks": [
+    "The manager's Kubernetes permissions expand to the four new kinds, their status, and their finalizers. Secret access retains its existing rules.",
+    "Cloudflare requests use the existing Connection. WAF kinds take public keys only, and operators retain the private key outside the controller.",
+    "An account-level or zone-level endpoint has one owner. Avoid managing the same settings concurrently in Terraform and Kubernetes."
+  ]
+}

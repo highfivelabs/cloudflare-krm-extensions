@@ -72,6 +72,11 @@ overrides:
     cloudflare_spectrum_application: /zones/{zone_id}/spectrum/apps/{app_id}
     cloudflare_turnstile_widget: /accounts/{account_id}/challenges/widgets/{sitekey}
     cloudflare_url_normalization_settings: /zones/{zone_id}/url_normalization
+    cloudflare_security_insights_configuration: /accounts/{account_id}/security-center/state
+    cloudflare_security_txt: /zones/{zone_id}/security-center/securitytxt
+    cloudflare_waf_payload_logging_key:
+    - /accounts/{account_id}/firewall/payload_logging/key
+    - /zones/{zone_id}/firewall/payload_logging/key
     cloudflare_user_agent_blocking_rule: /zones/{zone_id}/firewall/ua_rules/{ua_rule_id}
     cloudflare_vulnerability_scanner_credential: /accounts/{account_id}/vuln_scanner/credential_sets/{credential_set_id}/credentials/{credential_id}
     cloudflare_vulnerability_scanner_credential_set: /accounts/{account_id}/vuln_scanner/credential_sets/{credential_set_id}
@@ -326,9 +331,11 @@ overrides:
   listReads:
     /accounts/{account_id}/stream/keys:
       field: id
-  # One API resource for several Terraform types.
+  # One API resource for several Terraform types, or separate names for scopes.
   kindNames:
+    /accounts/{account_id}/firewall/payload_logging/key: WafAccountPayloadLoggingKey
     /accounts/{account_id}/dlp/entries/{entry_id}: ZeroTrustDlpEntry
+    /zones/{zone_id}/firewall/payload_logging/key: WafZonePayloadLoggingKey
     /zones/{zone_id}/snippets/{snippet_name}: Snippet
   # Where a create's response keeps the new object's ID, when it is not "id"
   # (found by the live run).

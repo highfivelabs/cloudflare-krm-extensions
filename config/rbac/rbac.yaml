@@ -462,6 +462,38 @@ rules:
   - zonetracingruleses/finalizers
   verbs:
   - update
+- apiGroups: &securityGroups
+  - security.cloudflare.hfl.dev
+  resources:
+  - securityinsightsconfigurations
+  - securitytxts
+  verbs: [get, list, watch, update, patch]
+- apiGroups: *securityGroups
+  resources:
+  - securityinsightsconfigurations/status
+  - securitytxts/status
+  verbs: [get, update, patch]
+- apiGroups: *securityGroups
+  resources:
+  - securityinsightsconfigurations/finalizers
+  - securitytxts/finalizers
+  verbs: [update]
+- apiGroups: &wafGroups
+  - waf.cloudflare.hfl.dev
+  resources:
+  - wafaccountpayloadloggingkeys
+  - wafzonepayloadloggingkeys
+  verbs: [get, list, watch, update, patch]
+- apiGroups: *wafGroups
+  resources:
+  - wafaccountpayloadloggingkeys/status
+  - wafzonepayloadloggingkeys/status
+  verbs: [get, update, patch]
+- apiGroups: *wafGroups
+  resources:
+  - wafaccountpayloadloggingkeys/finalizers
+  - wafzonepayloadloggingkeys/finalizers
+  verbs: [update]
 - apiGroups:
   - core.cloudflare.hfl.dev
   resources:
