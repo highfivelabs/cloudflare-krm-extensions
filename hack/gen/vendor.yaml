@@ -26,6 +26,10 @@ envelope:
 handwritten:
   dir: kinds
 overrides:
+  # These OpenAPI endpoints have no Terraform resource in the tracked inventory.
+  apiKinds:
+    /accounts/{account_id}/r2/buckets/{bucket_name}/local-uploads: R2BucketLocalUploadConfiguration
+    /accounts/{account_id}/workflows/concurrency/{key_id}: WorkflowConcurrencyKey
   map:
     cloudflare_zone_hold: /zones/{zone_id}/hold
     cloudflare_workers_custom_domain: /accounts/{account_id}/workers/domains/{domain_id}
@@ -368,6 +372,8 @@ overrides:
   # Fields only the create takes: the PATCH refuses them (the live run:
   # D1 7400 "Unrecognized key 'name'"; Flagship 400 "Unrecognized keys").
   createOnly:
+    # The update request only accepts limit.
+    /accounts/{account_id}/workflows/concurrency/{key_id}: [name]
     /accounts/{account_id}/d1/database/{database_id}: [name]
     /accounts/{account_id}/flagship/apps/{app_id}/flags/{flag_key}: [key, rules, variations]
     # A pack's PATCH restarts validation and takes cloudflare_branding only.

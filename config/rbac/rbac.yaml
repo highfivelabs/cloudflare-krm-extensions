@@ -494,6 +494,26 @@ rules:
   - wafaccountpayloadloggingkeys/finalizers
   - wafzonepayloadloggingkeys/finalizers
   verbs: [update]
+- apiGroups: &r2Group
+  - r2.cloudflare.hfl.dev
+  resources: [r2bucketlocaluploadconfigurations]
+  verbs: [get, list, watch, update, patch]
+- apiGroups: *r2Group
+  resources: [r2bucketlocaluploadconfigurations/status]
+  verbs: [get, update, patch]
+- apiGroups: *r2Group
+  resources: [r2bucketlocaluploadconfigurations/finalizers]
+  verbs: [update]
+- apiGroups: &workflowGroup
+  - workflow.cloudflare.hfl.dev
+  resources: [workflowconcurrencykeys]
+  verbs: [get, list, watch, update, patch]
+- apiGroups: *workflowGroup
+  resources: [workflowconcurrencykeys/status]
+  verbs: [get, update, patch]
+- apiGroups: *workflowGroup
+  resources: [workflowconcurrencykeys/finalizers]
+  verbs: [update]
 - apiGroups:
   - core.cloudflare.hfl.dev
   resources:
