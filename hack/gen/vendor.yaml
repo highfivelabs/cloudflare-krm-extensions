@@ -28,8 +28,15 @@ handwritten:
 overrides:
   # These OpenAPI endpoints have no Terraform resource in the tracked inventory.
   apiKinds:
+    /accounts/{account_id}/dns_firewall/{dns_firewall_id}/reverse_dns: DnsFirewallReverseDns
+    /accounts/{account_id}/dns_settings/nameserver_sets/{nameserver_set_id}: DnsNameserverSet
     /accounts/{account_id}/r2/buckets/{bucket_name}/local-uploads: R2BucketLocalUploadConfiguration
     /accounts/{account_id}/workflows/concurrency/{key_id}: WorkflowConcurrencyKey
+  apiSamples:
+    /accounts/{account_id}/dns_firewall/{dns_firewall_id}/reverse_dns:
+      ptr: {192.0.2.1: resolver.example.com}
+    /accounts/{account_id}/dns_settings/nameserver_sets/{nameserver_set_id}:
+      nameservers: [{name: ns1.example.com, ip_count: 2}]
   map:
     cloudflare_zone_hold: /zones/{zone_id}/hold
     cloudflare_workers_custom_domain: /accounts/{account_id}/workers/domains/{domain_id}
@@ -372,6 +379,8 @@ overrides:
   # Fields only the create takes: the PATCH refuses them (the live run:
   # D1 7400 "Unrecognized key 'name'"; Flagship 400 "Unrecognized keys").
   createOnly:
+    # The nameserver-set PATCH only accepts name.
+    /accounts/{account_id}/dns_settings/nameserver_sets/{nameserver_set_id}: [advanced, ip_set, nameservers]
     # The update request only accepts limit.
     /accounts/{account_id}/workflows/concurrency/{key_id}: [name]
     /accounts/{account_id}/d1/database/{database_id}: [name]

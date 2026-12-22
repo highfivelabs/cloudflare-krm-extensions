@@ -144,9 +144,9 @@ accounts,/accounts/{account_id}/dlp/validators/proximity_words/{validator_id},cr
 accounts,/accounts/{account_id}/dlp/validators/worker/{validator_id},crud,,,
 accounts,/accounts/{account_id}/dls/regional_services/prefix_bindings/{binding_id},crud,cloudflare_dls_prefix_binding,,DlsPrefixBinding
 accounts,/accounts/{account_id}/dns_firewall/{dns_firewall_id},crud,cloudflare_dns_firewall,,DnsFirewall
-accounts,/accounts/{account_id}/dns_firewall/{dns_firewall_id}/reverse_dns,settings,,,
+accounts,/accounts/{account_id}/dns_firewall/{dns_firewall_id}/reverse_dns,settings,,,DnsFirewallReverseDns
 accounts,/accounts/{account_id}/dns_settings,settings,cloudflare_account_dns_settings,,AccountDnsSettings
-accounts,/accounts/{account_id}/dns_settings/nameserver_sets/{nameserver_set_id},crud,,,
+accounts,/accounts/{account_id}/dns_settings/nameserver_sets/{nameserver_set_id},crud,,,DnsNameserverSet
 accounts,/accounts/{account_id}/dns_settings/views/{view_id},crud,cloudflare_account_dns_settings_internal_view,,AccountDnsSettingsInternalView
 accounts,/accounts/{account_id}/email-security/investigate/bulk/{job_id},crud,,,
 accounts,/accounts/{account_id}/email-security/settings/allow_policies/{policy_id},crud,cloudflare_email_security_allow_policy,,EmailSecurityAllowPolicy

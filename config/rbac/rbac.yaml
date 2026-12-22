@@ -494,6 +494,16 @@ rules:
   - wafaccountpayloadloggingkeys/finalizers
   - wafzonepayloadloggingkeys/finalizers
   verbs: [update]
+- apiGroups: &dnsGroup
+  - dns.cloudflare.hfl.dev
+  resources: [dnsfirewallreversednses, dnsnameserversets]
+  verbs: [get, list, watch, update, patch]
+- apiGroups: *dnsGroup
+  resources: [dnsfirewallreversednses/status, dnsnameserversets/status]
+  verbs: [get, update, patch]
+- apiGroups: *dnsGroup
+  resources: [dnsfirewallreversednses/finalizers, dnsnameserversets/finalizers]
+  verbs: [update]
 - apiGroups: &r2Group
   - r2.cloudflare.hfl.dev
   resources: [r2bucketlocaluploadconfigurations]

@@ -1,0 +1,47 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "version": "rehearsal-version",
+    "worker": "rehearsal-worker"
+  },
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/dns_firewall/example-dns-firewall-id/reverse_dns",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/dns_firewall/example-dns-firewall-id/reverse_dns",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{}}\n"
+    },
+    {
+      "method": "PATCH",
+      "path": "/accounts/example-account-id/dns_firewall/example-dns-firewall-id/reverse_dns",
+      "body": "{\"ptr\":{\"192.0.2.1\":\"resolver.example.com\"}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"ptr\":{\"192.0.2.1\":\"resolver.example.com\"}}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/dns_firewall/example-dns-firewall-id/reverse_dns",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"ptr\":{\"192.0.2.1\":\"resolver.example.com\"}}}\n"
+    },
+    {
+      "method": "PATCH",
+      "path": "/accounts/example-account-id/dns_firewall/example-dns-firewall-id/reverse_dns",
+      "body": "{}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"ptr\":{\"192.0.2.1\":\"resolver.example.com\"}}}\n"
+    }
+  ]
+}
