@@ -72,6 +72,7 @@ spec:
               profile_id:
                 type: string
               validator_ids:
+                description: Validators the new entry should reference, by id, at most 10.
                 type: array
                 items:
                   type: string
