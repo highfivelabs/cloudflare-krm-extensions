@@ -114,6 +114,8 @@ and pass `--groups` to the manager.
 | `d1.cloudflare.hfl.dev/v1alpha1` `D1Database` | `cloudflare_d1_database` | crud | `GET /accounts/{account_id}/d1/database/{database_id}` |
 | `dls.cloudflare.hfl.dev/v1alpha1` `DlsPrefixBinding` | `cloudflare_dls_prefix_binding` | crud | `GET /accounts/{account_id}/dls/regional_services/prefix_bindings/{binding_id}` |
 | `dns.cloudflare.hfl.dev/v1alpha1` `DnsFirewall` | `cloudflare_dns_firewall` | crud | `GET /accounts/{account_id}/dns_firewall/{dns_firewall_id}` |
+| `dns.cloudflare.hfl.dev/v1alpha1` `DnsFirewallReverseDns` | — | settings | `GET /accounts/{account_id}/dns_firewall/{dns_firewall_id}/reverse_dns` |
+| `dns.cloudflare.hfl.dev/v1alpha1` `DnsNameserverSet` | — | crud | `GET /accounts/{account_id}/dns_settings/nameserver_sets/{nameserver_set_id}` |
 | `dns.cloudflare.hfl.dev/v1alpha1` `DnsZoneTransfersAcl` | `cloudflare_dns_zone_transfers_acl` | crud | `GET /accounts/{account_id}/secondary_dns/acls/{acl_id}` |
 | `dns.cloudflare.hfl.dev/v1alpha1` `DnsZoneTransfersIncoming` | `cloudflare_dns_zone_transfers_incoming` | upsert | `GET /zones/{zone_id}/secondary_dns/incoming` |
 | `dns.cloudflare.hfl.dev/v1alpha1` `DnsZoneTransfersOutgoing` | `cloudflare_dns_zone_transfers_outgoing` | upsert | `GET /zones/{zone_id}/secondary_dns/outgoing` |

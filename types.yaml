@@ -9001,6 +9001,68 @@ kinds:
     zoneID: example-zone-id
     rules: []
   readiness: live
+- kind: DnsFirewallReverseDns
+  group: dns.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: dnsfirewallreversednses
+  shape: settings
+  read:
+    method: GET
+    path: /accounts/{account_id}/dns_firewall/{dns_firewall_id}/reverse_dns
+  update:
+    method: PATCH
+    path: /accounts/{account_id}/dns_firewall/{dns_firewall_id}/reverse_dns
+  params:
+  - name: account_id
+    field: accountID
+  - name: dns_firewall_id
+    field: dnsFirewallID
+  envelope: result
+  terraform: []
+  sample:
+    accountID: example-account-id
+    dnsFirewallID: example-dns-firewall-id
+    ptr:
+      192.0.2.1: resolver.example.com
+  readiness: fake
+- kind: DnsNameserverSet
+  group: dns.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: dnsnameserversets
+  shape: crud
+  create:
+    method: POST
+    path: /accounts/{account_id}/dns_settings/nameserver_sets
+  read:
+    method: GET
+    path: /accounts/{account_id}/dns_settings/nameserver_sets/{nameserver_set_id}
+  update:
+    method: PATCH
+    path: /accounts/{account_id}/dns_settings/nameserver_sets/{nameserver_set_id}
+  delete:
+    method: DELETE
+    path: /accounts/{account_id}/dns_settings/nameserver_sets/{nameserver_set_id}
+  params:
+  - name: account_id
+    field: accountID
+  id:
+    param: nameserver_set_id
+    from: id
+  createOnly:
+  - advanced
+  - ip_set
+  - nameservers
+  envelope: result
+  terraform: []
+  sample:
+    accountID: example-account-id
+    name: Production nameservers
+    nameservers:
+    - name: ns1.example.com
+      ip_count: 2
+  serverFields:
+    created_on: '2026-09-01T12:00:00Z'
+  readiness: fake
 - kind: R2BucketLocalUploadConfiguration
   group: r2.cloudflare.hfl.dev
   version: v1alpha1

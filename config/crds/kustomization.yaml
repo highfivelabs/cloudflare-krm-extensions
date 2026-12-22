@@ -56,7 +56,9 @@ resources:
 - custom.cloudflare.hfl.dev_customssls.yaml
 - d1.cloudflare.hfl.dev_d1databases.yaml
 - dls.cloudflare.hfl.dev_dlsprefixbindings.yaml
+- dns.cloudflare.hfl.dev_dnsfirewallreversednses.yaml
 - dns.cloudflare.hfl.dev_dnsfirewalls.yaml
+- dns.cloudflare.hfl.dev_dnsnameserversets.yaml
 - dns.cloudflare.hfl.dev_dnszonetransfersacls.yaml
 - dns.cloudflare.hfl.dev_dnszonetransfersincomings.yaml
 - dns.cloudflare.hfl.dev_dnszonetransfersoutgoings.yaml
