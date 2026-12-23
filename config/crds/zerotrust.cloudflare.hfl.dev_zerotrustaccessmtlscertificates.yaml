@@ -57,6 +57,9 @@ spec:
                   type: string
               certificate:
                 type: string
+                x-kubernetes-validations:
+                - rule: self == oldSelf
+                  message: "an update cannot change the certificate: make a new object for a new CA"
               name:
                 type: string
               connectionRef:

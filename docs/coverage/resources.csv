@@ -445,7 +445,7 @@ zones,/zones/{zone_id}/rulesets/{ruleset_id},crud,cloudflare_ruleset,,AccountRul
 zones,/zones/{zone_id}/schema_validation/schemas/{schema_id},crud,cloudflare_schema_validation_schemas,,SchemaValidationSchemas
 zones,/zones/{zone_id}/schema_validation/settings,settings,cloudflare_schema_validation_settings,,SchemaValidationSettings
 zones,/zones/{zone_id}/schema_validation/settings/operations,settings,cloudflare_schema_validation_operation_settings,,SchemaValidationOperationSettings
-zones,/zones/{zone_id}/schema_validation/settings/operations/{operation_id},upsert,,,SchemaValidationOperationSetting
+zones,/zones/{zone_id}/schema_validation/settings/operations/{operation_id},upsert,,,SchemaValidationOperationOverride
 zones,/zones/{zone_id}/secondary_dns/incoming,upsert,cloudflare_dns_zone_transfers_incoming,,DnsZoneTransfersIncoming
 zones,/zones/{zone_id}/secondary_dns/outgoing,upsert,cloudflare_dns_zone_transfers_outgoing,,DnsZoneTransfersOutgoing
 zones,/zones/{zone_id}/security-center/securitytxt,upsert,cloudflare_security_txt,,SecurityTxt

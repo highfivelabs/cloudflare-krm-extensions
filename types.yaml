@@ -10448,6 +10448,8 @@ kinds:
   id:
     param: asset_name
     from: name
+  createOnly:
+  - name
   envelope: result
   terraform: []
   sample:
@@ -10552,6 +10554,8 @@ kinds:
   writeOnly:
   - filter
   - ownership_challenge
+  createOnly:
+  - dataset
   envelope: result
   terraform: []
   sample:
@@ -11029,17 +11033,28 @@ kinds:
   id:
     param: application_id
     from: id
+  createOnly:
+  - configuration.command
+  - configuration.entrypoint
+  - configuration.environment_variables
+  - configuration.image
+  - configuration.instance_type
+  - configuration.observability
+  - durable_objects
+  - instances
+  - name
+  - scheduling_policy
   envelope: result
   terraform: []
   sample:
     accountID: example-account-id
     name: thumbnails
-    scheduling_policy: durable_object
+    scheduling_policy: default
+    instances: 1
     max_instances: 5
-    durable_objects:
-      namespace_id: example-namespace-id
     configuration:
       image: registry.example.com/thumbnails:1.4.0
+      instance_type: basic
   serverFields:
     account_id: example-account-id
     active_rollout_id: example-active-rollout-id
@@ -12117,10 +12132,10 @@ kinds:
     created_at: '2022-05-28T07:01:53.075Z'
     updated_at: '2022-05-28T07:01:53.075Z'
   readiness: fake
-- kind: SchemaValidationOperationSetting
+- kind: SchemaValidationOperationOverride
   group: schema.cloudflare.hfl.dev
   version: v1alpha1
-  plural: schemavalidationoperationsettings
+  plural: schemavalidationoperationoverrides
   shape: upsert
   read:
     method: GET

@@ -191,7 +191,7 @@ resources:
 - regional.cloudflare.hfl.dev_regionalhostnames.yaml
 - regional.cloudflare.hfl.dev_regionaltieredcaches.yaml
 - ruleset.cloudflare.hfl.dev_rulesets.yaml
-- schema.cloudflare.hfl.dev_schemavalidationoperationsettings.yaml
+- schema.cloudflare.hfl.dev_schemavalidationoperationoverrides.yaml
 - schema.cloudflare.hfl.dev_schemavalidationoperationsettingses.yaml
 - schema.cloudflare.hfl.dev_schemavalidationschemases.yaml
 - schema.cloudflare.hfl.dev_schemavalidationsettingses.yaml

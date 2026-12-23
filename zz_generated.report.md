@@ -342,7 +342,7 @@ Terraform gap types: 288 of 292 covered by these kinds; 4 not built (vendor.yaml
 | R2BucketLocalUploadConfiguration | `r2.cloudflare.hfl.dev` | settings | `/accounts/{account_id}/r2/buckets/{bucket_name}/local-uploads` | — | fake |
 | RealtimeKitPreset | `realtime.cloudflare.hfl.dev` | crud | `/accounts/{account_id}/realtime/kit/{app_id}/presets/{preset_id}` | — | fake |
 | RealtimeKitWebhook | `realtime.cloudflare.hfl.dev` | crud | `/accounts/{account_id}/realtime/kit/{app_id}/webhooks/{webhook_id}` | — | fake |
-| SchemaValidationOperationSetting | `schema.cloudflare.hfl.dev` | upsert | `/zones/{zone_id}/schema_validation/settings/operations/{operation_id}` | — | fake |
+| SchemaValidationOperationOverride | `schema.cloudflare.hfl.dev` | upsert | `/zones/{zone_id}/schema_validation/settings/operations/{operation_id}` | — | fake |
 | SmartShield | `smart.cloudflare.hfl.dev` | settings | `/zones/{zone_id}/smart_shield` | — | fake |
 | SmartShieldHealthcheck | `smart.cloudflare.hfl.dev` | crud | `/zones/{zone_id}/smart_shield/healthchecks/{healthcheck_id}` | — | fake |
 | SqlPipeline | `sql.cloudflare.hfl.dev` | crud | `/accounts/{account_id}/pipelines/v1/pipelines/{pipeline_id}` | — | fake |

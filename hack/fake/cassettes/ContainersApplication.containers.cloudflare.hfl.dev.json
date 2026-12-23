@@ -16,69 +16,17 @@
     {
       "method": "POST",
       "path": "/accounts/example-account-id/containers/applications",
-      "body": "{\"configuration\":{\"image\":\"registry.example.com/thumbnails:1.4.0\"},\"durable_objects\":{\"namespace_id\":\"example-namespace-id\"},\"max_instances\":5,\"name\":\"thumbnails\",\"scheduling_policy\":\"durable_object\"}",
+      "body": "{\"configuration\":{\"image\":\"registry.example.com/thumbnails:1.4.0\",\"instance_type\":\"basic\"},\"instances\":1,\"max_instances\":5,\"name\":\"thumbnails\",\"scheduling_policy\":\"default\"}",
       "status": 201,
       "contentType": "application/json",
-      "response": "{\"result\":{\"account_id\":\"example-account-id\",\"active_rollout_id\":\"example-active-rollout-id\",\"configuration\":{\"image\":\"registry.example.com/thumbnails:1.4.0\"},\"created_at\":\"2021-04-01T12:32:41.488Z\",\"durable_objects\":{\"namespace_id\":\"example-namespace-id\"},\"health\":{\"instances\":{\"active\":1}},\"id\":270000199,\"max_instances\":5,\"name\":\"thumbnails\",\"scheduling_policy\":\"durable_object\",\"updated_at\":\"2021-04-01T12:32:41.488Z\",\"version\":1}}\n"
+      "response": "{\"result\":{\"account_id\":\"example-account-id\",\"active_rollout_id\":\"example-active-rollout-id\",\"configuration\":{\"image\":\"registry.example.com/thumbnails:1.4.0\",\"instance_type\":\"basic\"},\"created_at\":\"2021-04-01T12:32:41.488Z\",\"health\":{\"instances\":{\"active\":1}},\"id\":270000199,\"instances\":1,\"max_instances\":5,\"name\":\"thumbnails\",\"scheduling_policy\":\"default\",\"updated_at\":\"2021-04-01T12:32:41.488Z\",\"version\":1}}\n"
     },
     {
       "method": "GET",
       "path": "/accounts/example-account-id/containers/applications/270000199",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"result\":{\"account_id\":\"example-account-id\",\"active_rollout_id\":\"example-active-rollout-id\",\"configuration\":{\"image\":\"registry.example.com/thumbnails:1.4.0\"},\"created_at\":\"2021-04-01T12:32:41.488Z\",\"durable_objects\":{\"namespace_id\":\"example-namespace-id\"},\"health\":{\"instances\":{\"active\":1}},\"id\":270000199,\"max_instances\":5,\"name\":\"thumbnails\",\"scheduling_policy\":\"durable_object\",\"updated_at\":\"2021-04-01T12:32:41.488Z\",\"version\":1}}\n"
-    },
-    {
-      "method": "GET",
-      "path": "/accounts/example-account-id/containers/applications/270000199",
-      "status": 200,
-      "contentType": "application/json",
-      "response": "{\"result\":{\"account_id\":\"example-account-id\",\"active_rollout_id\":\"example-active-rollout-id\",\"configuration\":{\"image\":\"registry.example.com/thumbnails:1.4.0\"},\"created_at\":\"2021-04-01T12:32:41.488Z\",\"durable_objects\":{\"namespace_id\":\"example-namespace-id\"},\"health\":{\"instances\":{\"active\":1}},\"id\":270000199,\"max_instances\":5,\"name\":\"thumbnails\",\"scheduling_policy\":\"durable_object\",\"updated_at\":\"2021-04-01T12:32:41.488Z\",\"version\":1}}\n"
-    },
-    {
-      "method": "PATCH",
-      "path": "/accounts/example-account-id/containers/applications/270000199",
-      "body": "{\"configuration\":{\"image\":\"registry.example.com/thumbnails:1.4.0\"},\"durable_objects\":{\"namespace_id\":\"example-namespace-id\"},\"max_instances\":5,\"name\":\"changed-name\",\"scheduling_policy\":\"durable_object\"}",
-      "status": 200,
-      "contentType": "application/json",
-      "response": "{\"result\":{\"account_id\":\"example-account-id\",\"active_rollout_id\":\"example-active-rollout-id\",\"configuration\":{\"image\":\"registry.example.com/thumbnails:1.4.0\"},\"created_at\":\"2021-04-01T12:32:41.488Z\",\"durable_objects\":{\"namespace_id\":\"example-namespace-id\"},\"health\":{\"instances\":{\"active\":1}},\"id\":270000199,\"max_instances\":5,\"name\":\"changed-name\",\"scheduling_policy\":\"durable_object\",\"updated_at\":\"2021-04-01T12:32:41.488Z\",\"version\":1}}\n"
-    },
-    {
-      "method": "GET",
-      "path": "/accounts/example-account-id/containers/applications/270000199",
-      "status": 200,
-      "contentType": "application/json",
-      "response": "{\"result\":{\"account_id\":\"example-account-id\",\"active_rollout_id\":\"example-active-rollout-id\",\"configuration\":{\"image\":\"registry.example.com/thumbnails:1.4.0\"},\"created_at\":\"2021-04-01T12:32:41.488Z\",\"durable_objects\":{\"namespace_id\":\"example-namespace-id\"},\"health\":{\"instances\":{\"active\":1}},\"id\":270000199,\"max_instances\":5,\"name\":\"changed-name\",\"scheduling_policy\":\"durable_object\",\"updated_at\":\"2021-04-01T12:32:41.488Z\",\"version\":1}}\n"
-    },
-    {
-      "method": "PATCH",
-      "path": "/accounts/example-account-id/containers/applications/270000199",
-      "body": "{\"name\":\"hfl-live-drift\"}",
-      "status": 200,
-      "contentType": "application/json",
-      "response": "{\"result\":{\"account_id\":\"example-account-id\",\"active_rollout_id\":\"example-active-rollout-id\",\"configuration\":{\"image\":\"registry.example.com/thumbnails:1.4.0\"},\"created_at\":\"2021-04-01T12:32:41.488Z\",\"durable_objects\":{\"namespace_id\":\"example-namespace-id\"},\"health\":{\"instances\":{\"active\":1}},\"id\":270000199,\"max_instances\":5,\"name\":\"hfl-live-drift\",\"scheduling_policy\":\"durable_object\",\"updated_at\":\"2021-04-01T12:32:41.488Z\",\"version\":1}}\n"
-    },
-    {
-      "method": "GET",
-      "path": "/accounts/example-account-id/containers/applications/270000199",
-      "status": 200,
-      "contentType": "application/json",
-      "response": "{\"result\":{\"account_id\":\"example-account-id\",\"active_rollout_id\":\"example-active-rollout-id\",\"configuration\":{\"image\":\"registry.example.com/thumbnails:1.4.0\"},\"created_at\":\"2021-04-01T12:32:41.488Z\",\"durable_objects\":{\"namespace_id\":\"example-namespace-id\"},\"health\":{\"instances\":{\"active\":1}},\"id\":270000199,\"max_instances\":5,\"name\":\"hfl-live-drift\",\"scheduling_policy\":\"durable_object\",\"updated_at\":\"2021-04-01T12:32:41.488Z\",\"version\":1}}\n"
-    },
-    {
-      "method": "PATCH",
-      "path": "/accounts/example-account-id/containers/applications/270000199",
-      "body": "{\"configuration\":{\"image\":\"registry.example.com/thumbnails:1.4.0\"},\"durable_objects\":{\"namespace_id\":\"example-namespace-id\"},\"max_instances\":5,\"name\":\"changed-name\",\"scheduling_policy\":\"durable_object\"}",
-      "status": 200,
-      "contentType": "application/json",
-      "response": "{\"result\":{\"account_id\":\"example-account-id\",\"active_rollout_id\":\"example-active-rollout-id\",\"configuration\":{\"image\":\"registry.example.com/thumbnails:1.4.0\"},\"created_at\":\"2021-04-01T12:32:41.488Z\",\"durable_objects\":{\"namespace_id\":\"example-namespace-id\"},\"health\":{\"instances\":{\"active\":1}},\"id\":270000199,\"max_instances\":5,\"name\":\"changed-name\",\"scheduling_policy\":\"durable_object\",\"updated_at\":\"2021-04-01T12:32:41.488Z\",\"version\":1}}\n"
-    },
-    {
-      "method": "GET",
-      "path": "/accounts/example-account-id/containers/applications/270000199",
-      "status": 200,
-      "contentType": "application/json",
-      "response": "{\"result\":{\"account_id\":\"example-account-id\",\"active_rollout_id\":\"example-active-rollout-id\",\"configuration\":{\"image\":\"registry.example.com/thumbnails:1.4.0\"},\"created_at\":\"2021-04-01T12:32:41.488Z\",\"durable_objects\":{\"namespace_id\":\"example-namespace-id\"},\"health\":{\"instances\":{\"active\":1}},\"id\":270000199,\"max_instances\":5,\"name\":\"changed-name\",\"scheduling_policy\":\"durable_object\",\"updated_at\":\"2021-04-01T12:32:41.488Z\",\"version\":1}}\n"
+      "response": "{\"result\":{\"account_id\":\"example-account-id\",\"active_rollout_id\":\"example-active-rollout-id\",\"configuration\":{\"image\":\"registry.example.com/thumbnails:1.4.0\",\"instance_type\":\"basic\"},\"created_at\":\"2021-04-01T12:32:41.488Z\",\"health\":{\"instances\":{\"active\":1}},\"id\":270000199,\"instances\":1,\"max_instances\":5,\"name\":\"thumbnails\",\"scheduling_policy\":\"default\",\"updated_at\":\"2021-04-01T12:32:41.488Z\",\"version\":1}}\n"
     },
     {
       "method": "DELETE",

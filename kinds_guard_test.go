@@ -15,6 +15,39 @@ import (
 	"sigs.k8s.io/yaml"
 )
 
+type fieldSchema struct {
+	Default     any `json:"default"`
+	Validations []struct {
+		Rule string `json:"rule"`
+	} `json:"x-kubernetes-validations"`
+}
+
+// specField is a spec field of a kind's CRD.
+func specField(t *testing.T, k descriptor.Kind, field string) fieldSchema {
+	t.Helper()
+	raw, err := os.ReadFile(filepath.Join("config/crds", k.Group+"_"+k.Plural+".yaml"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var crd struct {
+		Spec struct {
+			Versions []struct {
+				Schema struct {
+					OpenAPIV3Schema struct {
+						Properties map[string]struct {
+							Properties map[string]fieldSchema `json:"properties"`
+						} `json:"properties"`
+					} `json:"openAPIV3Schema"`
+				} `json:"schema"`
+			} `json:"versions"`
+		} `json:"spec"`
+	}
+	if err := yaml.Unmarshal(raw, &crd); err != nil {
+		t.Fatal(err)
+	}
+	return crd.Spec.Versions[0].Schema.OpenAPIV3Schema.Properties["spec"].Properties[field]
+}
+
 // A bucket's jurisdiction is a header on every call: with another value the
 // bucket reads as missing, and an empty one would be made there. The API
 // server refuses the change.
@@ -29,32 +62,7 @@ func TestJurisdictionIsFixed(t *testing.T) {
 			continue
 		}
 		n++
-		raw, err := os.ReadFile(filepath.Join("config/crds", k.Group+"_"+k.Plural+".yaml"))
-		if err != nil {
-			t.Fatal(err)
-		}
-		var crd struct {
-			Spec struct {
-				Versions []struct {
-					Schema struct {
-						OpenAPIV3Schema struct {
-							Properties map[string]struct {
-								Properties map[string]struct {
-									Default     any `json:"default"`
-									Validations []struct {
-										Rule string `json:"rule"`
-									} `json:"x-kubernetes-validations"`
-								} `json:"properties"`
-							} `json:"properties"`
-						} `json:"openAPIV3Schema"`
-					} `json:"schema"`
-				} `json:"versions"`
-			} `json:"spec"`
-		}
-		if err := yaml.Unmarshal(raw, &crd); err != nil {
-			t.Fatal(err)
-		}
-		j := crd.Spec.Versions[0].Schema.OpenAPIV3Schema.Properties["spec"].Properties["jurisdiction"]
+		j := specField(t, k, "jurisdiction")
 		// The default matters too: a rule on a field that was absent does not run.
 		if j.Default != "default" || len(j.Validations) != 1 || j.Validations[0].Rule != "self == oldSelf" {
 			t.Errorf("%s: spec.jurisdiction can change: default %v, rules %v", k.Kind, j.Default, j.Validations)
@@ -114,5 +122,45 @@ func TestPagesVariableFromSecret(t *testing.T) {
 	}
 	if st := fmt.Sprint(h.get("site").Object["status"]); strings.Contains(st, "s3cret-value") {
 		t.Errorf("the value is in the status: %s", st)
+	}
+}
+
+// A CRD's plural, singular and kind are names in its group. The API server
+// serves only the first of two CRDs that share one.
+func TestNamesAreUnique(t *testing.T) {
+	f, err := descriptor.Parse(Types)
+	if err != nil {
+		t.Fatal(err)
+	}
+	owner := map[string]string{}
+	for _, k := range f.Kinds {
+		for _, name := range slices.Compact([]string{strings.ToLower(k.Kind), k.Plural}) {
+			if other, taken := owner[k.Group+"/"+name]; taken {
+				t.Errorf("%s and %s are both named %s in %s", other, k.Kind, name, k.Group)
+			}
+			owner[k.Group+"/"+name] = k.Kind
+		}
+	}
+}
+
+// An Access certificate's update takes no certificate, and a read answers
+// none: the API server refuses a new one rather than let it be ignored.
+func TestAccessCertificateIsFixed(t *testing.T) {
+	f, err := descriptor.Parse(Types)
+	if err != nil {
+		t.Fatal(err)
+	}
+	n := 0
+	for _, k := range f.Kinds {
+		if k.Kind != "ZeroTrustAccessMtlsCertificate" && k.Kind != "ZeroTrustAccessZoneMtlsCertificate" {
+			continue
+		}
+		n++
+		if c := specField(t, k, "certificate"); len(c.Validations) != 1 || c.Validations[0].Rule != "self == oldSelf" {
+			t.Errorf("%s: spec.certificate can change: %v", k.Kind, c.Validations)
+		}
+	}
+	if n != 2 {
+		t.Errorf("found %d of the 2 kinds", n)
 	}
 }

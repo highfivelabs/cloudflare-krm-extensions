@@ -142,7 +142,7 @@ spec:
                 enum:
                 - default
                 - durable_object
-                description: durable_object for an application whose Durable Objects start its containers, default for one Cloudflare schedules. Fixed once the application exists.
+                description: durable_object for an application whose Durable Objects start its containers, default for one Cloudflare schedules. Fixed once the application exists, as are its name, instances, image and the rest of its configuration. Give new ones with a rollout or a new object.
               connectionRef:
                 type: object
                 description: The Connection to use; default "default" in the same namespace.

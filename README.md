@@ -249,7 +249,7 @@ and pass `--groups` to the manager.
 | `regional.cloudflare.hfl.dev/v1alpha1` `RegionalHostname` | `cloudflare_regional_hostname` | crud | `GET /zones/{zone_id}/addressing/regional_hostnames/{hostname}` |
 | `regional.cloudflare.hfl.dev/v1alpha1` `RegionalTieredCache` | `cloudflare_regional_tiered_cache` | settings | `GET /zones/{zone_id}/cache/regional_tiered_cache` |
 | `ruleset.cloudflare.hfl.dev/v1alpha1` `Ruleset` | `cloudflare_ruleset` | crud | `GET /zones/{zone_id}/rulesets/{ruleset_id}` |
-| `schema.cloudflare.hfl.dev/v1alpha1` `SchemaValidationOperationSetting` | — | upsert | `GET /zones/{zone_id}/schema_validation/settings/operations/{operation_id}` |
+| `schema.cloudflare.hfl.dev/v1alpha1` `SchemaValidationOperationOverride` | — | upsert | `GET /zones/{zone_id}/schema_validation/settings/operations/{operation_id}` |
 | `schema.cloudflare.hfl.dev/v1alpha1` `SchemaValidationOperationSettings` | `cloudflare_schema_validation_operation_settings` | settings | `GET /zones/{zone_id}/schema_validation/settings/operations` |
 | `schema.cloudflare.hfl.dev/v1alpha1` `SchemaValidationSchemas` | `cloudflare_schema_validation_schemas` | crud | `GET /zones/{zone_id}/schema_validation/schemas/{schema_id}` |
 | `schema.cloudflare.hfl.dev/v1alpha1` `SchemaValidationSettings` | `cloudflare_schema_validation_settings` | settings | `GET /zones/{zone_id}/schema_validation/settings` |
@@ -443,7 +443,13 @@ above). All have run on the fake only. What to know before using some of them:
   prefix or allowlist entry's `prefix`, an `AiGatewayProviderConfig`'s
   everything but its secret, an `EmailSendingSuppression`'s `email` and
   `scope`, an `EventSubscription`'s `source`, an `ImageSourcingkitSource`'s
-  `bucket` and `vendor`, and a `K2Stream`'s `name`.
+  `bucket` and `vendor`, a `K2Stream`'s `name`, an `AccountLogpushJob`'s
+  `dataset`, and a `ContainersApplication`'s name, image and most of its
+  configuration.
+- **The API server refuses a new `certificate`** on a
+  `ZeroTrustAccessMtlsCertificate` or `ZeroTrustAccessZoneMtlsCertificate`.
+  Cloudflare takes one only when the object is made, and does not read it back.
+  Make a new object for the new CA, then delete the old one.
 - **No update at all**: `ZeroTrustAccessIdpFederationGrant`,
   `AccountCustomCsr`, `AddressPrefixBinding`, `AgentMemoryNamespace`, `AiGatewayCustomDomain`,
   `AiGatewayEvaluation`, `EmailDomain` and `OrganizationMember`.
@@ -480,6 +486,7 @@ above). All have run on the fake only. What to know before using some of them:
 - An application's policies come either from its own `spec.policies` or from `ZeroTrustAccessApplicationPolicy` objects. With both, each undoes the other.
 - A `ZeroTrustList` cannot be emptied: Cloudflare takes an empty list and keeps the items. The API server refuses one. Delete the list, or the rule that uses it.
 - `WorkersScriptSecret` and `WorkersForPlatformsScriptSecret` make a new version of the Worker each time they write a secret. Cloudflare never returns the value, so one changed elsewhere is not noticed.
+- A `WorkersScript` upload replaces the Worker's bindings and tags. Beside a `WorkersScriptSecret`, set its `metadata.keep_bindings` to `[secret_text, secret_key]`. Set `tags`, `logpush` and `observability` on it or on a `WorkersScriptSettings`, not both.
 - `SmartShield` sets what `TieredCache`, `RegionalTieredCache`, `ZoneCacheReserve` and `ArgoSmartRouting` set one at a time. Use it or them for a zone, not both.
 - Deleting a `VectorizeIndex` or the `WorkersAccountSubdomain` waits for the deletion annotation too.
 - `ZeroTrustDlpDataset` makes a dataset and does not upload to it. The secret an exact-match dataset needs is answered again by the upload call.

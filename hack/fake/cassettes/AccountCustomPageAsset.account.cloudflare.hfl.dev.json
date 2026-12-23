@@ -38,7 +38,7 @@
     {
       "method": "PUT",
       "path": "/accounts/example-account-id/custom_pages/assets/my_custom_error_page",
-      "body": "{\"description\":\"changed-description\",\"name\":\"my_custom_error_page\",\"url\":\"https://example.com/error.html\"}",
+      "body": "{\"description\":\"changed-description\",\"url\":\"https://example.com/error.html\"}",
       "status": 200,
       "contentType": "application/json",
       "response": "{\"result\":{\"description\":\"changed-description\",\"last_updated\":\"2014-01-01T05:20:00.12345Z\",\"name\":\"my_custom_error_page\",\"size_bytes\":1024,\"url\":\"https://example.com/error.html\"}}\n"
@@ -68,7 +68,7 @@
     {
       "method": "PUT",
       "path": "/accounts/example-account-id/custom_pages/assets/my_custom_error_page",
-      "body": "{\"description\":\"changed-description\",\"name\":\"my_custom_error_page\",\"url\":\"https://example.com/error.html\"}",
+      "body": "{\"description\":\"changed-description\",\"url\":\"https://example.com/error.html\"}",
       "status": 200,
       "contentType": "application/json",
       "response": "{\"result\":{\"description\":\"changed-description\",\"last_updated\":\"2014-01-01T05:20:00.12345Z\",\"name\":\"my_custom_error_page\",\"size_bytes\":1024,\"url\":\"https://example.com/error.html\"}}\n"
