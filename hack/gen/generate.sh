@@ -8,6 +8,7 @@ here=$(cd "$(dirname "$0")" && pwd) root=$(cd "$here/../.." && pwd)
 runtime=${RUNTIME:-$root/../krm-rest-runtime}
 "$here/fetch-specs.sh"
 # Apply the API-only extension to a copy of the pinned generator.
+# Temporary: HFL-1640 moves it into krm-rest-runtime and deletes the patch.
 generator=$(mktemp -d)
 trap 'rm -rf "$generator"' EXIT
 cp "$runtime"/gen/*.py "$generator/"
