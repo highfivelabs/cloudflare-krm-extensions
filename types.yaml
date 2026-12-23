@@ -12975,7 +12975,6 @@ kinds:
   envelope: result
   terraform: []
   sample:
-    description: Login page
     type: https
     path: /health
     expected_codes: 2xx

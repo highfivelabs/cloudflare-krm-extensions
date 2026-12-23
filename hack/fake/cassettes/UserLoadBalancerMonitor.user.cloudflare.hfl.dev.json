@@ -16,69 +16,69 @@
     {
       "method": "POST",
       "path": "/user/load_balancers/monitors",
-      "body": "{\"description\":\"Login page\",\"expected_codes\":\"2xx\",\"path\":\"/health\",\"type\":\"https\"}",
+      "body": "{\"expected_codes\":\"2xx\",\"path\":\"/health\",\"type\":\"https\"}",
       "status": 201,
       "contentType": "application/json",
-      "response": "{\"result\":{\"created_on\":\"2014-01-01T05:20:00.12345Z\",\"description\":\"Login page\",\"expected_codes\":\"2xx\",\"id\":270000243,\"modified_on\":\"2014-01-01T05:20:00.12345Z\",\"path\":\"/health\",\"type\":\"https\"}}\n"
+      "response": "{\"result\":{\"created_on\":\"2014-01-01T05:20:00.12345Z\",\"expected_codes\":\"2xx\",\"id\":270000243,\"modified_on\":\"2014-01-01T05:20:00.12345Z\",\"path\":\"/health\",\"type\":\"https\"}}\n"
     },
     {
       "method": "GET",
       "path": "/user/load_balancers/monitors/270000243",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"result\":{\"created_on\":\"2014-01-01T05:20:00.12345Z\",\"description\":\"Login page\",\"expected_codes\":\"2xx\",\"id\":270000243,\"modified_on\":\"2014-01-01T05:20:00.12345Z\",\"path\":\"/health\",\"type\":\"https\"}}\n"
+      "response": "{\"result\":{\"created_on\":\"2014-01-01T05:20:00.12345Z\",\"expected_codes\":\"2xx\",\"id\":270000243,\"modified_on\":\"2014-01-01T05:20:00.12345Z\",\"path\":\"/health\",\"type\":\"https\"}}\n"
     },
     {
       "method": "GET",
       "path": "/user/load_balancers/monitors/270000243",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"result\":{\"created_on\":\"2014-01-01T05:20:00.12345Z\",\"description\":\"Login page\",\"expected_codes\":\"2xx\",\"id\":270000243,\"modified_on\":\"2014-01-01T05:20:00.12345Z\",\"path\":\"/health\",\"type\":\"https\"}}\n"
+      "response": "{\"result\":{\"created_on\":\"2014-01-01T05:20:00.12345Z\",\"expected_codes\":\"2xx\",\"id\":270000243,\"modified_on\":\"2014-01-01T05:20:00.12345Z\",\"path\":\"/health\",\"type\":\"https\"}}\n"
     },
     {
       "method": "PATCH",
       "path": "/user/load_balancers/monitors/270000243",
-      "body": "{\"description\":\"changed-description\",\"expected_codes\":\"2xx\",\"path\":\"/health\",\"type\":\"https\"}",
+      "body": "{\"expected_codes\":\"changed-expected_codes\",\"path\":\"/health\",\"type\":\"https\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"result\":{\"created_on\":\"2014-01-01T05:20:00.12345Z\",\"description\":\"changed-description\",\"expected_codes\":\"2xx\",\"id\":270000243,\"modified_on\":\"2014-01-01T05:20:00.12345Z\",\"path\":\"/health\",\"type\":\"https\"}}\n"
+      "response": "{\"result\":{\"created_on\":\"2014-01-01T05:20:00.12345Z\",\"expected_codes\":\"changed-expected_codes\",\"id\":270000243,\"modified_on\":\"2014-01-01T05:20:00.12345Z\",\"path\":\"/health\",\"type\":\"https\"}}\n"
     },
     {
       "method": "GET",
       "path": "/user/load_balancers/monitors/270000243",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"result\":{\"created_on\":\"2014-01-01T05:20:00.12345Z\",\"description\":\"changed-description\",\"expected_codes\":\"2xx\",\"id\":270000243,\"modified_on\":\"2014-01-01T05:20:00.12345Z\",\"path\":\"/health\",\"type\":\"https\"}}\n"
+      "response": "{\"result\":{\"created_on\":\"2014-01-01T05:20:00.12345Z\",\"expected_codes\":\"changed-expected_codes\",\"id\":270000243,\"modified_on\":\"2014-01-01T05:20:00.12345Z\",\"path\":\"/health\",\"type\":\"https\"}}\n"
     },
     {
       "method": "PATCH",
       "path": "/user/load_balancers/monitors/270000243",
-      "body": "{\"description\":\"hfl-live-drift\"}",
+      "body": "{\"expected_codes\":\"hfl-live-drift\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"result\":{\"created_on\":\"2014-01-01T05:20:00.12345Z\",\"description\":\"hfl-live-drift\",\"expected_codes\":\"2xx\",\"id\":270000243,\"modified_on\":\"2014-01-01T05:20:00.12345Z\",\"path\":\"/health\",\"type\":\"https\"}}\n"
+      "response": "{\"result\":{\"created_on\":\"2014-01-01T05:20:00.12345Z\",\"expected_codes\":\"hfl-live-drift\",\"id\":270000243,\"modified_on\":\"2014-01-01T05:20:00.12345Z\",\"path\":\"/health\",\"type\":\"https\"}}\n"
     },
     {
       "method": "GET",
       "path": "/user/load_balancers/monitors/270000243",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"result\":{\"created_on\":\"2014-01-01T05:20:00.12345Z\",\"description\":\"hfl-live-drift\",\"expected_codes\":\"2xx\",\"id\":270000243,\"modified_on\":\"2014-01-01T05:20:00.12345Z\",\"path\":\"/health\",\"type\":\"https\"}}\n"
+      "response": "{\"result\":{\"created_on\":\"2014-01-01T05:20:00.12345Z\",\"expected_codes\":\"hfl-live-drift\",\"id\":270000243,\"modified_on\":\"2014-01-01T05:20:00.12345Z\",\"path\":\"/health\",\"type\":\"https\"}}\n"
     },
     {
       "method": "PATCH",
       "path": "/user/load_balancers/monitors/270000243",
-      "body": "{\"description\":\"changed-description\",\"expected_codes\":\"2xx\",\"path\":\"/health\",\"type\":\"https\"}",
+      "body": "{\"expected_codes\":\"changed-expected_codes\",\"path\":\"/health\",\"type\":\"https\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"result\":{\"created_on\":\"2014-01-01T05:20:00.12345Z\",\"description\":\"changed-description\",\"expected_codes\":\"2xx\",\"id\":270000243,\"modified_on\":\"2014-01-01T05:20:00.12345Z\",\"path\":\"/health\",\"type\":\"https\"}}\n"
+      "response": "{\"result\":{\"created_on\":\"2014-01-01T05:20:00.12345Z\",\"expected_codes\":\"changed-expected_codes\",\"id\":270000243,\"modified_on\":\"2014-01-01T05:20:00.12345Z\",\"path\":\"/health\",\"type\":\"https\"}}\n"
     },
     {
       "method": "GET",
       "path": "/user/load_balancers/monitors/270000243",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"result\":{\"created_on\":\"2014-01-01T05:20:00.12345Z\",\"description\":\"changed-description\",\"expected_codes\":\"2xx\",\"id\":270000243,\"modified_on\":\"2014-01-01T05:20:00.12345Z\",\"path\":\"/health\",\"type\":\"https\"}}\n"
+      "response": "{\"result\":{\"created_on\":\"2014-01-01T05:20:00.12345Z\",\"expected_codes\":\"changed-expected_codes\",\"id\":270000243,\"modified_on\":\"2014-01-01T05:20:00.12345Z\",\"path\":\"/health\",\"type\":\"https\"}}\n"
     },
     {
       "method": "DELETE",

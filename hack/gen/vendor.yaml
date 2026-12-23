@@ -161,7 +161,7 @@ overrides:
     /accounts/{account_id}/pay-per-use/operator/configuration: {name: Example Ltd, enabled: true, default_price_usd_microcents: 1000000}
     /zones/{zone_id}/pay-per-use/configuration: {enabled: true}
     /user/firewall/access_rules/rules/{rule_id}: {mode: challenge, configuration: {target: ip, value: 198.51.100.4}, notes: Scanner}
-    /user/load_balancers/monitors/{monitor_id}: {description: Login page, type: https, path: /health, expected_codes: 2xx}
+    /user/load_balancers/monitors/{monitor_id}: {type: https, path: /health, expected_codes: 2xx}
     /user/load_balancers/pools/{pool_id}: {name: primary-dc-1, origins: [{name: app-1, address: 192.0.2.10, enabled: true}]}
     /accounts/{account_id}/tags: {resource_type: worker, tags: {team: payments}}
     /zones/{zone_id}/tags: {resource_type: dns_record, tags: {team: payments}}
