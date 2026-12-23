@@ -3689,6 +3689,7 @@ kinds:
   readiness: fake
   secretOutputs:
   - bgp.md5_key
+  - modified_gre_tunnel.bgp.md5_key
 - kind: MagicWanIpsecTunnel
   group: magic.cloudflare.hfl.dev
   version: v1alpha1
@@ -3738,6 +3739,7 @@ kinds:
   readiness: fake
   secretOutputs:
   - bgp.md5_key
+  - modified_ipsec_tunnel.bgp.md5_key
 - kind: MagicWanStaticRoute
   group: magic.cloudflare.hfl.dev
   version: v1alpha1
@@ -12356,6 +12358,7 @@ kinds:
   readiness: fake
   secretOutputs:
   - bgp.md5_key
+  - modified_interconnect.bgp.md5_key
 - kind: MagicRedundancyGroup
   group: magic.cloudflare.hfl.dev
   version: v1alpha1
