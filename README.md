@@ -424,7 +424,7 @@ above). All have run on the fake only. What to know before using some of them:
 ## Not covered
 
 <!-- BEGIN generated: not covered (krmgen.py, from vendor.yaml hardBlocks and draftNotes) -->
-4 of the 281 Terraform gap types have no kind: 4 are not built (`hardBlocks` in `hack/gen/vendor.yaml`).
+5 of the 292 Terraform gap types have no kind: 1 is a draft (generated, never reconciled; each open item in `zz_generated.report.md`), and 4 are not built (`hardBlocks` in `hack/gen/vendor.yaml`).
 
 | Terraform | Status | Why |
 | --- | --- | --- |
@@ -432,6 +432,7 @@ above). All have run on the fake only. What to know before using some of them:
 | `cloudflare_firewall_rule` | not built | A retired API; the live run's answer is 410 (`firewallrules.api.deprecated`; use rulesets). |
 | `cloudflare_logpush_ownership_challenge` | not built | A one-off action (`POST .../logpush/ownership` sends a challenge file to a destination); the provider's resource has no read, update or delete. |
 | `cloudflare_rate_limit` | not built | A retired API; the live run's answer is 410 (use rulesets). |
+| `cloudflare_zero_trust_device_default_profile` | draft `ZeroTrustDeviceDefaultProfile` | path: the best match /accounts/{account_id}/devices/ip-profiles lacks the words default, trust, zero; confirm it is this resource; path: /accounts/{account_id}/devices/ip-profiles/{profile_id} is ZeroTrustDeviceIpProfile's already; a second kind there needs overrides.map or creates |
 <!-- END generated: not covered -->
 
 ## Kinds with a limit worth knowing

@@ -28,6 +28,8 @@ handwritten:
 overrides:
   # These OpenAPI endpoints have no Terraform resource in the tracked inventory.
   apiKinds:
+    /accounts/{account_id}/access/apps/{app_id}/policies/{policy_id}: ZeroTrustAccessApplicationPolicy
+    /zones/{zone_id}/access/apps/{app_id}/policies/{policy_id}: ZeroTrustAccessZoneApplicationPolicy
     /accounts/{account_id}/dns_firewall/{dns_firewall_id}/reverse_dns: DnsFirewallReverseDns
     /accounts/{account_id}/dns_settings/nameserver_sets/{nameserver_set_id}: DnsNameserverSet
     /accounts/{account_id}/r2/buckets/{bucket_name}/local-uploads: R2BucketLocalUploadConfiguration
@@ -159,6 +161,26 @@ overrides:
     cloudflare_client_certificate: /zones/{zone_id}/client_certificates/{client_certificate_id}
     cloudflare_origin_ca_certificate: /certificates/{certificate_id}
     cloudflare_r2_bucket_event_notification: /accounts/{account_id}/event_notifications/r2/{bucket_name}/configuration/queues/{queue_id}
+    # Access: an account's, and a zone's own.
+    cloudflare_zero_trust_access_application:
+    - /accounts/{account_id}/access/apps/{app_id}
+    - /zones/{zone_id}/access/apps/{app_id}
+    cloudflare_zero_trust_access_group:
+    - /accounts/{account_id}/access/groups/{group_id}
+    - /zones/{zone_id}/access/groups/{group_id}
+    cloudflare_zero_trust_access_identity_provider:
+    - /accounts/{account_id}/access/identity_providers/{identity_provider_id}
+    - /zones/{zone_id}/access/identity_providers/{identity_provider_id}
+    cloudflare_zero_trust_access_service_token:
+    - /accounts/{account_id}/access/service_tokens/{service_token_id}
+    - /zones/{zone_id}/access/service_tokens/{service_token_id}
+    cloudflare_zero_trust_access_policy: /accounts/{account_id}/access/policies/{policy_id}
+    cloudflare_zero_trust_device_custom_profile: /accounts/{account_id}/devices/policy/{policy_id}
+    cloudflare_zero_trust_device_default_profile: /accounts/{account_id}/devices/policy
+    cloudflare_zero_trust_device_posture_rule: /accounts/{account_id}/devices/posture/{rule_id}
+    cloudflare_zero_trust_gateway_policy: /accounts/{account_id}/gateway/rules/{rule_id}
+    cloudflare_zero_trust_gateway_settings: /accounts/{account_id}/gateway/configuration
+    cloudflare_zero_trust_list: /accounts/{account_id}/gateway/lists/{list_id}
     cloudflare_ruleset:
     - /zones/{zone_id}/rulesets/{ruleset_id}
     - /accounts/{account_id}/rulesets/{ruleset_id}
@@ -510,6 +532,14 @@ overrides:
     /accounts/{account_id}/pages/projects/{project_name}: Deleting this project deletes every deployment of its site.
   # One API resource for several Terraform types, or separate names for scopes.
   kindNames:
+    /accounts/{account_id}/access/apps/{app_id}: ZeroTrustAccessApplication
+    /zones/{zone_id}/access/apps/{app_id}: ZeroTrustAccessZoneApplication
+    /accounts/{account_id}/access/groups/{group_id}: ZeroTrustAccessGroup
+    /zones/{zone_id}/access/groups/{group_id}: ZeroTrustAccessZoneGroup
+    /accounts/{account_id}/access/identity_providers/{identity_provider_id}: ZeroTrustAccessIdentityProvider
+    /zones/{zone_id}/access/identity_providers/{identity_provider_id}: ZeroTrustAccessZoneIdentityProvider
+    /accounts/{account_id}/access/service_tokens/{service_token_id}: ZeroTrustAccessServiceToken
+    /zones/{zone_id}/access/service_tokens/{service_token_id}: ZeroTrustAccessZoneServiceToken
     /accounts/{account_id}/firewall/payload_logging/key: WafAccountPayloadLoggingKey
     /accounts/{account_id}/dlp/entries/{entry_id}: ZeroTrustDlpEntry
     /zones/{zone_id}/firewall/payload_logging/key: WafZonePayloadLoggingKey
