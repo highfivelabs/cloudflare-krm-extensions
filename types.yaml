@@ -406,6 +406,7 @@ kinds:
     paused: true
     public_endpoint_id: example-public-endpoint-id
     status: example-status
+  protect: Deleting this instance deletes the items uploaded to it.
   readiness: fake
 - kind: AiSearchNamespace
   group: ai.cloudflare.hfl.dev
@@ -3264,6 +3265,8 @@ kinds:
   id:
     param: dataset_id
     from: dataset_id
+  createOnly:
+  - dataset
   envelope: result
   terraform:
   - cloudflare_log_explorer_dataset
@@ -3272,11 +3275,10 @@ kinds:
     dataset: example-dataset
   serverFields:
     created_at: '2000-01-01T00:00:00Z'
-    deletion_protection: true
-    enabled: true
     object_id: example-object-id
     object_type: account
     updated_at: '2000-01-01T00:00:00Z'
+  protect: Deleting this dataset deletes the logs in it.
   readiness: fake
 - kind: LogpullRetention
   group: logpull.cloudflare.hfl.dev
@@ -3685,6 +3687,8 @@ kinds:
     created_on: '2017-06-14T00:00:00Z'
     modified_on: '2017-06-14T05:20:00Z'
   readiness: fake
+  secretOutputs:
+  - bgp.md5_key
 - kind: MagicWanIpsecTunnel
   group: magic.cloudflare.hfl.dev
   version: v1alpha1
@@ -3732,6 +3736,8 @@ kinds:
     modified_on: '2017-06-14T05:20:00Z'
     psk_metadata: {}
   readiness: fake
+  secretOutputs:
+  - bgp.md5_key
 - kind: MagicWanStaticRoute
   group: magic.cloudflare.hfl.dev
   version: v1alpha1
@@ -10581,8 +10587,6 @@ kinds:
   update:
     method: PUT
     path: /accounts/{account_id}/logs/explorer/datasets/{dataset_id}
-    carry:
-    - enabled
   delete:
     method: DELETE
     path: /accounts/{account_id}/logs/explorer/datasets/{dataset_id}
@@ -10601,8 +10605,6 @@ kinds:
     dataset: access_requests
   serverFields:
     created_at: '2000-01-01T00:00:00Z'
-    deletion_protection: true
-    enabled: true
     object_id: example-object-id
     object_type: account
     updated_at: '2000-01-01T00:00:00Z'
@@ -12041,6 +12043,8 @@ kinds:
     version: '1.5'
     virtual_port_reservation_id: c4a7362d577a6c3019a474fd6f485821
   readiness: fake
+  secretOutputs:
+  - bgp.md5_key
 - kind: MagicRedundancyGroup
   group: magic.cloudflare.hfl.dev
   version: v1alpha1
@@ -12442,6 +12446,8 @@ kinds:
     p2p_ip: 192.168.3.4/31
   protect: Deleting this takes down the network connection over the interconnect.
   readiness: fake
+  secretOutputs:
+  - bgp.md5_key
 - kind: OrganizationMember
   group: organization.cloudflare.hfl.dev
   version: v1alpha1

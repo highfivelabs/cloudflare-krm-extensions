@@ -245,6 +245,9 @@ overrides:
       name: primary-group
       members: [{id: example-tunnel-id, type: gre}]
   extraFields:
+    # Only the PUT takes these (hooks.go).
+    /accounts/{account_id}/logs/explorer/datasets/{dataset_id}: {enabled: {type: boolean}, deletion_protection: {type: boolean}}
+    /zones/{zone_id}/logs/explorer/datasets/{dataset_id}: {enabled: {type: boolean}, deletion_protection: {type: boolean}}
     # Which resource the tags are on; every call needs it.
     /accounts/{account_id}/tags:
       resource_id: {type: string}
@@ -664,7 +667,6 @@ overrides:
   carry:
     # Required by the PUT, and given by Cloudflare.
     /accounts/{account_id}/cni/cnis/{cni}: {update: [id, cust_ip, p2p_ip]}
-    /accounts/{account_id}/logs/explorer/datasets/{dataset_id}: {update: [enabled]}
     /accounts/{account_id}/access/identity_providers/{identity_provider_id}: {update: [scim_config]}
     /zones/{zone_id}/access/identity_providers/{identity_provider_id}: {update: [scim_config]}
   # The spec requires these of the caller. Cloudflare gives a ruleset its ID,
@@ -694,6 +696,11 @@ overrides:
   # The spec's own secrets, inside objects: an answer that repeats one stays
   # out of the status.
   hide:
+    # May come from a Secret (spec.secretRefs).
+    /accounts/{account_id}/cni/cnis/{cni}: [bgp.md5_key]
+    /accounts/{account_id}/magic/cf_interconnects/{cf_interconnect_id}: [bgp.md5_key]
+    /accounts/{account_id}/magic/gre_tunnels/{gre_tunnel_id}: [bgp.md5_key]
+    /accounts/{account_id}/magic/ipsec_tunnels/{ipsec_tunnel_id}: [bgp.md5_key]
     /accounts/{account_id}/builds/workers/{script_tag}: [previews_base_config.environment_variables, production_settings.environment_variables]
     # The create answers the secret's text where a read answers whether there is one.
     /accounts/{account_id}/dlp/datasets/{dataset_id}: [secret]
@@ -734,6 +741,8 @@ overrides:
   # Deleting one of these loses what Cloudflare keeps no copy of, so it waits
   # for the deletion annotation.
   protect:
+    /zones/{zone_id}/logs/explorer/datasets/{dataset_id}: Deleting this dataset deletes the logs in it.
+    /accounts/{account_id}/ai-search/instances/{id}: Deleting this instance deletes the items uploaded to it.
     /accounts/{account_id}/workers/dispatch/namespaces/{dispatch_namespace}/scripts/{script_name}: Deleting this script takes a customer's Worker offline.
     /accounts/{account_id}/access/users/{user_id}: Deleting this user revokes their seats and tokens.
     /accounts/{account_id}/access/user_populations/{user_population_id}/users/{user_id}: Deleting this user takes away their access.
@@ -843,6 +852,7 @@ overrides:
   # D1 7400 "Unrecognized key 'name'"; Flagship 400 "Unrecognized keys").
   createOnly:
     /accounts/{account_id}/logs/explorer/datasets/{dataset_id}: [dataset]
+    /zones/{zone_id}/logs/explorer/datasets/{dataset_id}: [dataset]
     /user/firewall/access_rules/rules/{rule_id}: [configuration]
     /accounts/{account_id}/ai-search/namespaces/{namespace}/instances/{id}: [hybrid_search_enabled, id, type]
     /accounts/{account_id}/builds/workers/{script_tag}: [script_tag, git_repository.grant_id, git_repository.provider_account_id, git_repository.provider_account_name, git_repository.provider_type, git_repository.repo_id, git_repository.repo_name]
@@ -957,6 +967,14 @@ hardBlocks:
     destination); the provider's resource has no read, update or delete.
 # What a user needs to know and the schema can't say.
 describe:
+  AiSearchInstance:
+    spec.id: An AiSearchNamespaceInstance in this instance's namespace reaches the same instance. Use one of the two.
+  AiSearchNamespaceInstance:
+    spec.id: An AiSearchInstance with this ID reaches the same instance if it is in that kind's namespace. Use one of the two.
+  AccountLogExplorerDataset:
+    spec.deletion_protection: Cloudflare turns this on for a new dataset and refuses to delete one that has it. Set it to false, wait for the object to be ready, then delete the object.
+  LogExplorerDataset:
+    spec.deletion_protection: Cloudflare turns this on for a new dataset and refuses to delete one that has it. Set it to false, wait for the object to be ready, then delete the object.
   AccountBusinessProfile:
     spec.business_name: Shared by every account and organization on this profile. A field left out keeps its value.
   AccountUniqueTransformationsBilling:
@@ -968,7 +986,7 @@ describe:
   UserAccessRule:
     spec.configuration: Fixed once the rule exists. The rule covers every zone of the user the token belongs to.
   WorkersForPlatformsScript:
-    spec.metadata: Written with the files when the spec changes, as a read answers neither.
+    spec.metadata: Written with the files when the spec changes, as a read answers neither. An upload replaces the script's bindings and tags. Beside a WorkersForPlatformsScriptSecret, set keep_bindings to [secret_text, secret_key].
   ZeroTrustAccessUser:
     spec.email: Fixed once the user exists. Cloudflare takes it in an update only to confirm who is meant.
   AccountResourceTagSet:

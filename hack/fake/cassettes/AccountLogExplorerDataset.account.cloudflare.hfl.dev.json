@@ -19,14 +19,14 @@
       "body": "{\"dataset\":\"access_requests\"}",
       "status": 201,
       "contentType": "application/json",
-      "response": "{\"result\":{\"created_at\":\"2000-01-01T00:00:00Z\",\"dataset\":\"access_requests\",\"dataset_id\":270000189,\"deletion_protection\":true,\"enabled\":\"270000190\",\"object_id\":\"example-object-id\",\"object_type\":\"account\",\"updated_at\":\"2000-01-01T00:00:00Z\"}}\n"
+      "response": "{\"result\":{\"created_at\":\"2000-01-01T00:00:00Z\",\"dataset\":\"access_requests\",\"dataset_id\":270000189,\"object_id\":\"example-object-id\",\"object_type\":\"account\",\"updated_at\":\"2000-01-01T00:00:00Z\"}}\n"
     },
     {
       "method": "GET",
       "path": "/accounts/example-account-id/logs/explorer/datasets/270000189",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"result\":{\"created_at\":\"2000-01-01T00:00:00Z\",\"dataset\":\"access_requests\",\"dataset_id\":270000189,\"deletion_protection\":true,\"enabled\":\"270000190\",\"object_id\":\"example-object-id\",\"object_type\":\"account\",\"updated_at\":\"2000-01-01T00:00:00Z\"}}\n"
+      "response": "{\"result\":{\"created_at\":\"2000-01-01T00:00:00Z\",\"dataset\":\"access_requests\",\"dataset_id\":270000189,\"object_id\":\"example-object-id\",\"object_type\":\"account\",\"updated_at\":\"2000-01-01T00:00:00Z\"}}\n"
     },
     {
       "method": "DELETE",
