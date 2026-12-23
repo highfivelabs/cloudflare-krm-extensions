@@ -10421,6 +10421,142 @@ kinds:
 
       MIICYzCCAUsCAQAwHj...'
   readiness: fake
+- kind: AccountCustomPageAsset
+  group: account.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: accountcustompageassets
+  shape: crud
+  create:
+    method: POST
+    path: /accounts/{account_id}/custom_pages/assets
+  read:
+    method: GET
+    path: /accounts/{account_id}/custom_pages/assets/{asset_name}
+  update:
+    method: PUT
+    path: /accounts/{account_id}/custom_pages/assets/{asset_name}
+  delete:
+    method: DELETE
+    path: /accounts/{account_id}/custom_pages/assets/{asset_name}
+  params:
+  - name: account_id
+    field: accountID
+  id:
+    param: asset_name
+    from: id
+  envelope: result
+  terraform: []
+  sample:
+    accountID: example-account-id
+    name: my_custom_error_page
+    description: Custom 500 error page
+    url: https://example.com/error.html
+  serverFields:
+    last_updated: '2014-01-01T05:20:00.12345Z'
+    size_bytes: 1024
+  readiness: fake
+- kind: AccountCustomPages
+  group: account.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: accountcustompageses
+  shape: settings
+  read:
+    method: GET
+    path: /accounts/{account_id}/custom_pages/{identifier}
+  update:
+    method: PUT
+    path: /accounts/{account_id}/custom_pages/{identifier}
+  params:
+  - name: account_id
+    field: accountID
+  - name: identifier
+    field: identifier
+  envelope: result
+  terraform: []
+  sample:
+    accountID: example-account-id
+    identifier: example-identifier
+    url: http://www.example.com
+    state: default
+  serverFields:
+    created_on: '2014-01-01T05:20:00.12345Z'
+    description: Basic Challenge
+    modified_on: '2014-01-01T05:20:00.12345Z'
+    preview_target: block:basic-sec-captcha
+    required_tokens: []
+  readiness: fake
+- kind: AccountLoadBalancer
+  group: account.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: accountloadbalancers
+  shape: crud
+  create:
+    method: POST
+    path: /accounts/{account_id}/load_balancers
+  read:
+    method: GET
+    path: /accounts/{account_id}/load_balancers/{load_balancer_id}
+  update:
+    method: PATCH
+    path: /accounts/{account_id}/load_balancers/{load_balancer_id}
+  delete:
+    method: DELETE
+    path: /accounts/{account_id}/load_balancers/{load_balancer_id}
+  params:
+  - name: account_id
+    field: accountID
+  id:
+    param: load_balancer_id
+    from: id
+  envelope: result
+  terraform: []
+  sample:
+    accountID: example-account-id
+    default_pools: []
+    fallback_pool: example-fallback-pool
+    name: www.example.com
+  serverFields:
+    created_on: '2014-01-01T05:20:00.12345Z'
+    modified_on: '2014-01-01T05:20:00.12345Z'
+    zone_name: example.com
+  readiness: fake
+- kind: AccountLogpushJob
+  group: account.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: accountlogpushjobs
+  shape: crud
+  create:
+    method: POST
+    path: /accounts/{account_id}/logpush/jobs
+  read:
+    method: GET
+    path: /accounts/{account_id}/logpush/jobs/{job_id}
+  update:
+    method: PUT
+    path: /accounts/{account_id}/logpush/jobs/{job_id}
+  delete:
+    method: DELETE
+    path: /accounts/{account_id}/logpush/jobs/{job_id}
+  params:
+  - name: account_id
+    field: accountID
+  id:
+    param: job_id
+    from: id
+  writeOnly:
+  - filter
+  - ownership_challenge
+  envelope: result
+  terraform: []
+  sample:
+    accountID: example-account-id
+    destination_conf: s3://mybucket/logs?region=us-west-2
+  serverFields:
+    destination_name: s3://mybucket?region=us-west-2
+    error_message: example-error-message
+    last_complete: '2000-01-01T00:00:00Z'
+    last_error: '2000-01-01T00:00:00Z'
+  readiness: fake
 - kind: AddressBgpPrefix
   group: address.cloudflare.hfl.dev
   version: v1alpha1
@@ -10860,6 +10996,45 @@ kinds:
   sample:
     accountID: example-account-id
     default_asn: 65000
+  readiness: fake
+- kind: ContainersApplication
+  group: containers.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: containersapplications
+  shape: crud
+  create:
+    method: POST
+    path: /accounts/{account_id}/containers/applications
+  read:
+    method: GET
+    path: /accounts/{account_id}/containers/applications/{application_id}
+  update:
+    method: PATCH
+    path: /accounts/{account_id}/containers/applications/{application_id}
+  delete:
+    method: DELETE
+    path: /accounts/{account_id}/containers/applications/{application_id}
+  params:
+  - name: account_id
+    field: accountID
+  id:
+    param: application_id
+    from: id
+  envelope: result
+  terraform: []
+  sample:
+    accountID: example-account-id
+    name: example-name
+    scheduling_policy: default
+  serverFields:
+    account_id: example-account-id
+    active_rollout_id: example-active-rollout-id
+    created_at: '2021-04-01T12:32:41.488Z'
+    health:
+      instances:
+        active: 1
+    updated_at: '2021-04-01T12:32:41.488Z'
+    version: 1
   readiness: fake
 - kind: DnsFirewallReverseDns
   group: dns.cloudflare.hfl.dev
@@ -11725,6 +11900,27 @@ kinds:
       name: example-name
       two_factor_authentication_enabled: true
   readiness: fake
+- kind: PageShield
+  group: page.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: pageshields
+  shape: settings
+  read:
+    method: GET
+    path: /zones/{zone_id}/page_shield
+  update:
+    method: PUT
+    path: /zones/{zone_id}/page_shield
+  params:
+  - name: zone_id
+    field: zoneID
+  envelope: result
+  terraform: []
+  sample:
+    zoneID: example-zone-id
+  serverFields:
+    updated_at: '2022-10-12T17:56:52.083582+01:00'
+  readiness: fake
 - kind: R2BucketLocalUploadConfiguration
   group: r2.cloudflare.hfl.dev
   version: v1alpha1
@@ -11905,6 +12101,154 @@ kinds:
     created_at: '2022-05-28T07:01:53.075Z'
     updated_at: '2022-05-28T07:01:53.075Z'
   readiness: fake
+- kind: SchemaValidationOperationSetting
+  group: schema.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: schemavalidationoperationsettings
+  shape: upsert
+  read:
+    method: GET
+    path: /zones/{zone_id}/schema_validation/settings/operations/{operation_id}
+  update:
+    method: PUT
+    path: /zones/{zone_id}/schema_validation/settings/operations/{operation_id}
+  delete:
+    method: DELETE
+    path: /zones/{zone_id}/schema_validation/settings/operations/{operation_id}
+  params:
+  - name: zone_id
+    field: zoneID
+  - name: operation_id
+    field: operationID
+  envelope: result
+  terraform: []
+  sample:
+    zoneID: example-zone-id
+    operationID: example-operation-id
+    mitigation_action: block
+  serverFields:
+    operation_id: f174e90a-fafe-4643-bbbc-4a0ed4fc8415
+  readiness: fake
+- kind: SmartShield
+  group: smart.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: smartshields
+  shape: settings
+  read:
+    method: GET
+    path: /zones/{zone_id}/smart_shield
+  update:
+    method: PATCH
+    path: /zones/{zone_id}/smart_shield
+  params:
+  - name: zone_id
+    field: zoneID
+  envelope: result
+  terraform: []
+  sample:
+    zoneID: example-zone-id
+  serverFields:
+    healthchecks_count: 5
+  readiness: fake
+- kind: SmartShieldHealthcheck
+  group: smart.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: smartshieldhealthchecks
+  shape: crud
+  create:
+    method: POST
+    path: /zones/{zone_id}/smart_shield/healthchecks
+  read:
+    method: GET
+    path: /zones/{zone_id}/smart_shield/healthchecks/{healthcheck_id}
+  update:
+    method: PATCH
+    path: /zones/{zone_id}/smart_shield/healthchecks/{healthcheck_id}
+  delete:
+    method: DELETE
+    path: /zones/{zone_id}/smart_shield/healthchecks/{healthcheck_id}
+  params:
+  - name: zone_id
+    field: zoneID
+  id:
+    param: healthcheck_id
+    from: id
+  envelope: result
+  terraform: []
+  sample:
+    zoneID: example-zone-id
+    name: server-1
+    address: www.example.com
+  serverFields:
+    created_on: '2014-01-01T05:20:00.12345Z'
+    failure_reason: example-failure-reason
+    modified_on: '2014-01-01T05:20:00.12345Z'
+    status: healthy
+  readiness: fake
+- kind: SqlPipeline
+  group: sql.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: sqlpipelines
+  shape: crud
+  create:
+    method: POST
+    path: /accounts/{account_id}/pipelines/v1/pipelines
+  read:
+    method: GET
+    path: /accounts/{account_id}/pipelines/v1/pipelines/{pipeline_id}
+  delete:
+    method: DELETE
+    path: /accounts/{account_id}/pipelines/v1/pipelines/{pipeline_id}
+  params:
+  - name: account_id
+    field: accountID
+  id:
+    param: pipeline_id
+    from: id
+  envelope: result
+  terraform: []
+  sample:
+    accountID: example-account-id
+    name: my_pipeline
+    sql: insert into sink select * from source;
+  serverFields:
+    created_at: example-created-at
+    failure_reason: example-failure-reason
+    modified_at: example-modified-at
+    outdated: false
+    status: example-status
+    tables: []
+  readiness: fake
+- kind: VectorizeIndex
+  group: vectorize.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: vectorizeindexes
+  shape: crud
+  create:
+    method: POST
+    path: /accounts/{account_id}/vectorize/v2/indexes
+  read:
+    method: GET
+    path: /accounts/{account_id}/vectorize/v2/indexes/{index_name}
+  delete:
+    method: DELETE
+    path: /accounts/{account_id}/vectorize/v2/indexes/{index_name}
+  params:
+  - name: account_id
+    field: accountID
+  id:
+    param: index_name
+    from: id
+  envelope: result
+  terraform: []
+  sample:
+    accountID: example-account-id
+    name: example-index
+    config: {}
+  serverFields:
+    created_on: '2022-11-15T18:25:44.442097Z'
+    modified_on: '2022-11-15T18:25:44.442097Z'
+  readiness: fake
 - kind: Web3ContentListEntry
   group: web3.cloudflare.hfl.dev
   version: v1alpha1
@@ -11962,6 +12306,66 @@ kinds:
     green_compute: false
     default_usage_model: example-default-usage-model
   readiness: fake
+- kind: WorkersAccountSubdomain
+  group: workers.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: workersaccountsubdomains
+  shape: upsert
+  read:
+    method: GET
+    path: /accounts/{account_id}/workers/subdomain
+  update:
+    method: PUT
+    path: /accounts/{account_id}/workers/subdomain
+  delete:
+    method: DELETE
+    path: /accounts/{account_id}/workers/subdomain
+  params:
+  - name: account_id
+    field: accountID
+  envelope: result
+  terraform: []
+  sample:
+    accountID: example-account-id
+    subdomain: my-subdomain
+  readiness: fake
+- kind: WorkersForPlatformsScriptSecret
+  group: workers.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: workersforplatformsscriptsecrets
+  shape: upsert
+  read:
+    method: GET
+    path: /accounts/{account_id}/workers/dispatch/namespaces/{dispatch_namespace}/scripts/{script_name}/secrets/{secret_name}
+  update:
+    method: PUT
+    path: /accounts/{account_id}/workers/dispatch/namespaces/{dispatch_namespace}/scripts/{script_name}/secrets
+  delete:
+    method: DELETE
+    path: /accounts/{account_id}/workers/dispatch/namespaces/{dispatch_namespace}/scripts/{script_name}/secrets/{secret_name}
+  params:
+  - name: account_id
+    field: accountID
+  - name: dispatch_namespace
+    field: dispatchNamespace
+  - name: script_name
+    field: scriptName
+  - name: secret_name
+    field: name
+    inBody: true
+  writeOnly:
+  - key_base64
+  - key_jwk
+  - text
+  envelope: result
+  terraform: []
+  sample:
+    accountID: example-account-id
+    dispatchNamespace: example-dispatch-namespace
+    scriptName: example-script-name
+    name: myBinding
+    type: secret_text
+  readiness: fake
 - kind: WorkersObservabilityQuery
   group: workers.cloudflare.hfl.dev
   version: v1alpha1
@@ -11998,6 +12402,62 @@ kinds:
     createdBy: example-createdBy
     updated: '2000-01-01T00:00:00Z'
     updatedBy: example-updatedBy
+  readiness: fake
+- kind: WorkersScriptSecret
+  group: workers.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: workersscriptsecrets
+  shape: upsert
+  read:
+    method: GET
+    path: /accounts/{account_id}/workers/scripts/{script_name}/secrets/{secret_name}
+  update:
+    method: PUT
+    path: /accounts/{account_id}/workers/scripts/{script_name}/secrets
+  delete:
+    method: DELETE
+    path: /accounts/{account_id}/workers/scripts/{script_name}/secrets/{secret_name}
+  params:
+  - name: account_id
+    field: accountID
+  - name: script_name
+    field: scriptName
+  - name: secret_name
+    field: name
+    inBody: true
+  writeOnly:
+  - key_base64
+  - key_jwk
+  - text
+  envelope: result
+  terraform: []
+  sample:
+    accountID: example-account-id
+    scriptName: example-script-name
+    name: myBinding
+    type: secret_text
+  readiness: fake
+- kind: WorkersScriptSettings
+  group: workers.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: workersscriptsettingses
+  shape: settings
+  read:
+    method: GET
+    path: /accounts/{account_id}/workers/scripts/{script_name}/script-settings
+  update:
+    method: PATCH
+    path: /accounts/{account_id}/workers/scripts/{script_name}/script-settings
+  params:
+  - name: account_id
+    field: accountID
+  - name: script_name
+    field: scriptName
+  envelope: result
+  terraform: []
+  sample:
+    accountID: example-account-id
+    scriptName: example-script-name
   readiness: fake
 - kind: WorkflowConcurrencyKey
   group: workflow.cloudflare.hfl.dev
@@ -12056,6 +12516,38 @@ kinds:
       error_retention: 604800000
       success_retention: 86400000
   readiness: fake
+- kind: ZarazConfig
+  group: zaraz.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: zarazconfigs
+  shape: settings
+  read:
+    method: GET
+    path: /zones/{zone_id}/settings/zaraz/config
+  update:
+    method: PUT
+    path: /zones/{zone_id}/settings/zaraz/config
+  params:
+  - name: zone_id
+    field: zoneID
+  writeOnly:
+  - variables
+  envelope: result
+  terraform: []
+  sample:
+    zoneID: example-zone-id
+    dataLayer: true
+    debugKey: example-debugKey
+    settings:
+      autoInjectScript: true
+    tools: {}
+    triggers: {}
+    variables: {}
+    zarazVersion: 1
+  readiness: fake
+  secretOutputs:
+  - debugKey
+  - variables
 - kind: ZeroTrustAccessApplicationPolicy
   group: zerotrust.cloudflare.hfl.dev
   version: v1alpha1
@@ -12194,6 +12686,70 @@ kinds:
   serverFields:
     created_at: '2014-01-01T05:20:00.12345Z'
     updated_at: '2014-01-01T05:20:00.12345Z'
+  readiness: fake
+- kind: ZeroTrustAccessZoneMtlsCertificate
+  group: zerotrust.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: zerotrustaccesszonemtlscertificates
+  shape: crud
+  create:
+    method: POST
+    path: /zones/{zone_id}/access/certificates
+  read:
+    method: GET
+    path: /zones/{zone_id}/access/certificates/{certificate_id}
+  update:
+    method: PUT
+    path: /zones/{zone_id}/access/certificates/{certificate_id}
+  delete:
+    method: DELETE
+    path: /zones/{zone_id}/access/certificates/{certificate_id}
+  params:
+  - name: zone_id
+    field: zoneID
+  id:
+    param: certificate_id
+    from: id
+  writeOnly:
+  - certificate
+  envelope: result
+  terraform: []
+  sample:
+    zoneID: example-zone-id
+    name: Allow devs
+    certificate: '-----BEGIN CERTIFICATE-----
+
+      MIIGAjCCA+qgAwIBAgIJAI7kymlF7CWT...N4RI7KKB7nikiuUf8vhULKy5IX10
+
+      DrUtmu/B
+
+      -----END CERTIFICATE-----'
+  serverFields:
+    created_at: '2014-01-01T05:20:00.12345Z'
+    expires_on: '2014-01-01T05:20:00.12345Z'
+    fingerprint: MD5 Fingerprint=1E:80:0F:7A:FD:31:55:96:DE:D5:CB:E2:F0:91:F6:91
+    updated_at: '2014-01-01T05:20:00.12345Z'
+  readiness: fake
+- kind: ZeroTrustAccessZoneMtlsHostnameSettings
+  group: zerotrust.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: zerotrustaccesszonemtlshostnamesettingses
+  shape: settings
+  read:
+    method: GET
+    path: /zones/{zone_id}/access/certificates/settings
+  update:
+    method: PUT
+    path: /zones/{zone_id}/access/certificates/settings
+  params:
+  - name: zone_id
+    field: zoneID
+  compareReturnedOnly: true
+  envelope: result
+  terraform: []
+  sample:
+    zoneID: example-zone-id
+    settings: []
   readiness: fake
 - kind: ZeroTrustDlpCustomPromptTopic
   group: zerotrust.cloudflare.hfl.dev

@@ -4,8 +4,12 @@ kind: Kustomization
 resources:
 - access.cloudflare.hfl.dev_accessrules.yaml
 - account.cloudflare.hfl.dev_accountcustomcsrs.yaml
+- account.cloudflare.hfl.dev_accountcustompageassets.yaml
+- account.cloudflare.hfl.dev_accountcustompageses.yaml
 - account.cloudflare.hfl.dev_accountdnssettingses.yaml
 - account.cloudflare.hfl.dev_accountdnssettingsinternalviews.yaml
+- account.cloudflare.hfl.dev_accountloadbalancers.yaml
+- account.cloudflare.hfl.dev_accountlogpushjobs.yaml
 - account.cloudflare.hfl.dev_accountmembers.yaml
 - account.cloudflare.hfl.dev_accountrulesets.yaml
 - account.cloudflare.hfl.dev_accounts.yaml
@@ -57,6 +61,7 @@ resources:
 - cloudforce.cloudflare.hfl.dev_cloudforceonerequests.yaml
 - cni.cloudflare.hfl.dev_cniconfigurations.yaml
 - connectivity.cloudflare.hfl.dev_connectivitydirectoryservices.yaml
+- containers.cloudflare.hfl.dev_containersapplications.yaml
 - content.cloudflare.hfl.dev_contentscanningexpressions.yaml
 - content.cloudflare.hfl.dev_contentscannings.yaml
 - core.cloudflare.hfl.dev_connections.yaml
@@ -162,6 +167,7 @@ resources:
 - origin.cloudflare.hfl.dev_origintlscompliancemodeses.yaml
 - page.cloudflare.hfl.dev_pagerules.yaml
 - page.cloudflare.hfl.dev_pageshieldpolicies.yaml
+- page.cloudflare.hfl.dev_pageshields.yaml
 - pages.cloudflare.hfl.dev_pagesdomains.yaml
 - pages.cloudflare.hfl.dev_pagesprojects.yaml
 - pipeline.cloudflare.hfl.dev_pipelines.yaml
@@ -185,6 +191,7 @@ resources:
 - regional.cloudflare.hfl.dev_regionalhostnames.yaml
 - regional.cloudflare.hfl.dev_regionaltieredcaches.yaml
 - ruleset.cloudflare.hfl.dev_rulesets.yaml
+- schema.cloudflare.hfl.dev_schemavalidationoperationsettings.yaml
 - schema.cloudflare.hfl.dev_schemavalidationoperationsettingses.yaml
 - schema.cloudflare.hfl.dev_schemavalidationschemases.yaml
 - schema.cloudflare.hfl.dev_schemavalidationsettingses.yaml
@@ -195,9 +202,12 @@ resources:
 - share.cloudflare.hfl.dev_sharerecipients.yaml
 - share.cloudflare.hfl.dev_shareresources.yaml
 - share.cloudflare.hfl.dev_shares.yaml
+- smart.cloudflare.hfl.dev_smartshieldhealthchecks.yaml
+- smart.cloudflare.hfl.dev_smartshields.yaml
 - snippet.cloudflare.hfl.dev_snippetruleses.yaml
 - snippet.cloudflare.hfl.dev_snippets.yaml
 - spectrum.cloudflare.hfl.dev_spectrumapplications.yaml
+- sql.cloudflare.hfl.dev_sqlpipelines.yaml
 - sso.cloudflare.hfl.dev_ssoconnectors.yaml
 - stream.cloudflare.hfl.dev_streamaudiotracks.yaml
 - stream.cloudflare.hfl.dev_streamcaptionlanguages.yaml
@@ -218,6 +228,7 @@ resources:
 - user.cloudflare.hfl.dev_usergroupmemberses.yaml
 - user.cloudflare.hfl.dev_usergroups.yaml
 - user.cloudflare.hfl.dev_users.yaml
+- vectorize.cloudflare.hfl.dev_vectorizeindexes.yaml
 - vulnerability.cloudflare.hfl.dev_vulnerabilityscannercredentials.yaml
 - vulnerability.cloudflare.hfl.dev_vulnerabilityscannercredentialsets.yaml
 - vulnerability.cloudflare.hfl.dev_vulnerabilityscannertargetenvironments.yaml
@@ -234,19 +245,24 @@ resources:
 - worker.cloudflare.hfl.dev_workers.yaml
 - worker.cloudflare.hfl.dev_workerversions.yaml
 - workers.cloudflare.hfl.dev_workersaccountconfigurations.yaml
+- workers.cloudflare.hfl.dev_workersaccountsubdomains.yaml
 - workers.cloudflare.hfl.dev_workerscrontriggers.yaml
 - workers.cloudflare.hfl.dev_workerscustomdomains.yaml
 - workers.cloudflare.hfl.dev_workersdeployments.yaml
 - workers.cloudflare.hfl.dev_workersforplatformsdispatchnamespaces.yaml
+- workers.cloudflare.hfl.dev_workersforplatformsscriptsecrets.yaml
 - workers.cloudflare.hfl.dev_workerskvnamespaces.yaml
 - workers.cloudflare.hfl.dev_workerskvs.yaml
 - workers.cloudflare.hfl.dev_workersobservabilityqueries.yaml
 - workers.cloudflare.hfl.dev_workersroutes.yaml
 - workers.cloudflare.hfl.dev_workersscripts.yaml
+- workers.cloudflare.hfl.dev_workersscriptsecrets.yaml
+- workers.cloudflare.hfl.dev_workersscriptsettingses.yaml
 - workers.cloudflare.hfl.dev_workersscriptsubdomains.yaml
 - workflow.cloudflare.hfl.dev_workflowconcurrencykeys.yaml
 - workflow.cloudflare.hfl.dev_workflowretentionconfigurations.yaml
 - workflow.cloudflare.hfl.dev_workflows.yaml
+- zaraz.cloudflare.hfl.dev_zarazconfigs.yaml
 - zerotrust.cloudflare.hfl.dev_zerotrustaccessaicontrolsmcpportals.yaml
 - zerotrust.cloudflare.hfl.dev_zerotrustaccessaicontrolsmcpservers.yaml
 - zerotrust.cloudflare.hfl.dev_zerotrustaccessapplicationpolicies.yaml
@@ -268,6 +284,8 @@ resources:
 - zerotrust.cloudflare.hfl.dev_zerotrustaccesszoneapplications.yaml
 - zerotrust.cloudflare.hfl.dev_zerotrustaccesszonegroups.yaml
 - zerotrust.cloudflare.hfl.dev_zerotrustaccesszoneidentityproviders.yaml
+- zerotrust.cloudflare.hfl.dev_zerotrustaccesszonemtlscertificates.yaml
+- zerotrust.cloudflare.hfl.dev_zerotrustaccesszonemtlshostnamesettingses.yaml
 - zerotrust.cloudflare.hfl.dev_zerotrustaccesszoneservicetokens.yaml
 - zerotrust.cloudflare.hfl.dev_zerotrustcasbfindingtypes.yaml
 - zerotrust.cloudflare.hfl.dev_zerotrustcasbintegrations.yaml

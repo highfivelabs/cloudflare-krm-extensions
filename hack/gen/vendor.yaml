@@ -28,6 +28,25 @@ handwritten:
 overrides:
   # These OpenAPI endpoints have no Terraform resource in the tracked inventory.
   apiKinds:
+    # An account's own, where the Terraform type names the zone's or both.
+    /accounts/{account_id}/logpush/jobs/{job_id}: AccountLogpushJob
+    /accounts/{account_id}/load_balancers/{load_balancer_id}: AccountLoadBalancer
+    /accounts/{account_id}/custom_pages/{identifier}: AccountCustomPages
+    /accounts/{account_id}/custom_pages/assets/{asset_name}: AccountCustomPageAsset
+    /zones/{zone_id}/access/certificates/{certificate_id}: ZeroTrustAccessZoneMtlsCertificate
+    /zones/{zone_id}/access/certificates/settings: ZeroTrustAccessZoneMtlsHostnameSettings
+    /accounts/{account_id}/vectorize/v2/indexes/{index_name}: VectorizeIndex
+    /accounts/{account_id}/pipelines/v1/pipelines/{pipeline_id}: SqlPipeline
+    /accounts/{account_id}/containers/applications/{application_id}: ContainersApplication
+    /accounts/{account_id}/workers/subdomain: WorkersAccountSubdomain
+    /accounts/{account_id}/workers/scripts/{script_name}/script-settings: WorkersScriptSettings
+    /accounts/{account_id}/workers/scripts/{script_name}/secrets/{secret_name}: WorkersScriptSecret
+    /accounts/{account_id}/workers/dispatch/namespaces/{dispatch_namespace}/scripts/{script_name}/secrets/{secret_name}: WorkersForPlatformsScriptSecret
+    /zones/{zone_id}/smart_shield: SmartShield
+    /zones/{zone_id}/smart_shield/healthchecks/{healthcheck_id}: SmartShieldHealthcheck
+    /zones/{zone_id}/page_shield: PageShield
+    /zones/{zone_id}/settings/zaraz/config: ZarazConfig
+    /zones/{zone_id}/schema_validation/settings/operations/{operation_id}: SchemaValidationOperationSetting
     /accounts/{account_id}/access/apps/{app_id}/policies/{policy_id}: ZeroTrustAccessApplicationPolicy
     /zones/{zone_id}/access/apps/{app_id}/policies/{policy_id}: ZeroTrustAccessZoneApplicationPolicy
     /accounts/{account_id}/dns_firewall/{dns_firewall_id}/reverse_dns: DnsFirewallReverseDns
@@ -541,6 +560,7 @@ overrides:
   # The spec's own secrets, inside objects: an answer that repeats one stays
   # out of the status.
   hide:
+    /zones/{zone_id}/settings/zaraz/config: [debugKey, variables]
     /accounts/{account_id}/access/apps/{app_id}: [scim_config.authentication]
     /zones/{zone_id}/access/apps/{app_id}: [scim_config.authentication]
     /accounts/{account_id}/access/identity_providers/{identity_provider_id}: [config.client_secret, scim_config.secret]
@@ -621,7 +641,21 @@ overrides:
     /accounts/{account_id}/agent-memory/namespaces/{namespace_name}: name
   # Sent but never read back as sent (the live run): a certificate is read
   # back re-encoded, a CSR and a version's module source not at all.
+  # A Worker's secret is written to the list and read by its name.
+  updates:
+    /accounts/{account_id}/workers/scripts/{script_name}/secrets/{secret_name}: {path: "/accounts/{account_id}/workers/scripts/{script_name}/secrets", method: put}
+    /accounts/{account_id}/workers/dispatch/namespaces/{dispatch_namespace}/scripts/{script_name}/secrets/{secret_name}: {path: "/accounts/{account_id}/workers/dispatch/namespaces/{dispatch_namespace}/scripts/{script_name}/secrets", method: put}
+  paramFields:
+    /accounts/{account_id}/workers/scripts/{script_name}/secrets/{secret_name}: {secret_name: name}
+    /accounts/{account_id}/workers/dispatch/namespaces/{dispatch_namespace}/scripts/{script_name}/secrets/{secret_name}: {secret_name: name}
   writeOnly:
+    /accounts/{account_id}/workers/scripts/{script_name}/secrets/{secret_name}: [key_base64, key_jwk, text]
+    /accounts/{account_id}/workers/dispatch/namespaces/{dispatch_namespace}/scripts/{script_name}/secrets/{secret_name}: [key_base64, key_jwk, text]
+    # As the zone's job.
+    /accounts/{account_id}/logpush/jobs/{job_id}: [filter, ownership_challenge]
+    /zones/{zone_id}/access/certificates/{certificate_id}: [certificate]
+    # Cloudflare does not read back the value of a secret variable.
+    /zones/{zone_id}/settings/zaraz/config: [variables]
     /accounts/{account_id}/access/apps/{app_id}: [saas_app.client_secret, scim_config.authentication]
     /zones/{zone_id}/access/apps/{app_id}: [saas_app.client_secret, scim_config.authentication]
     /accounts/{account_id}/access/identity_providers/{identity_provider_id}: [config.client_secret]
@@ -716,7 +750,6 @@ overrides:
   - cloudflare_rate_limit
   excludePaths:
   - /zones/{zone_id}/settings
-  - /zones/{zone_id}/page_shield
   # Retired APIs.
   - /zones/{zone_id}/filters/{filter_id}
   - /zones/{zone_id}/firewall/rules/{rule_id}
