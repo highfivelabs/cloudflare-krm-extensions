@@ -1,0 +1,110 @@
+// Copyright 2026 High Five Labs
+// SPDX-License-Identifier: Apache-2.0
+
+package extensions
+
+import (
+	"context"
+	"fmt"
+	"slices"
+	"strings"
+	"testing"
+
+	"github.com/highfivelabs/krm-rest-runtime/descriptor"
+)
+
+// Cloudflare changes or deletes a spend policy only over the version it holds,
+// which goes up with every change.
+func TestSpendPolicySendsItsVersion(t *testing.T) {
+	h := newHarness(t, "SpendPolicy")
+	version := 1
+	h.answer = func(method string, result map[string]any) {
+		if method == "PUT" {
+			version++
+		}
+		result["version"] = version
+	}
+	h.create(h.object("limit"))
+	h.sync("limit")
+	for _, cents := range []int64{60000, 70000} {
+		o := h.get("limit")
+		o.Object["spec"].(map[string]any)["threshold_cents"] = cents
+		if err := h.client.Update(context.Background(), o); err != nil {
+			t.Fatal(err)
+		}
+		h.reconcile("limit")
+	}
+	if err := h.client.Delete(context.Background(), h.get("limit")); err != nil {
+		t.Fatal(err)
+	}
+	h.reconcile("limit")
+	if want := []string{"", "1", "2", "3"}; !slices.Equal(h.match, want) {
+		t.Errorf("%v sent If-Match %q, want %q", h.writes, h.match, want)
+	}
+}
+
+// The path's account shares; the body's is the one to leave out. One field for
+// both would leave out the account that shares.
+func TestExcludedRecipientIsNotTheSharer(t *testing.T) {
+	h := newHarness(t, "ShareExcludedRecipient")
+	o := h.object("partner")
+	h.valid(o)
+	h.create(o)
+	h.sync("partner")
+	spec := o.Object["spec"].(map[string]any)
+	if !strings.HasPrefix(h.writes[0], fmt.Sprintf("POST /accounts/%s/shares/", spec["accountID"])) ||
+		h.sent[0] != fmt.Sprintf(`{"account_id":%q}`, spec["account_id"]) || spec["account_id"] == spec["accountID"] {
+		t.Errorf("wrote %s %s", h.writes[0], h.sent[0])
+	}
+}
+
+// Tags are read and deleted by the resource's ID in the query, so the object
+// needs it, and it is fixed: another would leave the first one's tags.
+func TestTagsNameTheirResource(t *testing.T) {
+	f, err := descriptor.Parse(Types)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for kind, fields := range map[string][]string{
+		"AccountResourceTagSet": {"resource_id", "resource_type"},
+		"ZoneResourceTagSet":    {"resource_id", "resource_type", "access_application_id"},
+	} {
+		h := newHarness(t, kind)
+		h.valid(h.object("tags"))
+		k := f.Kinds[slices.IndexFunc(f.Kinds, func(k descriptor.Kind) bool { return k.Kind == kind })]
+		for _, field := range fields {
+			o := h.object("tags")
+			delete(o.Object["spec"].(map[string]any), field)
+			if len(h.problems(o)) == 0 {
+				t.Errorf("%s: the API server takes no %s", kind, field)
+			}
+			if v := specField(t, k, field).Validations; len(v) != 1 || v[0].Rule != "self == oldSelf" {
+				t.Errorf("%s: spec.%s can change: %v", kind, field, v)
+			}
+		}
+	}
+}
+
+// A repository's token is answered once, when it is made: it goes to the
+// Secret and not to the status.
+func TestRepositoryTokenIsSaved(t *testing.T) {
+	h := newHarness(t, "ArtifactsRepository")
+	h.answer = func(method string, result map[string]any) {
+		delete(result, "token")
+		if method == "POST" {
+			result["token"] = "t0ken-value"
+		}
+	}
+	o := h.object("website")
+	o.Object["spec"].(map[string]any)["writeSecretRef"] = map[string]any{"name": "website-token"}
+	h.valid(o)
+	h.create(o)
+	h.sync("website")
+	h.sync("website")
+	if got := string(h.data("website-token")["token"]); got != "t0ken-value" {
+		t.Errorf("the Secret has %q", got)
+	}
+	if st := fmt.Sprint(h.get("website").Object["status"]); strings.Contains(st, "t0ken-value") {
+		t.Errorf("the token is in the status: %s", st)
+	}
+}

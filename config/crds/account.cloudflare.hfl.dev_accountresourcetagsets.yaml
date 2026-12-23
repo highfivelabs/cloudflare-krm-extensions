@@ -51,11 +51,15 @@ spec:
                 type: string
                 description: Fills {account_id} in /accounts/{account_id}/tags.
               resource_id:
+                description: The ID of the resource that has the tags.
                 type: string
+                x-kubernetes-validations:
+                - rule: self == oldSelf
+                  message: "this names the resource that has the tags: make a new object for another"
               resource_type:
+                description: What kind of resource it is.
                 type: string
                 enum:
-                - worker_version
                 - access_application
                 - access_group
                 - access_service_token
@@ -91,6 +95,9 @@ spec:
                 - stream_video
                 - vectorize_index
                 - worker
+                x-kubernetes-validations:
+                - rule: self == oldSelf
+                  message: "this names the resource that has the tags: make a new object for another"
               tags:
                 type: object
                 additionalProperties:

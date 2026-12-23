@@ -210,6 +210,14 @@ overrides:
       name: primary-group
       members: [{id: example-tunnel-id, type: gre}]
   extraFields:
+    # Which resource the tags are on; every call needs it.
+    /accounts/{account_id}/tags:
+      resource_id: {type: string, required: true, description: The ID of the resource that has the tags.}
+      resource_type: {type: string, required: true, enum: [access_application, access_group, access_service_token, account, account_ruleset, ai_gateway, ai_search_instance, ai_search_namespace, alerting_policy, alerting_webhook, app_library_application, cloudflared_tunnel, cws_deployment, cws_policy, cws_policy_set, cws_workload, d1_database, device, durable_object_namespace, gateway_list, gateway_rule, image, infrastructure_target, kv_namespace, load_balancer_monitor, load_balancer_pool, namespace_worker, pages_project, queue, r2_bucket, resource_share, stream_live_input, stream_video, vectorize_index, worker], description: What kind of resource it is.}
+    /zones/{zone_id}/tags:
+      resource_id: {type: string, required: true, description: The ID of the resource that has the tags.}
+      resource_type: {type: string, required: true, enum: [access_application_policy], description: What kind of resource it is.}
+      access_application_id: {type: string, required: true, description: The application the policy belongs to.}
     # A plain ID is read back as the policy's object, which never compares equal.
     /accounts/{account_id}/access/apps/{app_id}:
       policies: {type: array, items: {type: object, additionalProperties: true}}
@@ -582,6 +590,9 @@ overrides:
   # Cloudflare takes an empty list and keeps the items it has, so an address
   # taken off the list would stay on it.
   rules:
+    # With another resource named, the first one would keep its tags.
+    /accounts/{account_id}/tags: {resource_id: {rule: self == oldSelf, message: "this names the resource that has the tags: make a new object for another"}, resource_type: {rule: self == oldSelf, message: "this names the resource that has the tags: make a new object for another"}}
+    /zones/{zone_id}/tags: {resource_id: {rule: self == oldSelf, message: "this names the resource that has the tags: make a new object for another"}, resource_type: {rule: self == oldSelf, message: "this names the resource that has the tags: make a new object for another"}, access_application_id: {rule: self == oldSelf, message: "this names the resource that has the tags: make a new object for another"}}
     # Neither taken by the update nor read back as sent, so a new CA would be
     # accepted here and never trusted there.
     /accounts/{account_id}/access/certificates/{certificate_id}: {certificate: {rule: self == oldSelf, message: "an update cannot change the certificate: make a new object for a new CA"}}
@@ -764,6 +775,8 @@ overrides:
   # Fields only the create takes: the PATCH refuses them (the live run:
   # D1 7400 "Unrecognized key 'name'"; Flagship 400 "Unrecognized keys").
   createOnly:
+    /accounts/{account_id}/ai-search/namespaces/{namespace}/instances/{id}: [hybrid_search_enabled, id, type]
+    /accounts/{account_id}/builds/workers/{script_tag}: [script_tag, git_repository.grant_id, git_repository.provider_account_id, git_repository.provider_account_name, git_repository.provider_type, git_repository.repo_id, git_repository.repo_name]
     # The update requests do not take these.
     /accounts/{account_id}/logpush/jobs/{job_id}: [dataset]
     /accounts/{account_id}/custom_pages/assets/{asset_name}: [name]

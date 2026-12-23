@@ -10594,7 +10594,7 @@ kinds:
   terraform: []
   sample:
     accountID: example-account-id
-    resource_id: 023e105f4ecef8ad9ca31a8372d0c353
+    resource_id: example-resource-id
     resource_type: zone
     tags:
       team: payments
@@ -10985,6 +10985,10 @@ kinds:
     from: id
   writeOnly:
   - chunk
+  createOnly:
+  - hybrid_search_enabled
+  - id
+  - type
   envelope: result
   terraform: []
   sample:
@@ -12801,6 +12805,14 @@ kinds:
   writeOnly:
   - previews_base_config.environment_variables
   - production_settings.environment_variables
+  createOnly:
+  - git_repository.grant_id
+  - git_repository.provider_account_id
+  - git_repository.provider_account_name
+  - git_repository.provider_type
+  - git_repository.repo_id
+  - git_repository.repo_name
+  - script_tag
   envelope: result
   terraform: []
   sample:
@@ -13678,7 +13690,7 @@ kinds:
   terraform: []
   sample:
     zoneID: example-zone-id
-    resource_id: 023e105f4ecef8ad9ca31a8372d0c353
+    resource_id: example-resource-id
     resource_type: access_application_policy
     access_application_id: 48626b7a-9ea3-4c1a-8a0e-5b6f3c0d1e2f
     tags:
