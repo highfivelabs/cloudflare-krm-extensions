@@ -331,6 +331,7 @@ Terraform gap types: 288 of 292 covered by these kinds; 4 not built (vendor.yaml
 | ImageSourcingkitSource | `image.cloudflare.hfl.dev` | crud | `/accounts/{account_id}/images/v2/sourcingkit/sources/{source_id}` | — | fake |
 | ImageTransformationFlow | `image.cloudflare.hfl.dev` | settings | `/zones/{zone_id}/images/v1/flows` | — | fake |
 | IntelSinkhole | `intel.cloudflare.hfl.dev` | crud | `/accounts/{account_id}/intel/sinkholes/{sinkhole_id}` | — | fake |
+| IntelSinkholeIngress | `intel.cloudflare.hfl.dev` | crud | `/zones/{zone_id}/intel/sinkholes/{sinkhole_id}/ingresses/{ingress_id}` | — | fake |
 | K2Stream | `k2.cloudflare.hfl.dev` | crud | `/accounts/{account_id}/k2/streams/{stream_id}` | — | fake |
 | LogpushTransformer | `logpush.cloudflare.hfl.dev` | crud | `/accounts/{account_id}/logpush/transformers/{transformer_id}` | — | fake |
 | MagicBgpConfiguration | `magic.cloudflare.hfl.dev` | settings | `/accounts/{account_id}/magic/bgp/settings` | — | fake |
@@ -350,7 +351,6 @@ Terraform gap types: 288 of 292 covered by these kinds; 4 not built (vendor.yaml
 | RealtimeKitWebhook | `realtime.cloudflare.hfl.dev` | crud | `/accounts/{account_id}/realtime/kit/{app_id}/webhooks/{webhook_id}` | — | fake |
 | SchemaValidationOperationOverride | `schema.cloudflare.hfl.dev` | upsert | `/zones/{zone_id}/schema_validation/settings/operations/{operation_id}` | — | fake |
 | ShareExcludedRecipient | `share.cloudflare.hfl.dev` | crud | `/accounts/{account_id}/shares/{share_id}/excluded-recipients/{excluded_recipient_id}` | — | fake |
-| SinkholeIngress | `sinkhole.cloudflare.hfl.dev` | crud | `/zones/{zone_id}/intel/sinkholes/{sinkhole_id}/ingresses/{ingress_id}` | — | fake |
 | SmartShield | `smart.cloudflare.hfl.dev` | settings | `/zones/{zone_id}/smart_shield` | — | fake |
 | SmartShieldHealthcheck | `smart.cloudflare.hfl.dev` | crud | `/zones/{zone_id}/smart_shield/healthchecks/{healthcheck_id}` | — | fake |
 | SpendPolicy | `spend.cloudflare.hfl.dev` | crud | `/accounts/{account_id}/billing/spend-policies/{policy_id}` | — | fake |

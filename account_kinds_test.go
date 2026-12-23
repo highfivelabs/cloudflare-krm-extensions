@@ -108,3 +108,36 @@ func TestRepositoryTokenIsSaved(t *testing.T) {
 		t.Errorf("the token is in the status: %s", st)
 	}
 }
+
+// A secret build variable's value comes from a Secret, and null removes one:
+// Cloudflare keeps a variable the update leaves out.
+func TestBuildVariables(t *testing.T) {
+	h := newHarness(t, "WorkersBuildConfiguration")
+	h.secret("npm", map[string][]byte{"token": []byte("s3cret-value")})
+	o := h.object("site")
+	settings := o.Object["spec"].(map[string]any)["production_settings"].(map[string]any)
+	settings["environment_variables"] = map[string]any{"NPM_TOKEN": map[string]any{"is_secret": true}}
+	o.Object["spec"].(map[string]any)["secretRefs"] = map[string]any{
+		"production_settings.environment_variables.NPM_TOKEN.value": map[string]any{"name": "npm", "key": "token"}}
+	h.valid(o)
+	h.create(o)
+	h.sync("site")
+	if !strings.Contains(h.bodies(), "s3cret-value") {
+		t.Errorf("the value was not sent: %s", h.bodies())
+	}
+	if st := fmt.Sprint(h.get("site").Object["status"]); strings.Contains(st, "s3cret-value") {
+		t.Errorf("the value is in the status: %s", st)
+	}
+	o = h.get("site")
+	spec := o.Object["spec"].(map[string]any)
+	delete(spec, "secretRefs")
+	spec["production_settings"].(map[string]any)["environment_variables"] = map[string]any{"NPM_TOKEN": nil}
+	h.valid(o)
+	if err := h.client.Update(context.Background(), o); err != nil {
+		t.Fatal(err)
+	}
+	h.reconcile("site")
+	if last := h.sent[len(h.sent)-1]; !strings.Contains(last, `"NPM_TOKEN":null`) {
+		t.Errorf("the update sent %s", last)
+	}
+}

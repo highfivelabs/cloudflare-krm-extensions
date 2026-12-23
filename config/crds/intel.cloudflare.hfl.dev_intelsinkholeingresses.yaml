@@ -2,18 +2,18 @@
 apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
-  name: sinkholeingresses.sinkhole.cloudflare.hfl.dev
+  name: intelsinkholeingresses.intel.cloudflare.hfl.dev
   annotations:
     hfl.dev/api-path: /zones/{zone_id}/intel/sinkholes/{sinkhole_id}/ingresses/{ingress_id}
     hfl.dev/readiness: fake
 spec:
-  group: sinkhole.cloudflare.hfl.dev
+  group: intel.cloudflare.hfl.dev
   scope: Namespaced
   names:
-    kind: SinkholeIngress
-    listKind: SinkholeIngressList
-    plural: sinkholeingresses
-    singular: sinkholeingress
+    kind: IntelSinkholeIngress
+    listKind: IntelSinkholeIngressList
+    plural: intelsinkholeingresses
+    singular: intelsinkholeingress
     categories:
     - hfl
     - cloudflare
@@ -36,7 +36,7 @@ spec:
     schema:
       openAPIV3Schema:
         type: object
-        description: "SinkholeIngress: crud resource at /zones/{zone_id}/intel/sinkholes/{sinkhole_id}/ingresses/{ingress_id}. Fields keep the API's own names."
+        description: "IntelSinkholeIngress: crud resource at /zones/{zone_id}/intel/sinkholes/{sinkhole_id}/ingresses/{ingress_id}. Fields keep the API's own names."
         properties:
           apiVersion:
             type: string

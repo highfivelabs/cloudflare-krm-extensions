@@ -119,6 +119,7 @@ resources:
 - image.cloudflare.hfl.dev_imagesourcingkitsources.yaml
 - image.cloudflare.hfl.dev_imagetransformationflows.yaml
 - image.cloudflare.hfl.dev_imagevariants.yaml
+- intel.cloudflare.hfl.dev_intelsinkholeingresses.yaml
 - intel.cloudflare.hfl.dev_intelsinkholes.yaml
 - k2.cloudflare.hfl.dev_k2streams.yaml
 - keyless.cloudflare.hfl.dev_keylesscertificates.yaml
@@ -209,7 +210,6 @@ resources:
 - share.cloudflare.hfl.dev_sharerecipients.yaml
 - share.cloudflare.hfl.dev_shareresources.yaml
 - share.cloudflare.hfl.dev_shares.yaml
-- sinkhole.cloudflare.hfl.dev_sinkholeingresses.yaml
 - smart.cloudflare.hfl.dev_smartshieldhealthchecks.yaml
 - smart.cloudflare.hfl.dev_smartshields.yaml
 - snippet.cloudflare.hfl.dev_snippetruleses.yaml

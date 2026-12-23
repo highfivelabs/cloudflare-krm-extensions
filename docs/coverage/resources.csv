@@ -417,7 +417,7 @@ zones,/zones/{zone_id}/healthchecks/{healthcheck_id},crud,cloudflare_healthcheck
 zones,/zones/{zone_id}/hold,upsert,cloudflare_zone_hold,,ZoneHold
 zones,/zones/{zone_id}/hostnames/settings/{setting_id}/{hostname},upsert,cloudflare_hostname_tls_setting,,HostnameTlsSetting
 zones,/zones/{zone_id}/images/v1/flows,settings,,,ImageTransformationFlow
-zones,/zones/{zone_id}/intel/sinkholes/{sinkhole_id}/ingresses/{ingress_id},crud,,,SinkholeIngress
+zones,/zones/{zone_id}/intel/sinkholes/{sinkhole_id}/ingresses/{ingress_id},crud,,,IntelSinkholeIngress
 zones,/zones/{zone_id}/keyless_certificates/{keyless_certificate_id},crud,cloudflare_keyless_certificate,,KeylessCertificate
 zones,/zones/{zone_id}/leaked-credential-checks,settings,cloudflare_leaked_credential_check,,LeakedCredentialCheck
 zones,/zones/{zone_id}/leaked-credential-checks/detections/{detection_id},crud,cloudflare_leaked_credential_check_rule,,LeakedCredentialCheckRule

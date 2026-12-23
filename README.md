@@ -178,6 +178,7 @@ and pass `--groups` to the manager.
 | `image.cloudflare.hfl.dev/v1alpha1` `Image` | `cloudflare_image` | crud | `GET /accounts/{account_id}/images/v1/{image_id}` |
 | `image.cloudflare.hfl.dev/v1alpha1` `ImageVariant` | `cloudflare_image_variant` | crud | `GET /accounts/{account_id}/images/v1/variants/{variant_id}` |
 | `intel.cloudflare.hfl.dev/v1alpha1` `IntelSinkhole` | — | crud | `GET /accounts/{account_id}/intel/sinkholes/{sinkhole_id}` |
+| `intel.cloudflare.hfl.dev/v1alpha1` `IntelSinkholeIngress` | — | crud | `GET /zones/{zone_id}/intel/sinkholes/{sinkhole_id}/ingresses/{ingress_id}` |
 | `k2.cloudflare.hfl.dev/v1alpha1` `K2Stream` | — | crud | `GET /accounts/{account_id}/k2/streams/{stream_id}` |
 | `keyless.cloudflare.hfl.dev/v1alpha1` `KeylessCertificate` | `cloudflare_keyless_certificate` | crud | `GET /zones/{zone_id}/keyless_certificates/{keyless_certificate_id}` |
 | `leaked.cloudflare.hfl.dev/v1alpha1` `LeakedCredentialCheck` | `cloudflare_leaked_credential_check` | settings | `GET /zones/{zone_id}/leaked-credential-checks` |
@@ -267,7 +268,6 @@ and pass `--groups` to the manager.
 | `share.cloudflare.hfl.dev/v1alpha1` `Share` | `cloudflare_share` | crud | `GET /accounts/{account_id}/shares/{share_id}` |
 | `share.cloudflare.hfl.dev/v1alpha1` `ShareRecipient` | `cloudflare_share_recipient` | crud | `GET /accounts/{account_id}/shares/{share_id}/recipients/{recipient_id}` |
 | `share.cloudflare.hfl.dev/v1alpha1` `ShareResource` | `cloudflare_share_resource` | crud | `GET /accounts/{account_id}/shares/{share_id}/resources/{share_resource_id}` |
-| `sinkhole.cloudflare.hfl.dev/v1alpha1` `SinkholeIngress` | — | crud | `GET /zones/{zone_id}/intel/sinkholes/{sinkhole_id}/ingresses/{ingress_id}` |
 | `smart.cloudflare.hfl.dev/v1alpha1` `SmartShield` | — | settings | `GET /zones/{zone_id}/smart_shield` |
 | `smart.cloudflare.hfl.dev/v1alpha1` `SmartShieldHealthcheck` | — | crud | `GET /zones/{zone_id}/smart_shield/healthchecks/{healthcheck_id}` |
 | `snippet.cloudflare.hfl.dev/v1alpha1` `Snippet` | `cloudflare_snippet`, `cloudflare_snippets` | upsert | `GET /zones/{zone_id}/snippets/{snippet_name}` |
@@ -449,7 +449,7 @@ and pass `--groups` to the manager.
 
 ## Kinds without a Terraform type
 
-53 kinds cover API resources Terraform has no type for (a dash in the table
+93 kinds cover API resources Terraform has no type for (a dash in the table
 above). All have run on the fake only. What to know before using some of them:
 
 - **Secrets**: `AiGatewayProviderConfig` `secret` and `IntelSinkhole`
@@ -477,7 +477,8 @@ above). All have run on the fake only. What to know before using some of them:
   `AiGatewayEvaluation`, `EmailDomain` and `OrganizationMember`.
 - **Sent but not checked for drift**, because a read leaves them out: a
   `LogpushTransformer`'s `code`, a `MagicRedundancyGroup`'s `members`, an
-  `AiGatewayCustomProviderCost`'s `token_pricing`.
+  `AiGatewayCustomProviderCost`'s `token_pricing`, a `Web3ContentList`'s
+  `entries`, and a `WorkersBuildConfiguration`'s `environment_variables`.
 - `AddressBgpPrefix` makes the prefix. It does not advertise it: only an
   update takes `on_demand`, `auto_advertise_withdraw` and `asn_prepend_count`.
 - A `DnsNameserverSet`'s read leaves out `ip_count`, so setting it shows as drift
@@ -513,9 +514,9 @@ above). All have run on the fake only. What to know before using some of them:
 - `SpendPolicy` with `action: usage_block` stops the product for the whole account at the threshold. Cloudflare changes or deletes a policy only over its current version. If someone changes one while its object is being deleted, the deletion fails with a 412 until the policy is deleted in Cloudflare.
 - `Web3ContentList` sets the whole list. Use it or `Web3ContentListEntry` objects, not both.
 - `ShareExcludedRecipient`: `spec.account_id` is the account to leave out, `spec.accountID` the one that shares.
-- `WorkersBuildConfiguration` keeps its `environment_variables` out of the status, but they are readable in the object. Do not put a secret there.
+- `WorkersBuildConfiguration`: fill a secret build variable through `spec.secretRefs`, under `production_settings.environment_variables.NAME.value`. A variable dropped from the object stays in Cloudflare: set it to null to remove it.
 - `ZeroTrustDlpDocumentFingerprint` makes the fingerprint; its sample document is uploaded outside Kubernetes.
-- Deleting an `ArtifactsNamespace`, an `ArtifactsRepository` or an `AiSearchNamespaceInstance` waits for the deletion annotation.
+- Deleting an `ArtifactsNamespace`, an `ArtifactsRepository`, an `AiSearchNamespaceInstance` or a `ZeroTrustDlpDocumentFingerprint` waits for the deletion annotation.
 - `SmartShield` sets what `TieredCache`, `RegionalTieredCache`, `ZoneCacheReserve` and `ArgoSmartRouting` set one at a time. Use it or them for a zone, not both.
 - Deleting a `VectorizeIndex` or the `WorkersAccountSubdomain` waits for the deletion annotation too.
 - `ZeroTrustDlpDataset` makes a dataset and does not upload to it. The secret an exact-match dataset needs is answered again by the upload call.

@@ -50,7 +50,7 @@ overrides:
     /accounts/{account_id}/ai-search/namespaces/{namespace}/instances/{id}: AiSearchNamespaceInstance
     /zones/{zone_id}/email/auth/dmarc-reports: EmailDmarcReporting
     /zones/{zone_id}/images/v1/flows: ImageTransformationFlow
-    /zones/{zone_id}/intel/sinkholes/{sinkhole_id}/ingresses/{ingress_id}: SinkholeIngress
+    /zones/{zone_id}/intel/sinkholes/{sinkhole_id}/ingresses/{ingress_id}: IntelSinkholeIngress
     /zones/{zone_id}/web3/hostnames/{identifier}/ipfs_universal_path/content_list: Web3ContentList
     /accounts/{account_id}/tags: AccountResourceTagSet
     /zones/{zone_id}/tags: ZoneResourceTagSet
@@ -590,6 +590,8 @@ overrides:
   # Cloudflare takes an empty list and keeps the items it has, so an address
   # taken off the list would stay on it.
   rules:
+    # The PUT takes the whole list, and may empty one it is not given.
+    /zones/{zone_id}/web3/hostnames/{identifier}/ipfs_universal_path/content_list: {entries: {required: true}}
     # With another resource named, the first one would keep its tags.
     /accounts/{account_id}/tags: {resource_id: {required: true, rule: self == oldSelf, message: "this names the resource that has the tags: make a new object for another"}, resource_type: {required: true, rule: self == oldSelf, message: "this names the resource that has the tags: make a new object for another"}}
     /zones/{zone_id}/tags: {resource_id: {required: true, rule: self == oldSelf, message: "this names the resource that has the tags: make a new object for another"}, resource_type: {required: true, rule: self == oldSelf, message: "this names the resource that has the tags: make a new object for another"}}
@@ -626,7 +628,11 @@ overrides:
   serverNamed:
     /zones/{zone_id}/rulesets/{ruleset_id}: id
     /accounts/{account_id}/rulesets/{ruleset_id}: id
+  # An update takes null for a variable to delete it.
+  nullable:
+    /accounts/{account_id}/builds/workers/{script_tag}: ["previews_base_config.environment_variables{}", "production_settings.environment_variables{}"]
   optional:
+    /accounts/{account_id}/builds/workers/{script_tag}: ["previews_base_config.environment_variables{}.value", "production_settings.environment_variables{}.value"]
     /accounts/{account_id}/cfd_tunnel/{tunnel_id}/configurations: ["config.ingress[].hostname"]
     /accounts/{account_id}/pages/projects/{project_name}: ["deployment_configs.preview.env_vars{}.value", "deployment_configs.production.env_vars{}.value"]
   # A tunnel's create answers its token (cloudflared's cfapi/tunnel.go), and has
@@ -683,6 +689,7 @@ overrides:
   # Deleting one of these loses what Cloudflare keeps no copy of, so it waits
   # for the deletion annotation.
   protect:
+    /accounts/{account_id}/dlp/document_fingerprints/{document_fingerprint_id}: Deleting this fingerprint deletes the document uploaded to it.
     /accounts/{account_id}/ai-search/namespaces/{namespace}/instances/{id}: Deleting this instance deletes the items uploaded to it.
     /accounts/{account_id}/artifacts/namespaces/{namespace}: Deleting this namespace deletes every repository in it.
     /accounts/{account_id}/artifacts/namespaces/{namespace}/repos/{name}: Deleting this repository deletes its history.
@@ -898,9 +905,10 @@ describe:
   SpendPolicy:
     spec.action: usage_block stops the product for the account at the threshold. notification sends an email.
   Web3ContentList:
-    spec.entries: Every entry of the list. Leave it out if Web3ContentListEntry objects set them, as with both, each undoes the other.
+    spec.entries: Every entry of the list. Compared only when the spec changes, as a read leaves the entries out. Do not use this kind beside Web3ContentListEntry objects.
   WorkersBuildConfiguration:
-    spec.production_settings: Do not write a secret in environment_variables, which stays readable in this object.
+    spec.previews_base_config.environment_variables: Compared only when the spec changes, as Cloudflare never returns a secret's value. Fill a secret one's value through spec.secretRefs, under previews_base_config.environment_variables.NAME.value. Set a variable to null to remove it.
+    spec.production_settings.environment_variables: Compared only when the spec changes, as Cloudflare never returns a secret's value. Fill a secret one's value through spec.secretRefs, under production_settings.environment_variables.NAME.value. Set a variable to null to remove it.
   WorkersEventTrigger:
     spec.triggers: Every trigger of the script. One that is not here is removed.
   WorkersIssueAutomation:
