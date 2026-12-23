@@ -116,6 +116,8 @@ spec:
                       - totp
                       - biometrics
                       - security_key
+                      - piv_key
+                      - ssh_fido2_key
                   mfa_disabled:
                     type: boolean
                   session_duration:

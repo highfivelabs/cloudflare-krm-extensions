@@ -6,6 +6,8 @@ package extensions
 import (
 	"context"
 	"fmt"
+	"maps"
+	"net/http"
 	"strings"
 	"testing"
 
@@ -42,7 +44,7 @@ func TestIdentityProviderSecret(t *testing.T) {
 func TestServiceTokenSecretIsKept(t *testing.T) {
 	for _, kind := range []string{"ZeroTrustAccessServiceToken", "ZeroTrustAccessZoneServiceToken"} {
 		h := newHarness(t, kind)
-		h.once = map[string]any{"client_secret": "s3cret-value"}
+		h.answer = onCreate(map[string]any{"client_secret": "s3cret-value"})
 		o := h.object("ci")
 		o.Object["spec"].(map[string]any)["writeSecretRef"] = map[string]any{"name": "ci-token"}
 		h.valid(o)
@@ -62,7 +64,7 @@ func TestServiceTokenSecretIsKept(t *testing.T) {
 func TestSaaSClientSecretIsKept(t *testing.T) {
 	for _, kind := range []string{"ZeroTrustAccessApplication", "ZeroTrustAccessZoneApplication"} {
 		h := newHarness(t, kind)
-		h.once = map[string]any{"saas_app": map[string]any{"auth_type": "oidc", "client_id": "abc", "client_secret": "s3cret-value"}}
+		h.answer = onCreate(map[string]any{"saas_app": map[string]any{"auth_type": "oidc", "client_id": "abc", "client_secret": "s3cret-value"}})
 		o := h.object("wiki")
 		spec := o.Object["spec"].(map[string]any)
 		delete(spec, "domain")
@@ -78,6 +80,60 @@ func TestSaaSClientSecretIsKept(t *testing.T) {
 		if st := fmt.Sprint(h.get("wiki").Object["status"]); strings.Contains(st, "s3cret-value") {
 			t.Errorf("%s: the secret is in the status: %s", kind, st)
 		}
+	}
+}
+
+// onCreate adds fields to a create's answer, and to no other.
+func onCreate(fields map[string]any) func(string, map[string]any) {
+	return func(method string, result map[string]any) {
+		if method == http.MethodPost {
+			maps.Copy(result, fields)
+		}
+	}
+}
+
+// An application's policies are read back as whole objects. One given by its
+// ID is the same policy, not a change; a plain ID is refused, as it would be
+// written again at every sync.
+func TestApplicationPolicyByID(t *testing.T) {
+	h := newHarness(t, "ZeroTrustAccessApplication")
+	h.answer = func(_ string, result map[string]any) {
+		if ps, ok := result["policies"].([]any); ok {
+			for _, p := range ps {
+				maps.Copy(p.(map[string]any), map[string]any{"name": "Allow staff", "decision": "allow", "precedence": 1})
+			}
+		}
+	}
+	o := h.object("wiki")
+	o.Object["spec"].(map[string]any)["policies"] = []any{map[string]any{"id": "f174e90a-fafe-4643-bbbc-4a0ed4fc8415"}}
+	h.valid(o)
+	h.create(o)
+	h.sync("wiki")
+	h.sync("wiki")
+	if len(h.writes) != 1 {
+		t.Errorf("wrote %v", h.writes)
+	}
+	o.Object["spec"].(map[string]any)["policies"] = []any{"f174e90a-fafe-4643-bbbc-4a0ed4fc8415"}
+	if len(h.problems(o)) == 0 {
+		t.Error("the API server takes a plain ID")
+	}
+}
+
+// Every type of application keeps the fields of its own: the spec describes
+// one variant a type, and a field two of them share takes either's values.
+func TestApplicationVariants(t *testing.T) {
+	h := newHarness(t, "ZeroTrustAccessApplication")
+	for name, spec := range map[string]map[string]any{
+		"private": {"accountID": "a", "name": "db", "type": "self_hosted", "destinations": []any{
+			map[string]any{"type": "private", "cidr": "10.5.0.0/24", "port_range": "80-90", "l4_protocol": "tcp"}}},
+		"rdp": {"accountID": "a", "name": "desk", "type": "rdp", "domain": "rdp.example.com", "target_criteria": []any{
+			map[string]any{"port": int64(3389), "protocol": "RDP", "target_attributes": map[string]any{"hostname": []any{"desk"}}}}},
+		"infrastructure": {"accountID": "a", "name": "ssh", "type": "infrastructure", "target_criteria": []any{
+			map[string]any{"port": int64(22), "protocol": "SSH", "target_attributes": map[string]any{"hostname": []any{"host"}}}}},
+	} {
+		o := h.object(name)
+		o.Object["spec"] = spec
+		h.valid(o)
 	}
 }
 
