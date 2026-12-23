@@ -696,11 +696,12 @@ overrides:
   # The spec's own secrets, inside objects: an answer that repeats one stays
   # out of the status.
   hide:
-    # May come from a Secret (spec.secretRefs).
+    # May come from a Secret (spec.secretRefs). An update answers the tunnel
+    # under another name.
     /accounts/{account_id}/cni/cnis/{cni}: [bgp.md5_key]
-    /accounts/{account_id}/magic/cf_interconnects/{cf_interconnect_id}: [bgp.md5_key]
-    /accounts/{account_id}/magic/gre_tunnels/{gre_tunnel_id}: [bgp.md5_key]
-    /accounts/{account_id}/magic/ipsec_tunnels/{ipsec_tunnel_id}: [bgp.md5_key]
+    /accounts/{account_id}/magic/cf_interconnects/{cf_interconnect_id}: [bgp.md5_key, modified_interconnect.bgp.md5_key]
+    /accounts/{account_id}/magic/gre_tunnels/{gre_tunnel_id}: [bgp.md5_key, modified_gre_tunnel.bgp.md5_key]
+    /accounts/{account_id}/magic/ipsec_tunnels/{ipsec_tunnel_id}: [bgp.md5_key, modified_ipsec_tunnel.bgp.md5_key]
     /accounts/{account_id}/builds/workers/{script_tag}: [previews_base_config.environment_variables, production_settings.environment_variables]
     # The create answers the secret's text where a read answers whether there is one.
     /accounts/{account_id}/dlp/datasets/{dataset_id}: [secret]

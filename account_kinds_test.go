@@ -270,3 +270,46 @@ func TestLogDatasetProtection(t *testing.T) {
 		}
 	}
 }
+
+// Cloudflare answers a tunnel's update under another name than a read, and
+// that answer is the status until the next read: a BGP key from a Secret stays
+// out of it there too.
+func TestBGPKeyStaysOutOfStatusAfterAnUpdate(t *testing.T) {
+	for kind, name := range map[string]string{
+		"MagicWanGreTunnel":   "modified_gre_tunnel",
+		"MagicWanIpsecTunnel": "modified_ipsec_tunnel",
+		"MagicInterconnect":   "modified_interconnect",
+	} {
+		h := newHarness(t, kind)
+		h.secret("bgp", map[string][]byte{"key": []byte("s3cret-value")})
+		h.reply = func(method string, result any) any {
+			m, _ := result.(map[string]any)
+			if inner, ok := m["interconnect"].(map[string]any); ok {
+				m = inner
+			}
+			if method != "PUT" {
+				return result
+			}
+			return map[string]any{"modified": true, name: m}
+		}
+		o := h.object("ord")
+		spec := o.Object["spec"].(map[string]any)
+		spec["bgp"] = map[string]any{"customer_asn": int64(65001)}
+		spec["secretRefs"] = map[string]any{"bgp.md5_key": map[string]any{"name": "bgp", "key": "key"}}
+		h.valid(o)
+		h.create(o)
+		h.reconcile("ord")
+		o = h.get("ord")
+		o.Object["spec"].(map[string]any)["mtu"] = int64(1400)
+		if err := h.client.Update(context.Background(), o); err != nil {
+			t.Fatal(err)
+		}
+		h.reconcile("ord")
+		if last := h.writes[len(h.writes)-1]; !strings.HasPrefix(last, "PUT ") || !strings.Contains(h.sent[len(h.sent)-1], "s3cret-value") {
+			t.Errorf("%s: %s sent %s", kind, last, h.sent[len(h.sent)-1])
+		}
+		if st := fmt.Sprint(h.get("ord").Object["status"]); strings.Contains(st, "s3cret-value") {
+			t.Errorf("%s: the key is in the status: %s", kind, st)
+		}
+	}
+}
