@@ -1,0 +1,96 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "app": "rehearsal-app",
+    "kv": "rehearsal-kv",
+    "list": "rehearsal-list",
+    "smartTopology": "rehearsal-smartTopology",
+    "store": "rehearsal-store",
+    "urlScope": "rehearsal-urlScope",
+    "urlType": "rehearsal-urlType",
+    "version": "rehearsal-version",
+    "worker": "rehearsal-worker"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/zones/example-zone-id/web3/hostnames/example-identifier/ipfs_universal_path/content_list/entries",
+      "body": "{\"content\":\"QmPZ9gcCEpqKTo6aq61g2nXGUhM4iCL3ewB6LDXZCtioEB\",\"type\":\"cid\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"content\":\"QmPZ9gcCEpqKTo6aq61g2nXGUhM4iCL3ewB6LDXZCtioEB\",\"created_on\":\"2014-01-01T05:20:00.12345Z\",\"id\":270000200,\"modified_on\":\"2014-01-01T05:20:00.12345Z\",\"type\":\"cid\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/zones/example-zone-id/web3/hostnames/example-identifier/ipfs_universal_path/content_list/entries/270000200",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"content\":\"QmPZ9gcCEpqKTo6aq61g2nXGUhM4iCL3ewB6LDXZCtioEB\",\"created_on\":\"2014-01-01T05:20:00.12345Z\",\"id\":270000200,\"modified_on\":\"2014-01-01T05:20:00.12345Z\",\"type\":\"cid\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/zones/example-zone-id/web3/hostnames/example-identifier/ipfs_universal_path/content_list/entries/270000200",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"content\":\"QmPZ9gcCEpqKTo6aq61g2nXGUhM4iCL3ewB6LDXZCtioEB\",\"created_on\":\"2014-01-01T05:20:00.12345Z\",\"id\":270000200,\"modified_on\":\"2014-01-01T05:20:00.12345Z\",\"type\":\"cid\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/zones/example-zone-id/web3/hostnames/example-identifier/ipfs_universal_path/content_list/entries/270000200",
+      "body": "{\"content\":\"changed-content\",\"type\":\"cid\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"content\":\"changed-content\",\"created_on\":\"2014-01-01T05:20:00.12345Z\",\"id\":270000200,\"modified_on\":\"2014-01-01T05:20:00.12345Z\",\"type\":\"cid\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/zones/example-zone-id/web3/hostnames/example-identifier/ipfs_universal_path/content_list/entries/270000200",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"content\":\"changed-content\",\"created_on\":\"2014-01-01T05:20:00.12345Z\",\"id\":270000200,\"modified_on\":\"2014-01-01T05:20:00.12345Z\",\"type\":\"cid\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/zones/example-zone-id/web3/hostnames/example-identifier/ipfs_universal_path/content_list/entries/270000200",
+      "body": "{\"content\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"content\":\"hfl-live-drift\",\"created_on\":\"2014-01-01T05:20:00.12345Z\",\"id\":270000200,\"modified_on\":\"2014-01-01T05:20:00.12345Z\",\"type\":\"cid\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/zones/example-zone-id/web3/hostnames/example-identifier/ipfs_universal_path/content_list/entries/270000200",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"content\":\"hfl-live-drift\",\"created_on\":\"2014-01-01T05:20:00.12345Z\",\"id\":270000200,\"modified_on\":\"2014-01-01T05:20:00.12345Z\",\"type\":\"cid\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/zones/example-zone-id/web3/hostnames/example-identifier/ipfs_universal_path/content_list/entries/270000200",
+      "body": "{\"content\":\"changed-content\",\"type\":\"cid\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"content\":\"changed-content\",\"created_on\":\"2014-01-01T05:20:00.12345Z\",\"id\":270000200,\"modified_on\":\"2014-01-01T05:20:00.12345Z\",\"type\":\"cid\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/zones/example-zone-id/web3/hostnames/example-identifier/ipfs_universal_path/content_list/entries/270000200",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"content\":\"changed-content\",\"created_on\":\"2014-01-01T05:20:00.12345Z\",\"id\":270000200,\"modified_on\":\"2014-01-01T05:20:00.12345Z\",\"type\":\"cid\"}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/zones/example-zone-id/web3/hostnames/example-identifier/ipfs_universal_path/content_list/entries/270000200",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/zones/example-zone-id/web3/hostnames/example-identifier/ipfs_universal_path/content_list/entries/270000200",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}
