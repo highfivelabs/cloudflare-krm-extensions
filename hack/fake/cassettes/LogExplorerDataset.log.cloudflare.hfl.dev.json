@@ -19,66 +19,14 @@
       "body": "{\"dataset\":\"example-dataset\"}",
       "status": 201,
       "contentType": "application/json",
-      "response": "{\"result\":{\"created_at\":\"2000-01-01T00:00:00Z\",\"dataset\":\"example-dataset\",\"dataset_id\":270000070,\"deletion_protection\":true,\"enabled\":true,\"object_id\":\"example-object-id\",\"object_type\":\"account\",\"updated_at\":\"2000-01-01T00:00:00Z\"}}\n"
+      "response": "{\"result\":{\"created_at\":\"2000-01-01T00:00:00Z\",\"dataset\":\"example-dataset\",\"dataset_id\":270000070,\"object_id\":\"example-object-id\",\"object_type\":\"account\",\"updated_at\":\"2000-01-01T00:00:00Z\"}}\n"
     },
     {
       "method": "GET",
       "path": "/zones/example-zone-id/logs/explorer/datasets/270000070",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"result\":{\"created_at\":\"2000-01-01T00:00:00Z\",\"dataset\":\"example-dataset\",\"dataset_id\":270000070,\"deletion_protection\":true,\"enabled\":true,\"object_id\":\"example-object-id\",\"object_type\":\"account\",\"updated_at\":\"2000-01-01T00:00:00Z\"}}\n"
-    },
-    {
-      "method": "GET",
-      "path": "/zones/example-zone-id/logs/explorer/datasets/270000070",
-      "status": 200,
-      "contentType": "application/json",
-      "response": "{\"result\":{\"created_at\":\"2000-01-01T00:00:00Z\",\"dataset\":\"example-dataset\",\"dataset_id\":270000070,\"deletion_protection\":true,\"enabled\":true,\"object_id\":\"example-object-id\",\"object_type\":\"account\",\"updated_at\":\"2000-01-01T00:00:00Z\"}}\n"
-    },
-    {
-      "method": "PUT",
-      "path": "/zones/example-zone-id/logs/explorer/datasets/270000070",
-      "body": "{\"dataset\":\"changed-dataset\"}",
-      "status": 200,
-      "contentType": "application/json",
-      "response": "{\"result\":{\"created_at\":\"2000-01-01T00:00:00Z\",\"dataset\":\"changed-dataset\",\"dataset_id\":270000070,\"deletion_protection\":true,\"enabled\":true,\"object_id\":\"example-object-id\",\"object_type\":\"account\",\"updated_at\":\"2000-01-01T00:00:00Z\"}}\n"
-    },
-    {
-      "method": "GET",
-      "path": "/zones/example-zone-id/logs/explorer/datasets/270000070",
-      "status": 200,
-      "contentType": "application/json",
-      "response": "{\"result\":{\"created_at\":\"2000-01-01T00:00:00Z\",\"dataset\":\"changed-dataset\",\"dataset_id\":270000070,\"deletion_protection\":true,\"enabled\":true,\"object_id\":\"example-object-id\",\"object_type\":\"account\",\"updated_at\":\"2000-01-01T00:00:00Z\"}}\n"
-    },
-    {
-      "method": "PUT",
-      "path": "/zones/example-zone-id/logs/explorer/datasets/270000070",
-      "body": "{\"dataset\":\"hfl-live-drift\"}",
-      "status": 200,
-      "contentType": "application/json",
-      "response": "{\"result\":{\"created_at\":\"2000-01-01T00:00:00Z\",\"dataset\":\"hfl-live-drift\",\"dataset_id\":270000070,\"deletion_protection\":true,\"enabled\":true,\"object_id\":\"example-object-id\",\"object_type\":\"account\",\"updated_at\":\"2000-01-01T00:00:00Z\"}}\n"
-    },
-    {
-      "method": "GET",
-      "path": "/zones/example-zone-id/logs/explorer/datasets/270000070",
-      "status": 200,
-      "contentType": "application/json",
-      "response": "{\"result\":{\"created_at\":\"2000-01-01T00:00:00Z\",\"dataset\":\"hfl-live-drift\",\"dataset_id\":270000070,\"deletion_protection\":true,\"enabled\":true,\"object_id\":\"example-object-id\",\"object_type\":\"account\",\"updated_at\":\"2000-01-01T00:00:00Z\"}}\n"
-    },
-    {
-      "method": "PUT",
-      "path": "/zones/example-zone-id/logs/explorer/datasets/270000070",
-      "body": "{\"dataset\":\"changed-dataset\"}",
-      "status": 200,
-      "contentType": "application/json",
-      "response": "{\"result\":{\"created_at\":\"2000-01-01T00:00:00Z\",\"dataset\":\"changed-dataset\",\"dataset_id\":270000070,\"deletion_protection\":true,\"enabled\":true,\"object_id\":\"example-object-id\",\"object_type\":\"account\",\"updated_at\":\"2000-01-01T00:00:00Z\"}}\n"
-    },
-    {
-      "method": "GET",
-      "path": "/zones/example-zone-id/logs/explorer/datasets/270000070",
-      "status": 200,
-      "contentType": "application/json",
-      "response": "{\"result\":{\"created_at\":\"2000-01-01T00:00:00Z\",\"dataset\":\"changed-dataset\",\"dataset_id\":270000070,\"deletion_protection\":true,\"enabled\":true,\"object_id\":\"example-object-id\",\"object_type\":\"account\",\"updated_at\":\"2000-01-01T00:00:00Z\"}}\n"
+      "response": "{\"result\":{\"created_at\":\"2000-01-01T00:00:00Z\",\"dataset\":\"example-dataset\",\"dataset_id\":270000070,\"object_id\":\"example-object-id\",\"object_type\":\"account\",\"updated_at\":\"2000-01-01T00:00:00Z\"}}\n"
     },
     {
       "method": "DELETE",

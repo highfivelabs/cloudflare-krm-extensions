@@ -765,7 +765,7 @@ spec:
                     - standard
                     - bundled
                     - unbound
-                description: Written with the files when the spec changes, as a read answers neither.
+                description: Written with the files when the spec changes, as a read answers neither. An upload replaces the script's bindings and tags. Beside a WorkersForPlatformsScriptSecret, set keep_bindings to [secret_text, secret_key].
               connectionRef:
                 type: object
                 description: The Connection to use; default "default" in the same namespace.

@@ -81,6 +81,10 @@ func TestNestedSecretsStayOutOfStatus(t *testing.T) {
 		t.Fatal(err)
 	}
 	want := map[string][]string{
+		"MagicInterconnect":                   {"bgp.md5_key"},
+		"MagicWanGreTunnel":                   {"bgp.md5_key"},
+		"MagicWanIpsecTunnel":                 {"bgp.md5_key"},
+		"NetworkInterconnectCni":              {"bgp.md5_key"},
 		"PagesProject":                        {"deployment_configs.preview.env_vars", "deployment_configs.production.env_vars"},
 		"ZeroTrustAccessApplication":          {"saas_app.client_secret", "scim_config.authentication"},
 		"ZeroTrustAccessZoneApplication":      {"saas_app.client_secret", "scim_config.authentication"},
@@ -93,7 +97,7 @@ func TestNestedSecretsStayOutOfStatus(t *testing.T) {
 			if !slices.Contains(k.SecretOutputs, field) {
 				t.Errorf("%s: %s can reach the status", k.Kind, field)
 			}
-			if !slices.Contains(k.WriteOnly, field) {
+			if field != "bgp.md5_key" && !slices.Contains(k.WriteOnly, field) {
 				t.Errorf("%s: %s is compared with what the API reads back", k.Kind, field)
 			}
 		}

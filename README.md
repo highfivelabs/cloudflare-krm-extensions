@@ -493,8 +493,9 @@ above). All have run on the fake only. What to know before using some of them:
   `dataset`, a `ContainersApplication`'s name, image and most of its
   configuration, an `AiSearchNamespaceInstance`'s `type`, a
   `WorkersBuildConfiguration`'s repository, a `UserAccessRule`'s
-  `configuration`, an `AccountLogExplorerDataset`'s `dataset`, and a
-  `CloudforceOneCollection`'s everything but its `name` and `metadata`.
+  `configuration`, an `AccountLogExplorerDataset`'s or `LogExplorerDataset`'s
+  `dataset`, and a `CloudforceOneCollection`'s everything but its `name` and
+  `metadata`.
 - **The API server refuses a new `certificate`** on a
   `ZeroTrustAccessMtlsCertificate` or `ZeroTrustAccessZoneMtlsCertificate`.
   Cloudflare takes one only when the object is made, and does not read it back.
@@ -548,10 +549,13 @@ above). All have run on the fake only. What to know before using some of them:
 - `ZeroTrustDlpDocumentFingerprint` makes the fingerprint; its sample document is uploaded outside Kubernetes.
 - Deleting an `ArtifactsNamespace`, an `ArtifactsRepository`, an `AiSearchNamespaceInstance` or a `ZeroTrustDlpDocumentFingerprint` waits for the deletion annotation.
 - `WorkersForPlatformsScript` uploads a script to a dispatch namespace, as `WorkersScript` does for an account. A read answers neither its files nor its metadata, so a change made elsewhere is not noticed.
+  An upload replaces the script's bindings and tags. Beside a `WorkersForPlatformsScriptSecret`, set its `metadata.keep_bindings` to `[secret_text, secret_key]`. Set its tags there or in a `WorkersForPlatformsScriptTagSet`, not both.
+- **To delete an `AccountLogExplorerDataset` or a `LogExplorerDataset`**, first set `spec.deletion_protection` to false and wait for the object to be ready. Cloudflare protects every new dataset and refuses to delete one until then. The deletion annotation is needed too, because its logs go with it.
+- `AiSearchInstance` and `AiSearchNamespaceInstance` can reach the same instance. Use one of the two. Deleting either waits for the deletion annotation.
 - `MagicInterconnect` sets the tunnel on an interconnect that exists. `NetworkInterconnect` orders the interconnect, and `NetworkInterconnectCni` connects it.
 - `UserAccessRule`, `UserLoadBalancerMonitor` and `UserLoadBalancerPool` belong to the user the API token belongs to, not to an account. Prefer the account's kinds.
 - `AccountUniqueTransformationsBilling` cannot be turned off again, and `AccountBusinessProfile` is shared by every account on the profile.
-- Deleting a `WorkersForPlatformsScript`, a `ZeroTrustAccessUser`, a `ZeroTrustAccessUserPopulationUser`, an `AccountLogExplorerDataset`, a `NetworkInterconnect` or a `NetworkInterconnectCni` waits for the deletion annotation.
+- Deleting a `WorkersForPlatformsScript`, a `ZeroTrustAccessUser`, a `ZeroTrustAccessUserPopulationUser`, a `NetworkInterconnect` or a `NetworkInterconnectCni` waits for the deletion annotation.
 - A `CloudforceOneCollection` manages the collection and its first rows, not items added later. Deleting one waits for the deletion annotation.
 - `CloudforceOneRule` and `CloudforceOneEmailRule` use one list of rules in Cloudflare. A rule may wait for approval there: `status.pending_change` says so.
 - `SmartShield` sets what `TieredCache`, `RegionalTieredCache`, `ZoneCacheReserve` and `ArgoSmartRouting` set one at a time. Use it or them for a zone, not both.

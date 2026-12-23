@@ -237,3 +237,36 @@ func TestBuildVariables(t *testing.T) {
 		t.Errorf("the update sent %s", last)
 	}
 }
+
+// Cloudflare protects a new dataset and refuses to delete it until an update
+// takes the protection off. A create takes neither field; an update requires
+// enabled, which stays as Cloudflare has it.
+func TestLogDatasetProtection(t *testing.T) {
+	for _, kind := range []string{"AccountLogExplorerDataset", "LogExplorerDataset"} {
+		h := newHarness(t, kind)
+		enabled, protected := false, true
+		h.answer = func(_ string, result map[string]any) {
+			result["enabled"], result["deletion_protection"] = enabled, protected
+		}
+		o := h.object("logs")
+		spec := o.Object["spec"].(map[string]any)
+		spec["deletion_protection"] = false
+		h.valid(o)
+		h.create(o)
+		h.sync("logs")
+		if strings.Contains(h.sent[0], "deletion_protection") || strings.Contains(h.sent[0], "enabled") {
+			t.Errorf("%s: the create sent %s", kind, h.sent[0])
+		}
+		h.reconcile("logs")
+		last := h.sent[len(h.sent)-1]
+		if !strings.HasPrefix(h.writes[len(h.writes)-1], "PUT ") || !strings.Contains(last, `"deletion_protection":false`) || !strings.Contains(last, `"enabled":false`) {
+			t.Errorf("%s: %s sent %s", kind, h.writes[len(h.writes)-1], last)
+		}
+		protected = false
+		n := len(h.writes)
+		h.reconcile("logs")
+		if len(h.writes) != n {
+			t.Errorf("%s: wrote again: %v", kind, h.writes)
+		}
+	}
+}

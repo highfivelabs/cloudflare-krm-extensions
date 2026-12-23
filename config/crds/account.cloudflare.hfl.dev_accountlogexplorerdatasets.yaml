@@ -68,6 +68,11 @@ spec:
                 type: string
               filter_attack_traffic:
                 type: boolean
+              enabled:
+                type: boolean
+              deletion_protection:
+                type: boolean
+                description: Cloudflare turns this on for a new dataset and refuses to delete one that has it. Set it to false, wait for the object to be ready, then delete the object.
               connectionRef:
                 type: object
                 description: The Connection to use; default "default" in the same namespace.
