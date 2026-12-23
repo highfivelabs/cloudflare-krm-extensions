@@ -16,78 +16,78 @@
     {
       "method": "POST",
       "path": "/accounts/example-account-id/cloudforce-one/v2/collections",
-      "body": "{\"columns\":[{\"name\":\"domain\",\"type\":\"text\"}],\"name\":\"watched-domains\"}",
+      "body": "{\"columns\":[{\"name\":\"domain\",\"type\":\"text\"}],\"name\":\"watched_domains\"}",
       "status": 201,
       "contentType": "application/json",
-      "response": "{\"result\":{\"columns\":[{\"name\":\"domain\",\"type\":\"text\"}],\"created_at\":\"example-created-at\",\"created_by\":\"example-created-by\",\"id\":270000202,\"item_count\":1,\"name\":\"watched-domains\",\"status\":\"example-status\",\"updated_at\":\"example-updated-at\"}}\n"
+      "response": "{\"result\":{\"columns\":[{\"name\":\"domain\",\"type\":\"text\"}],\"created_at\":\"example-created-at\",\"created_by\":\"example-created-by\",\"id\":270000201,\"item_count\":1,\"name\":\"watched_domains\",\"status\":\"example-status\",\"updated_at\":\"example-updated-at\"}}\n"
     },
     {
       "method": "GET",
-      "path": "/accounts/example-account-id/cloudforce-one/v2/collections/270000202",
+      "path": "/accounts/example-account-id/cloudforce-one/v2/collections/270000201",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"result\":{\"columns\":[{\"name\":\"domain\",\"type\":\"text\"}],\"created_at\":\"example-created-at\",\"created_by\":\"example-created-by\",\"id\":270000202,\"item_count\":1,\"name\":\"watched-domains\",\"status\":\"example-status\",\"updated_at\":\"example-updated-at\"}}\n"
+      "response": "{\"result\":{\"columns\":[{\"name\":\"domain\",\"type\":\"text\"}],\"created_at\":\"example-created-at\",\"created_by\":\"example-created-by\",\"id\":270000201,\"item_count\":1,\"name\":\"watched_domains\",\"status\":\"example-status\",\"updated_at\":\"example-updated-at\"}}\n"
     },
     {
       "method": "GET",
-      "path": "/accounts/example-account-id/cloudforce-one/v2/collections/270000202",
+      "path": "/accounts/example-account-id/cloudforce-one/v2/collections/270000201",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"result\":{\"columns\":[{\"name\":\"domain\",\"type\":\"text\"}],\"created_at\":\"example-created-at\",\"created_by\":\"example-created-by\",\"id\":270000202,\"item_count\":1,\"name\":\"watched-domains\",\"status\":\"example-status\",\"updated_at\":\"example-updated-at\"}}\n"
+      "response": "{\"result\":{\"columns\":[{\"name\":\"domain\",\"type\":\"text\"}],\"created_at\":\"example-created-at\",\"created_by\":\"example-created-by\",\"id\":270000201,\"item_count\":1,\"name\":\"watched_domains\",\"status\":\"example-status\",\"updated_at\":\"example-updated-at\"}}\n"
     },
     {
       "method": "PATCH",
-      "path": "/accounts/example-account-id/cloudforce-one/v2/collections/270000202",
+      "path": "/accounts/example-account-id/cloudforce-one/v2/collections/270000201",
       "body": "{\"name\":\"changed-name\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"result\":{\"columns\":[{\"name\":\"domain\",\"type\":\"text\"}],\"created_at\":\"example-created-at\",\"created_by\":\"example-created-by\",\"id\":270000202,\"item_count\":1,\"name\":\"changed-name\",\"status\":\"example-status\",\"updated_at\":\"example-updated-at\"}}\n"
+      "response": "{\"result\":{\"columns\":[{\"name\":\"domain\",\"type\":\"text\"}],\"created_at\":\"example-created-at\",\"created_by\":\"example-created-by\",\"id\":270000201,\"item_count\":1,\"name\":\"changed-name\",\"status\":\"example-status\",\"updated_at\":\"example-updated-at\"}}\n"
     },
     {
       "method": "GET",
-      "path": "/accounts/example-account-id/cloudforce-one/v2/collections/270000202",
+      "path": "/accounts/example-account-id/cloudforce-one/v2/collections/270000201",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"result\":{\"columns\":[{\"name\":\"domain\",\"type\":\"text\"}],\"created_at\":\"example-created-at\",\"created_by\":\"example-created-by\",\"id\":270000202,\"item_count\":1,\"name\":\"changed-name\",\"status\":\"example-status\",\"updated_at\":\"example-updated-at\"}}\n"
+      "response": "{\"result\":{\"columns\":[{\"name\":\"domain\",\"type\":\"text\"}],\"created_at\":\"example-created-at\",\"created_by\":\"example-created-by\",\"id\":270000201,\"item_count\":1,\"name\":\"changed-name\",\"status\":\"example-status\",\"updated_at\":\"example-updated-at\"}}\n"
     },
     {
       "method": "PATCH",
-      "path": "/accounts/example-account-id/cloudforce-one/v2/collections/270000202",
+      "path": "/accounts/example-account-id/cloudforce-one/v2/collections/270000201",
       "body": "{\"name\":\"hfl-live-drift\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"result\":{\"columns\":[{\"name\":\"domain\",\"type\":\"text\"}],\"created_at\":\"example-created-at\",\"created_by\":\"example-created-by\",\"id\":270000202,\"item_count\":1,\"name\":\"hfl-live-drift\",\"status\":\"example-status\",\"updated_at\":\"example-updated-at\"}}\n"
+      "response": "{\"result\":{\"columns\":[{\"name\":\"domain\",\"type\":\"text\"}],\"created_at\":\"example-created-at\",\"created_by\":\"example-created-by\",\"id\":270000201,\"item_count\":1,\"name\":\"hfl-live-drift\",\"status\":\"example-status\",\"updated_at\":\"example-updated-at\"}}\n"
     },
     {
       "method": "GET",
-      "path": "/accounts/example-account-id/cloudforce-one/v2/collections/270000202",
+      "path": "/accounts/example-account-id/cloudforce-one/v2/collections/270000201",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"result\":{\"columns\":[{\"name\":\"domain\",\"type\":\"text\"}],\"created_at\":\"example-created-at\",\"created_by\":\"example-created-by\",\"id\":270000202,\"item_count\":1,\"name\":\"hfl-live-drift\",\"status\":\"example-status\",\"updated_at\":\"example-updated-at\"}}\n"
+      "response": "{\"result\":{\"columns\":[{\"name\":\"domain\",\"type\":\"text\"}],\"created_at\":\"example-created-at\",\"created_by\":\"example-created-by\",\"id\":270000201,\"item_count\":1,\"name\":\"hfl-live-drift\",\"status\":\"example-status\",\"updated_at\":\"example-updated-at\"}}\n"
     },
     {
       "method": "PATCH",
-      "path": "/accounts/example-account-id/cloudforce-one/v2/collections/270000202",
+      "path": "/accounts/example-account-id/cloudforce-one/v2/collections/270000201",
       "body": "{\"name\":\"changed-name\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"result\":{\"columns\":[{\"name\":\"domain\",\"type\":\"text\"}],\"created_at\":\"example-created-at\",\"created_by\":\"example-created-by\",\"id\":270000202,\"item_count\":1,\"name\":\"changed-name\",\"status\":\"example-status\",\"updated_at\":\"example-updated-at\"}}\n"
+      "response": "{\"result\":{\"columns\":[{\"name\":\"domain\",\"type\":\"text\"}],\"created_at\":\"example-created-at\",\"created_by\":\"example-created-by\",\"id\":270000201,\"item_count\":1,\"name\":\"changed-name\",\"status\":\"example-status\",\"updated_at\":\"example-updated-at\"}}\n"
     },
     {
       "method": "GET",
-      "path": "/accounts/example-account-id/cloudforce-one/v2/collections/270000202",
+      "path": "/accounts/example-account-id/cloudforce-one/v2/collections/270000201",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"result\":{\"columns\":[{\"name\":\"domain\",\"type\":\"text\"}],\"created_at\":\"example-created-at\",\"created_by\":\"example-created-by\",\"id\":270000202,\"item_count\":1,\"name\":\"changed-name\",\"status\":\"example-status\",\"updated_at\":\"example-updated-at\"}}\n"
+      "response": "{\"result\":{\"columns\":[{\"name\":\"domain\",\"type\":\"text\"}],\"created_at\":\"example-created-at\",\"created_by\":\"example-created-by\",\"id\":270000201,\"item_count\":1,\"name\":\"changed-name\",\"status\":\"example-status\",\"updated_at\":\"example-updated-at\"}}\n"
     },
     {
       "method": "DELETE",
-      "path": "/accounts/example-account-id/cloudforce-one/v2/collections/270000202",
+      "path": "/accounts/example-account-id/cloudforce-one/v2/collections/270000201",
       "status": 204
     },
     {
       "method": "GET",
-      "path": "/accounts/example-account-id/cloudforce-one/v2/collections/270000202",
+      "path": "/accounts/example-account-id/cloudforce-one/v2/collections/270000201",
       "status": 404,
       "contentType": "text/plain; charset=utf-8",
       "response": "{\"message\":\"Not Found\"}\n"

@@ -11339,7 +11339,7 @@ kinds:
   terraform: []
   sample:
     accountID: example-account-id
-    name: watched-domains
+    name: watched_domains
     columns:
     - name: domain
       type: text
@@ -11427,10 +11427,7 @@ kinds:
     param: id
     from: id
   writeOnly:
-  - actions
   - commit_message
-  createOnly:
-  - actions
   terraform: []
   sample:
     accountID: example-account-id
@@ -11573,7 +11570,7 @@ kinds:
   terraform: []
   sample:
     accountID: example-account-id
-    skillID: example-skill-id
+    skillID: default-tagging-skill
     category_uuids:
     - 6c1c2a4e-1f0b-4e0e-9a53-6b2f6f0a7c11
   serverFields:

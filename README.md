@@ -557,7 +557,12 @@ above). All have run on the fake only. What to know before using some of them:
 - `AccountUniqueTransformationsBilling` cannot be turned off again, and `AccountBusinessProfile` is shared by every account on the profile.
 - Deleting a `WorkersForPlatformsScript`, a `ZeroTrustAccessUser`, a `ZeroTrustAccessUserPopulationUser`, a `NetworkInterconnect` or a `NetworkInterconnectCni` waits for the deletion annotation.
 - A `CloudforceOneCollection` manages the collection and its first rows, not items added later. Deleting one waits for the deletion annotation.
-- `CloudforceOneRule` and `CloudforceOneEmailRule` use one list of rules in Cloudflare. A rule may wait for approval there: `status.pending_change` says so.
+- `CloudforceOneRule` and `CloudforceOneEmailRule` use one list of rules in Cloudflare. Cloudflare holds some of them for approval: a blocking email rule, one with compiler warnings, and every deletion of an email rule.
+  - While a new rule or a change waits, the object is not ready and says which approval it waits for. Nothing is sent again.
+  - Once a new rule is approved, annotate its object with `krm.hfl.dev/adopt-id: <the rule's ID>`. The object's condition gives the ID.
+  - A rule that was turned down is not sent again until the spec changes.
+  - A deleted object lets go of its rule at once, but the rule stays in force until the deletion is approved.
+  - A rule's `actions` are not offered. Only a create takes them and no read answers them, so set them in Cloudflare.
 - `SmartShield` sets what `TieredCache`, `RegionalTieredCache`, `ZoneCacheReserve` and `ArgoSmartRouting` set one at a time. Use it or them for a zone, not both.
 - Deleting a `VectorizeIndex` or the `WorkersAccountSubdomain` waits for the deletion annotation too.
 - `ZeroTrustDlpDataset` makes a dataset and does not upload to it. The secret an exact-match dataset needs is answered again by the upload call.

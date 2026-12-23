@@ -50,31 +50,6 @@ spec:
               accountID:
                 type: string
                 description: Fills {account_id} in /accounts/{account_id}/cloudforce-one/rules/{id}.
-              actions:
-                type: array
-                items:
-                  type: object
-                  properties:
-                    action_config:
-                      type: object
-                      additionalProperties:
-                        x-kubernetes-preserve-unknown-fields: true
-                    action_type:
-                      type: string
-                      enum:
-                      - alert_gchat
-                      - webhook
-                      - logging
-                      - email
-                      - pipeline
-                      - remediation
-                      - throttle
-                      - delete
-                    enabled:
-                      type: boolean
-                  required:
-                  - action_config
-                  - action_type
               commit_message:
                 type: string
               content:

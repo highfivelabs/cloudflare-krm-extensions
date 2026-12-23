@@ -5,7 +5,10 @@ package extensions
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
+	"maps"
+	"net/http"
 	"slices"
 	"strings"
 	"testing"
@@ -311,5 +314,113 @@ func TestBGPKeyStaysOutOfStatusAfterAnUpdate(t *testing.T) {
 		if st := fmt.Sprint(h.get("ord").Object["status"]); strings.Contains(st, "s3cret-value") {
 			t.Errorf("%s: the key is in the status: %s", kind, st)
 		}
+	}
+}
+
+// Cloudflare holds some rules for approval and answers no rule for them. The
+// object waits, and asks the reviewers once.
+func TestRuleWaitsForApproval(t *testing.T) {
+	const made = "0f8fad5b-d9cb-469f-a165-70867728950e"
+	for _, kind := range []string{"CloudforceOneRule", "CloudforceOneEmailRule"} {
+		h := newHarness(t, kind)
+		approvals, exists := []map[string]any{}, false
+		h.serve = func(w http.ResponseWriter, req *http.Request) bool {
+			code, answer := http.StatusOK, any(nil)
+			switch {
+			case strings.HasSuffix(req.URL.Path, "/approvals"):
+				q := req.URL.Query()
+				if q.Get("status") != "all" {
+					t.Errorf("%s: approvals read with %s", kind, req.URL.RawQuery)
+				}
+				found := []map[string]any{}
+				for _, a := range approvals {
+					if c := q.Get("change_type"); (c == "" || a["change_type"] == c) && (q.Get("rule_id") == "" || a["rule_id"] == q.Get("rule_id")) {
+						found = append(found, a)
+					}
+				}
+				answer = map[string]any{"approvals": found, "total": len(found)}
+			case req.Method == http.MethodPost:
+				var sent map[string]any
+				if err := json.Unmarshal([]byte(h.sent[len(h.sent)-1]), &sent); err != nil {
+					t.Fatal(err)
+				}
+				proposed := maps.Clone(sent)
+				proposed["type"], proposed["id"] = "create", made
+				if kind == "CloudforceOneEmailRule" {
+					proposed = map[string]any{"type": "create", "id": made, "name": sent["name"], "content": "compiled", "structured_source": h.sent[len(h.sent)-1]}
+				}
+				n := len(approvals) + 1
+				approvals = append(approvals, map[string]any{"id": n, "status": "pending", "change_type": "create", "rule_name": sent["name"], "proposed_changes": proposed})
+				code, answer = http.StatusAccepted, map[string]any{"approval_id": n, "message": "pending"}
+			case strings.HasSuffix(req.URL.Path, made) && exists:
+				answer = map[string]any{"id": made}
+			default:
+				return false
+			}
+			w.Header().Set("Content-Type", "application/json")
+			w.WriteHeader(code)
+			if err := json.NewEncoder(w).Encode(answer); err != nil {
+				t.Error(err)
+			}
+			return true
+		}
+		asked := func(want int) {
+			t.Helper()
+			if len(approvals) != want {
+				t.Errorf("%s: asked %d times, not %d", kind, len(approvals), want)
+			}
+		}
+		h.create(h.object("held"))
+		h.fails("held", "no \"id\"")
+		h.fails("held", "waits for approval 1")
+		h.fails("held", "waits for approval 1")
+		asked(1)
+		approvals[0]["status"] = "rejected"
+		h.fails("held", "was rejected")
+		asked(1)
+		o := h.get("held")
+		spec := o.Object["spec"].(map[string]any)
+		if kind == "CloudforceOneRule" {
+			spec["content"] = "rule miner { condition: false }"
+		} else {
+			spec["description"] = "Changed after the review"
+		}
+		if err := h.client.Update(context.Background(), o); err != nil {
+			t.Fatal(err)
+		}
+		h.fails("held", "no \"id\"")
+		h.fails("held", "waits for approval 2")
+		asked(2)
+		approvals[1]["status"], exists = "approved", true
+		h.fails("held", "krm.hfl.dev/adopt-id: "+made)
+		asked(2)
+	}
+}
+
+// A change Cloudflare holds is not sent again while it waits.
+func TestRuleChangeWaitsForApproval(t *testing.T) {
+	h := newHarness(t, "CloudforceOneRule")
+	h.create(h.object("rule"))
+	id := h.sync("rule")
+	h.serve = func(w http.ResponseWriter, req *http.Request) bool {
+		if !strings.HasSuffix(req.URL.Path, "/approvals") {
+			return false
+		}
+		if got := req.URL.Query().Get("rule_id"); got != id {
+			t.Errorf("approvals read for %q", got)
+		}
+		w.Header().Set("Content-Type", "application/json")
+		fmt.Fprintf(w, `{"approvals": [{"id": 7, "status": "pending", "change_type": "update", "rule_id": %q}], "total": 1}`, id)
+		return true
+	}
+	o := h.get("rule")
+	o.Object["spec"].(map[string]any)["enabled"] = false
+	if err := h.client.Update(context.Background(), o); err != nil {
+		t.Fatal(err)
+	}
+	n := len(h.writes)
+	h.fails("rule", "update waits for approval 7")
+	if len(h.writes) != n {
+		t.Errorf("sent again: %v", h.writes[n:])
 	}
 }

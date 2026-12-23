@@ -52,7 +52,10 @@ spec:
                 description: Fills {account_id} in /accounts/{account_id}/cloudforce-one/v2/threat-signals/skills/{skill_id}/tag-categories.
               skillID:
                 type: string
-                description: Fills {skill_id} in /accounts/{account_id}/cloudforce-one/v2/threat-signals/skills/{skill_id}/tag-categories.
+                description: "Always default-tagging-skill: Cloudflare takes tag categories for its own tagging skill only."
+                x-kubernetes-validations:
+                - rule: self == 'default-tagging-skill'
+                  message: Cloudflare takes tag categories for default-tagging-skill only
               category_uuids:
                 type: array
                 items:
