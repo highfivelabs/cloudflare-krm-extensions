@@ -28,6 +28,25 @@ handwritten:
 overrides:
   # These OpenAPI endpoints have no Terraform resource in the tracked inventory.
   apiKinds:
+    # An account's own, where the Terraform type names the zone's or both.
+    /accounts/{account_id}/logpush/jobs/{job_id}: AccountLogpushJob
+    /accounts/{account_id}/load_balancers/{load_balancer_id}: AccountLoadBalancer
+    /accounts/{account_id}/custom_pages/{identifier}: AccountCustomPages
+    /accounts/{account_id}/custom_pages/assets/{asset_name}: AccountCustomPageAsset
+    /zones/{zone_id}/access/certificates/{certificate_id}: ZeroTrustAccessZoneMtlsCertificate
+    /zones/{zone_id}/access/certificates/settings: ZeroTrustAccessZoneMtlsHostnameSettings
+    /accounts/{account_id}/vectorize/v2/indexes/{index_name}: VectorizeIndex
+    /accounts/{account_id}/pipelines/v1/pipelines/{pipeline_id}: SqlPipeline
+    /accounts/{account_id}/containers/applications/{application_id}: ContainersApplication
+    /accounts/{account_id}/workers/subdomain: WorkersAccountSubdomain
+    /accounts/{account_id}/workers/scripts/{script_name}/script-settings: WorkersScriptSettings
+    /accounts/{account_id}/workers/scripts/{script_name}/secrets/{secret_name}: WorkersScriptSecret
+    /accounts/{account_id}/workers/dispatch/namespaces/{dispatch_namespace}/scripts/{script_name}/secrets/{secret_name}: WorkersForPlatformsScriptSecret
+    /zones/{zone_id}/smart_shield: SmartShield
+    /zones/{zone_id}/smart_shield/healthchecks/{healthcheck_id}: SmartShieldHealthcheck
+    /zones/{zone_id}/page_shield: PageShield
+    /zones/{zone_id}/settings/zaraz/config: ZarazConfig
+    /zones/{zone_id}/schema_validation/settings/operations/{operation_id}: SchemaValidationOperationOverride
     /accounts/{account_id}/access/apps/{app_id}/policies/{policy_id}: ZeroTrustAccessApplicationPolicy
     /zones/{zone_id}/access/apps/{app_id}/policies/{policy_id}: ZeroTrustAccessZoneApplicationPolicy
     /accounts/{account_id}/dns_firewall/{dns_firewall_id}/reverse_dns: DnsFirewallReverseDns
@@ -84,6 +103,19 @@ overrides:
     /zones/{zone_id}/web3/hostnames/{identifier}/ipfs_universal_path/content_list/entries/{content_list_entry_identifier}: Web3ContentListEntry
     /accounts/{account_id}/custom_csrs/{custom_csr_id}: AccountCustomCsr
   apiSamples:
+    /zones/{zone_id}/access/certificates/{certificate_id}: {name: office-devices, certificate: "-----BEGIN CERTIFICATE-----\nexample\n-----END CERTIFICATE-----", associated_hostnames: [admin.example.com]}
+    /accounts/{account_id}/logpush/jobs/{job_id}: {name: gateway-http, dataset: gateway_http, destination_conf: "r2://logs/gateway?account-id=example", enabled: true}
+    /accounts/{account_id}/load_balancers/{load_balancer_id}: {name: internal.example.com, default_pools: [example-pool-id], fallback_pool: example-pool-id, enabled: true}
+    /accounts/{account_id}/custom_pages/{identifier}: {state: customized, url: https://errors.example.com/500.html}
+    /accounts/{account_id}/vectorize/v2/indexes/{index_name}: {name: articles, description: Article embeddings, config: {dimensions: 768, metric: cosine}}
+    /accounts/{account_id}/pipelines/v1/pipelines/{pipeline_id}: {name: orders, sql: INSERT INTO orders_sink SELECT * FROM orders_stream}
+    /accounts/{account_id}/containers/applications/{application_id}: {name: thumbnails, scheduling_policy: default, instances: 1, max_instances: 5, configuration: {image: registry.example.com/thumbnails:1.4.0, instance_type: basic}}
+    /accounts/{account_id}/workers/scripts/{script_name}/script-settings: {logpush: true, tags: [team-payments]}
+    /accounts/{account_id}/workers/scripts/{script_name}/secrets/{secret_name}: {name: API_KEY, type: secret_text}
+    /accounts/{account_id}/workers/dispatch/namespaces/{dispatch_namespace}/scripts/{script_name}/secrets/{secret_name}: {name: API_KEY, type: secret_text}
+    /zones/{zone_id}/smart_shield: {smart_tiered_cache: {value: "on"}, smart_routing: {value: "on"}}
+    /zones/{zone_id}/page_shield: {enabled: true, use_cloudflare_reporting_endpoint: true}
+    /zones/{zone_id}/access/certificates/settings: {settings: [{hostname: admin.example.com, china_network: false, client_certificate_forwarding: true}]}
     /accounts/{account_id}/access/apps/{app_id}: {name: Wiki, type: self_hosted, domain: wiki.example.com, session_duration: 24h}
     /zones/{zone_id}/access/apps/{app_id}: {name: Wiki, type: self_hosted, domain: wiki.example.com, session_duration: 24h}
     /accounts/{account_id}/access/groups/{group_id}: {name: Staff, include: [{email_domain: {domain: example.com}}]}
@@ -511,6 +543,11 @@ overrides:
   # Cloudflare takes an empty list and keeps the items it has, so an address
   # taken off the list would stay on it.
   rules:
+    # Neither taken by the update nor read back as sent, so a new CA would be
+    # accepted here and never trusted there. One in a Secret would get past the
+    # rule when the Secret changes (literal).
+    /accounts/{account_id}/access/certificates/{certificate_id}: {certificate: {literal: true, rule: self == oldSelf, message: "an update cannot change the certificate: make a new object for a new CA"}}
+    /zones/{zone_id}/access/certificates/{certificate_id}: {certificate: {literal: true, rule: self == oldSelf, message: "an update cannot change the certificate: make a new object for a new CA"}}
     /accounts/{account_id}/gateway/lists/{list_id}:
       items: {rule: size(self) > 0, message: "Cloudflare keeps a list's items when it is sent none: delete the list instead"}
   # Fields a kind does not offer.
@@ -549,6 +586,9 @@ overrides:
   # The spec's own secrets, inside objects: an answer that repeats one stays
   # out of the status.
   hide:
+    # The create answers the secret's text where a read answers whether there is one.
+    /accounts/{account_id}/dlp/datasets/{dataset_id}: [secret]
+    /zones/{zone_id}/settings/zaraz/config: [debugKey, variables]
     /accounts/{account_id}/access/apps/{app_id}: [scim_config.authentication]
     /zones/{zone_id}/access/apps/{app_id}: [scim_config.authentication]
     /accounts/{account_id}/access/identity_providers/{identity_provider_id}: [config.client_secret, scim_config.secret]
@@ -583,6 +623,8 @@ overrides:
   # Deleting one of these loses what Cloudflare keeps no copy of, so it waits
   # for the deletion annotation.
   protect:
+    /accounts/{account_id}/vectorize/v2/indexes/{index_name}: Deleting this index deletes every vector in it.
+    /accounts/{account_id}/workers/subdomain: Deleting the subdomain takes every Worker's workers.dev address offline, and another account may take the name.
     /zones/{zone_id}: Deleting this zone deletes its DNS records, rules, certificates and settings, and takes the domain off Cloudflare.
     /accounts/{account_id}/pages/projects/{project_name}: Deleting this project deletes every deployment of its site.
   # One API resource for several Terraform types, or separate names for scopes.
@@ -604,6 +646,12 @@ overrides:
   # Where a create's response keeps the new object's ID, when it is not "id"
   # (found by the live run).
   idFrom:
+    # Named by the caller: the answers have no id.
+    /accounts/{account_id}/vectorize/v2/indexes/{index_name}: name
+    /accounts/{account_id}/custom_pages/assets/{asset_name}: name
+    # The create answers the resource inside an object of its own.
+    /accounts/{account_id}/dlp/datasets/{dataset_id}: dataset/id
+    /zones/{zone_id}/api_gateway/user_schemas/{schema_id}: schema/schema_id
     /accounts/{account_id}/r2/buckets/{bucket_name}: name
     /accounts/{account_id}/pages/projects/{project_name}: name
     /accounts/{account_id}/pages/projects/{project_name}/domains/{domain_name}: name
@@ -627,9 +675,23 @@ overrides:
     /zones/{zone_id}/api_gateway/operations/{operation_id}: operation_id
     /accounts/{account_id}/stream/{identifier}/audio/{audio_identifier}: uid
     /accounts/{account_id}/agent-memory/namespaces/{namespace_name}: name
+  # A Worker's secret is written to the list and read by its name.
+  updates:
+    /accounts/{account_id}/workers/scripts/{script_name}/secrets/{secret_name}: {path: "/accounts/{account_id}/workers/scripts/{script_name}/secrets", method: put}
+    /accounts/{account_id}/workers/dispatch/namespaces/{dispatch_namespace}/scripts/{script_name}/secrets/{secret_name}: {path: "/accounts/{account_id}/workers/dispatch/namespaces/{dispatch_namespace}/scripts/{script_name}/secrets", method: put}
+  paramFields:
+    /accounts/{account_id}/workers/scripts/{script_name}/secrets/{secret_name}: {secret_name: name}
+    /accounts/{account_id}/workers/dispatch/namespaces/{dispatch_namespace}/scripts/{script_name}/secrets/{secret_name}: {secret_name: name}
   # Sent but never read back as sent (the live run): a certificate is read
   # back re-encoded, a CSR and a version's module source not at all.
   writeOnly:
+    /accounts/{account_id}/workers/scripts/{script_name}/secrets/{secret_name}: [key_base64, key_jwk, text]
+    /accounts/{account_id}/workers/dispatch/namespaces/{dispatch_namespace}/scripts/{script_name}/secrets/{secret_name}: [key_base64, key_jwk, text]
+    # As the zone's job.
+    /accounts/{account_id}/logpush/jobs/{job_id}: [filter, ownership_challenge]
+    /zones/{zone_id}/access/certificates/{certificate_id}: [certificate]
+    # Cloudflare does not read back the value of a secret variable.
+    /zones/{zone_id}/settings/zaraz/config: [variables]
     /accounts/{account_id}/access/apps/{app_id}: [saas_app.client_secret, scim_config.authentication]
     /zones/{zone_id}/access/apps/{app_id}: [saas_app.client_secret, scim_config.authentication]
     /accounts/{account_id}/access/identity_providers/{identity_provider_id}: [config.client_secret]
@@ -646,6 +708,12 @@ overrides:
   # D1 7400 "Unrecognized key 'name'"; Flagship 400 "Unrecognized keys").
   createOnly:
     # The update requests do not take these.
+    /accounts/{account_id}/logpush/jobs/{job_id}: [dataset]
+    /accounts/{account_id}/access/certificates/{certificate_id}: [certificate]
+    /zones/{zone_id}/access/certificates/{certificate_id}: [certificate]
+    /accounts/{account_id}/custom_pages/assets/{asset_name}: [name]
+    # A new image or instance type is a rollout, a call of its own.
+    /accounts/{account_id}/containers/applications/{application_id}: [name, scheduling_policy, durable_objects, instances, configuration.command, configuration.entrypoint, configuration.environment_variables, configuration.image, configuration.instance_type, configuration.observability]
     /accounts/{account_id}/gateway/lists/{list_id}: [type]
     /accounts/{account_id}/devices/policy/{policy_id}: [fallback_domains, profile_type]
     /zones/{zone_id}: [account, name]
@@ -724,7 +792,6 @@ overrides:
   - cloudflare_rate_limit
   excludePaths:
   - /zones/{zone_id}/settings
-  - /zones/{zone_id}/page_shield
   # Retired APIs.
   - /zones/{zone_id}/filters/{filter_id}
   - /zones/{zone_id}/firewall/rules/{rule_id}
@@ -745,6 +812,18 @@ hardBlocks:
     destination); the provider's resource has no read, update or delete.
 # What a user needs to know and the schema can't say.
 describe:
+  ContainersApplication:
+    spec.scheduling_policy: durable_object for an application whose Durable Objects start its containers, default for one Cloudflare schedules. Fixed once the application exists, as are its name, instances, image and the rest of its configuration. Give new ones with a rollout or a new object.
+  SmartShield:
+    spec.smart_tiered_cache: The same setting as the TieredCache kind's. Use one of the two. So are cache_reserve, regional_tiered_cache and smart_routing, each with a kind of its own.
+  VectorizeIndex:
+    spec.config: Fixed once the index exists, as are its name and description.
+  WorkersForPlatformsScriptSecret:
+    spec.text: Supply it through spec.secretRefs.text. Written when the spec or the Secret changes, as Cloudflare never returns it.
+  WorkersScriptSecret:
+    spec.text: Supply it through spec.secretRefs.text. Written when the spec or the Secret changes, as Cloudflare never returns it.
+  ZarazConfig:
+    spec.variables: Compared only when the spec changes, as Cloudflare does not return a secret variable's value.
   ZeroTrustAccessApplication:
     spec.policies: In order. Give a ZeroTrustAccessPolicy by its ID, as an object ({id}), or a whole policy that belongs to this application alone. Leave it out if ZeroTrustAccessApplicationPolicy objects set this application's policies. With both, each undoes the other.
     spec.scim_config.authentication: Compared only when the spec changes. Supply its secrets through spec.secretRefs, as scim_config.authentication.token, .password or .client_secret.

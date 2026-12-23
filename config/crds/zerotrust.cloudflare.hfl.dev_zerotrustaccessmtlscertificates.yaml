@@ -57,6 +57,9 @@ spec:
                   type: string
               certificate:
                 type: string
+                x-kubernetes-validations:
+                - rule: self == oldSelf
+                  message: "an update cannot change the certificate: make a new object for a new CA"
               name:
                 type: string
               connectionRef:
@@ -103,6 +106,8 @@ spec:
               message: spec.accountID is required (or set it from spec.fieldRefs.accountID)
             - rule: has(self.name) || (has(self.fieldRefs) && 'name' in self.fieldRefs) || (has(self.secretRefs) && 'name' in self.secretRefs)
               message: spec.name is required (or set it from spec.fieldRefs.name or spec.secretRefs.name)
+            - rule: has(self.certificate) && !(has(self.fieldRefs) && 'certificate' in self.fieldRefs) && !(has(self.secretRefs) && 'certificate' in self.secretRefs)
+              message: spec.certificate is required, and cannot come from spec.fieldRefs or spec.secretRefs
           status:
             type: object
             x-kubernetes-preserve-unknown-fields: true
