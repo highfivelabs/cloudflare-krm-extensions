@@ -73,7 +73,11 @@ func TestNestedSecretsStayOutOfStatus(t *testing.T) {
 		t.Fatal(err)
 	}
 	want := map[string][]string{
-		"PagesProject": {"deployment_configs.preview.env_vars", "deployment_configs.production.env_vars"},
+		"PagesProject":                        {"deployment_configs.preview.env_vars", "deployment_configs.production.env_vars"},
+		"ZeroTrustAccessApplication":          {"saas_app.client_secret", "scim_config.authentication"},
+		"ZeroTrustAccessZoneApplication":      {"saas_app.client_secret", "scim_config.authentication"},
+		"ZeroTrustAccessIdentityProvider":     {"config.client_secret"},
+		"ZeroTrustAccessZoneIdentityProvider": {"config.client_secret"},
 	}
 	for _, k := range f.Kinds {
 		for _, field := range want[k.Kind] {

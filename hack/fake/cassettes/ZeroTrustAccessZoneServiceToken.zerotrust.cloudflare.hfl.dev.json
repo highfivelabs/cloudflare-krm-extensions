@@ -1,0 +1,96 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "app": "rehearsal-app",
+    "kv": "rehearsal-kv",
+    "list": "rehearsal-list",
+    "smartTopology": "rehearsal-smartTopology",
+    "store": "rehearsal-store",
+    "urlScope": "rehearsal-urlScope",
+    "urlType": "rehearsal-urlType",
+    "version": "rehearsal-version",
+    "worker": "rehearsal-worker"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/zones/example-zone-id/access/service_tokens",
+      "body": "{\"name\":\"CI/CD token\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"client_id\":\"88bf3b6d86161464f6509f7219099e57.access.example.com\",\"created_at\":\"2014-01-01T05:20:00.12345Z\",\"expires_at\":\"2014-01-01T05:20:00.12345Z\",\"id\":270000177,\"last_seen_at\":\"2014-01-01T05:20:00.12345Z\",\"leak_report_url\":\"https://github.com/example/repo/blob/main/config.yaml\",\"leak_reported_at\":\"2014-01-01T05:20:00.12345Z\",\"leak_reporter\":\"github\",\"name\":\"CI/CD token\",\"updated_at\":\"2014-01-01T05:20:00.12345Z\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/zones/example-zone-id/access/service_tokens/270000177",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"client_id\":\"88bf3b6d86161464f6509f7219099e57.access.example.com\",\"created_at\":\"2014-01-01T05:20:00.12345Z\",\"expires_at\":\"2014-01-01T05:20:00.12345Z\",\"id\":270000177,\"last_seen_at\":\"2014-01-01T05:20:00.12345Z\",\"leak_report_url\":\"https://github.com/example/repo/blob/main/config.yaml\",\"leak_reported_at\":\"2014-01-01T05:20:00.12345Z\",\"leak_reporter\":\"github\",\"name\":\"CI/CD token\",\"updated_at\":\"2014-01-01T05:20:00.12345Z\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/zones/example-zone-id/access/service_tokens/270000177",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"client_id\":\"88bf3b6d86161464f6509f7219099e57.access.example.com\",\"created_at\":\"2014-01-01T05:20:00.12345Z\",\"expires_at\":\"2014-01-01T05:20:00.12345Z\",\"id\":270000177,\"last_seen_at\":\"2014-01-01T05:20:00.12345Z\",\"leak_report_url\":\"https://github.com/example/repo/blob/main/config.yaml\",\"leak_reported_at\":\"2014-01-01T05:20:00.12345Z\",\"leak_reporter\":\"github\",\"name\":\"CI/CD token\",\"updated_at\":\"2014-01-01T05:20:00.12345Z\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/zones/example-zone-id/access/service_tokens/270000177",
+      "body": "{\"name\":\"changed-name\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"client_id\":\"88bf3b6d86161464f6509f7219099e57.access.example.com\",\"created_at\":\"2014-01-01T05:20:00.12345Z\",\"expires_at\":\"2014-01-01T05:20:00.12345Z\",\"id\":270000177,\"last_seen_at\":\"2014-01-01T05:20:00.12345Z\",\"leak_report_url\":\"https://github.com/example/repo/blob/main/config.yaml\",\"leak_reported_at\":\"2014-01-01T05:20:00.12345Z\",\"leak_reporter\":\"github\",\"name\":\"changed-name\",\"updated_at\":\"2014-01-01T05:20:00.12345Z\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/zones/example-zone-id/access/service_tokens/270000177",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"client_id\":\"88bf3b6d86161464f6509f7219099e57.access.example.com\",\"created_at\":\"2014-01-01T05:20:00.12345Z\",\"expires_at\":\"2014-01-01T05:20:00.12345Z\",\"id\":270000177,\"last_seen_at\":\"2014-01-01T05:20:00.12345Z\",\"leak_report_url\":\"https://github.com/example/repo/blob/main/config.yaml\",\"leak_reported_at\":\"2014-01-01T05:20:00.12345Z\",\"leak_reporter\":\"github\",\"name\":\"changed-name\",\"updated_at\":\"2014-01-01T05:20:00.12345Z\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/zones/example-zone-id/access/service_tokens/270000177",
+      "body": "{\"name\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"client_id\":\"88bf3b6d86161464f6509f7219099e57.access.example.com\",\"created_at\":\"2014-01-01T05:20:00.12345Z\",\"expires_at\":\"2014-01-01T05:20:00.12345Z\",\"id\":270000177,\"last_seen_at\":\"2014-01-01T05:20:00.12345Z\",\"leak_report_url\":\"https://github.com/example/repo/blob/main/config.yaml\",\"leak_reported_at\":\"2014-01-01T05:20:00.12345Z\",\"leak_reporter\":\"github\",\"name\":\"hfl-live-drift\",\"updated_at\":\"2014-01-01T05:20:00.12345Z\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/zones/example-zone-id/access/service_tokens/270000177",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"client_id\":\"88bf3b6d86161464f6509f7219099e57.access.example.com\",\"created_at\":\"2014-01-01T05:20:00.12345Z\",\"expires_at\":\"2014-01-01T05:20:00.12345Z\",\"id\":270000177,\"last_seen_at\":\"2014-01-01T05:20:00.12345Z\",\"leak_report_url\":\"https://github.com/example/repo/blob/main/config.yaml\",\"leak_reported_at\":\"2014-01-01T05:20:00.12345Z\",\"leak_reporter\":\"github\",\"name\":\"hfl-live-drift\",\"updated_at\":\"2014-01-01T05:20:00.12345Z\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/zones/example-zone-id/access/service_tokens/270000177",
+      "body": "{\"name\":\"changed-name\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"client_id\":\"88bf3b6d86161464f6509f7219099e57.access.example.com\",\"created_at\":\"2014-01-01T05:20:00.12345Z\",\"expires_at\":\"2014-01-01T05:20:00.12345Z\",\"id\":270000177,\"last_seen_at\":\"2014-01-01T05:20:00.12345Z\",\"leak_report_url\":\"https://github.com/example/repo/blob/main/config.yaml\",\"leak_reported_at\":\"2014-01-01T05:20:00.12345Z\",\"leak_reporter\":\"github\",\"name\":\"changed-name\",\"updated_at\":\"2014-01-01T05:20:00.12345Z\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/zones/example-zone-id/access/service_tokens/270000177",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"client_id\":\"88bf3b6d86161464f6509f7219099e57.access.example.com\",\"created_at\":\"2014-01-01T05:20:00.12345Z\",\"expires_at\":\"2014-01-01T05:20:00.12345Z\",\"id\":270000177,\"last_seen_at\":\"2014-01-01T05:20:00.12345Z\",\"leak_report_url\":\"https://github.com/example/repo/blob/main/config.yaml\",\"leak_reported_at\":\"2014-01-01T05:20:00.12345Z\",\"leak_reporter\":\"github\",\"name\":\"changed-name\",\"updated_at\":\"2014-01-01T05:20:00.12345Z\"}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/zones/example-zone-id/access/service_tokens/270000177",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/zones/example-zone-id/access/service_tokens/270000177",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "app": "rehearsal-app",
+    "kv": "rehearsal-kv",
+    "list": "rehearsal-list",
+    "smartTopology": "rehearsal-smartTopology",
+    "store": "rehearsal-store",
+    "urlScope": "rehearsal-urlScope",
+    "urlType": "rehearsal-urlType",
+    "version": "rehearsal-version",
+    "worker": "rehearsal-worker"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/accounts/example-account-id/access/identity_providers",
+      "body": "{\"config\":{},\"name\":\"Widget Corps IDP\",\"type\":\"onetimepin\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"config\":{},\"id\":270000165,\"name\":\"Widget Corps IDP\",\"read_only\":true,\"saml_certificate_set\":{\"created_at\":\"2026-05-07T19:16:19.821162Z\",\"uid\":\"c409ef44-e72c-41c8-8c0b-278c8a6f4fd8\",\"updated_at\":\"2026-05-07T19:16:19.821162Z\"},\"scim_config\":\"270000166\",\"type\":\"onetimepin\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/access/identity_providers/270000165",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"config\":{},\"id\":270000165,\"name\":\"Widget Corps IDP\",\"read_only\":true,\"saml_certificate_set\":{\"created_at\":\"2026-05-07T19:16:19.821162Z\",\"uid\":\"c409ef44-e72c-41c8-8c0b-278c8a6f4fd8\",\"updated_at\":\"2026-05-07T19:16:19.821162Z\"},\"scim_config\":\"270000166\",\"type\":\"onetimepin\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/access/identity_providers/270000165",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"config\":{},\"id\":270000165,\"name\":\"Widget Corps IDP\",\"read_only\":true,\"saml_certificate_set\":{\"created_at\":\"2026-05-07T19:16:19.821162Z\",\"uid\":\"c409ef44-e72c-41c8-8c0b-278c8a6f4fd8\",\"updated_at\":\"2026-05-07T19:16:19.821162Z\"},\"scim_config\":\"270000166\",\"type\":\"onetimepin\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/accounts/example-account-id/access/identity_providers/270000165",
+      "body": "{\"config\":{},\"name\":\"changed-name\",\"scim_config\":\"270000166\",\"type\":\"onetimepin\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"config\":{},\"id\":270000165,\"name\":\"changed-name\",\"read_only\":true,\"saml_certificate_set\":{\"created_at\":\"2026-05-07T19:16:19.821162Z\",\"uid\":\"c409ef44-e72c-41c8-8c0b-278c8a6f4fd8\",\"updated_at\":\"2026-05-07T19:16:19.821162Z\"},\"scim_config\":\"270000167\",\"type\":\"onetimepin\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/access/identity_providers/270000165",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"config\":{},\"id\":270000165,\"name\":\"changed-name\",\"read_only\":true,\"saml_certificate_set\":{\"created_at\":\"2026-05-07T19:16:19.821162Z\",\"uid\":\"c409ef44-e72c-41c8-8c0b-278c8a6f4fd8\",\"updated_at\":\"2026-05-07T19:16:19.821162Z\"},\"scim_config\":\"270000167\",\"type\":\"onetimepin\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/access/identity_providers/270000165",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"config\":{},\"id\":270000165,\"name\":\"changed-name\",\"read_only\":true,\"saml_certificate_set\":{\"created_at\":\"2026-05-07T19:16:19.821162Z\",\"uid\":\"c409ef44-e72c-41c8-8c0b-278c8a6f4fd8\",\"updated_at\":\"2026-05-07T19:16:19.821162Z\"},\"scim_config\":\"270000167\",\"type\":\"onetimepin\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/accounts/example-account-id/access/identity_providers/270000165",
+      "body": "{\"name\":\"hfl-live-drift\",\"scim_config\":\"270000167\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"config\":{},\"id\":270000165,\"name\":\"hfl-live-drift\",\"read_only\":true,\"saml_certificate_set\":{\"created_at\":\"2026-05-07T19:16:19.821162Z\",\"uid\":\"c409ef44-e72c-41c8-8c0b-278c8a6f4fd8\",\"updated_at\":\"2026-05-07T19:16:19.821162Z\"},\"scim_config\":\"270000168\",\"type\":\"onetimepin\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/access/identity_providers/270000165",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"config\":{},\"id\":270000165,\"name\":\"hfl-live-drift\",\"read_only\":true,\"saml_certificate_set\":{\"created_at\":\"2026-05-07T19:16:19.821162Z\",\"uid\":\"c409ef44-e72c-41c8-8c0b-278c8a6f4fd8\",\"updated_at\":\"2026-05-07T19:16:19.821162Z\"},\"scim_config\":\"270000168\",\"type\":\"onetimepin\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/accounts/example-account-id/access/identity_providers/270000165",
+      "body": "{\"config\":{},\"name\":\"changed-name\",\"scim_config\":\"270000168\",\"type\":\"onetimepin\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"config\":{},\"id\":270000165,\"name\":\"changed-name\",\"read_only\":true,\"saml_certificate_set\":{\"created_at\":\"2026-05-07T19:16:19.821162Z\",\"uid\":\"c409ef44-e72c-41c8-8c0b-278c8a6f4fd8\",\"updated_at\":\"2026-05-07T19:16:19.821162Z\"},\"scim_config\":\"270000169\",\"type\":\"onetimepin\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/access/identity_providers/270000165",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"config\":{},\"id\":270000165,\"name\":\"changed-name\",\"read_only\":true,\"saml_certificate_set\":{\"created_at\":\"2026-05-07T19:16:19.821162Z\",\"uid\":\"c409ef44-e72c-41c8-8c0b-278c8a6f4fd8\",\"updated_at\":\"2026-05-07T19:16:19.821162Z\"},\"scim_config\":\"270000169\",\"type\":\"onetimepin\"}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/accounts/example-account-id/access/identity_providers/270000165",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/access/identity_providers/270000165",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

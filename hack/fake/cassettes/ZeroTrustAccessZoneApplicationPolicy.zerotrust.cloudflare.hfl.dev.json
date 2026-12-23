@@ -1,0 +1,96 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "app": "rehearsal-app",
+    "kv": "rehearsal-kv",
+    "list": "rehearsal-list",
+    "smartTopology": "rehearsal-smartTopology",
+    "store": "rehearsal-store",
+    "urlScope": "rehearsal-urlScope",
+    "urlType": "rehearsal-urlType",
+    "version": "rehearsal-version",
+    "worker": "rehearsal-worker"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/zones/example-zone-id/access/apps/example-app-id/policies",
+      "body": "{\"decision\":\"allow\",\"include\":[{\"email_domain\":{\"domain\":\"example.com\"}}],\"name\":\"Allow staff\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"created_at\":\"2014-01-01T05:20:00.12345Z\",\"decision\":\"allow\",\"id\":270000226,\"include\":[{\"email_domain\":{\"domain\":\"example.com\"}}],\"name\":\"Allow staff\",\"updated_at\":\"2014-01-01T05:20:00.12345Z\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/zones/example-zone-id/access/apps/example-app-id/policies/270000226",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"created_at\":\"2014-01-01T05:20:00.12345Z\",\"decision\":\"allow\",\"id\":270000226,\"include\":[{\"email_domain\":{\"domain\":\"example.com\"}}],\"name\":\"Allow staff\",\"updated_at\":\"2014-01-01T05:20:00.12345Z\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/zones/example-zone-id/access/apps/example-app-id/policies/270000226",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"created_at\":\"2014-01-01T05:20:00.12345Z\",\"decision\":\"allow\",\"id\":270000226,\"include\":[{\"email_domain\":{\"domain\":\"example.com\"}}],\"name\":\"Allow staff\",\"updated_at\":\"2014-01-01T05:20:00.12345Z\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/zones/example-zone-id/access/apps/example-app-id/policies/270000226",
+      "body": "{\"decision\":\"changed-decision\",\"include\":[{\"email_domain\":{\"domain\":\"example.com\"}}],\"name\":\"Allow staff\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"created_at\":\"2014-01-01T05:20:00.12345Z\",\"decision\":\"changed-decision\",\"id\":270000226,\"include\":[{\"email_domain\":{\"domain\":\"example.com\"}}],\"name\":\"Allow staff\",\"updated_at\":\"2014-01-01T05:20:00.12345Z\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/zones/example-zone-id/access/apps/example-app-id/policies/270000226",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"created_at\":\"2014-01-01T05:20:00.12345Z\",\"decision\":\"changed-decision\",\"id\":270000226,\"include\":[{\"email_domain\":{\"domain\":\"example.com\"}}],\"name\":\"Allow staff\",\"updated_at\":\"2014-01-01T05:20:00.12345Z\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/zones/example-zone-id/access/apps/example-app-id/policies/270000226",
+      "body": "{\"decision\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"created_at\":\"2014-01-01T05:20:00.12345Z\",\"decision\":\"hfl-live-drift\",\"id\":270000226,\"include\":[{\"email_domain\":{\"domain\":\"example.com\"}}],\"name\":\"Allow staff\",\"updated_at\":\"2014-01-01T05:20:00.12345Z\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/zones/example-zone-id/access/apps/example-app-id/policies/270000226",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"created_at\":\"2014-01-01T05:20:00.12345Z\",\"decision\":\"hfl-live-drift\",\"id\":270000226,\"include\":[{\"email_domain\":{\"domain\":\"example.com\"}}],\"name\":\"Allow staff\",\"updated_at\":\"2014-01-01T05:20:00.12345Z\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/zones/example-zone-id/access/apps/example-app-id/policies/270000226",
+      "body": "{\"decision\":\"changed-decision\",\"include\":[{\"email_domain\":{\"domain\":\"example.com\"}}],\"name\":\"Allow staff\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"created_at\":\"2014-01-01T05:20:00.12345Z\",\"decision\":\"changed-decision\",\"id\":270000226,\"include\":[{\"email_domain\":{\"domain\":\"example.com\"}}],\"name\":\"Allow staff\",\"updated_at\":\"2014-01-01T05:20:00.12345Z\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/zones/example-zone-id/access/apps/example-app-id/policies/270000226",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"created_at\":\"2014-01-01T05:20:00.12345Z\",\"decision\":\"changed-decision\",\"id\":270000226,\"include\":[{\"email_domain\":{\"domain\":\"example.com\"}}],\"name\":\"Allow staff\",\"updated_at\":\"2014-01-01T05:20:00.12345Z\"}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/zones/example-zone-id/access/apps/example-app-id/policies/270000226",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/zones/example-zone-id/access/apps/example-app-id/policies/270000226",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

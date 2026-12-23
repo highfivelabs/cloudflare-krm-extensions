@@ -7161,6 +7161,92 @@ kinds:
     status: ready
     tools: []
   readiness: fake
+- kind: ZeroTrustAccessApplication
+  group: zerotrust.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: zerotrustaccessapplications
+  shape: crud
+  create:
+    method: POST
+    path: /accounts/{account_id}/access/apps
+  read:
+    method: GET
+    path: /accounts/{account_id}/access/apps/{app_id}
+  update:
+    method: PUT
+    path: /accounts/{account_id}/access/apps/{app_id}
+  delete:
+    method: DELETE
+    path: /accounts/{account_id}/access/apps/{app_id}
+  params:
+  - name: account_id
+    field: accountID
+  id:
+    param: app_id
+    from: id
+  writeOnly:
+  - saas_app.client_secret
+  - scim_config.authentication
+  envelope: result
+  terraform:
+  - cloudflare_zero_trust_access_application
+  sample:
+    accountID: example-account-id
+    name: Wiki
+    type: self_hosted
+    domain: wiki.example.com
+    session_duration: 24h
+  serverFields:
+    aud: 737646a56ab1df6ec9bddc7e5ca84eaf3b0768850f3ffb5d74f1534911fe3893
+    created_at: '2014-01-01T05:20:00.12345Z'
+    updated_at: '2014-01-01T05:20:00.12345Z'
+  secretOutputs:
+  - saas_app.client_secret
+  - scim_config.authentication
+  readiness: fake
+- kind: ZeroTrustAccessZoneApplication
+  group: zerotrust.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: zerotrustaccesszoneapplications
+  shape: crud
+  create:
+    method: POST
+    path: /zones/{zone_id}/access/apps
+  read:
+    method: GET
+    path: /zones/{zone_id}/access/apps/{app_id}
+  update:
+    method: PUT
+    path: /zones/{zone_id}/access/apps/{app_id}
+  delete:
+    method: DELETE
+    path: /zones/{zone_id}/access/apps/{app_id}
+  params:
+  - name: zone_id
+    field: zoneID
+  id:
+    param: app_id
+    from: id
+  writeOnly:
+  - saas_app.client_secret
+  - scim_config.authentication
+  envelope: result
+  terraform:
+  - cloudflare_zero_trust_access_application
+  sample:
+    zoneID: example-zone-id
+    name: Wiki
+    type: self_hosted
+    domain: wiki.example.com
+    session_duration: 24h
+  serverFields:
+    aud: 737646a56ab1df6ec9bddc7e5ca84eaf3b0768850f3ffb5d74f1534911fe3893
+    created_at: '2014-01-01T05:20:00.12345Z'
+    updated_at: '2014-01-01T05:20:00.12345Z'
+  secretOutputs:
+  - saas_app.client_secret
+  - scim_config.authentication
+  readiness: fake
 - kind: ZeroTrustAccessCustomPage
   group: zerotrust.cloudflare.hfl.dev
   version: v1alpha1
@@ -7193,6 +7279,165 @@ kinds:
     custom_html: <html><body><h1>Access Denied</h1></body></html>
     type: identity_denied
   readiness: fake
+- kind: ZeroTrustAccessGroup
+  group: zerotrust.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: zerotrustaccessgroups
+  shape: crud
+  create:
+    method: POST
+    path: /accounts/{account_id}/access/groups
+  read:
+    method: GET
+    path: /accounts/{account_id}/access/groups/{group_id}
+  update:
+    method: PUT
+    path: /accounts/{account_id}/access/groups/{group_id}
+  delete:
+    method: DELETE
+    path: /accounts/{account_id}/access/groups/{group_id}
+  params:
+  - name: account_id
+    field: accountID
+  id:
+    param: group_id
+    from: id
+  envelope: result
+  terraform:
+  - cloudflare_zero_trust_access_group
+  sample:
+    accountID: example-account-id
+    name: Staff
+    include:
+    - email_domain:
+        domain: example.com
+  serverFields:
+    created_at: '2014-01-01T05:20:00.12345Z'
+    updated_at: '2014-01-01T05:20:00.12345Z'
+  readiness: fake
+- kind: ZeroTrustAccessZoneGroup
+  group: zerotrust.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: zerotrustaccesszonegroups
+  shape: crud
+  create:
+    method: POST
+    path: /zones/{zone_id}/access/groups
+  read:
+    method: GET
+    path: /zones/{zone_id}/access/groups/{group_id}
+  update:
+    method: PUT
+    path: /zones/{zone_id}/access/groups/{group_id}
+  delete:
+    method: DELETE
+    path: /zones/{zone_id}/access/groups/{group_id}
+  params:
+  - name: zone_id
+    field: zoneID
+  id:
+    param: group_id
+    from: id
+  envelope: result
+  terraform:
+  - cloudflare_zero_trust_access_group
+  sample:
+    zoneID: example-zone-id
+    name: Staff
+    include:
+    - email_domain:
+        domain: example.com
+  serverFields:
+    created_at: '2014-01-01T05:20:00.12345Z'
+    updated_at: '2014-01-01T05:20:00.12345Z'
+  readiness: fake
+- kind: ZeroTrustAccessIdentityProvider
+  group: zerotrust.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: zerotrustaccessidentityproviders
+  shape: crud
+  create:
+    method: POST
+    path: /accounts/{account_id}/access/identity_providers
+  read:
+    method: GET
+    path: /accounts/{account_id}/access/identity_providers/{identity_provider_id}
+  update:
+    method: PUT
+    path: /accounts/{account_id}/access/identity_providers/{identity_provider_id}
+    carry:
+    - scim_config
+  delete:
+    method: DELETE
+    path: /accounts/{account_id}/access/identity_providers/{identity_provider_id}
+  params:
+  - name: account_id
+    field: accountID
+  id:
+    param: identity_provider_id
+    from: id
+  writeOnly:
+  - config.client_secret
+  envelope: result
+  terraform:
+  - cloudflare_zero_trust_access_identity_provider
+  sample:
+    accountID: example-account-id
+    config: {}
+    name: Widget Corps IDP
+    type: onetimepin
+  serverFields:
+    read_only: true
+    saml_certificate_set:
+      created_at: '2026-05-07T19:16:19.821162Z'
+      uid: c409ef44-e72c-41c8-8c0b-278c8a6f4fd8
+      updated_at: '2026-05-07T19:16:19.821162Z'
+    scim_config: {}
+  readiness: fake
+  secretOutputs:
+  - config.client_secret
+  - scim_config.secret
+- kind: ZeroTrustAccessZoneIdentityProvider
+  group: zerotrust.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: zerotrustaccesszoneidentityproviders
+  shape: crud
+  create:
+    method: POST
+    path: /zones/{zone_id}/access/identity_providers
+  read:
+    method: GET
+    path: /zones/{zone_id}/access/identity_providers/{identity_provider_id}
+  update:
+    method: PUT
+    path: /zones/{zone_id}/access/identity_providers/{identity_provider_id}
+    carry:
+    - scim_config
+  delete:
+    method: DELETE
+    path: /zones/{zone_id}/access/identity_providers/{identity_provider_id}
+  params:
+  - name: zone_id
+    field: zoneID
+  id:
+    param: identity_provider_id
+    from: id
+  writeOnly:
+  - config.client_secret
+  envelope: result
+  terraform:
+  - cloudflare_zero_trust_access_identity_provider
+  sample:
+    zoneID: example-zone-id
+    config: {}
+    name: Widget Corps IDP
+    type: onetimepin
+  serverFields:
+    scim_config: {}
+  readiness: fake
+  secretOutputs:
+  - config.client_secret
+  - scim_config.secret
 - kind: ZeroTrustAccessInfrastructureTarget
   group: zerotrust.cloudflare.hfl.dev
   version: v1alpha1
@@ -7316,6 +7561,128 @@ kinds:
   sample:
     accountID: example-account-id
     settings: []
+  readiness: fake
+- kind: ZeroTrustAccessPolicy
+  group: zerotrust.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: zerotrustaccesspolicies
+  shape: crud
+  create:
+    method: POST
+    path: /accounts/{account_id}/access/policies
+  read:
+    method: GET
+    path: /accounts/{account_id}/access/policies/{policy_id}
+  update:
+    method: PUT
+    path: /accounts/{account_id}/access/policies/{policy_id}
+  delete:
+    method: DELETE
+    path: /accounts/{account_id}/access/policies/{policy_id}
+  params:
+  - name: account_id
+    field: accountID
+  id:
+    param: policy_id
+    from: id
+  envelope: result
+  terraform:
+  - cloudflare_zero_trust_access_policy
+  sample:
+    accountID: example-account-id
+    decision: allow
+    include:
+    - email_domain:
+        domain: example.com
+    name: Allow staff
+  serverFields:
+    account_id: 023e105f4ecef8ad9ca31a8372d0c353
+    app_count: 2
+    created_at: '2014-01-01T05:20:00.12345Z'
+    reusable: true
+    updated_at: '2014-01-01T05:20:00.12345Z'
+  readiness: fake
+- kind: ZeroTrustAccessServiceToken
+  group: zerotrust.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: zerotrustaccessservicetokens
+  shape: crud
+  create:
+    method: POST
+    path: /accounts/{account_id}/access/service_tokens
+  read:
+    method: GET
+    path: /accounts/{account_id}/access/service_tokens/{service_token_id}
+  update:
+    method: PUT
+    path: /accounts/{account_id}/access/service_tokens/{service_token_id}
+  delete:
+    method: DELETE
+    path: /accounts/{account_id}/access/service_tokens/{service_token_id}
+  params:
+  - name: account_id
+    field: accountID
+  id:
+    param: service_token_id
+    from: id
+  envelope: result
+  terraform:
+  - cloudflare_zero_trust_access_service_token
+  sample:
+    accountID: example-account-id
+    name: CI/CD token
+  serverFields:
+    client_id: 88bf3b6d86161464f6509f7219099e57.access.example.com
+    created_at: '2014-01-01T05:20:00.12345Z'
+    expires_at: '2014-01-01T05:20:00.12345Z'
+    last_seen_at: '2014-01-01T05:20:00.12345Z'
+    leak_report_url: https://github.com/example/repo/blob/main/config.yaml
+    leak_reported_at: '2014-01-01T05:20:00.12345Z'
+    leak_reporter: github
+    updated_at: '2014-01-01T05:20:00.12345Z'
+  secretOutputs:
+  - client_secret
+  readiness: fake
+- kind: ZeroTrustAccessZoneServiceToken
+  group: zerotrust.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: zerotrustaccesszoneservicetokens
+  shape: crud
+  create:
+    method: POST
+    path: /zones/{zone_id}/access/service_tokens
+  read:
+    method: GET
+    path: /zones/{zone_id}/access/service_tokens/{service_token_id}
+  update:
+    method: PUT
+    path: /zones/{zone_id}/access/service_tokens/{service_token_id}
+  delete:
+    method: DELETE
+    path: /zones/{zone_id}/access/service_tokens/{service_token_id}
+  params:
+  - name: zone_id
+    field: zoneID
+  id:
+    param: service_token_id
+    from: id
+  envelope: result
+  terraform:
+  - cloudflare_zero_trust_access_service_token
+  sample:
+    zoneID: example-zone-id
+    name: CI/CD token
+  serverFields:
+    client_id: 88bf3b6d86161464f6509f7219099e57.access.example.com
+    created_at: '2014-01-01T05:20:00.12345Z'
+    expires_at: '2014-01-01T05:20:00.12345Z'
+    last_seen_at: '2014-01-01T05:20:00.12345Z'
+    leak_report_url: https://github.com/example/repo/blob/main/config.yaml
+    leak_reported_at: '2014-01-01T05:20:00.12345Z'
+    leak_reporter: github
+    updated_at: '2014-01-01T05:20:00.12345Z'
+  secretOutputs:
+  - client_secret
   readiness: fake
 - kind: ZeroTrustAccessShortLivedCertificate
   group: zerotrust.cloudflare.hfl.dev
@@ -7959,6 +8326,44 @@ kinds:
     created_at: '2000-01-01T00:00:00Z'
     updated_at: '2000-01-01T00:00:00Z'
   readiness: fake
+- kind: ZeroTrustDeviceCustomProfile
+  group: zerotrust.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: zerotrustdevicecustomprofiles
+  shape: crud
+  create:
+    method: POST
+    path: /accounts/{account_id}/devices/policy
+  read:
+    method: GET
+    path: /accounts/{account_id}/devices/policy/{policy_id}
+  update:
+    method: PATCH
+    path: /accounts/{account_id}/devices/policy/{policy_id}
+  delete:
+    method: DELETE
+    path: /accounts/{account_id}/devices/policy/{policy_id}
+  params:
+  - name: account_id
+    field: accountID
+  id:
+    param: policy_id
+    from: policy_id
+  createOnly:
+  - fallback_domains
+  - profile_type
+  envelope: result
+  terraform:
+  - cloudflare_zero_trust_device_custom_profile
+  sample:
+    accountID: example-account-id
+    name: Developers
+    precedence: 100
+    match: identity.groups.name == "developers"
+  serverFields:
+    gateway_unique_id: 699d98642c564d2e855e9661899b7252
+    target_tests: []
+  readiness: fake
 - kind: ZeroTrustDeviceCustomProfileLocalDomainFallback
   group: zerotrust.cloudflare.hfl.dev
   version: v1alpha1
@@ -7986,6 +8391,36 @@ kinds:
     accountID: example-account-id
     policyID: example-policy-id
     domains: []
+  readiness: fake
+- kind: ZeroTrustDeviceDefaultProfile
+  group: zerotrust.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: zerotrustdevicedefaultprofiles
+  shape: settings
+  read:
+    method: GET
+    path: /accounts/{account_id}/devices/policy
+  update:
+    method: PATCH
+    path: /accounts/{account_id}/devices/policy
+  params:
+  - name: account_id
+    field: accountID
+  envelope: result
+  terraform:
+  - cloudflare_zero_trust_device_default_profile
+  sample:
+    accountID: example-account-id
+    switch_locked: true
+    auto_connect: 0
+    support_url: example-support-url
+  serverFields:
+    default: true
+    enabled: true
+    fallback_domains: []
+    gateway_unique_id: 699d98642c564d2e855e9661899b7252
+    policy_id: f174e90a-fafe-4643-bbbc-4a0ed4fc8415
+    profile_type: warp
   readiness: fake
 - kind: ZeroTrustDeviceDefaultProfileCertificates
   group: zerotrust.cloudflare.hfl.dev
@@ -8168,6 +8603,42 @@ kinds:
     type: workspace_one
     interval: 10m
     config: {}
+  readiness: fake
+- kind: ZeroTrustDevicePostureRule
+  group: zerotrust.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: zerotrustdeviceposturerules
+  shape: crud
+  create:
+    method: POST
+    path: /accounts/{account_id}/devices/posture
+  read:
+    method: GET
+    path: /accounts/{account_id}/devices/posture/{rule_id}
+  update:
+    method: PUT
+    path: /accounts/{account_id}/devices/posture/{rule_id}
+  delete:
+    method: DELETE
+    path: /accounts/{account_id}/devices/posture/{rule_id}
+  params:
+  - name: account_id
+    field: accountID
+  id:
+    param: rule_id
+    from: id
+  envelope: result
+  terraform:
+  - cloudflare_zero_trust_device_posture_rule
+  sample:
+    accountID: example-account-id
+    name: Disk encryption
+    type: disk_encryption
+    schedule: 5m
+    input:
+      requireAll: true
+  serverFields:
+    enabled: true
   readiness: fake
 - kind: ZeroTrustDeviceSettings
   group: zerotrust.cloudflare.hfl.dev
@@ -8969,6 +9440,50 @@ kinds:
     updated_at: '2014-01-01T05:20:00.12345Z'
     url: https://pac.cloudflare-gateway.com/699d98642c564d2e855e9661899b7252/pac_devops
   readiness: fake
+- kind: ZeroTrustGatewayPolicy
+  group: zerotrust.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: zerotrustgatewaypolicies
+  shape: crud
+  create:
+    method: POST
+    path: /accounts/{account_id}/gateway/rules
+  read:
+    method: GET
+    path: /accounts/{account_id}/gateway/rules/{rule_id}
+    goneIf:
+    - deleted_at
+  update:
+    method: PUT
+    path: /accounts/{account_id}/gateway/rules/{rule_id}
+  delete:
+    method: DELETE
+    path: /accounts/{account_id}/gateway/rules/{rule_id}
+  params:
+  - name: account_id
+    field: accountID
+  id:
+    param: rule_id
+    from: id
+  envelope: result
+  terraform:
+  - cloudflare_zero_trust_gateway_policy
+  sample:
+    accountID: example-account-id
+    name: Block security risks
+    action: block
+    filters:
+    - dns
+    traffic: any(dns.security_category[*] in {80 83})
+  serverFields:
+    created_at: '2014-01-01T05:20:00.12345Z'
+    read_only: true
+    sharable: true
+    source_account: example-source-account
+    updated_at: '2014-01-01T05:20:00.12345Z'
+    version: 1
+    warning_status: example-warning-status
+  readiness: fake
 - kind: ZeroTrustGatewayProxyEndpoint
   group: zerotrust.cloudflare.hfl.dev
   version: v1alpha1
@@ -9002,6 +9517,75 @@ kinds:
     created_at: '2014-01-01T05:20:00.12345Z'
     ips: []
     subdomain: oli3n9zkz5.proxy.cloudflare-gateway.com
+    updated_at: '2014-01-01T05:20:00.12345Z'
+  readiness: fake
+- kind: ZeroTrustGatewaySettings
+  group: zerotrust.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: zerotrustgatewaysettingses
+  shape: settings
+  read:
+    method: GET
+    path: /accounts/{account_id}/gateway/configuration
+  update:
+    method: PATCH
+    path: /accounts/{account_id}/gateway/configuration
+  params:
+  - name: account_id
+    field: accountID
+  envelope: result
+  terraform:
+  - cloudflare_zero_trust_gateway_settings
+  sample:
+    accountID: example-account-id
+    settings:
+      activity_log:
+        enabled: true
+      tls_decrypt:
+        enabled: true
+  serverFields:
+    created_at: '2014-01-01T05:20:00.12345Z'
+    updated_at: '2014-01-01T05:20:00.12345Z'
+  readiness: fake
+- kind: ZeroTrustList
+  group: zerotrust.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: zerotrustlists
+  shape: crud
+  create:
+    method: POST
+    path: /accounts/{account_id}/gateway/lists
+  read:
+    method: GET
+    path: /accounts/{account_id}/gateway/lists/{list_id}
+  update:
+    method: PUT
+    path: /accounts/{account_id}/gateway/lists/{list_id}
+  delete:
+    method: DELETE
+    path: /accounts/{account_id}/gateway/lists/{list_id}
+  params:
+  - name: account_id
+    field: accountID
+  id:
+    param: list_id
+    from: id
+  createOnly:
+  - type
+  compare:
+    items: unordered
+  envelope: result
+  terraform:
+  - cloudflare_zero_trust_list
+  sample:
+    accountID: example-account-id
+    name: Office addresses
+    type: IP
+    items:
+    - value: 198.51.100.4
+  serverFields:
+    count: 20
+    created_at: '2014-01-01T05:20:00.12345Z'
     updated_at: '2014-01-01T05:20:00.12345Z'
   readiness: fake
 - kind: ZeroTrustNetworkHostnameRoute
@@ -11472,6 +12056,46 @@ kinds:
       error_retention: 604800000
       success_retention: 86400000
   readiness: fake
+- kind: ZeroTrustAccessApplicationPolicy
+  group: zerotrust.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: zerotrustaccessapplicationpolicies
+  shape: crud
+  create:
+    method: POST
+    path: /accounts/{account_id}/access/apps/{app_id}/policies
+  read:
+    method: GET
+    path: /accounts/{account_id}/access/apps/{app_id}/policies/{policy_id}
+  update:
+    method: PUT
+    path: /accounts/{account_id}/access/apps/{app_id}/policies/{policy_id}
+  delete:
+    method: DELETE
+    path: /accounts/{account_id}/access/apps/{app_id}/policies/{policy_id}
+  params:
+  - name: account_id
+    field: accountID
+  - name: app_id
+    field: appID
+  id:
+    param: policy_id
+    from: id
+  envelope: result
+  terraform: []
+  sample:
+    accountID: example-account-id
+    appID: example-app-id
+    decision: allow
+    include:
+    - email_domain:
+        domain: example.com
+    name: Allow staff
+  serverFields:
+    account_id: 023e105f4ecef8ad9ca31a8372d0c353
+    created_at: '2014-01-01T05:20:00.12345Z'
+    updated_at: '2014-01-01T05:20:00.12345Z'
+  readiness: fake
 - kind: ZeroTrustAccessIdpFederationGrant
   group: zerotrust.cloudflare.hfl.dev
   version: v1alpha1
@@ -11528,6 +12152,45 @@ kinds:
   sample:
     accountID: example-account-id
     name: Employees
+  serverFields:
+    created_at: '2014-01-01T05:20:00.12345Z'
+    updated_at: '2014-01-01T05:20:00.12345Z'
+  readiness: fake
+- kind: ZeroTrustAccessZoneApplicationPolicy
+  group: zerotrust.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: zerotrustaccesszoneapplicationpolicies
+  shape: crud
+  create:
+    method: POST
+    path: /zones/{zone_id}/access/apps/{app_id}/policies
+  read:
+    method: GET
+    path: /zones/{zone_id}/access/apps/{app_id}/policies/{policy_id}
+  update:
+    method: PUT
+    path: /zones/{zone_id}/access/apps/{app_id}/policies/{policy_id}
+  delete:
+    method: DELETE
+    path: /zones/{zone_id}/access/apps/{app_id}/policies/{policy_id}
+  params:
+  - name: zone_id
+    field: zoneID
+  - name: app_id
+    field: appID
+  id:
+    param: policy_id
+    from: id
+  envelope: result
+  terraform: []
+  sample:
+    zoneID: example-zone-id
+    appID: example-app-id
+    name: Allow staff
+    decision: allow
+    include:
+    - email_domain:
+        domain: example.com
   serverFields:
     created_at: '2014-01-01T05:20:00.12345Z'
     updated_at: '2014-01-01T05:20:00.12345Z'

@@ -1,0 +1,103 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "app": "rehearsal-app",
+    "kv": "rehearsal-kv",
+    "list": "rehearsal-list",
+    "smartTopology": "rehearsal-smartTopology",
+    "store": "rehearsal-store",
+    "urlScope": "rehearsal-urlScope",
+    "urlType": "rehearsal-urlType",
+    "version": "rehearsal-version",
+    "worker": "rehearsal-worker"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/zones/example-zone-id/access/identity_providers",
+      "body": "{\"config\":{},\"name\":\"Widget Corps IDP\",\"type\":\"onetimepin\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"config\":{},\"id\":270000170,\"name\":\"Widget Corps IDP\",\"scim_config\":\"270000171\",\"type\":\"onetimepin\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/zones/example-zone-id/access/identity_providers/270000170",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"config\":{},\"id\":270000170,\"name\":\"Widget Corps IDP\",\"scim_config\":\"270000171\",\"type\":\"onetimepin\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/zones/example-zone-id/access/identity_providers/270000170",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"config\":{},\"id\":270000170,\"name\":\"Widget Corps IDP\",\"scim_config\":\"270000171\",\"type\":\"onetimepin\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/zones/example-zone-id/access/identity_providers/270000170",
+      "body": "{\"config\":{},\"name\":\"changed-name\",\"scim_config\":\"270000171\",\"type\":\"onetimepin\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"config\":{},\"id\":270000170,\"name\":\"changed-name\",\"scim_config\":\"270000172\",\"type\":\"onetimepin\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/zones/example-zone-id/access/identity_providers/270000170",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"config\":{},\"id\":270000170,\"name\":\"changed-name\",\"scim_config\":\"270000172\",\"type\":\"onetimepin\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/zones/example-zone-id/access/identity_providers/270000170",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"config\":{},\"id\":270000170,\"name\":\"changed-name\",\"scim_config\":\"270000172\",\"type\":\"onetimepin\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/zones/example-zone-id/access/identity_providers/270000170",
+      "body": "{\"name\":\"hfl-live-drift\",\"scim_config\":\"270000172\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"config\":{},\"id\":270000170,\"name\":\"hfl-live-drift\",\"scim_config\":\"270000173\",\"type\":\"onetimepin\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/zones/example-zone-id/access/identity_providers/270000170",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"config\":{},\"id\":270000170,\"name\":\"hfl-live-drift\",\"scim_config\":\"270000173\",\"type\":\"onetimepin\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/zones/example-zone-id/access/identity_providers/270000170",
+      "body": "{\"config\":{},\"name\":\"changed-name\",\"scim_config\":\"270000173\",\"type\":\"onetimepin\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"config\":{},\"id\":270000170,\"name\":\"changed-name\",\"scim_config\":\"270000174\",\"type\":\"onetimepin\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/zones/example-zone-id/access/identity_providers/270000170",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"config\":{},\"id\":270000170,\"name\":\"changed-name\",\"scim_config\":\"270000174\",\"type\":\"onetimepin\"}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/zones/example-zone-id/access/identity_providers/270000170",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/zones/example-zone-id/access/identity_providers/270000170",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

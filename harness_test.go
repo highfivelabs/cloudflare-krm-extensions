@@ -6,6 +6,7 @@ package extensions
 import (
 	"bytes"
 	"context"
+	"encoding/json"
 	"io"
 	"net/http"
 	"net/http/httptest"
@@ -37,6 +38,8 @@ type harness struct {
 	r      *reconciler.Reconciler
 	writes []string // "POST /certificates"
 	sent   []string // each write's body
+	// answer changes what the API answers in result.
+	answer func(method string, result map[string]any)
 }
 
 const testNS = "default"
@@ -64,7 +67,24 @@ func newHarness(t *testing.T, kind string) *harness {
 			h.writes = append(h.writes, req.Method+" "+req.URL.Path)
 			h.sent = append(h.sent, string(body))
 		}
-		api.ServeHTTP(w, req)
+		if h.answer == nil {
+			api.ServeHTTP(w, req)
+			return
+		}
+		rec := httptest.NewRecorder()
+		api.ServeHTTP(rec, req)
+		var answer map[string]any
+		if err := json.Unmarshal(rec.Body.Bytes(), &answer); err != nil {
+			t.Error(err)
+		}
+		if result, ok := answer["result"].(map[string]any); ok {
+			h.answer(req.Method, result)
+		}
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(rec.Code)
+		if err := json.NewEncoder(w).Encode(answer); err != nil {
+			t.Error(err)
+		}
 	}))
 	t.Cleanup(srv.Close)
 
@@ -117,6 +137,14 @@ func (h *harness) create(o client.Object) {
 // valid fails the test unless the API server would take the object.
 func (h *harness) valid(o *unstructured.Unstructured) {
 	h.t.Helper()
+	for _, p := range h.problems(o) {
+		h.t.Errorf("the API server refuses %s: %v", o.GetName(), p)
+	}
+}
+
+// problems are what the API server would refuse the object for.
+func (h *harness) problems(o *unstructured.Unstructured) []crdcheck.Problem {
+	h.t.Helper()
 	crds, err := crdcheck.Load(os.DirFS("config/crds"))
 	if err != nil {
 		h.t.Fatal(err)
@@ -125,9 +153,7 @@ func (h *harness) valid(o *unstructured.Unstructured) {
 	if err != nil {
 		h.t.Fatal(err)
 	}
-	for _, p := range problems {
-		h.t.Errorf("the API server refuses it: %v", p)
-	}
+	return problems
 }
 
 func (h *harness) get(name string) *unstructured.Unstructured {

@@ -1,0 +1,96 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "app": "rehearsal-app",
+    "kv": "rehearsal-kv",
+    "list": "rehearsal-list",
+    "smartTopology": "rehearsal-smartTopology",
+    "store": "rehearsal-store",
+    "urlScope": "rehearsal-urlScope",
+    "urlType": "rehearsal-urlType",
+    "version": "rehearsal-version",
+    "worker": "rehearsal-worker"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/accounts/example-account-id/devices/policy",
+      "body": "{\"match\":\"identity.groups.name == \\\"developers\\\"\",\"name\":\"Developers\",\"precedence\":100}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"gateway_unique_id\":\"699d98642c564d2e855e9661899b7252\",\"match\":\"identity.groups.name == \\\"developers\\\"\",\"name\":\"Developers\",\"policy_id\":270000178,\"precedence\":100,\"target_tests\":[]}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/devices/policy/270000178",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"gateway_unique_id\":\"699d98642c564d2e855e9661899b7252\",\"match\":\"identity.groups.name == \\\"developers\\\"\",\"name\":\"Developers\",\"policy_id\":270000178,\"precedence\":100,\"target_tests\":[]}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/devices/policy/270000178",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"gateway_unique_id\":\"699d98642c564d2e855e9661899b7252\",\"match\":\"identity.groups.name == \\\"developers\\\"\",\"name\":\"Developers\",\"policy_id\":270000178,\"precedence\":100,\"target_tests\":[]}}\n"
+    },
+    {
+      "method": "PATCH",
+      "path": "/accounts/example-account-id/devices/policy/270000178",
+      "body": "{\"match\":\"changed-match\",\"name\":\"Developers\",\"precedence\":100}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"gateway_unique_id\":\"699d98642c564d2e855e9661899b7252\",\"match\":\"changed-match\",\"name\":\"Developers\",\"policy_id\":270000178,\"precedence\":100,\"target_tests\":[]}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/devices/policy/270000178",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"gateway_unique_id\":\"699d98642c564d2e855e9661899b7252\",\"match\":\"changed-match\",\"name\":\"Developers\",\"policy_id\":270000178,\"precedence\":100,\"target_tests\":[]}}\n"
+    },
+    {
+      "method": "PATCH",
+      "path": "/accounts/example-account-id/devices/policy/270000178",
+      "body": "{\"match\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"gateway_unique_id\":\"699d98642c564d2e855e9661899b7252\",\"match\":\"hfl-live-drift\",\"name\":\"Developers\",\"policy_id\":270000178,\"precedence\":100,\"target_tests\":[]}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/devices/policy/270000178",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"gateway_unique_id\":\"699d98642c564d2e855e9661899b7252\",\"match\":\"hfl-live-drift\",\"name\":\"Developers\",\"policy_id\":270000178,\"precedence\":100,\"target_tests\":[]}}\n"
+    },
+    {
+      "method": "PATCH",
+      "path": "/accounts/example-account-id/devices/policy/270000178",
+      "body": "{\"match\":\"changed-match\",\"name\":\"Developers\",\"precedence\":100}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"gateway_unique_id\":\"699d98642c564d2e855e9661899b7252\",\"match\":\"changed-match\",\"name\":\"Developers\",\"policy_id\":270000178,\"precedence\":100,\"target_tests\":[]}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/devices/policy/270000178",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"gateway_unique_id\":\"699d98642c564d2e855e9661899b7252\",\"match\":\"changed-match\",\"name\":\"Developers\",\"policy_id\":270000178,\"precedence\":100,\"target_tests\":[]}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/accounts/example-account-id/devices/policy/270000178",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/devices/policy/270000178",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

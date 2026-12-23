@@ -2,7 +2,7 @@
 
 Kubernetes kinds for the Cloudflare configuration that Terraform's
 `cloudflare/cloudflare` provider manages and Cloudflare's operators do not, and
-for 53 API resources with no Terraform type. Cloudflare publishes no Kubernetes operator for its configuration. Community operators (StringKe's, adyanth's) cover part of it; this repository has kinds for zones, DNS records, rulesets, R2, Pages and tunnels too, so one operator can manage them all. Do not manage one resource with both.
+for 53 API resources with no Terraform type. Cloudflare publishes no Kubernetes operator for its configuration. Community operators (StringKe's, adyanth's) cover part of it; this repository has kinds for zones, DNS records, rulesets, R2, Pages, tunnels and Zero Trust too, so one operator can manage them all. Do not manage one resource with both.
 
 The [generated kind report](zz_generated.report.md) counts Terraform equivalents
 from the tracked inventory, including resource names added on provider main
@@ -305,8 +305,10 @@ and pass `--groups` to the manager.
 | `workflow.cloudflare.hfl.dev/v1alpha1` `WorkflowConcurrencyKey` | — | crud | `GET /accounts/{account_id}/workflows/concurrency/{key_id}` |
 | `workflow.cloudflare.hfl.dev/v1alpha1` `WorkflowRetentionConfiguration` | — | settings | `GET /accounts/{account_id}/workflows/settings` |
 | `workflow.cloudflare.hfl.dev/v1alpha1` `Workflow` | `cloudflare_workflow` | upsert | `GET /accounts/{account_id}/workflows/{workflow_name}` |
+| `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustAccessApplicationPolicy` | — | crud | `GET /accounts/{account_id}/access/apps/{app_id}/policies/{policy_id}` |
 | `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustAccessIdpFederationGrant` | — | crud | `GET /accounts/{account_id}/access/idp_federation_grants/{grant_id}` |
 | `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustAccessUserPopulation` | — | crud | `GET /accounts/{account_id}/access/user_populations/{user_population_id}` |
+| `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustAccessZoneApplicationPolicy` | — | crud | `GET /zones/{zone_id}/access/apps/{app_id}/policies/{policy_id}` |
 | `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustDlpCustomPromptTopic` | — | crud | `GET /accounts/{account_id}/dlp/custom_prompt_topics/{entry_id}` |
 | `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustDlpEmailRule` | — | crud | `GET /accounts/{account_id}/dlp/email/rules/{rule_id}` |
 | `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustDlpWorkerValidator` | — | crud | `GET /accounts/{account_id}/dlp/validators/worker/{validator_id}` |
@@ -314,11 +316,20 @@ and pass `--groups` to the manager.
 | `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustRegionConfiguration` | — | upsert | `GET /accounts/{account_id}/zerotrust/region` |
 | `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustAccessAiControlsMcpPortal` | `cloudflare_zero_trust_access_ai_controls_mcp_portal` | crud | `GET /accounts/{account_id}/access/ai-controls/mcp/portals/{id}` |
 | `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustAccessAiControlsMcpServer` | `cloudflare_zero_trust_access_ai_controls_mcp_server` | crud | `GET /accounts/{account_id}/access/ai-controls/mcp/servers/{id}` |
+| `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustAccessApplication` | `cloudflare_zero_trust_access_application` | crud | `GET /accounts/{account_id}/access/apps/{app_id}` |
+| `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustAccessZoneApplication` | `cloudflare_zero_trust_access_application` | crud | `GET /zones/{zone_id}/access/apps/{app_id}` |
 | `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustAccessCustomPage` | `cloudflare_zero_trust_access_custom_page` | crud | `GET /accounts/{account_id}/access/custom_pages/{custom_page_id}` |
+| `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustAccessGroup` | `cloudflare_zero_trust_access_group` | crud | `GET /accounts/{account_id}/access/groups/{group_id}` |
+| `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustAccessZoneGroup` | `cloudflare_zero_trust_access_group` | crud | `GET /zones/{zone_id}/access/groups/{group_id}` |
+| `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustAccessIdentityProvider` | `cloudflare_zero_trust_access_identity_provider` | crud | `GET /accounts/{account_id}/access/identity_providers/{identity_provider_id}` |
+| `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustAccessZoneIdentityProvider` | `cloudflare_zero_trust_access_identity_provider` | crud | `GET /zones/{zone_id}/access/identity_providers/{identity_provider_id}` |
 | `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustAccessInfrastructureTarget` | `cloudflare_zero_trust_access_infrastructure_target` | crud | `GET /accounts/{account_id}/infrastructure/targets/{target_id}` |
 | `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustAccessKeyConfiguration` | `cloudflare_zero_trust_access_key_configuration` | settings | `GET /accounts/{account_id}/access/keys` |
 | `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustAccessMtlsCertificate` | `cloudflare_zero_trust_access_mtls_certificate` | crud | `GET /accounts/{account_id}/access/certificates/{certificate_id}` |
 | `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustAccessMtlsHostnameSettings` | `cloudflare_zero_trust_access_mtls_hostname_settings` | settings | `GET /accounts/{account_id}/access/certificates/settings` |
+| `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustAccessPolicy` | `cloudflare_zero_trust_access_policy` | crud | `GET /accounts/{account_id}/access/policies/{policy_id}` |
+| `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustAccessServiceToken` | `cloudflare_zero_trust_access_service_token` | crud | `GET /accounts/{account_id}/access/service_tokens/{service_token_id}` |
+| `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustAccessZoneServiceToken` | `cloudflare_zero_trust_access_service_token` | crud | `GET /zones/{zone_id}/access/service_tokens/{service_token_id}` |
 | `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustAccessShortLivedCertificate` | `cloudflare_zero_trust_access_short_lived_certificate` | upsert | `GET /accounts/{account_id}/access/apps/{app_id}/ca` |
 | `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustAccessTag` | `cloudflare_zero_trust_access_tag` | crud | `GET /accounts/{account_id}/access/tags/{tag_name}` |
 | `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustCasbFindingType` | `cloudflare_zero_trust_casb_finding_type` | crud | `GET /accounts/{account_id}/data-security/posture/finding_types/{finding_type_id}` |
@@ -337,13 +348,16 @@ and pass `--groups` to the manager.
 | `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustCwsTenantStructure` | `cloudflare_zero_trust_cws_tenant_structure` | crud | `GET /accounts/{account_id}/cws/tenant-structures/{structure_id}` |
 | `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustCwsTenantStructureNode` | `cloudflare_zero_trust_cws_tenant_structure_node` | crud | `GET /accounts/{account_id}/cws/tenant-structures/{structure_id}/nodes/{node_id}` |
 | `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustCwsWorkload` | `cloudflare_zero_trust_cws_workload` | crud | `GET /accounts/{account_id}/cws/workloads/{workload_id}` |
+| `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustDeviceCustomProfile` | `cloudflare_zero_trust_device_custom_profile` | crud | `GET /accounts/{account_id}/devices/policy/{policy_id}` |
 | `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustDeviceCustomProfileLocalDomainFallback` | `cloudflare_zero_trust_device_custom_profile_local_domain_fallback` | upsert | `GET /accounts/{account_id}/devices/policy/{policy_id}/fallback_domains` |
+| `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustDeviceDefaultProfile` | `cloudflare_zero_trust_device_default_profile` | settings | `GET /accounts/{account_id}/devices/policy` |
 | `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustDeviceDefaultProfileCertificates` | `cloudflare_zero_trust_device_default_profile_certificates` | settings | `GET /zones/{zone_id}/devices/policy/certificates` |
 | `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustDeviceDefaultProfileLocalDomainFallback` | `cloudflare_zero_trust_device_default_profile_local_domain_fallback` | upsert | `GET /accounts/{account_id}/devices/policy/fallback_domains` |
 | `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustDeviceDeploymentGroups` | `cloudflare_zero_trust_device_deployment_groups` | crud | `GET /accounts/{account_id}/devices/deployment-groups/{group_id}` |
 | `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustDeviceIpProfile` | `cloudflare_zero_trust_device_ip_profile` | crud | `GET /accounts/{account_id}/devices/ip-profiles/{profile_id}` |
 | `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustDeviceManagedNetworks` | `cloudflare_zero_trust_device_managed_networks` | crud | `GET /accounts/{account_id}/devices/networks/{network_id}` |
 | `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustDevicePostureIntegration` | `cloudflare_zero_trust_device_posture_integration` | crud | `GET /accounts/{account_id}/devices/posture/integration/{integration_id}` |
+| `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustDevicePostureRule` | `cloudflare_zero_trust_device_posture_rule` | crud | `GET /accounts/{account_id}/devices/posture/{rule_id}` |
 | `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustDeviceSettings` | `cloudflare_zero_trust_device_settings` | upsert | `GET /accounts/{account_id}/devices/settings` |
 | `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustDeviceSubnet` | `cloudflare_zero_trust_device_subnet` | crud | `GET /accounts/{account_id}/zerotrust/subnets/warp/{subnet_id}` |
 | `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustDexRule` | `cloudflare_zero_trust_dex_rule` | crud | `GET /accounts/{account_id}/dex/rules/{rule_id}` |
@@ -366,7 +380,10 @@ and pass `--groups` to the manager.
 | `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustGatewayCertificate` | `cloudflare_zero_trust_gateway_certificate` | crud | `GET /accounts/{account_id}/gateway/certificates/{certificate_id}` |
 | `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustGatewayLogging` | `cloudflare_zero_trust_gateway_logging` | settings | `GET /accounts/{account_id}/gateway/logging` |
 | `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustGatewayPacfile` | `cloudflare_zero_trust_gateway_pacfile` | crud | `GET /accounts/{account_id}/gateway/pacfiles/{pacfile_id}` |
+| `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustGatewayPolicy` | `cloudflare_zero_trust_gateway_policy` | crud | `GET /accounts/{account_id}/gateway/rules/{rule_id}` |
 | `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustGatewayProxyEndpoint` | `cloudflare_zero_trust_gateway_proxy_endpoint` | crud | `GET /accounts/{account_id}/gateway/proxy_endpoints/{proxy_endpoint_id}` |
+| `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustGatewaySettings` | `cloudflare_zero_trust_gateway_settings` | settings | `GET /accounts/{account_id}/gateway/configuration` |
+| `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustList` | `cloudflare_zero_trust_list` | crud | `GET /accounts/{account_id}/gateway/lists/{list_id}` |
 | `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustNetworkHostnameRoute` | `cloudflare_zero_trust_network_hostname_route` | crud | `GET /accounts/{account_id}/zerotrust/routes/hostname/{hostname_route_id}` |
 | `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustOrganization` | `cloudflare_zero_trust_organization` | settings | `GET /accounts/{account_id}/access/organizations` |
 | `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustOrganizationTrustSettings` | `cloudflare_zero_trust_organization_trust_settings` | upsert | `GET /accounts/{account_id}/access/organizations/trust_settings` |
@@ -424,7 +441,7 @@ above). All have run on the fake only. What to know before using some of them:
 ## Not covered
 
 <!-- BEGIN generated: not covered (krmgen.py, from vendor.yaml hardBlocks and draftNotes) -->
-4 of the 281 Terraform gap types have no kind: 4 are not built (`hardBlocks` in `hack/gen/vendor.yaml`).
+4 of the 292 Terraform gap types have no kind: 4 are not built (`hardBlocks` in `hack/gen/vendor.yaml`).
 
 | Terraform | Status | Why |
 | --- | --- | --- |
@@ -439,6 +456,12 @@ above). All have run on the fake only. What to know before using some of them:
 - Deleting a `Zone` or a `PagesProject` waits for the deletion annotation (`krm.hfl.dev/deletion-policy: delete`): it takes the zone's records and settings, or every deployment, with it.
 - `Ruleset` and `AccountRuleset` write the whole list of rules. A zone has one ruleset of kind `zone` for each phase, so a second one, or one made in the dashboard first, is refused.
 - A tunnel's token is answered when `ZeroTrustTunnelCloudflared` makes the tunnel. Set `spec.writeSecretRef` before that to keep it. It is never in the status.
+- `ZeroTrustAccessServiceToken`'s client secret, and an OIDC `ZeroTrustAccessApplication`'s, are answered once, when it is made. Set `spec.writeSecretRef` before that. The kinds do not rotate a token's secret: make a second token, move over, then delete the first.
+- `ZeroTrustAccessIdentityProvider` does not turn SCIM on: Cloudflare answers the SCIM token once and masked after that. What is set in the dashboard stays.
+- `ZeroTrustDeviceDefaultProfile` and `ZeroTrustGatewaySettings` are settings every account has. Fields left out stay as they are, and deleting the object changes nothing.
+- An application's policies come either from its own `spec.policies` or from `ZeroTrustAccessApplicationPolicy` objects. With both, each undoes the other.
+- A `ZeroTrustList` cannot be emptied: Cloudflare takes an empty list and keeps the items. The API server refuses one. Delete the list, or the rule that uses it.
+- An Access kind with `Zone` in its name belongs to one zone. The others belong to the account, which is where Cloudflare recommends to put them.
 - A deleted tunnel, route or virtual network still reads, with `deleted_at` set. The object then makes a new one, with a new ID.
 - A `PagesProject`'s environment variables are written when the spec changes and not compared: Cloudflare reads a secret back empty.
 - `R2Bucket`, `R2CustomDomain` and `R2BucketEventNotification` take the bucket's `jurisdiction`, which is fixed once the object exists. The other R2 kinds reach buckets in the default one only.
