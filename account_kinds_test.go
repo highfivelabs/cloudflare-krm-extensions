@@ -108,3 +108,99 @@ func TestRepositoryTokenIsSaved(t *testing.T) {
 		t.Errorf("the token is in the status: %s", st)
 	}
 }
+
+// Cloudflare answers a write of these kinds in another shape than a read. Each
+// must still be written once, and again only when its spec changes.
+func TestWritesAnsweredInAnotherShape(t *testing.T) {
+	for _, c := range []struct {
+		kind, field string
+		to          any
+		reply       func(method string, result any) any
+	}{
+		// A list of the ramps made.
+		{kind: "MagicSiteRamp", reply: func(method string, result any) any {
+			if made, ok := result.(map[string]any); ok && method == "POST" {
+				return []any{made}
+			}
+			return result
+		}},
+		{kind: "MagicInterconnect", field: "description", to: "Chicago 2", reply: func(method string, result any) any {
+			if method == "PUT" {
+				return map[string]any{"modified": true, "modified_interconnect": result.(map[string]any)["interconnect"]}
+			}
+			return result
+		}},
+		// Nothing.
+		{kind: "AccountBusinessProfile", field: "business_name", to: "Example Inc", reply: func(method string, result any) any {
+			if method == "PUT" {
+				return map[string]any{}
+			}
+			return result
+		}},
+	} {
+		t.Run(c.kind, func(t *testing.T) {
+			h := newHarness(t, c.kind)
+			h.reply = c.reply
+			o := h.object("one")
+			h.valid(o)
+			h.create(o)
+			h.reconcile("one")
+			h.reconcile("one")
+			first := len(h.writes)
+			if first != 1 {
+				t.Errorf("wrote %v", h.writes)
+			}
+			if c.field == "" {
+				return
+			}
+			o = h.get("one")
+			o.Object["spec"].(map[string]any)[c.field] = c.to
+			if err := h.client.Update(context.Background(), o); err != nil {
+				t.Fatal(err)
+			}
+			h.reconcile("one")
+			h.reconcile("one")
+			if len(h.writes) != first+1 {
+				t.Errorf("after a change wrote %v", h.writes)
+			}
+		})
+	}
+}
+
+// Fields Cloudflare gives a CNI, and requires in its PUT, go back as it gave
+// them.
+func TestCniUpdateSendsItsAddresses(t *testing.T) {
+	h := newHarness(t, "NetworkInterconnectCni")
+	h.create(h.object("ord"))
+	h.sync("ord")
+	o := h.get("ord")
+	o.Object["spec"].(map[string]any)["magic"].(map[string]any)["mtu"] = int64(1400)
+	if err := h.client.Update(context.Background(), o); err != nil {
+		t.Fatal(err)
+	}
+	h.reconcile("ord")
+	last := h.sent[len(h.sent)-1]
+	for _, field := range []string{"id", "cust_ip", "p2p_ip", "account", "interconnect", "magic"} {
+		if !strings.Contains(last, fmt.Sprintf("%q:", field)) {
+			t.Errorf("the PUT has no %s: %s", field, last)
+		}
+	}
+}
+
+// Google Cloud's pairing key comes from a Secret and stays out of the status.
+func TestInterconnectPairingKey(t *testing.T) {
+	h := newHarness(t, "NetworkInterconnect")
+	h.secret("google", map[string][]byte{"key": []byte("s3cret-value")})
+	o := h.object("partner")
+	o.Object["spec"].(map[string]any)["secretRefs"] = map[string]any{"pairing_key": map[string]any{"name": "google", "key": "key"}}
+	h.valid(o)
+	h.create(o)
+	h.sync("partner")
+	h.sync("partner")
+	if len(h.writes) != 1 || !strings.Contains(h.bodies(), "s3cret-value") {
+		t.Errorf("wrote %v: %s", h.writes, h.bodies())
+	}
+	if st := fmt.Sprint(h.get("partner").Object["status"]); strings.Contains(st, "s3cret-value") {
+		t.Errorf("the key is in the status: %s", st)
+	}
+}

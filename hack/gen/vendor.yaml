@@ -34,6 +34,24 @@ overrides:
     /accounts/{account_id}/tags: {resource_id: "{resource_id}", resource_type: "{resource_type}"}
     /zones/{zone_id}/tags: {resource_id: "{resource_id}", resource_type: "{resource_type}"}
   apiKinds:
+    /accounts/{account_id}/workers/dispatch/namespaces/{dispatch_namespace}/scripts/{script_name}: WorkersForPlatformsScript
+    /accounts/{account_id}/workers/dispatch/namespaces/{dispatch_namespace}/scripts/{script_name}/tags: WorkersForPlatformsScriptTagSet
+    /accounts/{account_id}/access/users/{user_id}: ZeroTrustAccessUser
+    /accounts/{account_id}/access/user_populations/{user_population_id}/users/{user_id}: ZeroTrustAccessUserPopulationUser
+    /accounts/{account_id}/diagnostics/endpoint-healthchecks/{id}: MagicEndpointHealthcheck
+    /accounts/{account_id}/logs/explorer/datasets/{dataset_id}: AccountLogExplorerDataset
+    /accounts/{account_id}/magic/cf1_sites/{cf1_site_id}/ramps/{ramp_id}: MagicSiteRamp
+    /accounts/{account_id}/magic/cf_interconnects/{cf_interconnect_id}: MagicInterconnect
+    /accounts/{account_id}/cni/interconnects/{icon}: NetworkInterconnect
+    /accounts/{account_id}/cni/cnis/{cni}: NetworkInterconnectCni
+    /accounts/{account_id}/profile: AccountBusinessProfile
+    /accounts/{account_id}/reporting/industry: AccountIndustry
+    /accounts/{account_id}/settings/ut-billing: AccountUniqueTransformationsBilling
+    /accounts/{account_id}/pay-per-use/operator/configuration: PayPerUseOperator
+    /zones/{zone_id}/pay-per-use/configuration: ZonePayPerUse
+    /user/firewall/access_rules/rules/{rule_id}: UserAccessRule
+    /user/load_balancers/monitors/{monitor_id}: UserLoadBalancerMonitor
+    /user/load_balancers/pools/{pool_id}: UserLoadBalancerPool
     /accounts/{account_id}/billing/spend-policies/{policy_id}: SpendPolicy
     /accounts/{account_id}/artifacts/namespaces/{namespace}: ArtifactsNamespace
     /accounts/{account_id}/artifacts/namespaces/{namespace}/repos/{name}: ArtifactsRepository
@@ -129,6 +147,22 @@ overrides:
     /zones/{zone_id}/web3/hostnames/{identifier}/ipfs_universal_path/content_list/entries/{content_list_entry_identifier}: Web3ContentListEntry
     /accounts/{account_id}/custom_csrs/{custom_csr_id}: AccountCustomCsr
   apiSamples:
+    /accounts/{account_id}/workers/dispatch/namespaces/{dispatch_namespace}/scripts/{script_name}: {metadata: {main_module: worker.js, compatibility_date: "2026-11-01"}}
+    /accounts/{account_id}/workers/dispatch/namespaces/{dispatch_namespace}/scripts/{script_name}/tags: {tags: [customer-1234, plan-pro]}
+    /accounts/{account_id}/access/users/{user_id}: {email: jdoe@example.com, name: Jane Doe}
+    /accounts/{account_id}/access/user_populations/{user_population_id}/users/{user_id}: {userName: jdoe@example.com, displayName: Jane Doe, active: true, emails: [{value: jdoe@example.com, primary: true}]}
+    /accounts/{account_id}/diagnostics/endpoint-healthchecks/{id}: {name: branch-router, check_type: icmp, endpoint: 203.0.113.1}
+    /accounts/{account_id}/logs/explorer/datasets/{dataset_id}: {dataset: access_requests}
+    /accounts/{account_id}/magic/cf1_sites/{cf1_site_id}/ramps/{ramp_id}: {type: gre, source_ramp_id: c4a7362d577a6c3019a474fd6f485821}
+    /accounts/{account_id}/magic/cf_interconnects/{cf_interconnect_id}: {name: pni-ord, description: Chicago, interface_address: 192.0.2.0/31, mtu: 1476}
+    /accounts/{account_id}/cni/interconnects/{icon}: {account: example-account-id, type: direct, slot_id: 6c1c2a4e-1f0b-4e0e-9a53-6b2f6f0a7c11, speed: 10G}
+    /accounts/{account_id}/cni/cnis/{cni}: {account: example-account-id, interconnect: example-interconnect, magic: {conduit_name: ord-1, description: Chicago, mtu: 1500}}
+    /accounts/{account_id}/profile: {business_name: Example Ltd, business_email: network@example.com}
+    /accounts/{account_id}/pay-per-use/operator/configuration: {name: Example Ltd, enabled: true, default_price_usd_microcents: 1000000}
+    /zones/{zone_id}/pay-per-use/configuration: {enabled: true}
+    /user/firewall/access_rules/rules/{rule_id}: {mode: challenge, configuration: {target: ip, value: 198.51.100.4}, notes: Scanner}
+    /user/load_balancers/monitors/{monitor_id}: {description: Login page, type: https, path: /health, expected_codes: 2xx}
+    /user/load_balancers/pools/{pool_id}: {name: primary-dc-1, origins: [{name: app-1, address: 192.0.2.10, enabled: true}]}
     /accounts/{account_id}/tags: {resource_type: worker, tags: {team: payments}}
     /zones/{zone_id}/tags: {resource_type: dns_record, tags: {team: payments}}
     /accounts/{account_id}/billing/spend-policies/{policy_id}: {name: Workers monthly limit, product_id: workers, enabled: true, threshold_cents: 50000, action: notification, notification_email: billing@example.com}
@@ -522,6 +556,7 @@ overrides:
   # Creates that take a one-element array and answer an array, the new
   # object first (result/0); the PATCH takes and answers the object.
   bulkCreates:
+  - /accounts/{account_id}/magic/cf1_sites/{cf1_site_id}/ramps/{ramp_id}
   - /accounts/{account_id}/secrets_store/stores/{store_id}/secrets/{secret_id}
   - /accounts/{account_id}/magic/cf1_sites/{cf1_site_id}
   - /zones/{zone_id}/content-upload-scan/payloads/{expression_id}
@@ -568,6 +603,10 @@ overrides:
   # inside {"schedules": [...]}, as the read does: the array is at
   # result/schedules, and is compared there.
   envelope:
+    # These answer the object itself.
+    /accounts/{account_id}/cni/interconnects/{icon}: {response: ""}
+    /accounts/{account_id}/cni/cnis/{cni}: {response: ""}
+    /accounts/{account_id}/magic/cf_interconnects/{cf_interconnect_id}: {response: result/interconnect}
     /accounts/{account_id}/workers/observability/issues/automations/{automationId}: {response: result/automation}
     /accounts/{account_id}/triggers/{script_name}: {response: result/triggers}
     /accounts/{account_id}/workers/scripts/{script_name}/schedules:
@@ -590,6 +629,9 @@ overrides:
   # Cloudflare takes an empty list and keeps the items it has, so an address
   # taken off the list would stay on it.
   rules:
+    # An update sends it only to confirm who is meant.
+    /accounts/{account_id}/access/users/{user_id}:
+      email: {rule: self == oldSelf, message: "Cloudflare cannot change a user's email: make a new object"}
     # With another resource named, the first one would keep its tags.
     /accounts/{account_id}/tags: {resource_id: {required: true, rule: self == oldSelf, message: "this names the resource that has the tags: make a new object for another"}, resource_type: {required: true, rule: self == oldSelf, message: "this names the resource that has the tags: make a new object for another"}}
     /zones/{zone_id}/tags: {resource_id: {required: true, rule: self == oldSelf, message: "this names the resource that has the tags: make a new object for another"}, resource_type: {required: true, rule: self == oldSelf, message: "this names the resource that has the tags: make a new object for another"}}
@@ -618,6 +660,9 @@ overrides:
     # A zone's application takes the model it answers.
     /zones/{zone_id}/access/apps/{app_id}: [created_at, id, updated_at]
   carry:
+    # Required by the PUT, and given by Cloudflare.
+    /accounts/{account_id}/cni/cnis/{cni}: {update: [id, cust_ip, p2p_ip]}
+    /accounts/{account_id}/logs/explorer/datasets/{dataset_id}: {update: [enabled]}
     /accounts/{account_id}/access/identity_providers/{identity_provider_id}: {update: [scim_config]}
     /zones/{zone_id}/access/identity_providers/{identity_provider_id}: {update: [scim_config]}
   # The spec requires these of the caller. Cloudflare gives a ruleset its ID,
@@ -683,6 +728,12 @@ overrides:
   # Deleting one of these loses what Cloudflare keeps no copy of, so it waits
   # for the deletion annotation.
   protect:
+    /accounts/{account_id}/workers/dispatch/namespaces/{dispatch_namespace}/scripts/{script_name}: Deleting this script takes a customer's Worker offline.
+    /accounts/{account_id}/access/users/{user_id}: Deleting this user revokes their seats and tokens.
+    /accounts/{account_id}/access/user_populations/{user_population_id}/users/{user_id}: Deleting this user takes away their access.
+    /accounts/{account_id}/logs/explorer/datasets/{dataset_id}: Deleting this dataset deletes the logs in it.
+    /accounts/{account_id}/cni/interconnects/{icon}: Deleting this interconnect gives up its port, which has to be ordered and cabled again.
+    /accounts/{account_id}/cni/cnis/{cni}: Deleting this takes down the network connection over the interconnect.
     /accounts/{account_id}/ai-search/namespaces/{namespace}/instances/{id}: Deleting this instance deletes the items uploaded to it.
     /accounts/{account_id}/artifacts/namespaces/{namespace}: Deleting this namespace deletes every repository in it.
     /accounts/{account_id}/artifacts/namespaces/{namespace}/repos/{name}: Deleting this repository deletes its history.
@@ -709,6 +760,7 @@ overrides:
   # Where a create's response keeps the new object's ID, when it is not "id"
   # (found by the live run).
   idFrom:
+    /accounts/{account_id}/cni/interconnects/{icon}: name
     /accounts/{account_id}/artifacts/namespaces/{namespace}: namespace
     /accounts/{account_id}/artifacts/namespaces/{namespace}/repos/{name}: name
     /accounts/{account_id}/builds/workers/{script_tag}: script_tag
@@ -743,6 +795,10 @@ overrides:
     /accounts/{account_id}/agent-memory/namespaces/{namespace_name}: name
   # A Worker's secret is written to the list and read by its name.
   updates:
+    # The PATCH changes a configuration that is there; the PUT makes one too.
+    /accounts/{account_id}/pay-per-use/operator/configuration: {path: "/accounts/{account_id}/pay-per-use/operator/configuration", method: put}
+    # The PATCH takes SCIM operations, not fields.
+    /accounts/{account_id}/access/user_populations/{user_population_id}/users/{user_id}: {path: "/accounts/{account_id}/access/user_populations/{user_population_id}/users/{user_id}", method: put}
     /accounts/{account_id}/workers/scripts/{script_name}/secrets/{secret_name}: {path: "/accounts/{account_id}/workers/scripts/{script_name}/secrets", method: put}
     /accounts/{account_id}/workers/dispatch/namespaces/{dispatch_namespace}/scripts/{script_name}/secrets/{secret_name}: {path: "/accounts/{account_id}/workers/dispatch/namespaces/{dispatch_namespace}/scripts/{script_name}/secrets", method: put}
   paramFields:
@@ -753,6 +809,7 @@ overrides:
   # Sent but never read back as sent (the live run): a certificate is read
   # back re-encoded, a CSR and a version's module source not at all.
   writeOnly:
+    /accounts/{account_id}/cni/interconnects/{icon}: [pairing_key]
     /accounts/{account_id}/builds/workers/{script_tag}: [previews_base_config.environment_variables, production_settings.environment_variables]
     # The read answers the action; the entries have a list of their own.
     /zones/{zone_id}/web3/hostnames/{identifier}/ipfs_universal_path/content_list: [entries]
@@ -778,6 +835,8 @@ overrides:
   # Fields only the create takes: the PATCH refuses them (the live run:
   # D1 7400 "Unrecognized key 'name'"; Flagship 400 "Unrecognized keys").
   createOnly:
+    /accounts/{account_id}/logs/explorer/datasets/{dataset_id}: [dataset]
+    /user/firewall/access_rules/rules/{rule_id}: [configuration]
     /accounts/{account_id}/ai-search/namespaces/{namespace}/instances/{id}: [hybrid_search_enabled, id, type]
     /accounts/{account_id}/builds/workers/{script_tag}: [script_tag, git_repository.grant_id, git_repository.provider_account_id, git_repository.provider_account_name, git_repository.provider_type, git_repository.repo_id, git_repository.repo_name]
     # The update requests do not take these.
@@ -845,6 +904,7 @@ overrides:
   # POST .../asset is the asset list (page, per_page); the upload is .../asset/new.
   - cloudforce-one-request-asset-list
   bodyField:
+    /accounts/{account_id}/workers/dispatch/namespaces/{dispatch_namespace}/scripts/{script_name}/tags: tags
     /accounts/{account_id}/triggers/{script_name}: triggers
     /zones/{zone_id}/cloud_connector/rules: rules
     /accounts/{account_id}/devices/policy/fallback_domains: domains
@@ -852,6 +912,7 @@ overrides:
     /zones/{zone_id}/waiting_rooms/{waiting_room_id}/rules: rules
     /accounts/{account_id}/workers/scripts/{script_name}/schedules: schedules
   multipart:
+  - /accounts/{account_id}/workers/dispatch/namespaces/{dispatch_namespace}/scripts/{script_name}
   - /accounts/{account_id}/workers/scripts/{script_name}
   - /zones/{zone_id}/snippets/{snippet_name}
   - /zones/{zone_id}/api_gateway/user_schemas/{schema_id}
@@ -889,6 +950,20 @@ hardBlocks:
     destination); the provider's resource has no read, update or delete.
 # What a user needs to know and the schema can't say.
 describe:
+  AccountBusinessProfile:
+    spec.business_name: Shared by every account and organization on this profile. A field left out keeps its value.
+  AccountUniqueTransformationsBilling:
+    spec.value: Cloudflare does not let this be turned off again.
+  MagicInterconnect:
+    spec.cfInterconnectID: An interconnect that exists. This sets its tunnel's settings and does not make or delete it.
+  NetworkInterconnect:
+    spec.pairing_key: From Google Cloud, for a partner interconnect. Supply it through spec.secretRefs.pairing_key.
+  UserAccessRule:
+    spec.configuration: Fixed once the rule exists. The rule covers every zone of the user the token belongs to.
+  WorkersForPlatformsScript:
+    spec.metadata: Written with the files when the spec changes, as a read answers neither.
+  ZeroTrustAccessUser:
+    spec.email: Fixed once the user exists. Cloudflare takes it in an update only to confirm who is meant.
   AccountResourceTagSet:
     spec.tags: Every tag the resource has. One that is not here is removed.
   ArtifactsRepository:

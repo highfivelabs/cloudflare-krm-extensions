@@ -3,12 +3,15 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
 - access.cloudflare.hfl.dev_accessrules.yaml
+- account.cloudflare.hfl.dev_accountbusinessprofiles.yaml
 - account.cloudflare.hfl.dev_accountcustomcsrs.yaml
 - account.cloudflare.hfl.dev_accountcustompageassets.yaml
 - account.cloudflare.hfl.dev_accountcustompageses.yaml
 - account.cloudflare.hfl.dev_accountdnssettingses.yaml
 - account.cloudflare.hfl.dev_accountdnssettingsinternalviews.yaml
+- account.cloudflare.hfl.dev_accountindustries.yaml
 - account.cloudflare.hfl.dev_accountloadbalancers.yaml
+- account.cloudflare.hfl.dev_accountlogexplorerdatasets.yaml
 - account.cloudflare.hfl.dev_accountlogpushjobs.yaml
 - account.cloudflare.hfl.dev_accountmembers.yaml
 - account.cloudflare.hfl.dev_accountresourcetagsets.yaml
@@ -16,6 +19,7 @@ resources:
 - account.cloudflare.hfl.dev_accounts.yaml
 - account.cloudflare.hfl.dev_accountsubscriptions.yaml
 - account.cloudflare.hfl.dev_accounttokens.yaml
+- account.cloudflare.hfl.dev_accountuniquetransformationsbillings.yaml
 - address.cloudflare.hfl.dev_addressbgpprefixes.yaml
 - address.cloudflare.hfl.dev_addressmaps.yaml
 - address.cloudflare.hfl.dev_addressprefixbindings.yaml
@@ -136,9 +140,12 @@ resources:
 - logpush.cloudflare.hfl.dev_logpushtransformers.yaml
 - magic.cloudflare.hfl.dev_magicbgpconfigurations.yaml
 - magic.cloudflare.hfl.dev_magicdnsprotectionrules.yaml
+- magic.cloudflare.hfl.dev_magicendpointhealthchecks.yaml
+- magic.cloudflare.hfl.dev_magicinterconnects.yaml
 - magic.cloudflare.hfl.dev_magicnetworkmonitoringconfigurations.yaml
 - magic.cloudflare.hfl.dev_magicnetworkmonitoringrules.yaml
 - magic.cloudflare.hfl.dev_magicredundancygroups.yaml
+- magic.cloudflare.hfl.dev_magicsiteramps.yaml
 - magic.cloudflare.hfl.dev_magicsynprotectionfilters.yaml
 - magic.cloudflare.hfl.dev_magicsynprotectionrules.yaml
 - magic.cloudflare.hfl.dev_magictcpflowprotectionfilters.yaml
@@ -161,6 +168,8 @@ resources:
 - moq.cloudflare.hfl.dev_moqrelays.yaml
 - mtls.cloudflare.hfl.dev_mtlscertificates.yaml
 - nel.cloudflare.hfl.dev_nelsettings.yaml
+- network.cloudflare.hfl.dev_networkinterconnectcnis.yaml
+- network.cloudflare.hfl.dev_networkinterconnects.yaml
 - notification.cloudflare.hfl.dev_notificationpolicies.yaml
 - notification.cloudflare.hfl.dev_notificationpolicywebhookses.yaml
 - oauth.cloudflare.hfl.dev_oauthclients.yaml
@@ -176,6 +185,7 @@ resources:
 - page.cloudflare.hfl.dev_pageshields.yaml
 - pages.cloudflare.hfl.dev_pagesdomains.yaml
 - pages.cloudflare.hfl.dev_pagesprojects.yaml
+- pay.cloudflare.hfl.dev_payperuseoperators.yaml
 - pipeline.cloudflare.hfl.dev_pipelines.yaml
 - pipeline.cloudflare.hfl.dev_pipelinesinks.yaml
 - pipeline.cloudflare.hfl.dev_pipelinestreams.yaml
@@ -233,9 +243,12 @@ resources:
 - turnstile.cloudflare.hfl.dev_turnstilewidgets.yaml
 - universal.cloudflare.hfl.dev_universalsslsettings.yaml
 - url.cloudflare.hfl.dev_urlnormalizationsettingses.yaml
+- user.cloudflare.hfl.dev_useraccessrules.yaml
 - user.cloudflare.hfl.dev_useragentblockingrules.yaml
 - user.cloudflare.hfl.dev_usergroupmemberses.yaml
 - user.cloudflare.hfl.dev_usergroups.yaml
+- user.cloudflare.hfl.dev_userloadbalancermonitors.yaml
+- user.cloudflare.hfl.dev_userloadbalancerpools.yaml
 - user.cloudflare.hfl.dev_users.yaml
 - vectorize.cloudflare.hfl.dev_vectorizeindexes.yaml
 - vulnerability.cloudflare.hfl.dev_vulnerabilityscannercredentials.yaml
@@ -263,7 +276,9 @@ resources:
 - workers.cloudflare.hfl.dev_workersdeployments.yaml
 - workers.cloudflare.hfl.dev_workerseventtriggers.yaml
 - workers.cloudflare.hfl.dev_workersforplatformsdispatchnamespaces.yaml
+- workers.cloudflare.hfl.dev_workersforplatformsscripts.yaml
 - workers.cloudflare.hfl.dev_workersforplatformsscriptsecrets.yaml
+- workers.cloudflare.hfl.dev_workersforplatformsscripttagsets.yaml
 - workers.cloudflare.hfl.dev_workersissueautomations.yaml
 - workers.cloudflare.hfl.dev_workerskvnamespaces.yaml
 - workers.cloudflare.hfl.dev_workerskvs.yaml
@@ -294,6 +309,8 @@ resources:
 - zerotrust.cloudflare.hfl.dev_zerotrustaccessshortlivedcertificates.yaml
 - zerotrust.cloudflare.hfl.dev_zerotrustaccesstags.yaml
 - zerotrust.cloudflare.hfl.dev_zerotrustaccessuserpopulations.yaml
+- zerotrust.cloudflare.hfl.dev_zerotrustaccessuserpopulationusers.yaml
+- zerotrust.cloudflare.hfl.dev_zerotrustaccessusers.yaml
 - zerotrust.cloudflare.hfl.dev_zerotrustaccesszoneapplicationpolicies.yaml
 - zerotrust.cloudflare.hfl.dev_zerotrustaccesszoneapplications.yaml
 - zerotrust.cloudflare.hfl.dev_zerotrustaccesszonegroups.yaml
@@ -382,6 +399,7 @@ resources:
 - zone.cloudflare.hfl.dev_zonednssettingses.yaml
 - zone.cloudflare.hfl.dev_zoneholds.yaml
 - zone.cloudflare.hfl.dev_zonelockdowns.yaml
+- zone.cloudflare.hfl.dev_zonepayperuses.yaml
 - zone.cloudflare.hfl.dev_zoneresourcetagsets.yaml
 - zone.cloudflare.hfl.dev_zones.yaml
 - zone.cloudflare.hfl.dev_zonesettings.yaml

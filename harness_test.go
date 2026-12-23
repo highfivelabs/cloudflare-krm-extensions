@@ -41,6 +41,8 @@ type harness struct {
 	match  []string // each write's If-Match header
 	// answer changes what the API answers in result.
 	answer func(method string, result map[string]any)
+	// reply answers another result in its place.
+	reply func(method string, result any) any
 }
 
 const testNS = "default"
@@ -69,7 +71,7 @@ func newHarness(t *testing.T, kind string) *harness {
 			h.sent = append(h.sent, string(body))
 			h.match = append(h.match, req.Header.Get("If-Match"))
 		}
-		if h.answer == nil {
+		if h.answer == nil && h.reply == nil {
 			api.ServeHTTP(w, req)
 			return
 		}
@@ -83,8 +85,11 @@ func newHarness(t *testing.T, kind string) *harness {
 		if err := json.Unmarshal(rec.Body.Bytes(), &answer); err != nil {
 			t.Error(err)
 		}
-		if result, ok := answer["result"].(map[string]any); ok {
+		if result, ok := answer["result"].(map[string]any); ok && h.answer != nil {
 			h.answer(req.Method, result)
+		}
+		if h.reply != nil {
+			answer["result"] = h.reply(req.Method, answer["result"])
 		}
 		w.Header().Set("Content-Type", "application/json")
 		w.WriteHeader(rec.Code)
