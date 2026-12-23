@@ -3,10 +3,10 @@
 Kubernetes kinds for the Cloudflare configuration that Terraform's
 `cloudflare/cloudflare` provider manages and Cloudflare's operators do not. Cloudflare publishes no Kubernetes operator for its configuration. Community operators (StringKe's, adyanth's) cover Zero Trust, tunnels, DNS records, R2 and Pages.
 
-By the numbers: `cloudflare/cloudflare` is the #21 Terraform provider by downloads
-(395,685,520); version 5.29.0 has 289 resources. Operators
-cover 25. This repository adds **258 kinds** standing in for
-**260 more**. Each gap kind is listed below with its Terraform equivalent.
+The [generated kind report](zz_generated.report.md) counts Terraform equivalents
+from the tracked inventory, including resource names added on provider main
+after 5.29.0. The [API coverage report](docs/coverage/README.md) counts paths
+from the pinned Cloudflare OpenAPI spec.
 
 **Readiness: most kinds are proven against a fake Cloudflare API only.** Every
 kind passes create, update, drift repair and delete against a fake built from
@@ -21,8 +21,8 @@ firewall, Spectrum), which have only run on the fake.
 The kinds are generated, not hand-written. `hack/gen/vendor.yaml` pins
 Cloudflare's OpenAPI spec; [krm-rest-runtime](https://github.com/highfivelabs/krm-rest-runtime)'s
 generator finds every resource the API exposes in a create/read/update/delete
-shape, keeps those that stand in for a Terraform resource in the gap list
-(`hack/gen/terraform-gaps.json`), and writes:
+shape and keeps paths that match `hack/gen/terraform-gaps.json` or are explicitly
+selected in `overrides.apiKinds`. The generator writes:
 
 - `types.yaml`: per kind, its API calls, path parameters and Terraform equivalents
 - `config/crds/`: one CRD per kind, its spec the API's request body
@@ -36,6 +36,9 @@ applies field for field. Path parameters are spec fields too.
 
 Hand corrections to the automatic matching (a Terraform type matched to
 the wrong API path, or not matched) are in `vendor.yaml`'s `overrides`.
+For paths without a Terraform resource, `hack/gen/api-kinds.patch` extends a
+temporary copy of the pinned shared generator. It uses the same OpenAPI
+operation pairing and schema generation as Terraform-matched kinds.
 
 ## Install
 
@@ -111,6 +114,8 @@ and pass `--groups` to the manager.
 | `d1.cloudflare.hfl.dev/v1alpha1` `D1Database` | `cloudflare_d1_database` | crud | `GET /accounts/{account_id}/d1/database/{database_id}` |
 | `dls.cloudflare.hfl.dev/v1alpha1` `DlsPrefixBinding` | `cloudflare_dls_prefix_binding` | crud | `GET /accounts/{account_id}/dls/regional_services/prefix_bindings/{binding_id}` |
 | `dns.cloudflare.hfl.dev/v1alpha1` `DnsFirewall` | `cloudflare_dns_firewall` | crud | `GET /accounts/{account_id}/dns_firewall/{dns_firewall_id}` |
+| `dns.cloudflare.hfl.dev/v1alpha1` `DnsFirewallReverseDns` | — | settings | `GET /accounts/{account_id}/dns_firewall/{dns_firewall_id}/reverse_dns` |
+| `dns.cloudflare.hfl.dev/v1alpha1` `DnsNameserverSet` | — | crud | `GET /accounts/{account_id}/dns_settings/nameserver_sets/{nameserver_set_id}` |
 | `dns.cloudflare.hfl.dev/v1alpha1` `DnsZoneTransfersAcl` | `cloudflare_dns_zone_transfers_acl` | crud | `GET /accounts/{account_id}/secondary_dns/acls/{acl_id}` |
 | `dns.cloudflare.hfl.dev/v1alpha1` `DnsZoneTransfersIncoming` | `cloudflare_dns_zone_transfers_incoming` | upsert | `GET /zones/{zone_id}/secondary_dns/incoming` |
 | `dns.cloudflare.hfl.dev/v1alpha1` `DnsZoneTransfersOutgoing` | `cloudflare_dns_zone_transfers_outgoing` | upsert | `GET /zones/{zone_id}/secondary_dns/outgoing` |
@@ -183,6 +188,7 @@ and pass `--groups` to the manager.
 | `queue.cloudflare.hfl.dev/v1alpha1` `QueueConsumer` | `cloudflare_queue_consumer` | crud | `GET /accounts/{account_id}/queues/{queue_id}/consumers/{consumer_id}` |
 | `r2.cloudflare.hfl.dev/v1alpha1` `R2BucketCors` | `cloudflare_r2_bucket_cors` | upsert | `GET /accounts/{account_id}/r2/buckets/{bucket_name}/cors` |
 | `r2.cloudflare.hfl.dev/v1alpha1` `R2BucketLifecycle` | `cloudflare_r2_bucket_lifecycle` | settings | `GET /accounts/{account_id}/r2/buckets/{bucket_name}/lifecycle` |
+| `r2.cloudflare.hfl.dev/v1alpha1` `R2BucketLocalUploadConfiguration` | — | settings | `GET /accounts/{account_id}/r2/buckets/{bucket_name}/local-uploads` |
 | `r2.cloudflare.hfl.dev/v1alpha1` `R2BucketLock` | `cloudflare_r2_bucket_lock` | upsert | `GET /accounts/{account_id}/r2/buckets/{bucket_name}/lock` |
 | `r2.cloudflare.hfl.dev/v1alpha1` `R2BucketSippy` | `cloudflare_r2_bucket_sippy` | upsert | `GET /accounts/{account_id}/r2/buckets/{bucket_name}/sippy` |
 | `r2.cloudflare.hfl.dev/v1alpha1` `R2DataCatalog` | `cloudflare_r2_data_catalog` | upsert | `GET /accounts/{account_id}/r2-catalog/{bucket_name}` |
@@ -194,6 +200,8 @@ and pass `--groups` to the manager.
 | `schema.cloudflare.hfl.dev/v1alpha1` `SchemaValidationSettings` | `cloudflare_schema_validation_settings` | settings | `GET /zones/{zone_id}/schema_validation/settings` |
 | `secrets.cloudflare.hfl.dev/v1alpha1` `SecretsStore` | `cloudflare_secrets_store` | crud | `GET /accounts/{account_id}/secrets_store/stores/{store_id}` |
 | `secrets.cloudflare.hfl.dev/v1alpha1` `SecretsStoreSecret` | `cloudflare_secrets_store_secret` | crud | `GET /accounts/{account_id}/secrets_store/stores/{store_id}/secrets/{secret_id}` |
+| `security.cloudflare.hfl.dev/v1alpha1` `SecurityInsightsConfiguration` | `cloudflare_security_insights_configuration` | settings | `GET /accounts/{account_id}/security-center/state` |
+| `security.cloudflare.hfl.dev/v1alpha1` `SecurityTxt` | `cloudflare_security_txt` | upsert | `GET /zones/{zone_id}/security-center/securitytxt` |
 | `share.cloudflare.hfl.dev/v1alpha1` `Share` | `cloudflare_share` | crud | `GET /accounts/{account_id}/shares/{share_id}` |
 | `share.cloudflare.hfl.dev/v1alpha1` `ShareRecipient` | `cloudflare_share_recipient` | crud | `GET /accounts/{account_id}/shares/{share_id}/recipients/{recipient_id}` |
 | `share.cloudflare.hfl.dev/v1alpha1` `ShareResource` | `cloudflare_share_resource` | crud | `GET /accounts/{account_id}/shares/{share_id}/resources/{share_resource_id}` |
@@ -223,6 +231,8 @@ and pass `--groups` to the manager.
 | `vulnerability.cloudflare.hfl.dev/v1alpha1` `VulnerabilityScannerCredential` | `cloudflare_vulnerability_scanner_credential` | crud | `GET /accounts/{account_id}/vuln_scanner/credential_sets/{credential_set_id}/credentials/{credential_id}` |
 | `vulnerability.cloudflare.hfl.dev/v1alpha1` `VulnerabilityScannerCredentialSet` | `cloudflare_vulnerability_scanner_credential_set` | crud | `GET /accounts/{account_id}/vuln_scanner/credential_sets/{credential_set_id}` |
 | `vulnerability.cloudflare.hfl.dev/v1alpha1` `VulnerabilityScannerTargetEnvironment` | `cloudflare_vulnerability_scanner_target_environment` | crud | `GET /accounts/{account_id}/vuln_scanner/target_environments/{target_environment_id}` |
+| `waf.cloudflare.hfl.dev/v1alpha1` `WafAccountPayloadLoggingKey` | `cloudflare_waf_payload_logging_key` | upsert | `GET /accounts/{account_id}/firewall/payload_logging/key` |
+| `waf.cloudflare.hfl.dev/v1alpha1` `WafZonePayloadLoggingKey` | `cloudflare_waf_payload_logging_key` | upsert | `GET /zones/{zone_id}/firewall/payload_logging/key` |
 | `waiting.cloudflare.hfl.dev/v1alpha1` `WaitingRoom` | `cloudflare_waiting_room` | crud | `GET /zones/{zone_id}/waiting_rooms/{waiting_room_id}` |
 | `waiting.cloudflare.hfl.dev/v1alpha1` `WaitingRoomEvent` | `cloudflare_waiting_room_event` | crud | `GET /zones/{zone_id}/waiting_rooms/{waiting_room_id}/events/{event_id}` |
 | `waiting.cloudflare.hfl.dev/v1alpha1` `WaitingRoomRules` | `cloudflare_waiting_room_rules` | settings | `GET /zones/{zone_id}/waiting_rooms/{waiting_room_id}/rules` |
@@ -232,6 +242,7 @@ and pass `--groups` to the manager.
 | `web3.cloudflare.hfl.dev/v1alpha1` `Web3Hostname` | `cloudflare_web3_hostname` | crud | `GET /zones/{zone_id}/web3/hostnames/{identifier}` |
 | `worker.cloudflare.hfl.dev/v1alpha1` `Worker` | `cloudflare_worker` | crud | `GET /accounts/{account_id}/workers/workers/{worker_id}` |
 | `worker.cloudflare.hfl.dev/v1alpha1` `WorkerVersion` | `cloudflare_worker_version` | crud | `GET /accounts/{account_id}/workers/workers/{worker_id}/versions/{version_id}` |
+| `workers.cloudflare.hfl.dev/v1alpha1` `WorkersAccountConfiguration` | — | settings | `GET /accounts/{account_id}/workers/account-settings` |
 | `workers.cloudflare.hfl.dev/v1alpha1` `WorkersCronTrigger` | `cloudflare_workers_cron_trigger` | settings | `GET /accounts/{account_id}/workers/scripts/{script_name}/schedules` |
 | `workers.cloudflare.hfl.dev/v1alpha1` `WorkersCustomDomain` | `cloudflare_workers_custom_domain` | crud | `GET /accounts/{account_id}/workers/domains/{domain_id}` |
 | `workers.cloudflare.hfl.dev/v1alpha1` `WorkersDeployment` | `cloudflare_workers_deployment` | crud | `GET /accounts/{account_id}/workers/scripts/{script_name}/deployments/{deployment_id}` |
@@ -242,6 +253,8 @@ and pass `--groups` to the manager.
 | `workers.cloudflare.hfl.dev/v1alpha1` `WorkersScript` | `cloudflare_workers_script` | upsert | `GET /accounts/{account_id}/workers/scripts/{script_name}` |
 | `workers.cloudflare.hfl.dev/v1alpha1` `WorkersScriptSubdomain` | `cloudflare_workers_script_subdomain` | upsert | `GET /accounts/{account_id}/workers/scripts/{script_name}/subdomain` |
 | `workflow.cloudflare.hfl.dev/v1alpha1` `Workflow` | `cloudflare_workflow` | upsert | `GET /accounts/{account_id}/workflows/{workflow_name}` |
+| `workflow.cloudflare.hfl.dev/v1alpha1` `WorkflowConcurrencyKey` | — | crud | `GET /accounts/{account_id}/workflows/concurrency/{key_id}` |
+| `workflow.cloudflare.hfl.dev/v1alpha1` `WorkflowRetentionConfiguration` | — | settings | `GET /accounts/{account_id}/workflows/settings` |
 | `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustAccessAiControlsMcpPortal` | `cloudflare_zero_trust_access_ai_controls_mcp_portal` | crud | `GET /accounts/{account_id}/access/ai-controls/mcp/portals/{id}` |
 | `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustAccessAiControlsMcpServer` | `cloudflare_zero_trust_access_ai_controls_mcp_server` | crud | `GET /accounts/{account_id}/access/ai-controls/mcp/servers/{id}` |
 | `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustAccessCustomPage` | `cloudflare_zero_trust_access_custom_page` | crud | `GET /accounts/{account_id}/access/custom_pages/{custom_page_id}` |
@@ -319,7 +332,7 @@ and pass `--groups` to the manager.
 ## Not covered
 
 <!-- BEGIN generated: not covered (krmgen.py, from vendor.yaml hardBlocks and draftNotes) -->
-4 of the 264 Terraform gap types have no kind: 4 are not built (`hardBlocks` in `hack/gen/vendor.yaml`).
+4 of the 267 Terraform gap types have no kind: 4 are not built (`hardBlocks` in `hack/gen/vendor.yaml`).
 
 | Terraform | Status | Why |
 | --- | --- | --- |

@@ -1,0 +1,43 @@
+{
+  "summary": "Manage account defaults for Workers and Workflows through the existing Cloudflare controller.",
+  "primer": {
+    "question": "How can account operators manage cloud execution defaults alongside Workers and Workflows?",
+    "use_cases": [
+      {
+        "name": "Set default Workflow retention",
+        "teams": ["Platform operations"],
+        "resources": ["WorkflowRetentionConfiguration"],
+        "decided": ["The spec expresses default success and error retention in integer milliseconds."],
+        "open_rows": []
+      },
+      {
+        "name": "Configure Workers account defaults",
+        "teams": ["Platform operations"],
+        "resources": ["WorkersAccountConfiguration"],
+        "decided": ["A namespace Connection supplies the credential for the Cloudflare account named in the spec."],
+        "open_rows": []
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "title": "Use integer milliseconds for Workflows retention",
+      "rationale": "Cloudflare reads retention values back in milliseconds. Matching that representation keeps read comparisons stable.",
+      "example": "An operator sets success_retention to 86400000 to retain successful instances for a day by default.",
+      "eli5": "The controller uses the same units Cloudflare reports when it checks that a setting stuck.",
+      "artifacts": [{"kind": "code", "language": "yaml", "title": "Workflow retention defaults", "code": "apiVersion: workflow.cloudflare.hfl.dev/v1alpha1\nkind: WorkflowRetentionConfiguration\nmetadata:\n  name: retention\nspec:\n  accountID: example-account-id\n  default_retention:\n    success_retention: 86400000\n    error_retention: 604800000"}]
+    },
+    {
+      "title": "Grant Kubernetes access by API group and resource name",
+      "rationale": "The manager needs to watch both new kinds and maintain their status and finalizers. Each rule names the corresponding resource.",
+      "example": "The manager patches Workflows retention status through the workflow group's status rule.",
+      "eli5": "The manager gets access to the two record types it needs to reconcile.",
+      "artifacts": [{"kind": "code", "language": "yaml", "title": "Workers status rule", "code": "apiGroups: [workers.cloudflare.hfl.dev]\nresources: [workersaccountconfigurations/status]\nverbs: [get, update, patch]"}]
+    }
+  ],
+  "questions": [],
+  "risks": [
+    "The manager gains Kubernetes permissions for two resources, status, and finalizers. Requests use the existing Cloudflare Connection and Secret rules.",
+    "Both operations change account-wide defaults. Deleting either Kubernetes settings object leaves the existing Cloudflare settings in place."
+  ]
+}

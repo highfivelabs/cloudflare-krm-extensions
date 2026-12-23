@@ -56,7 +56,9 @@ resources:
 - custom.cloudflare.hfl.dev_customssls.yaml
 - d1.cloudflare.hfl.dev_d1databases.yaml
 - dls.cloudflare.hfl.dev_dlsprefixbindings.yaml
+- dns.cloudflare.hfl.dev_dnsfirewallreversednses.yaml
 - dns.cloudflare.hfl.dev_dnsfirewalls.yaml
+- dns.cloudflare.hfl.dev_dnsnameserversets.yaml
 - dns.cloudflare.hfl.dev_dnszonetransfersacls.yaml
 - dns.cloudflare.hfl.dev_dnszonetransfersincomings.yaml
 - dns.cloudflare.hfl.dev_dnszonetransfersoutgoings.yaml
@@ -129,6 +131,7 @@ resources:
 - queue.cloudflare.hfl.dev_queues.yaml
 - r2.cloudflare.hfl.dev_r2bucketcorses.yaml
 - r2.cloudflare.hfl.dev_r2bucketlifecycles.yaml
+- r2.cloudflare.hfl.dev_r2bucketlocaluploadconfigurations.yaml
 - r2.cloudflare.hfl.dev_r2bucketlocks.yaml
 - r2.cloudflare.hfl.dev_r2bucketsippies.yaml
 - r2.cloudflare.hfl.dev_r2datacatalogs.yaml
@@ -140,6 +143,8 @@ resources:
 - schema.cloudflare.hfl.dev_schemavalidationsettingses.yaml
 - secrets.cloudflare.hfl.dev_secretsstores.yaml
 - secrets.cloudflare.hfl.dev_secretsstoresecrets.yaml
+- security.cloudflare.hfl.dev_securityinsightsconfigurations.yaml
+- security.cloudflare.hfl.dev_securitytxts.yaml
 - share.cloudflare.hfl.dev_sharerecipients.yaml
 - share.cloudflare.hfl.dev_shareresources.yaml
 - share.cloudflare.hfl.dev_shares.yaml
@@ -169,6 +174,8 @@ resources:
 - vulnerability.cloudflare.hfl.dev_vulnerabilityscannercredentials.yaml
 - vulnerability.cloudflare.hfl.dev_vulnerabilityscannercredentialsets.yaml
 - vulnerability.cloudflare.hfl.dev_vulnerabilityscannertargetenvironments.yaml
+- waf.cloudflare.hfl.dev_wafaccountpayloadloggingkeys.yaml
+- waf.cloudflare.hfl.dev_wafzonepayloadloggingkeys.yaml
 - waiting.cloudflare.hfl.dev_waitingroomevents.yaml
 - waiting.cloudflare.hfl.dev_waitingroomruleses.yaml
 - waiting.cloudflare.hfl.dev_waitingrooms.yaml
@@ -178,6 +185,7 @@ resources:
 - web3.cloudflare.hfl.dev_web3hostnames.yaml
 - worker.cloudflare.hfl.dev_workers.yaml
 - worker.cloudflare.hfl.dev_workerversions.yaml
+- workers.cloudflare.hfl.dev_workersaccountconfigurations.yaml
 - workers.cloudflare.hfl.dev_workerscrontriggers.yaml
 - workers.cloudflare.hfl.dev_workerscustomdomains.yaml
 - workers.cloudflare.hfl.dev_workersdeployments.yaml
@@ -187,6 +195,8 @@ resources:
 - workers.cloudflare.hfl.dev_workersroutes.yaml
 - workers.cloudflare.hfl.dev_workersscripts.yaml
 - workers.cloudflare.hfl.dev_workersscriptsubdomains.yaml
+- workflow.cloudflare.hfl.dev_workflowconcurrencykeys.yaml
+- workflow.cloudflare.hfl.dev_workflowretentionconfigurations.yaml
 - workflow.cloudflare.hfl.dev_workflows.yaml
 - zerotrust.cloudflare.hfl.dev_zerotrustaccessaicontrolsmcpportals.yaml
 - zerotrust.cloudflare.hfl.dev_zerotrustaccessaicontrolsmcpservers.yaml

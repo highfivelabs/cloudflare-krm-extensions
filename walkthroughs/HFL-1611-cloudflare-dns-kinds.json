@@ -1,0 +1,44 @@
+{
+  "summary": "Manage account nameserver sets and DNS Firewall reverse DNS from Kubernetes.",
+  "primer": {
+    "question": "Which DNS settings can operators manage through the existing Cloudflare Connection?",
+    "use_cases": [
+      {
+        "name": "Create an account nameserver set",
+        "teams": ["DNS operations"],
+        "resources": ["DnsNameserverSet"],
+        "decided": ["The set's name can change in place. The nameservers, IP set, and advanced mode are selected at creation."],
+        "open_rows": []
+      },
+      {
+        "name": "Set PTR records on a DNS Firewall cluster",
+        "teams": ["DNS operations"],
+        "resources": ["DnsFirewall", "DnsFirewallReverseDns"],
+        "decided": ["The reverse DNS object manages the existing firewall's IP-to-hostname map."],
+        "open_rows": []
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "title": "Follow each endpoint's lifecycle",
+      "rationale": "Cloudflare creates and deletes nameserver sets and supports renaming them in place. DNS Firewall reverse DNS is a setting on an existing cluster.",
+      "example": "Changing spec.name renames a nameserver set. Moving to different nameservers requires a new set and an explicit move of dependent zone assignments.",
+      "eli5": "A set can be renamed after creation. Putting different servers in service means making a new set first.",
+      "artifacts": [{"kind": "code", "language": "yaml", "title": "Account nameserver set", "code": "apiVersion: dns.cloudflare.hfl.dev/v1alpha1\nkind: DnsNameserverSet\nmetadata:\n  name: account-nameservers\nspec:\n  accountID: example-account-id\n  name: Custom nameservers\n  nameservers:\n  - name: ns1.example.com\n    ip_count: 2"}]
+    },
+    {
+      "title": "Scope manager permissions to the two DNS kinds",
+      "rationale": "Explicit Kubernetes resource names let the manager watch both kinds and maintain their status and finalizers.",
+      "example": "A reconciliation updates the status of its DnsFirewallReverseDns object while using the existing Connection for Cloudflare requests.",
+      "eli5": "The manager gets permission to report whether the two new types of DNS configuration are in sync.",
+      "artifacts": [{"kind": "code", "language": "yaml", "title": "DNS status rule", "code": "apiGroups: [dns.cloudflare.hfl.dev]\nresources: [dnsfirewallreversednses/status, dnsnameserversets/status]\nverbs: [get, update, patch]"}]
+    }
+  ],
+  "questions": [],
+  "risks": [
+    "The manager's Kubernetes rules add two DNS resource names, their status, and their finalizers. Secret access uses the existing rules.",
+    "The configured Cloudflare Connection must be authorized to change nameserver sets or DNS Firewall settings.",
+    "Deleting a DnsFirewallReverseDns object leaves the existing Cloudflare reverse DNS configuration in place."
+  ]
+}

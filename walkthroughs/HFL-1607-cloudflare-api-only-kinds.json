@@ -1,0 +1,44 @@
+{
+  "summary": "Reconcile R2 bucket local uploads and Workflows concurrency keys from their Cloudflare OpenAPI paths.",
+  "primer": {
+    "question": "How should the controller manage Cloudflare features that have REST APIs without corresponding Terraform resources?",
+    "use_cases": [
+      {
+        "name": "Enable local uploads on an existing R2 bucket",
+        "teams": ["Platform operations"],
+        "resources": ["R2BucketLocalUploadConfiguration"],
+        "decided": ["The object manages the bucket's enabled setting."],
+        "open_rows": []
+      },
+      {
+        "name": "Set a shared concurrency limit for workflows",
+        "teams": ["Application operations"],
+        "resources": ["WorkflowConcurrencyKey"],
+        "decided": ["The key name is supplied at create time. Updates can change its limit."],
+        "open_rows": []
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "title": "Select API-only paths explicitly",
+      "rationale": "An explicit allowlist lets each endpoint use the shared generator's operation pairing and schema handling. The generated records carry an empty Terraform mapping.",
+      "example": "R2BucketLocalUploadConfiguration reads and updates the local-uploads setting for the account and bucket named in its spec.",
+      "eli5": "The controller can manage these two settings because Cloudflare publishes how to read and change them.",
+      "artifacts": [{"kind": "code", "language": "yaml", "title": "Enable local uploads", "code": "apiVersion: r2.cloudflare.hfl.dev/v1alpha1\nkind: R2BucketLocalUploadConfiguration\nmetadata:\n  name: uploads\nspec:\n  accountID: example-account-id\n  bucketName: example-bucket\n  enabled: true"}]
+    },
+    {
+      "title": "Grant Kubernetes access to the two new resources",
+      "rationale": "Explicit API group and resource names let the manager watch objects and update status and finalizers for each kind.",
+      "example": "The manager obtains a Workflows key ID after creation and saves it in status before using it to reconcile the key.",
+      "eli5": "The manager can remember the key Cloudflare created so it can find it again.",
+      "artifacts": [{"kind": "code", "language": "yaml", "title": "Concurrency key status rule", "code": "apiGroups: [workflow.cloudflare.hfl.dev]\nresources: [workflowconcurrencykeys/status]\nverbs: [get, update, patch]"}]
+    }
+  ],
+  "questions": [],
+  "risks": [
+    "The manager's Kubernetes permissions expand to the two new resources, their status, and their finalizers. Existing Secret access rules are reused.",
+    "Requests use the namespace's configured Cloudflare Connection. Its API token needs permission for the relevant R2 or Workflows operation.",
+    "Local Uploads is available for eligible R2 buckets. Deleting the Kubernetes settings object leaves the bucket configuration at its last applied value."
+  ]
+}

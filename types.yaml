@@ -4826,6 +4826,54 @@ kinds:
     status: pending
     store_id: 023e105f4ecef8ad9ca31a8372d0c353
   readiness: fake
+- kind: SecurityInsightsConfiguration
+  group: security.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: securityinsightsconfigurations
+  shape: settings
+  read:
+    method: GET
+    path: /accounts/{account_id}/security-center/state
+  update:
+    method: PUT
+    path: /accounts/{account_id}/security-center/state
+  params:
+  - name: account_id
+    field: accountID
+  envelope: result
+  terraform:
+  - cloudflare_security_insights_configuration
+  sample:
+    accountID: example-account-id
+    scans_enabled: true
+  serverFields:
+    recent_dormant_reactivation: false
+  readiness: fake
+- kind: SecurityTxt
+  group: security.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: securitytxts
+  shape: upsert
+  read:
+    method: GET
+    path: /zones/{zone_id}/security-center/securitytxt
+  update:
+    method: PUT
+    path: /zones/{zone_id}/security-center/securitytxt
+  delete:
+    method: DELETE
+    path: /zones/{zone_id}/security-center/securitytxt
+  params:
+  - name: zone_id
+    field: zoneID
+  envelope: result
+  terraform:
+  - cloudflare_security_txt
+  sample:
+    zoneID: example-zone-id
+    contact: []
+    expires: '2027-12-31T23:59:59Z'
+  readiness: fake
 - kind: Share
   group: share.cloudflare.hfl.dev
   version: v1alpha1
@@ -5801,6 +5849,54 @@ kinds:
     target:
       type: zone
       zone_tag: d8e8fca2dc0f896fd7cb4cb0031ba249
+  readiness: fake
+- kind: WafAccountPayloadLoggingKey
+  group: waf.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: wafaccountpayloadloggingkeys
+  shape: upsert
+  read:
+    method: GET
+    path: /accounts/{account_id}/firewall/payload_logging/key
+  update:
+    method: PUT
+    path: /accounts/{account_id}/firewall/payload_logging/key
+  delete:
+    method: DELETE
+    path: /accounts/{account_id}/firewall/payload_logging/key
+  params:
+  - name: account_id
+    field: accountID
+  envelope: result
+  terraform:
+  - cloudflare_waf_payload_logging_key
+  sample:
+    accountID: example-account-id
+    public_key: Ycig/Zr/pZmklmFUN99nr+taURlYItL91g+NcHGYpB8=
+  readiness: fake
+- kind: WafZonePayloadLoggingKey
+  group: waf.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: wafzonepayloadloggingkeys
+  shape: upsert
+  read:
+    method: GET
+    path: /zones/{zone_id}/firewall/payload_logging/key
+  update:
+    method: PUT
+    path: /zones/{zone_id}/firewall/payload_logging/key
+  delete:
+    method: DELETE
+    path: /zones/{zone_id}/firewall/payload_logging/key
+  params:
+  - name: zone_id
+    field: zoneID
+  envelope: result
+  terraform:
+  - cloudflare_waf_payload_logging_key
+  sample:
+    zoneID: example-zone-id
+    public_key: Ycig/Zr/pZmklmFUN99nr+taURlYItL91g+NcHGYpB8=
   readiness: fake
 - kind: WaitingRoom
   group: waiting.cloudflare.hfl.dev
@@ -8905,6 +9001,169 @@ kinds:
     zoneID: example-zone-id
     rules: []
   readiness: live
+- kind: DnsFirewallReverseDns
+  group: dns.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: dnsfirewallreversednses
+  shape: settings
+  read:
+    method: GET
+    path: /accounts/{account_id}/dns_firewall/{dns_firewall_id}/reverse_dns
+  update:
+    method: PATCH
+    path: /accounts/{account_id}/dns_firewall/{dns_firewall_id}/reverse_dns
+  params:
+  - name: account_id
+    field: accountID
+  - name: dns_firewall_id
+    field: dnsFirewallID
+  envelope: result
+  terraform: []
+  sample:
+    accountID: example-account-id
+    dnsFirewallID: example-dns-firewall-id
+    ptr:
+      192.0.2.1: resolver.example.com
+  readiness: fake
+- kind: DnsNameserverSet
+  group: dns.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: dnsnameserversets
+  shape: crud
+  create:
+    method: POST
+    path: /accounts/{account_id}/dns_settings/nameserver_sets
+  read:
+    method: GET
+    path: /accounts/{account_id}/dns_settings/nameserver_sets/{nameserver_set_id}
+  update:
+    method: PATCH
+    path: /accounts/{account_id}/dns_settings/nameserver_sets/{nameserver_set_id}
+  delete:
+    method: DELETE
+    path: /accounts/{account_id}/dns_settings/nameserver_sets/{nameserver_set_id}
+  params:
+  - name: account_id
+    field: accountID
+  id:
+    param: nameserver_set_id
+    from: id
+  createOnly:
+  - advanced
+  - ip_set
+  - nameservers
+  envelope: result
+  terraform: []
+  sample:
+    accountID: example-account-id
+    name: Production nameservers
+    nameservers:
+    - name: ns1.example.com
+      ip_count: 2
+  serverFields:
+    created_on: '2026-09-01T12:00:00Z'
+  readiness: fake
+- kind: R2BucketLocalUploadConfiguration
+  group: r2.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: r2bucketlocaluploadconfigurations
+  shape: settings
+  read:
+    method: GET
+    path: /accounts/{account_id}/r2/buckets/{bucket_name}/local-uploads
+  update:
+    method: PUT
+    path: /accounts/{account_id}/r2/buckets/{bucket_name}/local-uploads
+  params:
+  - name: account_id
+    field: accountID
+  - name: bucket_name
+    field: bucketName
+  envelope: result
+  terraform: []
+  sample:
+    accountID: example-account-id
+    bucketName: example-bucket-name
+    enabled: true
+  readiness: fake
+- kind: WorkersAccountConfiguration
+  group: workers.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: workersaccountconfigurations
+  shape: settings
+  read:
+    method: GET
+    path: /accounts/{account_id}/workers/account-settings
+  update:
+    method: PUT
+    path: /accounts/{account_id}/workers/account-settings
+  params:
+  - name: account_id
+    field: accountID
+  envelope: result
+  terraform: []
+  sample:
+    accountID: example-account-id
+    green_compute: false
+    default_usage_model: example-default-usage-model
+  readiness: fake
+- kind: WorkflowConcurrencyKey
+  group: workflow.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: workflowconcurrencykeys
+  shape: crud
+  create:
+    method: POST
+    path: /accounts/{account_id}/workflows/concurrency
+  read:
+    method: GET
+    path: /accounts/{account_id}/workflows/concurrency/{key_id}
+  update:
+    method: PATCH
+    path: /accounts/{account_id}/workflows/concurrency/{key_id}
+  delete:
+    method: DELETE
+    path: /accounts/{account_id}/workflows/concurrency/{key_id}
+  params:
+  - name: account_id
+    field: accountID
+  id:
+    param: key_id
+    from: id
+  createOnly:
+  - name
+  envelope: result
+  terraform: []
+  sample:
+    accountID: example-account-id
+    name: example-name
+    limit: 1
+  serverFields:
+    created_on: '2000-01-01T00:00:00Z'
+    referencing_workflows: []
+  readiness: fake
+- kind: WorkflowRetentionConfiguration
+  group: workflow.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: workflowretentionconfigurations
+  shape: settings
+  read:
+    method: GET
+    path: /accounts/{account_id}/workflows/settings
+  update:
+    method: PATCH
+    path: /accounts/{account_id}/workflows/settings
+  params:
+  - name: account_id
+    field: accountID
+  envelope: result
+  terraform: []
+  sample:
+    accountID: example-account-id
+    default_retention:
+      error_retention: 604800000
+      success_retention: 86400000
+  readiness: fake
 - kind: AuthenticatedOriginPulls
   group: authenticated.cloudflare.hfl.dev
   version: v1alpha1

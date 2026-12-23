@@ -462,6 +462,78 @@ rules:
   - zonetracingruleses/finalizers
   verbs:
   - update
+- apiGroups: &securityGroups
+  - security.cloudflare.hfl.dev
+  resources:
+  - securityinsightsconfigurations
+  - securitytxts
+  verbs: [get, list, watch, update, patch]
+- apiGroups: *securityGroups
+  resources:
+  - securityinsightsconfigurations/status
+  - securitytxts/status
+  verbs: [get, update, patch]
+- apiGroups: *securityGroups
+  resources:
+  - securityinsightsconfigurations/finalizers
+  - securitytxts/finalizers
+  verbs: [update]
+- apiGroups: &wafGroups
+  - waf.cloudflare.hfl.dev
+  resources:
+  - wafaccountpayloadloggingkeys
+  - wafzonepayloadloggingkeys
+  verbs: [get, list, watch, update, patch]
+- apiGroups: *wafGroups
+  resources:
+  - wafaccountpayloadloggingkeys/status
+  - wafzonepayloadloggingkeys/status
+  verbs: [get, update, patch]
+- apiGroups: *wafGroups
+  resources:
+  - wafaccountpayloadloggingkeys/finalizers
+  - wafzonepayloadloggingkeys/finalizers
+  verbs: [update]
+- apiGroups: &dnsGroup
+  - dns.cloudflare.hfl.dev
+  resources: [dnsfirewallreversednses, dnsnameserversets]
+  verbs: [get, list, watch, update, patch]
+- apiGroups: *dnsGroup
+  resources: [dnsfirewallreversednses/status, dnsnameserversets/status]
+  verbs: [get, update, patch]
+- apiGroups: *dnsGroup
+  resources: [dnsfirewallreversednses/finalizers, dnsnameserversets/finalizers]
+  verbs: [update]
+- apiGroups: &r2Group
+  - r2.cloudflare.hfl.dev
+  resources: [r2bucketlocaluploadconfigurations]
+  verbs: [get, list, watch, update, patch]
+- apiGroups: *r2Group
+  resources: [r2bucketlocaluploadconfigurations/status]
+  verbs: [get, update, patch]
+- apiGroups: *r2Group
+  resources: [r2bucketlocaluploadconfigurations/finalizers]
+  verbs: [update]
+- apiGroups: &workflowGroup
+  - workflow.cloudflare.hfl.dev
+  resources: [workflowconcurrencykeys, workflowretentionconfigurations]
+  verbs: [get, list, watch, update, patch]
+- apiGroups: *workflowGroup
+  resources: [workflowconcurrencykeys/status, workflowretentionconfigurations/status]
+  verbs: [get, update, patch]
+- apiGroups: *workflowGroup
+  resources: [workflowconcurrencykeys/finalizers, workflowretentionconfigurations/finalizers]
+  verbs: [update]
+- apiGroups: &workersGroup
+  - workers.cloudflare.hfl.dev
+  resources: [workersaccountconfigurations]
+  verbs: [get, list, watch, update, patch]
+- apiGroups: *workersGroup
+  resources: [workersaccountconfigurations/status]
+  verbs: [get, update, patch]
+- apiGroups: *workersGroup
+  resources: [workersaccountconfigurations/finalizers]
+  verbs: [update]
 - apiGroups:
   - core.cloudflare.hfl.dev
   resources:
