@@ -2,7 +2,7 @@
 
 Kubernetes kinds for the Cloudflare configuration that Terraform's
 `cloudflare/cloudflare` provider manages and Cloudflare's operators do not, and
-for 111 API resources with no Terraform type. Cloudflare publishes no Kubernetes operator for its configuration. Community operators (StringKe's, adyanth's) cover part of it; this repository has kinds for zones, DNS records, rulesets, R2, Pages, tunnels and Zero Trust too, so one operator can manage them all. Do not manage one resource with both.
+for 119 API resources with no Terraform type. Cloudflare publishes no Kubernetes operator for its configuration. Community operators (StringKe's, adyanth's) cover part of it; this repository has kinds for zones, DNS records, rulesets, R2, Pages, tunnels and Zero Trust too, so one operator can manage them all. Do not manage one resource with both.
 
 The [generated kind report](zz_generated.report.md) counts Terraform equivalents
 from the tracked inventory, including resource names added on provider main
@@ -122,6 +122,14 @@ and pass `--groups` to the manager.
 | `certificate.cloudflare.hfl.dev/v1alpha1` `CertificatePack` | `cloudflare_certificate_pack` | crud | `GET /zones/{zone_id}/ssl/certificate_packs/{certificate_pack_id}` |
 | `client.cloudflare.hfl.dev/v1alpha1` `ClientCertificate` | `cloudflare_client_certificate` | crud | `GET /zones/{zone_id}/client_certificates/{client_certificate_id}` |
 | `cloud.cloudflare.hfl.dev/v1alpha1` `CloudConnectorRules` | `cloudflare_cloud_connector_rules` | settings | `GET /zones/{zone_id}/cloud_connector/rules` |
+| `cloudforce.cloudflare.hfl.dev/v1alpha1` `CloudforceOneAccountGroup` | — | crud | `GET /accounts/{account_id}/cloudforce-one/events/dataset/-/groups/{group_id}` |
+| `cloudforce.cloudflare.hfl.dev/v1alpha1` `CloudforceOneCollection` | — | crud | `GET /accounts/{account_id}/cloudforce-one/v2/collections/{collection_id}` |
+| `cloudforce.cloudflare.hfl.dev/v1alpha1` `CloudforceOneEmailRule` | — | crud | `GET /accounts/{account_id}/cloudforce-one/rules/structured/{id}` |
+| `cloudforce.cloudflare.hfl.dev/v1alpha1` `CloudforceOneRule` | — | crud | `GET /accounts/{account_id}/cloudforce-one/rules/{id}` |
+| `cloudforce.cloudflare.hfl.dev/v1alpha1` `CloudforceOneTakedownLetterTemplate` | — | crud | `GET /accounts/{account_id}/cloudforce-one/v2/brand-protection/letter/templates/{template_id}` |
+| `cloudforce.cloudflare.hfl.dev/v1alpha1` `CloudforceOneThreatSignalsFeedSkillSet` | — | settings | `GET /accounts/{account_id}/cloudforce-one/v2/threat-signals/feeds/{feed_id}/skills` |
+| `cloudforce.cloudflare.hfl.dev/v1alpha1` `CloudforceOneThreatSignalsSkill` | — | crud | `GET /accounts/{account_id}/cloudforce-one/v2/threat-signals/skills/{skill_id}` |
+| `cloudforce.cloudflare.hfl.dev/v1alpha1` `CloudforceOneThreatSignalsTagCategorySet` | — | settings | `GET /accounts/{account_id}/cloudforce-one/v2/threat-signals/skills/{skill_id}/tag-categories` |
 | `cloudforce.cloudflare.hfl.dev/v1alpha1` `CloudforceOneRequest` | `cloudflare_cloudforce_one_request` | crud | `GET /accounts/{account_id}/cloudforce-one/requests/{request_id}` |
 | `cloudforce.cloudflare.hfl.dev/v1alpha1` `CloudforceOneRequestAsset` | `cloudflare_cloudforce_one_request_asset` | crud | `GET /accounts/{account_id}/cloudforce-one/requests/{request_id}/asset/{asset_id}` |
 | `cloudforce.cloudflare.hfl.dev/v1alpha1` `CloudforceOneRequestMessage` | `cloudflare_cloudforce_one_request_message` | settings | `GET /accounts/{account_id}/cloudforce-one/v2/requests/{project_type}/{request_id}/messages/{message_id}` |
@@ -467,7 +475,7 @@ and pass `--groups` to the manager.
 
 ## Kinds without a Terraform type
 
-111 kinds cover API resources Terraform has no type for (a dash in the table
+119 kinds cover API resources Terraform has no type for (a dash in the table
 above). All have run on the fake only. What to know before using some of them:
 
 - **Secrets**: `AiGatewayProviderConfig` `secret` and `IntelSinkhole`
@@ -485,7 +493,8 @@ above). All have run on the fake only. What to know before using some of them:
   `dataset`, a `ContainersApplication`'s name, image and most of its
   configuration, an `AiSearchNamespaceInstance`'s `type`, a
   `WorkersBuildConfiguration`'s repository, a `UserAccessRule`'s
-  `configuration`, and an `AccountLogExplorerDataset`'s `dataset`.
+  `configuration`, an `AccountLogExplorerDataset`'s `dataset`, and a
+  `CloudforceOneCollection`'s everything but its `name` and `metadata`.
 - **The API server refuses a new `certificate`** on a
   `ZeroTrustAccessMtlsCertificate` or `ZeroTrustAccessZoneMtlsCertificate`.
   Cloudflare takes one only when the object is made, and does not read it back.
@@ -497,7 +506,9 @@ above). All have run on the fake only. What to know before using some of them:
 - **Sent but not checked for drift**, because a read leaves them out: a
   `LogpushTransformer`'s `code`, a `MagicRedundancyGroup`'s `members`, an
   `AiGatewayCustomProviderCost`'s `token_pricing`, a `Web3ContentList`'s
-  `entries`, and a `WorkersBuildConfiguration`'s `environment_variables`.
+  `entries`, a `WorkersBuildConfiguration`'s `environment_variables`, a
+  `CloudforceOneEmailRule`'s `condition`, `status` and `strings`, and a
+  `CloudforceOneThreatSignalsFeedSkillSet`'s `skill_ids`.
 - `AddressBgpPrefix` makes the prefix. It does not advertise it: only an
   update takes `on_demand`, `auto_advertise_withdraw` and `asn_prepend_count`.
 - A `DnsNameserverSet`'s read leaves out `ip_count`, so setting it shows as drift
@@ -541,6 +552,8 @@ above). All have run on the fake only. What to know before using some of them:
 - `UserAccessRule`, `UserLoadBalancerMonitor` and `UserLoadBalancerPool` belong to the user the API token belongs to, not to an account. Prefer the account's kinds.
 - `AccountUniqueTransformationsBilling` cannot be turned off again, and `AccountBusinessProfile` is shared by every account on the profile.
 - Deleting a `WorkersForPlatformsScript`, a `ZeroTrustAccessUser`, a `ZeroTrustAccessUserPopulationUser`, an `AccountLogExplorerDataset`, a `NetworkInterconnect` or a `NetworkInterconnectCni` waits for the deletion annotation.
+- A `CloudforceOneCollection` manages the collection and its first rows, not items added later. Deleting one waits for the deletion annotation.
+- `CloudforceOneRule` and `CloudforceOneEmailRule` use one list of rules in Cloudflare. A rule may wait for approval there: `status.pending_change` says so.
 - `SmartShield` sets what `TieredCache`, `RegionalTieredCache`, `ZoneCacheReserve` and `ArgoSmartRouting` set one at a time. Use it or them for a zone, not both.
 - Deleting a `VectorizeIndex` or the `WorkersAccountSubdomain` waits for the deletion annotation too.
 - `ZeroTrustDlpDataset` makes a dataset and does not upload to it. The secret an exact-match dataset needs is answered again by the upload call.

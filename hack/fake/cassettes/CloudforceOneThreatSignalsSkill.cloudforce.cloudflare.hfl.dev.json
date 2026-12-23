@@ -1,0 +1,96 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "app": "rehearsal-app",
+    "kv": "rehearsal-kv",
+    "list": "rehearsal-list",
+    "smartTopology": "rehearsal-smartTopology",
+    "store": "rehearsal-store",
+    "urlScope": "rehearsal-urlScope",
+    "urlType": "rehearsal-urlType",
+    "version": "rehearsal-version",
+    "worker": "rehearsal-worker"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/accounts/example-account-id/cloudforce-one/v2/threat-signals/skills",
+      "body": "{\"name\":\"sector-summary\",\"output_schema\":\"{\\\"type\\\": \\\"object\\\"}\",\"prompt\":\"Summarize what matters to a retailer.\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"config\":\"example-config\",\"created_at\":\"example-created-at\",\"id\":270000206,\"is_active\":1,\"name\":\"sector-summary\",\"output_schema\":\"{\\\"type\\\": \\\"object\\\"}\",\"prompt\":\"Summarize what matters to a retailer.\",\"source\":\"default\",\"updated_at\":\"example-updated-at\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/cloudforce-one/v2/threat-signals/skills/270000206",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"config\":\"example-config\",\"created_at\":\"example-created-at\",\"id\":270000206,\"is_active\":1,\"name\":\"sector-summary\",\"output_schema\":\"{\\\"type\\\": \\\"object\\\"}\",\"prompt\":\"Summarize what matters to a retailer.\",\"source\":\"default\",\"updated_at\":\"example-updated-at\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/cloudforce-one/v2/threat-signals/skills/270000206",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"config\":\"example-config\",\"created_at\":\"example-created-at\",\"id\":270000206,\"is_active\":1,\"name\":\"sector-summary\",\"output_schema\":\"{\\\"type\\\": \\\"object\\\"}\",\"prompt\":\"Summarize what matters to a retailer.\",\"source\":\"default\",\"updated_at\":\"example-updated-at\"}}\n"
+    },
+    {
+      "method": "PATCH",
+      "path": "/accounts/example-account-id/cloudforce-one/v2/threat-signals/skills/270000206",
+      "body": "{\"name\":\"changed-name\",\"output_schema\":\"{\\\"type\\\": \\\"object\\\"}\",\"prompt\":\"Summarize what matters to a retailer.\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"config\":\"example-config\",\"created_at\":\"example-created-at\",\"id\":270000206,\"is_active\":1,\"name\":\"changed-name\",\"output_schema\":\"{\\\"type\\\": \\\"object\\\"}\",\"prompt\":\"Summarize what matters to a retailer.\",\"source\":\"default\",\"updated_at\":\"example-updated-at\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/cloudforce-one/v2/threat-signals/skills/270000206",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"config\":\"example-config\",\"created_at\":\"example-created-at\",\"id\":270000206,\"is_active\":1,\"name\":\"changed-name\",\"output_schema\":\"{\\\"type\\\": \\\"object\\\"}\",\"prompt\":\"Summarize what matters to a retailer.\",\"source\":\"default\",\"updated_at\":\"example-updated-at\"}}\n"
+    },
+    {
+      "method": "PATCH",
+      "path": "/accounts/example-account-id/cloudforce-one/v2/threat-signals/skills/270000206",
+      "body": "{\"name\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"config\":\"example-config\",\"created_at\":\"example-created-at\",\"id\":270000206,\"is_active\":1,\"name\":\"hfl-live-drift\",\"output_schema\":\"{\\\"type\\\": \\\"object\\\"}\",\"prompt\":\"Summarize what matters to a retailer.\",\"source\":\"default\",\"updated_at\":\"example-updated-at\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/cloudforce-one/v2/threat-signals/skills/270000206",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"config\":\"example-config\",\"created_at\":\"example-created-at\",\"id\":270000206,\"is_active\":1,\"name\":\"hfl-live-drift\",\"output_schema\":\"{\\\"type\\\": \\\"object\\\"}\",\"prompt\":\"Summarize what matters to a retailer.\",\"source\":\"default\",\"updated_at\":\"example-updated-at\"}}\n"
+    },
+    {
+      "method": "PATCH",
+      "path": "/accounts/example-account-id/cloudforce-one/v2/threat-signals/skills/270000206",
+      "body": "{\"name\":\"changed-name\",\"output_schema\":\"{\\\"type\\\": \\\"object\\\"}\",\"prompt\":\"Summarize what matters to a retailer.\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"config\":\"example-config\",\"created_at\":\"example-created-at\",\"id\":270000206,\"is_active\":1,\"name\":\"changed-name\",\"output_schema\":\"{\\\"type\\\": \\\"object\\\"}\",\"prompt\":\"Summarize what matters to a retailer.\",\"source\":\"default\",\"updated_at\":\"example-updated-at\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/cloudforce-one/v2/threat-signals/skills/270000206",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"config\":\"example-config\",\"created_at\":\"example-created-at\",\"id\":270000206,\"is_active\":1,\"name\":\"changed-name\",\"output_schema\":\"{\\\"type\\\": \\\"object\\\"}\",\"prompt\":\"Summarize what matters to a retailer.\",\"source\":\"default\",\"updated_at\":\"example-updated-at\"}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/accounts/example-account-id/cloudforce-one/v2/threat-signals/skills/270000206",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/cloudforce-one/v2/threat-signals/skills/270000206",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

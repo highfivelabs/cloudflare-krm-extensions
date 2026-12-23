@@ -1,0 +1,54 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "app": "rehearsal-app",
+    "kv": "rehearsal-kv",
+    "list": "rehearsal-list",
+    "smartTopology": "rehearsal-smartTopology",
+    "store": "rehearsal-store",
+    "urlScope": "rehearsal-urlScope",
+    "urlType": "rehearsal-urlType",
+    "version": "rehearsal-version",
+    "worker": "rehearsal-worker"
+  },
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/cloudforce-one/v2/threat-signals/skills/example-skill-id/tag-categories",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"skill_id\":\"default-tagging-skill\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/cloudforce-one/v2/threat-signals/skills/example-skill-id/tag-categories",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"skill_id\":\"default-tagging-skill\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/accounts/example-account-id/cloudforce-one/v2/threat-signals/skills/example-skill-id/tag-categories",
+      "body": "{\"category_uuids\":[\"6c1c2a4e-1f0b-4e0e-9a53-6b2f6f0a7c11\"]}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"category_uuids\":[\"6c1c2a4e-1f0b-4e0e-9a53-6b2f6f0a7c11\"],\"skill_id\":\"default-tagging-skill\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/cloudforce-one/v2/threat-signals/skills/example-skill-id/tag-categories",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"category_uuids\":[\"6c1c2a4e-1f0b-4e0e-9a53-6b2f6f0a7c11\"],\"skill_id\":\"default-tagging-skill\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/accounts/example-account-id/cloudforce-one/v2/threat-signals/skills/example-skill-id/tag-categories",
+      "body": "{}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"category_uuids\":[\"6c1c2a4e-1f0b-4e0e-9a53-6b2f6f0a7c11\"],\"skill_id\":\"default-tagging-skill\"}}\n"
+    }
+  ]
+}

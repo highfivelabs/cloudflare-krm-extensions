@@ -1,0 +1,96 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "app": "rehearsal-app",
+    "kv": "rehearsal-kv",
+    "list": "rehearsal-list",
+    "smartTopology": "rehearsal-smartTopology",
+    "store": "rehearsal-store",
+    "urlScope": "rehearsal-urlScope",
+    "urlType": "rehearsal-urlType",
+    "version": "rehearsal-version",
+    "worker": "rehearsal-worker"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/accounts/example-account-id/cloudforce-one/v2/brand-protection/letter/templates",
+      "body": "{\"body\":\"Please take down {{domain}}.\",\"category\":\"trademark\",\"name\":\"first-notice\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"body\":\"Please take down {{domain}}.\",\"category\":\"trademark\",\"createdAt\":\"example-createdAt\",\"id\":270000205,\"name\":\"first-notice\",\"source\":\"system\",\"updatedAt\":\"example-updatedAt\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/cloudforce-one/v2/brand-protection/letter/templates/270000205",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"body\":\"Please take down {{domain}}.\",\"category\":\"trademark\",\"createdAt\":\"example-createdAt\",\"id\":270000205,\"name\":\"first-notice\",\"source\":\"system\",\"updatedAt\":\"example-updatedAt\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/cloudforce-one/v2/brand-protection/letter/templates/270000205",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"body\":\"Please take down {{domain}}.\",\"category\":\"trademark\",\"createdAt\":\"example-createdAt\",\"id\":270000205,\"name\":\"first-notice\",\"source\":\"system\",\"updatedAt\":\"example-updatedAt\"}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/accounts/example-account-id/cloudforce-one/v2/brand-protection/letter/templates/270000205",
+      "body": "{\"body\":\"changed-body\",\"category\":\"trademark\",\"name\":\"first-notice\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"body\":\"changed-body\",\"category\":\"trademark\",\"createdAt\":\"example-createdAt\",\"id\":270000205,\"name\":\"first-notice\",\"source\":\"system\",\"updatedAt\":\"example-updatedAt\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/cloudforce-one/v2/brand-protection/letter/templates/270000205",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"body\":\"changed-body\",\"category\":\"trademark\",\"createdAt\":\"example-createdAt\",\"id\":270000205,\"name\":\"first-notice\",\"source\":\"system\",\"updatedAt\":\"example-updatedAt\"}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/accounts/example-account-id/cloudforce-one/v2/brand-protection/letter/templates/270000205",
+      "body": "{\"body\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"body\":\"hfl-live-drift\",\"category\":\"trademark\",\"createdAt\":\"example-createdAt\",\"id\":270000205,\"name\":\"first-notice\",\"source\":\"system\",\"updatedAt\":\"example-updatedAt\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/cloudforce-one/v2/brand-protection/letter/templates/270000205",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"body\":\"hfl-live-drift\",\"category\":\"trademark\",\"createdAt\":\"example-createdAt\",\"id\":270000205,\"name\":\"first-notice\",\"source\":\"system\",\"updatedAt\":\"example-updatedAt\"}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/accounts/example-account-id/cloudforce-one/v2/brand-protection/letter/templates/270000205",
+      "body": "{\"body\":\"changed-body\",\"category\":\"trademark\",\"name\":\"first-notice\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"body\":\"changed-body\",\"category\":\"trademark\",\"createdAt\":\"example-createdAt\",\"id\":270000205,\"name\":\"first-notice\",\"source\":\"system\",\"updatedAt\":\"example-updatedAt\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/cloudforce-one/v2/brand-protection/letter/templates/270000205",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"body\":\"changed-body\",\"category\":\"trademark\",\"createdAt\":\"example-createdAt\",\"id\":270000205,\"name\":\"first-notice\",\"source\":\"system\",\"updatedAt\":\"example-updatedAt\"}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/accounts/example-account-id/cloudforce-one/v2/brand-protection/letter/templates/270000205",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/cloudforce-one/v2/brand-protection/letter/templates/270000205",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

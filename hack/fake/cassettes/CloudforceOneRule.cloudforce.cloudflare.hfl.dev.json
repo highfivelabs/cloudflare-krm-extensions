@@ -1,0 +1,96 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "app": "rehearsal-app",
+    "kv": "rehearsal-kv",
+    "list": "rehearsal-list",
+    "smartTopology": "rehearsal-smartTopology",
+    "store": "rehearsal-store",
+    "urlScope": "rehearsal-urlScope",
+    "urlType": "rehearsal-urlType",
+    "version": "rehearsal-version",
+    "worker": "rehearsal-worker"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/accounts/example-account-id/cloudforce-one/rules",
+      "body": "{\"content\":\"rule miner { strings: $a = \\\"coinhive\\\" condition: $a }\",\"enabled\":true,\"name\":\"block-miners\",\"path\":\"yara/workers\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"content\":\"rule miner { strings: $a = \\\"coinhive\\\" condition: $a }\",\"created_at\":1679529600000,\"created_by\":\"user@example.com\",\"enabled\":true,\"id\":270000204,\"name\":\"block-miners\",\"path\":\"yara/workers\",\"pending_approval_id\":1,\"pending_change\":{\"approval_id\":12345,\"requested_at\":1679529600000,\"requested_by\":\"user@example.com\",\"type\":\"update\"},\"structured_source\":\"example-structured-source\",\"updated_at\":1679529600000,\"updated_by\":\"user@example.com\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/cloudforce-one/rules/270000204",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"content\":\"rule miner { strings: $a = \\\"coinhive\\\" condition: $a }\",\"created_at\":1679529600000,\"created_by\":\"user@example.com\",\"enabled\":true,\"id\":270000204,\"name\":\"block-miners\",\"path\":\"yara/workers\",\"pending_approval_id\":1,\"pending_change\":{\"approval_id\":12345,\"requested_at\":1679529600000,\"requested_by\":\"user@example.com\",\"type\":\"update\"},\"structured_source\":\"example-structured-source\",\"updated_at\":1679529600000,\"updated_by\":\"user@example.com\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/cloudforce-one/rules/270000204",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"content\":\"rule miner { strings: $a = \\\"coinhive\\\" condition: $a }\",\"created_at\":1679529600000,\"created_by\":\"user@example.com\",\"enabled\":true,\"id\":270000204,\"name\":\"block-miners\",\"path\":\"yara/workers\",\"pending_approval_id\":1,\"pending_change\":{\"approval_id\":12345,\"requested_at\":1679529600000,\"requested_by\":\"user@example.com\",\"type\":\"update\"},\"structured_source\":\"example-structured-source\",\"updated_at\":1679529600000,\"updated_by\":\"user@example.com\"}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/accounts/example-account-id/cloudforce-one/rules/270000204",
+      "body": "{\"content\":\"changed-content\",\"enabled\":true,\"name\":\"block-miners\",\"path\":\"yara/workers\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"content\":\"changed-content\",\"created_at\":1679529600000,\"created_by\":\"user@example.com\",\"enabled\":true,\"id\":270000204,\"name\":\"block-miners\",\"path\":\"yara/workers\",\"pending_approval_id\":1,\"pending_change\":{\"approval_id\":12345,\"requested_at\":1679529600000,\"requested_by\":\"user@example.com\",\"type\":\"update\"},\"structured_source\":\"example-structured-source\",\"updated_at\":1679529600000,\"updated_by\":\"user@example.com\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/cloudforce-one/rules/270000204",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"content\":\"changed-content\",\"created_at\":1679529600000,\"created_by\":\"user@example.com\",\"enabled\":true,\"id\":270000204,\"name\":\"block-miners\",\"path\":\"yara/workers\",\"pending_approval_id\":1,\"pending_change\":{\"approval_id\":12345,\"requested_at\":1679529600000,\"requested_by\":\"user@example.com\",\"type\":\"update\"},\"structured_source\":\"example-structured-source\",\"updated_at\":1679529600000,\"updated_by\":\"user@example.com\"}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/accounts/example-account-id/cloudforce-one/rules/270000204",
+      "body": "{\"content\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"content\":\"hfl-live-drift\",\"created_at\":1679529600000,\"created_by\":\"user@example.com\",\"enabled\":true,\"id\":270000204,\"name\":\"block-miners\",\"path\":\"yara/workers\",\"pending_approval_id\":1,\"pending_change\":{\"approval_id\":12345,\"requested_at\":1679529600000,\"requested_by\":\"user@example.com\",\"type\":\"update\"},\"structured_source\":\"example-structured-source\",\"updated_at\":1679529600000,\"updated_by\":\"user@example.com\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/cloudforce-one/rules/270000204",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"content\":\"hfl-live-drift\",\"created_at\":1679529600000,\"created_by\":\"user@example.com\",\"enabled\":true,\"id\":270000204,\"name\":\"block-miners\",\"path\":\"yara/workers\",\"pending_approval_id\":1,\"pending_change\":{\"approval_id\":12345,\"requested_at\":1679529600000,\"requested_by\":\"user@example.com\",\"type\":\"update\"},\"structured_source\":\"example-structured-source\",\"updated_at\":1679529600000,\"updated_by\":\"user@example.com\"}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/accounts/example-account-id/cloudforce-one/rules/270000204",
+      "body": "{\"content\":\"changed-content\",\"enabled\":true,\"name\":\"block-miners\",\"path\":\"yara/workers\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"content\":\"changed-content\",\"created_at\":1679529600000,\"created_by\":\"user@example.com\",\"enabled\":true,\"id\":270000204,\"name\":\"block-miners\",\"path\":\"yara/workers\",\"pending_approval_id\":1,\"pending_change\":{\"approval_id\":12345,\"requested_at\":1679529600000,\"requested_by\":\"user@example.com\",\"type\":\"update\"},\"structured_source\":\"example-structured-source\",\"updated_at\":1679529600000,\"updated_by\":\"user@example.com\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/cloudforce-one/rules/270000204",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"content\":\"changed-content\",\"created_at\":1679529600000,\"created_by\":\"user@example.com\",\"enabled\":true,\"id\":270000204,\"name\":\"block-miners\",\"path\":\"yara/workers\",\"pending_approval_id\":1,\"pending_change\":{\"approval_id\":12345,\"requested_at\":1679529600000,\"requested_by\":\"user@example.com\",\"type\":\"update\"},\"structured_source\":\"example-structured-source\",\"updated_at\":1679529600000,\"updated_by\":\"user@example.com\"}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/accounts/example-account-id/cloudforce-one/rules/270000204",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/cloudforce-one/rules/270000204",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

@@ -34,6 +34,14 @@ overrides:
     /accounts/{account_id}/tags: {resource_id: "{resource_id}", resource_type: "{resource_type}"}
     /zones/{zone_id}/tags: {resource_id: "{resource_id}", resource_type: "{resource_type}"}
   apiKinds:
+    /accounts/{account_id}/cloudforce-one/rules/{id}: CloudforceOneRule
+    /accounts/{account_id}/cloudforce-one/rules/structured/{id}: CloudforceOneEmailRule
+    /accounts/{account_id}/cloudforce-one/v2/threat-signals/skills/{skill_id}: CloudforceOneThreatSignalsSkill
+    /accounts/{account_id}/cloudforce-one/v2/threat-signals/feeds/{feed_id}/skills: CloudforceOneThreatSignalsFeedSkillSet
+    /accounts/{account_id}/cloudforce-one/v2/threat-signals/skills/{skill_id}/tag-categories: CloudforceOneThreatSignalsTagCategorySet
+    /accounts/{account_id}/cloudforce-one/v2/collections/{collection_id}: CloudforceOneCollection
+    /accounts/{account_id}/cloudforce-one/events/dataset/-/groups/{group_id}: CloudforceOneAccountGroup
+    /accounts/{account_id}/cloudforce-one/v2/brand-protection/letter/templates/{template_id}: CloudforceOneTakedownLetterTemplate
     /accounts/{account_id}/workers/dispatch/namespaces/{dispatch_namespace}/scripts/{script_name}: WorkersForPlatformsScript
     /accounts/{account_id}/workers/dispatch/namespaces/{dispatch_namespace}/scripts/{script_name}/tags: WorkersForPlatformsScriptTagSet
     /accounts/{account_id}/access/users/{user_id}: ZeroTrustAccessUser
@@ -147,6 +155,13 @@ overrides:
     /zones/{zone_id}/web3/hostnames/{identifier}/ipfs_universal_path/content_list/entries/{content_list_entry_identifier}: Web3ContentListEntry
     /accounts/{account_id}/custom_csrs/{custom_csr_id}: AccountCustomCsr
   apiSamples:
+    /accounts/{account_id}/cloudforce-one/rules/{id}: {name: block-miners, path: yara/workers, content: "rule miner { strings: $a = \"coinhive\" condition: $a }", enabled: true}
+    /accounts/{account_id}/cloudforce-one/v2/collections/{collection_id}: {name: watched-domains, columns: [{name: domain, type: text}]}
+    /accounts/{account_id}/cloudforce-one/events/dataset/-/groups/{group_id}: {name: subsidiaries, description: Accounts of our subsidiaries}
+    /accounts/{account_id}/cloudforce-one/v2/brand-protection/letter/templates/{template_id}: {name: first-notice, category: trademark, body: "Please take down {{domain}}."}
+    /accounts/{account_id}/cloudforce-one/v2/threat-signals/skills/{skill_id}: {name: sector-summary, prompt: Summarize what matters to a retailer., output_schema: '{"type": "object"}'}
+    /accounts/{account_id}/cloudforce-one/v2/threat-signals/feeds/{feed_id}/skills: {skill_ids: [6c1c2a4e-1f0b-4e0e-9a53-6b2f6f0a7c11]}
+    /accounts/{account_id}/cloudforce-one/v2/threat-signals/skills/{skill_id}/tag-categories: {category_uuids: [6c1c2a4e-1f0b-4e0e-9a53-6b2f6f0a7c11]}
     /accounts/{account_id}/workers/dispatch/namespaces/{dispatch_namespace}/scripts/{script_name}: {metadata: {main_module: worker.js, compatibility_date: "2026-11-01"}}
     /accounts/{account_id}/workers/dispatch/namespaces/{dispatch_namespace}/scripts/{script_name}/tags: {tags: [customer-1234, plan-pro]}
     /accounts/{account_id}/access/users/{user_id}: {email: jdoe@example.com, name: Jane Doe}
@@ -734,6 +749,7 @@ overrides:
   # Deleting one of these loses what Cloudflare keeps no copy of, so it waits
   # for the deletion annotation.
   protect:
+    /accounts/{account_id}/cloudforce-one/v2/collections/{collection_id}: Deleting this collection deletes every item in it.
     /accounts/{account_id}/workers/dispatch/namespaces/{dispatch_namespace}/scripts/{script_name}: Deleting this script takes a customer's Worker offline.
     /accounts/{account_id}/access/users/{user_id}: Deleting this user revokes their seats and tokens.
     /accounts/{account_id}/access/user_populations/{user_population_id}/users/{user_id}: Deleting this user takes away their access.
@@ -767,6 +783,7 @@ overrides:
   # Where a create's response keeps the new object's ID, when it is not "id"
   # (found by the live run).
   idFrom:
+    /accounts/{account_id}/cloudforce-one/events/dataset/-/groups/{group_id}: uuid
     /accounts/{account_id}/cni/interconnects/{icon}: name
     /accounts/{account_id}/artifacts/namespaces/{namespace}: namespace
     /accounts/{account_id}/artifacts/namespaces/{namespace}/repos/{name}: name
@@ -842,6 +859,9 @@ overrides:
   # Fields only the create takes: the PATCH refuses them (the live run:
   # D1 7400 "Unrecognized key 'name'"; Flagship 400 "Unrecognized keys").
   createOnly:
+    /accounts/{account_id}/cloudforce-one/v2/collections/{collection_id}: [columns, description, project_id, rows, tags]
+    /accounts/{account_id}/cloudforce-one/rules/{id}: [actions]
+    /accounts/{account_id}/cloudforce-one/v2/threat-signals/skills/{skill_id}: [type]
     /accounts/{account_id}/logs/explorer/datasets/{dataset_id}: [dataset]
     /user/firewall/access_rules/rules/{rule_id}: [configuration]
     /accounts/{account_id}/ai-search/namespaces/{namespace}/instances/{id}: [hybrid_search_enabled, id, type]
@@ -957,6 +977,14 @@ hardBlocks:
     destination); the provider's resource has no read, update or delete.
 # What a user needs to know and the schema can't say.
 describe:
+  CloudforceOneAccountGroup:
+    spec.name: The group's members are added outside this kind.
+  CloudforceOneCollection:
+    spec.columns: Fixed once the collection exists, as are its rows, tags and description. Items added later are not managed here.
+  CloudforceOneEmailRule:
+    spec.condition: Compared only when the spec changes, as are status and strings. A read answers the rule as text.
+  CloudforceOneThreatSignalsFeedSkillSet:
+    spec.skill_ids: Every custom skill of the feed, in order. Compared only when the spec changes, as a read mixes in the managed ones.
   AccountBusinessProfile:
     spec.business_name: Shared by every account and organization on this profile. A field left out keeps its value.
   AccountUniqueTransformationsBilling:
