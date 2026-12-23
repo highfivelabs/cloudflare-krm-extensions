@@ -82,9 +82,26 @@ spec:
                       - preview_worker
                       - all_workers
                       - all_preview_workers
+                      - private
+                      - via_mcp_server_portal
                     uri:
                       type: string
                     worker_id:
+                      type: string
+                    cidr:
+                      type: string
+                    hostname:
+                      type: string
+                    l4_protocol:
+                      type: string
+                      enum:
+                      - tcp
+                      - udp
+                    port_range:
+                      type: string
+                    vnet_id:
+                      type: string
+                    mcp_server_id:
                       type: string
               domain:
                 type: string
@@ -213,6 +230,8 @@ spec:
                       - totp
                       - biometrics
                       - security_key
+                      - piv_key
+                      - ssh_fido2_key
                   mfa_disabled:
                     type: boolean
                   session_duration:
@@ -286,8 +305,9 @@ spec:
               policies:
                 type: array
                 items:
+                  type: object
                   x-kubernetes-preserve-unknown-fields: true
-                description: In order. Prefer the IDs of ZeroTrustAccessPolicy objects here to policies that belong to this application alone.
+                description: In order. Give a ZeroTrustAccessPolicy by its ID, as an object ({id}), or a whole policy that belongs to this application alone.
               saas_app:
                 type: object
                 properties:
@@ -522,6 +542,7 @@ spec:
                       type: string
                       enum:
                       - SSH
+                      - RDP
                   required:
                   - port
                   - protocol
