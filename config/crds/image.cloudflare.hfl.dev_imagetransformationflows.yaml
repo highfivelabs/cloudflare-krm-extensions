@@ -2,7 +2,7 @@
 apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
-  name: imagetransformationflowses.image.cloudflare.hfl.dev
+  name: imagetransformationflows.image.cloudflare.hfl.dev
   annotations:
     hfl.dev/api-path: /zones/{zone_id}/images/v1/flows
     hfl.dev/readiness: fake
@@ -10,10 +10,10 @@ spec:
   group: image.cloudflare.hfl.dev
   scope: Namespaced
   names:
-    kind: ImageTransformationFlows
-    listKind: ImageTransformationFlowsList
-    plural: imagetransformationflowses
-    singular: imagetransformationflows
+    kind: ImageTransformationFlow
+    listKind: ImageTransformationFlowList
+    plural: imagetransformationflows
+    singular: imagetransformationflow
     categories:
     - hfl
     - cloudflare
@@ -36,7 +36,7 @@ spec:
     schema:
       openAPIV3Schema:
         type: object
-        description: "ImageTransformationFlows: settings resource at /zones/{zone_id}/images/v1/flows. Fields keep the API's own names."
+        description: "ImageTransformationFlow: settings resource at /zones/{zone_id}/images/v1/flows. Fields keep the API's own names."
         properties:
           apiVersion:
             type: string

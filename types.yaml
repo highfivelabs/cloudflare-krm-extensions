@@ -6768,12 +6768,6 @@ kinds:
     accountID: example-account-id
     scriptName: example-script-name
     schedules: []
-  serverFields:
-    errors: []
-    messages: []
-    result:
-      schedules: []
-    success: true
   readiness: fake
 - kind: WorkersCustomDomain
   group: workers.cloudflare.hfl.dev
@@ -10448,6 +10442,8 @@ kinds:
   id:
     param: asset_name
     from: name
+  createOnly:
+  - name
   envelope: result
   terraform: []
   sample:
@@ -10552,6 +10548,8 @@ kinds:
   writeOnly:
   - filter
   - ownership_challenge
+  createOnly:
+  - dataset
   envelope: result
   terraform: []
   sample:
@@ -10566,10 +10564,10 @@ kinds:
     last_complete: '2000-01-01T00:00:00Z'
     last_error: '2000-01-01T00:00:00Z'
   readiness: fake
-- kind: AccountResourceTags
+- kind: AccountResourceTagSet
   group: account.cloudflare.hfl.dev
   version: v1alpha1
-  plural: accountresourcetagses
+  plural: accountresourcetagsets
   shape: upsert
   read:
     method: GET
@@ -10597,7 +10595,9 @@ kinds:
   sample:
     accountID: example-account-id
     resource_id: 023e105f4ecef8ad9ca31a8372d0c353
-    resource_type: worker_version
+    resource_type: zone
+    tags:
+      team: payments
   serverFields:
     access_application_id: f174e90a-fafe-4643-bbbc-4a0ed4fc8415
     etag: v1:RBNvo1WzZ4oRRq0W9-hkng
@@ -11002,6 +11002,7 @@ kinds:
     paused: true
     public_endpoint_id: example-public-endpoint-id
     status: example-status
+  protect: Deleting this instance deletes the items uploaded to it.
   readiness: fake
 - kind: ApiShieldUserLabel
   group: api.cloudflare.hfl.dev
@@ -11064,7 +11065,8 @@ kinds:
   terraform: []
   sample:
     accountID: example-account-id
-    namespace: example-namespace
+    namespace: builds
+    jurisdiction: unrestricted
   serverFields:
     created_at: '2000-01-01T00:00:00Z'
     repo_count: 1
@@ -11098,7 +11100,9 @@ kinds:
   sample:
     accountID: example-account-id
     namespace: example-namespace
-    name: example-name
+    name: website
+    default_branch: main
+    description: The website's source
   serverFields:
     created_at: '2000-01-01T00:00:00Z'
     id: example-id
@@ -11189,17 +11193,28 @@ kinds:
   id:
     param: application_id
     from: id
+  createOnly:
+  - configuration.command
+  - configuration.entrypoint
+  - configuration.environment_variables
+  - configuration.image
+  - configuration.instance_type
+  - configuration.observability
+  - durable_objects
+  - instances
+  - name
+  - scheduling_policy
   envelope: result
   terraform: []
   sample:
     accountID: example-account-id
     name: thumbnails
-    scheduling_policy: durable_object
+    scheduling_policy: default
+    instances: 1
     max_instances: 5
-    durable_objects:
-      namespace_id: example-namespace-id
     configuration:
       image: registry.example.com/thumbnails:1.4.0
+      instance_type: basic
   serverFields:
     account_id: example-account-id
     active_rollout_id: example-active-rollout-id
@@ -11272,10 +11287,10 @@ kinds:
   serverFields:
     created_on: '2026-09-01T12:00:00Z'
   readiness: fake
-- kind: EmailDmarcReports
+- kind: EmailDmarcReporting
   group: email.cloudflare.hfl.dev
   version: v1alpha1
-  plural: emaildmarcreportses
+  plural: emaildmarcreportings
   shape: settings
   read:
     method: GET
@@ -11290,6 +11305,7 @@ kinds:
   terraform: []
   sample:
     zoneID: example-zone-id
+    enabled: true
   serverFields:
     approved_sources: []
     created: '2024-01-15T10:30:00.12345Z'
@@ -11620,10 +11636,10 @@ kinds:
     region: us-east-1
     updatedAt: '2000-01-01T00:00:00Z'
   readiness: fake
-- kind: ImageTransformationFlows
+- kind: ImageTransformationFlow
   group: image.cloudflare.hfl.dev
   version: v1alpha1
-  plural: imagetransformationflowses
+  plural: imagetransformationflows
   shape: settings
   read:
     method: GET
@@ -12330,10 +12346,10 @@ kinds:
     created_at: '2022-05-28T07:01:53.075Z'
     updated_at: '2022-05-28T07:01:53.075Z'
   readiness: fake
-- kind: SchemaValidationOperationSetting
+- kind: SchemaValidationOperationOverride
   group: schema.cloudflare.hfl.dev
   version: v1alpha1
-  plural: schemavalidationoperationsettings
+  plural: schemavalidationoperationoverrides
   shape: upsert
   read:
     method: GET
@@ -12374,7 +12390,7 @@ kinds:
     path: /accounts/{account_id}/shares/{share_id}/excluded-recipients/{excluded_recipient_id}
   params:
   - name: account_id
-    field: account_id
+    field: accountID
   - name: share_id
     field: shareID
   id:
@@ -12383,8 +12399,9 @@ kinds:
   envelope: result
   terraform: []
   sample:
-    account_id: example-account-id
+    accountID: example-account-id
     shareID: example-share-id
+    account_id: 023e105f4ecef8ad9ca31a8372d0c353
   serverFields:
     created: '2023-09-21T18:56:32.624632Z'
     modified: '2023-09-21T18:56:32.624632Z'
@@ -12419,7 +12436,7 @@ kinds:
   sample:
     zoneID: example-zone-id
     sinkholeID: example-sinkhole-id
-    cidr: example-cidr
+    cidr: 192.0.2.0/24
   serverFields:
     created_on: '2000-01-01T00:00:00Z'
     modified_on: '2000-01-01T00:00:00Z'
@@ -12485,6 +12502,59 @@ kinds:
     failure_reason: example-failure-reason
     modified_on: '2014-01-01T05:20:00.12345Z'
     status: healthy
+  readiness: fake
+- kind: SpendPolicy
+  group: spend.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: spendpolicies
+  shape: crud
+  create:
+    method: POST
+    path: /accounts/{account_id}/billing/spend-policies
+  read:
+    method: GET
+    path: /accounts/{account_id}/billing/spend-policies/{policy_id}
+  update:
+    method: PUT
+    path: /accounts/{account_id}/billing/spend-policies/{policy_id}
+    headers:
+      If-Match: "{current.version}"
+  delete:
+    method: DELETE
+    path: /accounts/{account_id}/billing/spend-policies/{policy_id}
+    headers:
+      If-Match: "{current.version}"
+  params:
+  - name: account_id
+    field: accountID
+  id:
+    param: policy_id
+    from: id
+  envelope: result
+  terraform: []
+  sample:
+    accountID: example-account-id
+    name: Workers monthly limit
+    product_id: workers
+    enabled: true
+    threshold_cents: 50000
+    action: notification
+    notification_email: billing@example.com
+  serverFields:
+    account_id: 1234567
+    current_state:
+      status: disabled
+      billing_period_start: example-billing-period-start
+      billing_period_end: example-billing-period-end
+      balance_cents: 1
+      evaluated_at: example-evaluated-at
+      enforcement:
+        desired_state: active
+        delivery_status: pending
+        desired_generation: 1
+        applied_generation: 1
+        expires_at: example-expires-at
+    version: 1
   readiness: fake
 - kind: SqlPipeline
   group: sql.cloudflare.hfl.dev
@@ -12578,7 +12648,9 @@ kinds:
     zoneID: example-zone-id
     identifier: example-identifier
     action: block
-    entries: []
+    entries:
+    - type: cid
+      content: QmPZ9gcCEpqKTo6aq61g2nXGUhM4iCL3ewB6LDXZCtioEB
   readiness: fake
 - kind: Web3ContentListEntry
   group: web3.cloudflare.hfl.dev
@@ -12754,10 +12826,10 @@ kinds:
   secretOutputs:
   - previews_base_config.environment_variables
   - production_settings.environment_variables
-- kind: WorkersEventTriggers
+- kind: WorkersEventTrigger
   group: workers.cloudflare.hfl.dev
   version: v1alpha1
-  plural: workerseventtriggerses
+  plural: workerseventtriggers
   shape: upsert
   read:
     method: GET
@@ -12773,26 +12845,18 @@ kinds:
     field: accountID
   - name: script_name
     field: scriptName
-  writeOnly:
-  - triggers
   envelope: result/triggers
   bodyField: triggers
   terraform: []
   sample:
     accountID: example-account-id
     scriptName: example-script-name
-    triggers: []
-  serverFields:
-    errors: []
-    messages: []
-    result:
-      script_name: example-script-name
-      triggers: []
-    result_info:
-      per_page: 1
-      count: 1
-      total_count: 1
-    success: true
+    triggers:
+    - type: example.created
+      targets:
+      - type: workflow
+        script_name: checkout
+        workflow_name: fulfil
   readiness: fake
 - kind: WorkersForPlatformsScriptSecret
   group: workers.cloudflare.hfl.dev
@@ -12857,36 +12921,27 @@ kinds:
   writeOnly:
   - afterInactivitySeconds
   - afterOccurrences
-  - enabled
-  - name
   - policyId
-  - service
   envelope: result/automation
   terraform: []
   sample:
     accountID: example-account-id
-    policyId: example-policyId
+    policyId: example-policy-id
+    name: Page on ten
+    enabled: true
+    afterOccurrences: 10
   serverFields:
-    errors: []
-    messages: []
-    result:
-      automation:
-        id: example-id
-        revision: 1
-        name: example-name
-        enabled: true
-        ansPolicyId: example-ansPolicyId
-        scope: account
-        serviceType: example-serviceType
-        service: example-service
-        triggerType: occurrence_threshold
-        threshold: 1
-        inactivitySeconds: 1
-        createdByUserId: example-createdByUserId
-        updatedByUserId: example-updatedByUserId
-        created: 1
-        updated: 1
-    success: true
+    ansPolicyId: example-ansPolicyId
+    created: 1
+    createdByUserId: example-createdByUserId
+    inactivitySeconds: 1
+    revision: 1
+    scope: account
+    serviceType: example-serviceType
+    threshold: 1
+    triggerType: occurrence_threshold
+    updated: 1
+    updatedByUserId: example-updatedByUserId
   readiness: fake
 - kind: WorkersObservabilityQuery
   group: workers.cloudflare.hfl.dev
@@ -13371,8 +13426,8 @@ kinds:
   terraform: []
   sample:
     accountID: example-account-id
-    name: example-name
-    match_percent: 1
+    name: offer-letter
+    match_percent: 80
   serverFields:
     created_at: '2000-01-01T00:00:00Z'
     entry_id: 00000000-0000-0000-0000-000000000000
@@ -13500,7 +13555,8 @@ kinds:
   sample:
     accountID: example-account-id
     addressFamily: example-address-family
-    comment: example-comment
+    name: initial-resolved
+    network: 100.80.0.0/16
   serverFields:
     capacity: {}
     created_at: '2021-01-25T18:22:34.317854Z'
@@ -13590,10 +13646,10 @@ kinds:
     seed_id: f174e90a-fafe-4643-bbbc-4a0ed4fc8415
     updated_at: '2014-01-01T05:20:00.12345Z'
   readiness: fake
-- kind: ZoneResourceTags
+- kind: ZoneResourceTagSet
   group: zone.cloudflare.hfl.dev
   version: v1alpha1
-  plural: zoneresourcetagses
+  plural: zoneresourcetagsets
   shape: upsert
   read:
     method: GET
@@ -13623,7 +13679,10 @@ kinds:
   sample:
     zoneID: example-zone-id
     resource_id: 023e105f4ecef8ad9ca31a8372d0c353
-    resource_type: zone
+    resource_type: access_application_policy
+    access_application_id: 48626b7a-9ea3-4c1a-8a0e-5b6f3c0d1e2f
+    tags:
+      team: payments
   serverFields:
     etag: v1:RBNvo1WzZ4oRRq0W9-hkng
     name: my-worker-script

@@ -4,6 +4,7 @@
 package extensions
 
 import (
+	"context"
 	"fmt"
 	"maps"
 	"net/http"
@@ -92,5 +93,26 @@ func TestWorkerSecret(t *testing.T) {
 		if st := fmt.Sprint(h.get("api-key").Object["status"]); strings.Contains(st, "s3cret-value") {
 			t.Errorf("%s: the secret is in the status: %s", kind, st)
 		}
+	}
+}
+
+// Cloudflare takes a container's image only when the application is made, and
+// may refuse a whole update that names it.
+func TestContainerImageIsFixed(t *testing.T) {
+	h := newHarness(t, "ContainersApplication")
+	o := h.object("thumbnails")
+	h.valid(o)
+	h.create(o)
+	h.sync("thumbnails")
+	o = h.get("thumbnails")
+	spec := o.Object["spec"].(map[string]any)
+	spec["max_instances"] = int64(9)
+	if err := h.client.Update(context.Background(), o); err != nil {
+		t.Fatal(err)
+	}
+	h.reconcile("thumbnails")
+	last := h.sent[len(h.sent)-1]
+	if !strings.Contains(last, `"max_instances":9`) || strings.Contains(last, "image") || strings.Contains(last, "scheduling_policy") {
+		t.Errorf("the update sent %s", last)
 	}
 }

@@ -72,7 +72,7 @@ overrides:
     /zones/{zone_id}/smart_shield/healthchecks/{healthcheck_id}: SmartShieldHealthcheck
     /zones/{zone_id}/page_shield: PageShield
     /zones/{zone_id}/settings/zaraz/config: ZarazConfig
-    /zones/{zone_id}/schema_validation/settings/operations/{operation_id}: SchemaValidationOperationSetting
+    /zones/{zone_id}/schema_validation/settings/operations/{operation_id}: SchemaValidationOperationOverride
     /accounts/{account_id}/access/apps/{app_id}/policies/{policy_id}: ZeroTrustAccessApplicationPolicy
     /zones/{zone_id}/access/apps/{app_id}/policies/{policy_id}: ZeroTrustAccessZoneApplicationPolicy
     /accounts/{account_id}/dns_firewall/{dns_firewall_id}/reverse_dns: DnsFirewallReverseDns
@@ -147,7 +147,7 @@ overrides:
     /accounts/{account_id}/custom_pages/{identifier}: {state: customized, url: https://errors.example.com/500.html}
     /accounts/{account_id}/vectorize/v2/indexes/{index_name}: {name: articles, description: Article embeddings, config: {dimensions: 768, metric: cosine}}
     /accounts/{account_id}/pipelines/v1/pipelines/{pipeline_id}: {name: orders, sql: INSERT INTO orders_sink SELECT * FROM orders_stream}
-    /accounts/{account_id}/containers/applications/{application_id}: {name: thumbnails, scheduling_policy: durable_object, max_instances: 5, durable_objects: {namespace_id: example-namespace-id}, configuration: {image: registry.example.com/thumbnails:1.4.0}}
+    /accounts/{account_id}/containers/applications/{application_id}: {name: thumbnails, scheduling_policy: default, instances: 1, max_instances: 5, configuration: {image: registry.example.com/thumbnails:1.4.0, instance_type: basic}}
     /accounts/{account_id}/workers/scripts/{script_name}/script-settings: {logpush: true, tags: [team-payments]}
     /accounts/{account_id}/workers/scripts/{script_name}/secrets/{secret_name}: {name: API_KEY, type: secret_text}
     /accounts/{account_id}/workers/dispatch/namespaces/{dispatch_namespace}/scripts/{script_name}/secrets/{secret_name}: {name: API_KEY, type: secret_text}
@@ -567,8 +567,6 @@ overrides:
     # RealtimeKit answers the object in data, not result.
     /accounts/{account_id}/realtime/kit/{app_id}/presets/{preset_id}: {response: data}
     /accounts/{account_id}/realtime/kit/{app_id}/webhooks/{webhook_id}: {response: data}
-  readable:
-    /accounts/{account_id}/workers/scripts/{script_name}/schedules: [schedules]
   # What a read answers, with 200, when there is none: a zone with no hold
   # reads hold: false (zones-0-hold-get).
   absent:
@@ -584,6 +582,10 @@ overrides:
   # Cloudflare takes an empty list and keeps the items it has, so an address
   # taken off the list would stay on it.
   rules:
+    # Neither taken by the update nor read back as sent, so a new CA would be
+    # accepted here and never trusted there.
+    /accounts/{account_id}/access/certificates/{certificate_id}: {certificate: {rule: self == oldSelf, message: "an update cannot change the certificate: make a new object for a new CA"}}
+    /zones/{zone_id}/access/certificates/{certificate_id}: {certificate: {rule: self == oldSelf, message: "an update cannot change the certificate: make a new object for a new CA"}}
     /accounts/{account_id}/gateway/lists/{list_id}:
       items: {rule: size(self) > 0, message: "Cloudflare keeps a list's items when it is sent none: delete the list instead"}
   # Fields a kind does not offer.
@@ -725,8 +727,6 @@ overrides:
     /zones/{zone_id}/api_gateway/operations/{operation_id}: operation_id
     /accounts/{account_id}/stream/{identifier}/audio/{audio_identifier}: uid
     /accounts/{account_id}/agent-memory/namespaces/{namespace_name}: name
-  # Sent but never read back as sent (the live run): a certificate is read
-  # back re-encoded, a CSR and a version's module source not at all.
   # A Worker's secret is written to the list and read by its name.
   updates:
     /accounts/{account_id}/workers/scripts/{script_name}/secrets/{secret_name}: {path: "/accounts/{account_id}/workers/scripts/{script_name}/secrets", method: put}
@@ -736,6 +736,8 @@ overrides:
     /accounts/{account_id}/shares/{share_id}/excluded-recipients/{excluded_recipient_id}: {account_id: accountID}
     /accounts/{account_id}/workers/scripts/{script_name}/secrets/{secret_name}: {secret_name: name}
     /accounts/{account_id}/workers/dispatch/namespaces/{dispatch_namespace}/scripts/{script_name}/secrets/{secret_name}: {secret_name: name}
+  # Sent but never read back as sent (the live run): a certificate is read
+  # back re-encoded, a CSR and a version's module source not at all.
   writeOnly:
     /accounts/{account_id}/builds/workers/{script_tag}: [previews_base_config.environment_variables, production_settings.environment_variables]
     # The read answers the action; the entries have a list of their own.
@@ -763,6 +765,10 @@ overrides:
   # D1 7400 "Unrecognized key 'name'"; Flagship 400 "Unrecognized keys").
   createOnly:
     # The update requests do not take these.
+    /accounts/{account_id}/logpush/jobs/{job_id}: [dataset]
+    /accounts/{account_id}/custom_pages/assets/{asset_name}: [name]
+    # A new image or instance type is a rollout, a call of its own.
+    /accounts/{account_id}/containers/applications/{application_id}: [name, scheduling_policy, durable_objects, instances, configuration.command, configuration.entrypoint, configuration.environment_variables, configuration.image, configuration.instance_type, configuration.observability]
     /accounts/{account_id}/gateway/lists/{list_id}: [type]
     /accounts/{account_id}/devices/policy/{policy_id}: [fallback_domains, profile_type]
     /zones/{zone_id}: [account, name]
@@ -884,7 +890,7 @@ describe:
   ZoneResourceTagSet:
     spec.tags: Every tag the resource has. One that is not here is removed.
   ContainersApplication:
-    spec.scheduling_policy: durable_object for an application whose Durable Objects start its containers, default for one Cloudflare schedules. Fixed once the application exists.
+    spec.scheduling_policy: durable_object for an application whose Durable Objects start its containers, default for one Cloudflare schedules. Fixed once the application exists, as are its name, instances, image and the rest of its configuration. Give new ones with a rollout or a new object.
   SmartShield:
     spec.smart_tiered_cache: The same setting as the TieredCache kind's. Use one of the two. So are cache_reserve, regional_tiered_cache and smart_routing, each with a kind of its own.
   VectorizeIndex:

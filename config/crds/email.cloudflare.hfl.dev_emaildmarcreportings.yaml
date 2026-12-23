@@ -2,18 +2,18 @@
 apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
-  name: workerseventtriggerses.workers.cloudflare.hfl.dev
+  name: emaildmarcreportings.email.cloudflare.hfl.dev
   annotations:
-    hfl.dev/api-path: /accounts/{account_id}/triggers/{script_name}
+    hfl.dev/api-path: /zones/{zone_id}/email/auth/dmarc-reports
     hfl.dev/readiness: fake
 spec:
-  group: workers.cloudflare.hfl.dev
+  group: email.cloudflare.hfl.dev
   scope: Namespaced
   names:
-    kind: WorkersEventTriggers
-    listKind: WorkersEventTriggersList
-    plural: workerseventtriggerses
-    singular: workerseventtriggers
+    kind: EmailDmarcReporting
+    listKind: EmailDmarcReportingList
+    plural: emaildmarcreportings
+    singular: emaildmarcreporting
     categories:
     - hfl
     - cloudflare
@@ -36,7 +36,7 @@ spec:
     schema:
       openAPIV3Schema:
         type: object
-        description: "WorkersEventTriggers: upsert resource at /accounts/{account_id}/triggers/{script_name}. Fields keep the API's own names."
+        description: "EmailDmarcReporting: settings resource at /zones/{zone_id}/email/auth/dmarc-reports. Fields keep the API's own names."
         properties:
           apiVersion:
             type: string
@@ -47,43 +47,15 @@ spec:
           spec:
             type: object
             properties:
-              accountID:
+              zoneID:
                 type: string
-                description: Fills {account_id} in /accounts/{account_id}/triggers/{script_name}.
-              scriptName:
-                type: string
-                description: Fills {script_name} in /accounts/{account_id}/triggers/{script_name}.
-              triggers:
-                type: array
-                items:
-                  type: object
-                  properties:
-                    filter:
-                      type: object
-                      additionalProperties:
-                        x-kubernetes-preserve-unknown-fields: true
-                    targets:
-                      type: array
-                      items:
-                        type: object
-                        properties:
-                          script_name:
-                            type: string
-                          type:
-                            type: string
-                            enum:
-                            - workflow
-                          workflow_name:
-                            type: string
-                        required:
-                        - script_name
-                        - type
-                        - workflow_name
-                    type:
-                      type: string
-                  required:
-                  - targets
-                  - type
+                description: Fills {zone_id} in /zones/{zone_id}/email/auth/dmarc-reports.
+              enabled:
+                nullable: true
+                type: boolean
+              skip_wizard:
+                nullable: true
+                type: boolean
               connectionRef:
                 type: object
                 description: The Connection to use; default "default" in the same namespace.
@@ -124,10 +96,8 @@ spec:
                       type: string
                       description: Default status.id.
             x-kubernetes-validations:
-            - rule: has(self.accountID) || (has(self.fieldRefs) && 'accountID' in self.fieldRefs)
-              message: spec.accountID is required (or set it from spec.fieldRefs.accountID)
-            - rule: has(self.scriptName) || (has(self.fieldRefs) && 'scriptName' in self.fieldRefs)
-              message: spec.scriptName is required (or set it from spec.fieldRefs.scriptName)
+            - rule: has(self.zoneID) || (has(self.fieldRefs) && 'zoneID' in self.fieldRefs)
+              message: spec.zoneID is required (or set it from spec.fieldRefs.zoneID)
           status:
             type: object
             x-kubernetes-preserve-unknown-fields: true

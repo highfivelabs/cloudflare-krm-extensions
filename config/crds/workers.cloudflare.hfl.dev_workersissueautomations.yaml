@@ -60,6 +60,7 @@ spec:
                 type: string
               policyId:
                 type: string
+                description: Compared only when the spec changes, as are afterOccurrences and afterInactivitySeconds. Cloudflare answers them under other names.
               service:
                 type: string
               connectionRef:

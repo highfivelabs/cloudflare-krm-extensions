@@ -2,18 +2,18 @@
 apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
-  name: zoneresourcetagses.zone.cloudflare.hfl.dev
+  name: accountresourcetagsets.account.cloudflare.hfl.dev
   annotations:
-    hfl.dev/api-path: /zones/{zone_id}/tags
+    hfl.dev/api-path: /accounts/{account_id}/tags
     hfl.dev/readiness: fake
 spec:
-  group: zone.cloudflare.hfl.dev
+  group: account.cloudflare.hfl.dev
   scope: Namespaced
   names:
-    kind: ZoneResourceTags
-    listKind: ZoneResourceTagsList
-    plural: zoneresourcetagses
-    singular: zoneresourcetags
+    kind: AccountResourceTagSet
+    listKind: AccountResourceTagSetList
+    plural: accountresourcetagsets
+    singular: accountresourcetagset
     categories:
     - hfl
     - cloudflare
@@ -36,7 +36,7 @@ spec:
     schema:
       openAPIV3Schema:
         type: object
-        description: "ZoneResourceTags: upsert resource at /zones/{zone_id}/tags. Fields keep the API's own names."
+        description: "AccountResourceTagSet: upsert resource at /accounts/{account_id}/tags. Fields keep the API's own names."
         properties:
           apiVersion:
             type: string
@@ -47,31 +47,55 @@ spec:
           spec:
             type: object
             properties:
-              zoneID:
+              accountID:
                 type: string
-                description: Fills {zone_id} in /zones/{zone_id}/tags.
+                description: Fills {account_id} in /accounts/{account_id}/tags.
               resource_id:
                 type: string
               resource_type:
                 type: string
                 enum:
-                - api_gateway_operation
-                - custom_certificate
-                - custom_hostname
-                - dns_record
-                - healthcheck
-                - load_balancer
-                - managed_client_certificate
-                - worker_route
-                - zone
-                - zone_ruleset
-                - access_application_policy
+                - worker_version
+                - access_application
+                - access_group
+                - access_service_token
+                - account
+                - account_ruleset
+                - ai_gateway
+                - ai_search_instance
+                - ai_search_namespace
+                - alerting_policy
+                - alerting_webhook
+                - app_library_application
+                - cloudflared_tunnel
+                - cws_deployment
+                - cws_policy
+                - cws_policy_set
+                - cws_workload
+                - d1_database
+                - device
+                - durable_object_namespace
+                - gateway_list
+                - gateway_rule
+                - image
+                - infrastructure_target
+                - kv_namespace
+                - load_balancer_monitor
+                - load_balancer_pool
+                - namespace_worker
+                - pages_project
+                - queue
+                - r2_bucket
+                - resource_share
+                - stream_live_input
+                - stream_video
+                - vectorize_index
+                - worker
               tags:
                 type: object
                 additionalProperties:
                   type: string
-              access_application_id:
-                type: string
+                description: Every tag the resource has. One that is not here is removed.
               connectionRef:
                 type: object
                 description: The Connection to use; default "default" in the same namespace.
@@ -112,8 +136,8 @@ spec:
                       type: string
                       description: Default status.id.
             x-kubernetes-validations:
-            - rule: has(self.zoneID) || (has(self.fieldRefs) && 'zoneID' in self.fieldRefs)
-              message: spec.zoneID is required (or set it from spec.fieldRefs.zoneID)
+            - rule: has(self.accountID) || (has(self.fieldRefs) && 'accountID' in self.fieldRefs)
+              message: spec.accountID is required (or set it from spec.fieldRefs.accountID)
           status:
             type: object
             x-kubernetes-preserve-unknown-fields: true

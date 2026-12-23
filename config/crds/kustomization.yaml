@@ -11,7 +11,7 @@ resources:
 - account.cloudflare.hfl.dev_accountloadbalancers.yaml
 - account.cloudflare.hfl.dev_accountlogpushjobs.yaml
 - account.cloudflare.hfl.dev_accountmembers.yaml
-- account.cloudflare.hfl.dev_accountresourcetagses.yaml
+- account.cloudflare.hfl.dev_accountresourcetagsets.yaml
 - account.cloudflare.hfl.dev_accountrulesets.yaml
 - account.cloudflare.hfl.dev_accounts.yaml
 - account.cloudflare.hfl.dev_accountsubscriptions.yaml
@@ -88,7 +88,7 @@ resources:
 - dns.cloudflare.hfl.dev_dnszonetransfersoutgoings.yaml
 - dns.cloudflare.hfl.dev_dnszonetransferspeers.yaml
 - dns.cloudflare.hfl.dev_dnszonetransferstsigs.yaml
-- email.cloudflare.hfl.dev_emaildmarcreportses.yaml
+- email.cloudflare.hfl.dev_emaildmarcreportings.yaml
 - email.cloudflare.hfl.dev_emaildomains.yaml
 - email.cloudflare.hfl.dev_emailroutingaddresses.yaml
 - email.cloudflare.hfl.dev_emailroutingcatchalls.yaml
@@ -117,7 +117,7 @@ resources:
 - iam.cloudflare.hfl.dev_iamresourcegroups.yaml
 - image.cloudflare.hfl.dev_images.yaml
 - image.cloudflare.hfl.dev_imagesourcingkitsources.yaml
-- image.cloudflare.hfl.dev_imagetransformationflowses.yaml
+- image.cloudflare.hfl.dev_imagetransformationflows.yaml
 - image.cloudflare.hfl.dev_imagevariants.yaml
 - intel.cloudflare.hfl.dev_intelsinkholes.yaml
 - k2.cloudflare.hfl.dev_k2streams.yaml
@@ -197,7 +197,7 @@ resources:
 - regional.cloudflare.hfl.dev_regionalhostnames.yaml
 - regional.cloudflare.hfl.dev_regionaltieredcaches.yaml
 - ruleset.cloudflare.hfl.dev_rulesets.yaml
-- schema.cloudflare.hfl.dev_schemavalidationoperationsettings.yaml
+- schema.cloudflare.hfl.dev_schemavalidationoperationoverrides.yaml
 - schema.cloudflare.hfl.dev_schemavalidationoperationsettingses.yaml
 - schema.cloudflare.hfl.dev_schemavalidationschemases.yaml
 - schema.cloudflare.hfl.dev_schemavalidationsettingses.yaml
@@ -215,6 +215,7 @@ resources:
 - snippet.cloudflare.hfl.dev_snippetruleses.yaml
 - snippet.cloudflare.hfl.dev_snippets.yaml
 - spectrum.cloudflare.hfl.dev_spectrumapplications.yaml
+- spend.cloudflare.hfl.dev_spendpolicies.yaml
 - sql.cloudflare.hfl.dev_sqlpipelines.yaml
 - sso.cloudflare.hfl.dev_ssoconnectors.yaml
 - stream.cloudflare.hfl.dev_streamaudiotracks.yaml
@@ -260,7 +261,7 @@ resources:
 - workers.cloudflare.hfl.dev_workerscrontriggers.yaml
 - workers.cloudflare.hfl.dev_workerscustomdomains.yaml
 - workers.cloudflare.hfl.dev_workersdeployments.yaml
-- workers.cloudflare.hfl.dev_workerseventtriggerses.yaml
+- workers.cloudflare.hfl.dev_workerseventtriggers.yaml
 - workers.cloudflare.hfl.dev_workersforplatformsdispatchnamespaces.yaml
 - workers.cloudflare.hfl.dev_workersforplatformsscriptsecrets.yaml
 - workers.cloudflare.hfl.dev_workersissueautomations.yaml
@@ -381,7 +382,7 @@ resources:
 - zone.cloudflare.hfl.dev_zonednssettingses.yaml
 - zone.cloudflare.hfl.dev_zoneholds.yaml
 - zone.cloudflare.hfl.dev_zonelockdowns.yaml
-- zone.cloudflare.hfl.dev_zoneresourcetagses.yaml
+- zone.cloudflare.hfl.dev_zoneresourcetagsets.yaml
 - zone.cloudflare.hfl.dev_zones.yaml
 - zone.cloudflare.hfl.dev_zonesettings.yaml
 - zone.cloudflare.hfl.dev_zonesubscriptions.yaml

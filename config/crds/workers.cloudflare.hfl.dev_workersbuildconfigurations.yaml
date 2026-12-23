@@ -153,6 +153,7 @@ spec:
                 - build_command
                 - build_token_uuid
                 - deploy_command
+                description: Do not write a secret in environment_variables, which stays readable in this object.
               script_tag:
                 type: string
               connectionRef:

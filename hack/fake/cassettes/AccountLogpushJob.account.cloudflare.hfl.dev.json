@@ -38,47 +38,47 @@
     {
       "method": "PUT",
       "path": "/accounts/example-account-id/logpush/jobs/270000189",
-      "body": "{\"dataset\":\"changed-dataset\",\"destination_conf\":\"r2://logs/gateway?account-id=example\",\"enabled\":true,\"name\":\"gateway-http\"}",
+      "body": "{\"destination_conf\":\"changed-destination_conf\",\"enabled\":true,\"name\":\"gateway-http\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"result\":{\"dataset\":\"changed-dataset\",\"destination_conf\":\"r2://logs/gateway?account-id=example\",\"destination_name\":\"s3://mybucket?region=us-west-2\",\"enabled\":true,\"error_message\":\"example-error-message\",\"id\":270000189,\"last_complete\":\"2000-01-01T00:00:00Z\",\"last_error\":\"2000-01-01T00:00:00Z\",\"name\":\"gateway-http\"}}\n"
+      "response": "{\"result\":{\"dataset\":\"gateway_http\",\"destination_conf\":\"changed-destination_conf\",\"destination_name\":\"s3://mybucket?region=us-west-2\",\"enabled\":true,\"error_message\":\"example-error-message\",\"id\":270000189,\"last_complete\":\"2000-01-01T00:00:00Z\",\"last_error\":\"2000-01-01T00:00:00Z\",\"name\":\"gateway-http\"}}\n"
     },
     {
       "method": "GET",
       "path": "/accounts/example-account-id/logpush/jobs/270000189",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"result\":{\"dataset\":\"changed-dataset\",\"destination_conf\":\"r2://logs/gateway?account-id=example\",\"destination_name\":\"s3://mybucket?region=us-west-2\",\"enabled\":true,\"error_message\":\"example-error-message\",\"id\":270000189,\"last_complete\":\"2000-01-01T00:00:00Z\",\"last_error\":\"2000-01-01T00:00:00Z\",\"name\":\"gateway-http\"}}\n"
+      "response": "{\"result\":{\"dataset\":\"gateway_http\",\"destination_conf\":\"changed-destination_conf\",\"destination_name\":\"s3://mybucket?region=us-west-2\",\"enabled\":true,\"error_message\":\"example-error-message\",\"id\":270000189,\"last_complete\":\"2000-01-01T00:00:00Z\",\"last_error\":\"2000-01-01T00:00:00Z\",\"name\":\"gateway-http\"}}\n"
     },
     {
       "method": "PUT",
       "path": "/accounts/example-account-id/logpush/jobs/270000189",
-      "body": "{\"dataset\":\"hfl-live-drift\"}",
+      "body": "{\"destination_conf\":\"hfl-live-drift\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"result\":{\"dataset\":\"hfl-live-drift\",\"destination_conf\":\"r2://logs/gateway?account-id=example\",\"destination_name\":\"s3://mybucket?region=us-west-2\",\"enabled\":true,\"error_message\":\"example-error-message\",\"id\":270000189,\"last_complete\":\"2000-01-01T00:00:00Z\",\"last_error\":\"2000-01-01T00:00:00Z\",\"name\":\"gateway-http\"}}\n"
+      "response": "{\"result\":{\"dataset\":\"gateway_http\",\"destination_conf\":\"hfl-live-drift\",\"destination_name\":\"s3://mybucket?region=us-west-2\",\"enabled\":true,\"error_message\":\"example-error-message\",\"id\":270000189,\"last_complete\":\"2000-01-01T00:00:00Z\",\"last_error\":\"2000-01-01T00:00:00Z\",\"name\":\"gateway-http\"}}\n"
     },
     {
       "method": "GET",
       "path": "/accounts/example-account-id/logpush/jobs/270000189",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"result\":{\"dataset\":\"hfl-live-drift\",\"destination_conf\":\"r2://logs/gateway?account-id=example\",\"destination_name\":\"s3://mybucket?region=us-west-2\",\"enabled\":true,\"error_message\":\"example-error-message\",\"id\":270000189,\"last_complete\":\"2000-01-01T00:00:00Z\",\"last_error\":\"2000-01-01T00:00:00Z\",\"name\":\"gateway-http\"}}\n"
+      "response": "{\"result\":{\"dataset\":\"gateway_http\",\"destination_conf\":\"hfl-live-drift\",\"destination_name\":\"s3://mybucket?region=us-west-2\",\"enabled\":true,\"error_message\":\"example-error-message\",\"id\":270000189,\"last_complete\":\"2000-01-01T00:00:00Z\",\"last_error\":\"2000-01-01T00:00:00Z\",\"name\":\"gateway-http\"}}\n"
     },
     {
       "method": "PUT",
       "path": "/accounts/example-account-id/logpush/jobs/270000189",
-      "body": "{\"dataset\":\"changed-dataset\",\"destination_conf\":\"r2://logs/gateway?account-id=example\",\"enabled\":true,\"name\":\"gateway-http\"}",
+      "body": "{\"destination_conf\":\"changed-destination_conf\",\"enabled\":true,\"name\":\"gateway-http\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"result\":{\"dataset\":\"changed-dataset\",\"destination_conf\":\"r2://logs/gateway?account-id=example\",\"destination_name\":\"s3://mybucket?region=us-west-2\",\"enabled\":true,\"error_message\":\"example-error-message\",\"id\":270000189,\"last_complete\":\"2000-01-01T00:00:00Z\",\"last_error\":\"2000-01-01T00:00:00Z\",\"name\":\"gateway-http\"}}\n"
+      "response": "{\"result\":{\"dataset\":\"gateway_http\",\"destination_conf\":\"changed-destination_conf\",\"destination_name\":\"s3://mybucket?region=us-west-2\",\"enabled\":true,\"error_message\":\"example-error-message\",\"id\":270000189,\"last_complete\":\"2000-01-01T00:00:00Z\",\"last_error\":\"2000-01-01T00:00:00Z\",\"name\":\"gateway-http\"}}\n"
     },
     {
       "method": "GET",
       "path": "/accounts/example-account-id/logpush/jobs/270000189",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"result\":{\"dataset\":\"changed-dataset\",\"destination_conf\":\"r2://logs/gateway?account-id=example\",\"destination_name\":\"s3://mybucket?region=us-west-2\",\"enabled\":true,\"error_message\":\"example-error-message\",\"id\":270000189,\"last_complete\":\"2000-01-01T00:00:00Z\",\"last_error\":\"2000-01-01T00:00:00Z\",\"name\":\"gateway-http\"}}\n"
+      "response": "{\"result\":{\"dataset\":\"gateway_http\",\"destination_conf\":\"changed-destination_conf\",\"destination_name\":\"s3://mybucket?region=us-west-2\",\"enabled\":true,\"error_message\":\"example-error-message\",\"id\":270000189,\"last_complete\":\"2000-01-01T00:00:00Z\",\"last_error\":\"2000-01-01T00:00:00Z\",\"name\":\"gateway-http\"}}\n"
     },
     {
       "method": "DELETE",

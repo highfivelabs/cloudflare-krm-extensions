@@ -47,12 +47,15 @@ spec:
           spec:
             type: object
             properties:
-              account_id:
+              accountID:
                 type: string
                 description: Fills {account_id} in /accounts/{account_id}/shares/{share_id}/excluded-recipients/{excluded_recipient_id}.
               shareID:
                 type: string
                 description: Fills {share_id} in /accounts/{account_id}/shares/{share_id}/excluded-recipients/{excluded_recipient_id}.
+              account_id:
+                type: string
+                description: The account to leave out of the share. spec.accountID is the account that shares.
               connectionRef:
                 type: object
                 description: The Connection to use; default "default" in the same namespace.
@@ -93,8 +96,10 @@ spec:
                       type: string
                       description: Default status.id.
             x-kubernetes-validations:
-            - rule: has(self.account_id) || (has(self.fieldRefs) && 'account_id' in self.fieldRefs)
-              message: spec.account_id is required (or set it from spec.fieldRefs.account_id)
+            - rule: has(self.accountID) || (has(self.fieldRefs) && 'accountID' in self.fieldRefs)
+              message: spec.accountID is required (or set it from spec.fieldRefs.accountID)
+            - rule: has(self.account_id) || (has(self.fieldRefs) && 'account_id' in self.fieldRefs) || (has(self.secretRefs) && 'account_id' in self.secretRefs)
+              message: spec.account_id is required (or set it from spec.fieldRefs.account_id or spec.secretRefs.account_id)
             - rule: has(self.shareID) || (has(self.fieldRefs) && 'shareID' in self.fieldRefs)
               message: spec.shareID is required (or set it from spec.fieldRefs.shareID)
           status:

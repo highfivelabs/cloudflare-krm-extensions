@@ -59,6 +59,7 @@ spec:
                 type: string
               name:
                 type: string
+                description: Fixed once the repository exists, as is everything else about it. Its token is saved with spec.writeSecretRef when it is made.
               read_only:
                 type: boolean
               connectionRef:

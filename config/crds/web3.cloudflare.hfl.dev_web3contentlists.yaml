@@ -71,6 +71,7 @@ spec:
                       enum:
                       - cid
                       - content_path
+                description: Every entry of the list. Leave it out if Web3ContentListEntry objects set them, as with both, each undoes the other.
               connectionRef:
                 type: object
                 description: The Connection to use; default "default" in the same namespace.
