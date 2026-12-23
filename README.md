@@ -2,7 +2,7 @@
 
 Kubernetes kinds for the Cloudflare configuration that Terraform's
 `cloudflare/cloudflare` provider manages and Cloudflare's operators do not, and
-for 118 API resources with no Terraform type. Cloudflare publishes no Kubernetes operator for its configuration. Community operators (StringKe's, adyanth's) cover part of it; this repository has kinds for zones, DNS records, rulesets, R2, Pages, tunnels and Zero Trust too, so one operator can manage them all. Do not manage one resource with both.
+for 119 API resources with no Terraform type. Cloudflare publishes no Kubernetes operator for its configuration. Community operators (StringKe's, adyanth's) cover part of it; this repository has kinds for zones, DNS records, rulesets, R2, Pages, tunnels and Zero Trust too, so one operator can manage them all. Do not manage one resource with both.
 
 The [generated kind report](zz_generated.report.md) counts Terraform equivalents
 from the tracked inventory, including resource names added on provider main
@@ -124,6 +124,7 @@ and pass `--groups` to the manager.
 | `cloud.cloudflare.hfl.dev/v1alpha1` `CloudConnectorRules` | `cloudflare_cloud_connector_rules` | settings | `GET /zones/{zone_id}/cloud_connector/rules` |
 | `cloudforce.cloudflare.hfl.dev/v1alpha1` `CloudforceOneAccountGroup` | — | crud | `GET /accounts/{account_id}/cloudforce-one/events/dataset/-/groups/{group_id}` |
 | `cloudforce.cloudflare.hfl.dev/v1alpha1` `CloudforceOneCollection` | — | crud | `GET /accounts/{account_id}/cloudforce-one/v2/collections/{collection_id}` |
+| `cloudforce.cloudflare.hfl.dev/v1alpha1` `CloudforceOneCollectionItem` | — | crud | `GET /accounts/{account_id}/cloudforce-one/v2/collections/{collection_id}/items/{item_id}` |
 | `cloudforce.cloudflare.hfl.dev/v1alpha1` `CloudforceOneRule` | — | crud | `GET /accounts/{account_id}/cloudforce-one/rules/{id}` |
 | `cloudforce.cloudflare.hfl.dev/v1alpha1` `CloudforceOneTakedownLetterTemplate` | — | crud | `GET /accounts/{account_id}/cloudforce-one/v2/brand-protection/letter/templates/{template_id}` |
 | `cloudforce.cloudflare.hfl.dev/v1alpha1` `CloudforceOneThreatSignalsFeedSkillSet` | — | settings | `GET /accounts/{account_id}/cloudforce-one/v2/threat-signals/feeds/{feed_id}/skills` |
@@ -474,7 +475,7 @@ and pass `--groups` to the manager.
 
 ## Kinds without a Terraform type
 
-118 kinds cover API resources Terraform has no type for (a dash in the table
+119 kinds cover API resources Terraform has no type for (a dash in the table
 above). All have run on the fake only. What to know before using some of them:
 
 - **Secrets**: `AiGatewayProviderConfig` `secret` and `IntelSinkhole`
@@ -527,6 +528,38 @@ above). All have run on the fake only. What to know before using some of them:
 | `cloudflare_rate_limit` | not built | A retired API; the live run's answer is 410 (use rulesets). |
 <!-- END generated: not covered -->
 
+### API resources without a kind
+
+The coverage count (`docs/coverage`) leaves out API paths that are not
+resources of their own: retired APIs, second names for something that has a
+kind, jobs and runs, one-way actions, collected data that a person triages, and
+a person's own answer to an invitation. `excludePathPrefixes` in
+`hack/gen/vendor.yaml` lists each one and, for a second name, the kind to use.
+
+These stay in the count, because they are resources or because the generator
+cannot tell them from one:
+
+| Path | Why it has no kind |
+| --- | --- |
+| `alerting/v3/silences/{silence_id}` | The create answers no ID. |
+| `cloudforce-one/v2/priority-intelligence/{priority_id}` and `.../profile` | Cloudflare's document does not say what the calls answer. |
+| `cloudforce-one/rules/structured/{id}` | Reviewers approve most writes and a read leaves out the main fields, so a held change would look applied. |
+| `cloudforce-one/events/datasets/preferences` | One path holds both a user's defaults and the account's. |
+| `cloudforce-one/v2/brand-protection/takedown-notices/{notice_id}` and `.../letters/{letter_id}` | A legal notice to someone else, which a person sends. |
+| `brand-protection/logos/{logo_id}` | The create uploads an image as a form. |
+| `ai-search/namespaces/{namespace}/instances/{id}/items/{item_id}`, `r2/buckets/{bucket_name}/objects/{object_key}` | File contents, which do not fit in a Kubernetes object. |
+| `builds/triggers/{trigger_uuid}/environment_variables` | The write takes a map keyed by variable name and keeps every variable it does not name. |
+| `builds/workers/{script_tag}/previews/{preview_id}` | A build makes it, for one branch. There is no create. |
+| `workers/workers/{worker_id}/previews/{preview_id}/deployments/{deployment_id}` | A deployment of a short-lived preview. `WorkerPreview` makes the preview. |
+| `realtime/kit/{app_id}/meetings/{meeting_id}/participants/{participant_id}` | The create answers the participant's token, which would need a Secret to hold it. |
+| `payment-methods/{payment_method_id}` | Card details. |
+| `/subscriptions/{subscription_id}` | Each stream has its own host. |
+| `/user/communication_preferences` | One person's email choices. |
+| `settings/ohttp-gateway` | Turned on by a call with no body and off by a delete, with nothing to set. |
+| `settings/zaraz/workflow` | The body is a bare string. |
+| `cache/origin_post_quantum_encryption` | Deprecated, with no replacement named. |
+| `magic/cf_interconnects`, `api_gateway/discovery/operations`, `/zones/{zone_id}/settings` | The list form of `MagicInterconnect`, `ApiShieldDiscoveryOperation` and `ZoneSetting`. A prefix that left it out would leave the kind out too. |
+
 ## Kinds with a limit worth knowing
 
 - Deleting a `Zone` or a `PagesProject` waits for the deletion annotation (`krm.hfl.dev/deletion-policy: delete`): it takes the zone's records and settings, or every deployment, with it.
@@ -554,12 +587,12 @@ above). All have run on the fake only. What to know before using some of them:
 - `UserAccessRule`, `UserLoadBalancerMonitor` and `UserLoadBalancerPool` belong to the user the API token belongs to, not to an account. Prefer the account's kinds.
 - `AccountUniqueTransformationsBilling` cannot be turned off again, and `AccountBusinessProfile` is shared by every account on the profile.
 - Deleting a `WorkersForPlatformsScript`, a `ZeroTrustAccessUser`, a `ZeroTrustAccessUserPopulationUser`, a `NetworkInterconnect` or a `NetworkInterconnectCni` waits for the deletion annotation.
-- A `CloudforceOneCollection` manages the collection and its first rows, not items added later. Deleting one waits for the deletion annotation.
+- A `CloudforceOneCollection` manages the collection and its first rows. A `CloudforceOneCollectionItem` is one item added later. Deleting a collection waits for the deletion annotation.
 - Cloudflare applies a customer's `CloudforceOneRule` at once, unless it is a rule for email, which its reviewers approve first.
-  - While a rule or a change waits, the object is not ready and names the approval. Nothing is sent again, nor after the reviewers turn it down.
+  - While a rule or a change waits, the object is not ready and names the approval. Nothing is sent again while it waits. After the reviewers turn it down, or you cancel it, change `spec.commit_message` to ask again.
   - Once a new rule is approved, annotate its object with `krm.hfl.dev/adopt-id: <the rule's ID>`. The object's condition gives the ID.
   - A deleted object lets go of its rule at once, but a deletion that needs approval leaves the rule in force until then.
-  - A rule's `actions` are not offered. Only a create takes them and no read answers them, so set them in Cloudflare.
+  - A rule's `actions` are not offered. Only a create takes them and no read answers them, so set them in Cloudflare. Its meta entries go in the rule's text.
 - `SmartShield` sets what `TieredCache`, `RegionalTieredCache`, `ZoneCacheReserve` and `ArgoSmartRouting` set one at a time. Use it or them for a zone, not both.
 - Deleting a `VectorizeIndex` or the `WorkersAccountSubdomain` waits for the deletion annotation too.
 - `ZeroTrustDlpDataset` makes a dataset and does not upload to it. The secret an exact-match dataset needs is answered again by the upload call.

@@ -11351,6 +11351,42 @@ kinds:
     updated_at: example-updated-at
   protect: Deleting this collection deletes every item in it.
   readiness: fake
+- kind: CloudforceOneCollectionItem
+  group: cloudforce.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: cloudforceonecollectionitems
+  shape: crud
+  create:
+    method: POST
+    path: /accounts/{account_id}/cloudforce-one/v2/collections/{collection_id}/items
+  read:
+    method: GET
+    path: /accounts/{account_id}/cloudforce-one/v2/collections/{collection_id}/items/{item_id}
+  update:
+    method: PATCH
+    path: /accounts/{account_id}/cloudforce-one/v2/collections/{collection_id}/items/{item_id}
+  delete:
+    method: DELETE
+    path: /accounts/{account_id}/cloudforce-one/v2/collections/{collection_id}/items/{item_id}
+  params:
+  - name: account_id
+    field: accountID
+  - name: collection_id
+    field: collectionID
+  id:
+    param: item_id
+    from: id
+  envelope: result
+  terraform: []
+  sample:
+    accountID: example-account-id
+    collectionID: example-collection-id
+    data:
+      domain: example.com
+  serverFields:
+    created_at: example-created-at
+    updated_at: example-updated-at
+  readiness: fake
 - kind: CloudforceOneRule
   group: cloudforce.cloudflare.hfl.dev
   version: v1alpha1
@@ -11386,6 +11422,7 @@ kinds:
   serverFields:
     created_at: 1679529600000
     created_by: user@example.com
+    meta: []
     pending_approval_id: 1
     pending_change:
       approval_id: 12345

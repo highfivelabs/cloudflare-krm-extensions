@@ -343,8 +343,12 @@ func TestRuleWaitsForApproval(t *testing.T) {
 			if req.Method == http.MethodPut {
 				change, id = "update", path.Base(req.URL.Path)
 			}
+			var sent map[string]any
+			if err := json.Unmarshal([]byte(h.sent[len(h.sent)-1]), &sent); err != nil {
+				t.Error(err)
+			}
 			n := len(approvals) + 1
-			approvals = append(approvals, map[string]any{"id": n, "status": "pending", "change_type": change, "rule_id": id, "rule_name": "block-miners",
+			approvals = append(approvals, map[string]any{"id": n, "status": "pending", "change_type": change, "rule_id": id, "rule_name": "block-miners", "commit_message": sent["commit_message"],
 				"proposed_changes": map[string]any{"type": change, "id": made}})
 			code, answer = http.StatusAccepted, map[string]any{"approval_id": n, "message": "pending"}
 		case strings.HasSuffix(req.URL.Path, made) && exists:
@@ -392,6 +396,30 @@ func TestRuleWaitsForApproval(t *testing.T) {
 	approvals[0]["status"] = "cancelled"
 	h.fails("rule", "update was cancelled")
 	asked(1)
-	approvals[0]["status"], held = "approved", false
+	o = h.get("rule")
+	o.Object["spec"].(map[string]any)["commit_message"] = "Noisy since the last release"
+	if err := h.client.Update(context.Background(), o); err != nil {
+		t.Fatal(err)
+	}
+	h.reconcile("rule")
+	h.fails("rule", "update waits for approval 2")
+	asked(2)
+	approvals[1]["status"], held = "approved", false
 	h.sync("rule")
+}
+
+// An item is made alone, as an object: a list would answer a count and no ID.
+func TestCollectionItemIsMadeAlone(t *testing.T) {
+	h := newHarness(t, "CloudforceOneCollectionItem")
+	o := h.object("item")
+	h.valid(o)
+	h.create(o)
+	if id := h.sync("item"); id == "" || !strings.Contains(h.sent[0], `"data":{"domain":"example.com"}`) {
+		t.Errorf("ID %q, sent %s", id, h.sent[0])
+	}
+	o = h.object("list")
+	o.Object["spec"].(map[string]any)["data"] = []any{map[string]any{"domain": "example.com"}}
+	if len(h.problems(o)) == 0 {
+		t.Error("a list of items is accepted")
+	}
 }

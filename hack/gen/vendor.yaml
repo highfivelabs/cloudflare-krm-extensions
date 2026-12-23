@@ -39,6 +39,7 @@ overrides:
     /accounts/{account_id}/cloudforce-one/v2/threat-signals/feeds/{feed_id}/skills: CloudforceOneThreatSignalsFeedSkillSet
     /accounts/{account_id}/cloudforce-one/v2/threat-signals/skills/{skill_id}/tag-categories: CloudforceOneThreatSignalsTagCategorySet
     /accounts/{account_id}/cloudforce-one/v2/collections/{collection_id}: CloudforceOneCollection
+    /accounts/{account_id}/cloudforce-one/v2/collections/{collection_id}/items/{item_id}: CloudforceOneCollectionItem
     /accounts/{account_id}/cloudforce-one/events/dataset/-/groups/{group_id}: CloudforceOneAccountGroup
     /accounts/{account_id}/cloudforce-one/v2/brand-protection/letter/templates/{template_id}: CloudforceOneTakedownLetterTemplate
     /accounts/{account_id}/workers/dispatch/namespaces/{dispatch_namespace}/scripts/{script_name}: WorkersForPlatformsScript
@@ -155,6 +156,7 @@ overrides:
     /accounts/{account_id}/custom_csrs/{custom_csr_id}: AccountCustomCsr
   apiSamples:
     /accounts/{account_id}/cloudforce-one/rules/{id}: {name: block-miners, path: yara/workers, content: "rule miner { strings: $a = \"coinhive\" condition: $a }", enabled: true}
+    /accounts/{account_id}/cloudforce-one/v2/collections/{collection_id}/items/{item_id}: {data: {domain: example.com}}
     /accounts/{account_id}/cloudforce-one/v2/collections/{collection_id}: {name: watched_domains, columns: [{name: domain, type: text}]}
     /accounts/{account_id}/cloudforce-one/events/dataset/-/groups/{group_id}: {name: subsidiaries, description: Accounts of our subsidiaries}
     /accounts/{account_id}/cloudforce-one/v2/brand-protection/letter/templates/{template_id}: {name: first-notice, category: trademark, body: "Please take down {{domain}}."}
@@ -259,6 +261,8 @@ overrides:
       name: primary-group
       members: [{id: example-tunnel-id, type: gre}]
   extraFields:
+    # One item: a list of them answers a count and no ID.
+    /accounts/{account_id}/cloudforce-one/v2/collections/{collection_id}/items/{item_id}: {data: {type: object, additionalProperties: true, required: true}}
     # Only the PUT takes these (hooks.go).
     /accounts/{account_id}/logs/explorer/datasets/{dataset_id}: {enabled: {type: boolean}, deletion_protection: {type: boolean}}
     /zones/{zone_id}/logs/explorer/datasets/{dataset_id}: {enabled: {type: boolean}, deletion_protection: {type: boolean}}
@@ -664,9 +668,10 @@ overrides:
       items: {rule: size(self) > 0, message: "Cloudflare keeps a list's items when it is sent none: delete the list instead"}
   # Fields a kind does not offer.
   leaveOut:
-    # Only the create takes them and no read answers them, so a change would be
-    # accepted here and never reach Cloudflare.
-    /accounts/{account_id}/cloudforce-one/rules/{id}: [actions]
+    # Only the create takes actions and no read answers them, so a change would
+    # be accepted here and never reach Cloudflare. It writes meta into the rule's
+    # text, which then never reads back as sent: the entries go in the text.
+    /accounts/{account_id}/cloudforce-one/rules/{id}: [actions, meta]
     # Only to refuse an update over someone else's.
     /zones/{zone_id}/images/v1/flows: [etag]
     # A Worker version's tags and an Access policy's need a third name in
@@ -1055,6 +1060,11 @@ hardBlocks:
 describe:
   CloudforceOneAccountGroup:
     spec.name: The group's members are added outside this kind.
+  CloudforceOneRule:
+    spec.commit_message: Why the rule changes, for its reviewers. After they turn a change down, a new message asks them again.
+    spec.content: The rule's text, with its meta block.
+  CloudforceOneCollectionItem:
+    spec.data: One item, as the collection's columns describe it. An update leaves a column as it is when it is taken out here.
   CloudforceOneCollection:
     spec.columns: Fixed once the collection exists, as are its rows, tags and description. Items added later are not managed here.
   CloudforceOneThreatSignalsTagCategorySet:

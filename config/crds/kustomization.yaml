@@ -64,6 +64,7 @@ resources:
 - client.cloudflare.hfl.dev_clientcertificates.yaml
 - cloud.cloudflare.hfl.dev_cloudconnectorruleses.yaml
 - cloudforce.cloudflare.hfl.dev_cloudforceoneaccountgroups.yaml
+- cloudforce.cloudflare.hfl.dev_cloudforceonecollectionitems.yaml
 - cloudforce.cloudflare.hfl.dev_cloudforceonecollections.yaml
 - cloudforce.cloudflare.hfl.dev_cloudforceonerequestassets.yaml
 - cloudforce.cloudflare.hfl.dev_cloudforceonerequestmessages.yaml
