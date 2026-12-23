@@ -969,6 +969,69 @@ overrides:
   - cloudflare_filter
   - cloudflare_firewall_rule
   - cloudflare_rate_limit
+  # API paths that are not resources of their own, and why. What could have a kind
+  # and does not is left in the count (README, "API resources without a kind").
+  excludePathPrefixes:
+  # Retired: Cloudflare answers 410, or says to use what the kind on the right calls.
+  - /zones/{zone_id}/filters/   # Ruleset
+  - /zones/{zone_id}/firewall/rules/   # Ruleset
+  - /zones/{zone_id}/firewall/waf/   # Ruleset
+  - /zones/{zone_id}/rate_limits/   # Ruleset
+  - /accounts/{account_id}/access/bookmarks/   # ZeroTrustAccessApplication
+  - /accounts/{account_id}/addressing/prefixes/{prefix_id}/bgp/status   # AddressBgpPrefix
+  - /accounts/{account_id}/dlp/payload_log   # ZeroTrustDlpSettings
+  - /accounts/{account_id}/vectorize/indexes/   # VectorizeIndex
+  - /zones/{zone_id}/cache/origin_cloud_regions   # OriginCloudRegion
+  - /zones/{zone_id}/custom_ns   # ZoneDnsSettings
+  # A second name for something that has a kind. Two kinds would undo each other.
+  - /zones/{zone_id}/settings/automatic_platform_optimization   # ZoneSetting
+  - /zones/{zone_id}/settings/binary_ast   # ZoneSetting
+  - /zones/{zone_id}/settings/csam_scanner_third_party   # ZoneSetting
+  - /zones/{zone_id}/settings/fonts   # ZoneSetting
+  - /zones/{zone_id}/settings/h2_prioritization   # ZoneSetting
+  - /zones/{zone_id}/settings/image_resizing   # ZoneSetting
+  - /zones/{zone_id}/settings/origin_h2_max_streams   # ZoneSetting
+  - /zones/{zone_id}/settings/origin_max_http_version   # ZoneSetting
+  - /zones/{zone_id}/settings/rum   # ZoneSetting
+  - /zones/{zone_id}/settings/speed_brain   # ZoneSetting
+  - /zones/{zone_id}/settings/ssl_automatic_mode   # ZoneSetting
+  - /zones/{zone_id}/settings/transformations_   # ZoneSetting
+  - /accounts/{account_id}/devices/policy/exclude   # ZeroTrustDeviceDefaultProfile
+  - /accounts/{account_id}/devices/policy/include   # ZeroTrustDeviceDefaultProfile
+  - /accounts/{account_id}/devices/policy/{policy_id}/exclude   # ZeroTrustDeviceCustomProfile
+  - /accounts/{account_id}/devices/policy/{policy_id}/include   # ZeroTrustDeviceCustomProfile
+  - /accounts/{account_id}/rulesets/phases/   # AccountRuleset
+  - /zones/{zone_id}/rulesets/phases/   # Ruleset
+  - /accounts/{account_id}/scim/v2/Groups   # UserGroup
+  - /accounts/{account_id}/scim/v2/Users   # AccountMember
+  - /accounts/{account_id}/workers/dispatch/namespaces/{dispatch_namespace}/scripts/{script_name}/content   # WorkersForPlatformsScript
+  - /accounts/{account_id}/workers/dispatch/namespaces/{dispatch_namespace}/scripts/{script_name}/settings   # WorkersForPlatformsScript
+  - /accounts/{account_id}/workers/scripts/{script_name}/settings   # WorkersScript
+  - /accounts/{account_id}/workers/scripts/{script_name}/usage-model   # WorkersScript
+  - /accounts/{account_id}/workers/services/   # WorkersScript
+  - /accounts/{account_id}/workers/workers/{worker_id}/versions/latest   # WorkerVersion
+  # A job or a run: it starts, ends, and is not kept in a state.
+  - /accounts/{account_id}/browser-rendering/crawl/
+  - /accounts/{account_id}/email-security/investigate/bulk/
+  - /accounts/{account_id}/images/v2/sourcingkit/migrations/
+  - /accounts/{account_id}/pages/projects/{project_name}/deployments/
+  - /accounts/{account_id}/slurper/jobs/
+  - /accounts/{account_id}/vuln_scanner/scans/
+  - /accounts/{account_id}/workflows/{workflow_name}/instances/
+  - /zones/{zone_id}/healthchecks/preview/
+  # An action: the write restores an old version, or migrates for good.
+  - /accounts/{account_id}/ai-gateway/logging-state
+  - /zones/{zone_id}/settings/zaraz/history
+  # Data Cloudflare collects, which a person marks or triages.
+  - /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/logs/
+  - /accounts/{account_id}/brand-protection/alerts
+  - /accounts/{account_id}/cloudforce-one/events/{event_id}/raw/
+  - /accounts/{account_id}/cloudforce-one/v2/priority-intelligence/{priority_id}/matches
+  - /accounts/{account_id}/cloudforce-one/v2/threat-signals/articles
+  - /accounts/{account_id}/workers/observability/issues/{issueId}
+  # A person's own answer to an invitation.
+  - /memberships/
+  - /user/invites/
   excludePaths:
   - /zones/{zone_id}/settings
   # Retired APIs.
