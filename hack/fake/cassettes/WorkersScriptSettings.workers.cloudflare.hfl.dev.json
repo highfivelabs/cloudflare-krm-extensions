@@ -28,11 +28,19 @@
       "response": "{\"result\":{}}\n"
     },
     {
+      "method": "PATCH",
+      "path": "/accounts/example-account-id/workers/scripts/example-script-name/script-settings",
+      "body": "{\"logpush\":true,\"tags\":[\"team-payments\"]}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"logpush\":true,\"tags\":[\"team-payments\"]}}\n"
+    },
+    {
       "method": "GET",
       "path": "/accounts/example-account-id/workers/scripts/example-script-name/script-settings",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"result\":{}}\n"
+      "response": "{\"result\":{\"logpush\":true,\"tags\":[\"team-payments\"]}}\n"
     },
     {
       "method": "PATCH",
@@ -40,7 +48,7 @@
       "body": "{}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"result\":{}}\n"
+      "response": "{\"result\":{\"logpush\":true,\"tags\":[\"team-payments\"]}}\n"
     }
   ]
 }

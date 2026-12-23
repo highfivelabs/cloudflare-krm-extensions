@@ -30,17 +30,17 @@
     {
       "method": "PUT",
       "path": "/zones/example-zone-id/access/certificates/settings",
-      "body": "{\"settings\":[]}",
+      "body": "{\"settings\":[{\"china_network\":false,\"client_certificate_forwarding\":true,\"hostname\":\"admin.example.com\"}]}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"result\":{\"settings\":[]}}\n"
+      "response": "{\"result\":{\"settings\":[{\"china_network\":false,\"client_certificate_forwarding\":true,\"hostname\":\"admin.example.com\"}]}}\n"
     },
     {
       "method": "GET",
       "path": "/zones/example-zone-id/access/certificates/settings",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"result\":{\"settings\":[]}}\n"
+      "response": "{\"result\":{\"settings\":[{\"china_network\":false,\"client_certificate_forwarding\":true,\"hostname\":\"admin.example.com\"}]}}\n"
     },
     {
       "method": "PUT",
@@ -48,7 +48,7 @@
       "body": "{}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"result\":{\"settings\":[]}}\n"
+      "response": "{\"result\":{\"settings\":[{\"china_network\":false,\"client_certificate_forwarding\":true,\"hostname\":\"admin.example.com\"}]}}\n"
     }
   ]
 }

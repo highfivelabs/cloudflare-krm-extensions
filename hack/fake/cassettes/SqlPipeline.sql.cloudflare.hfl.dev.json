@@ -16,26 +16,26 @@
     {
       "method": "POST",
       "path": "/accounts/example-account-id/pipelines/v1/pipelines",
-      "body": "{\"name\":\"my_pipeline\",\"sql\":\"insert into sink select * from source;\"}",
+      "body": "{\"name\":\"orders\",\"sql\":\"INSERT INTO orders_sink SELECT * FROM orders_stream\"}",
       "status": 201,
       "contentType": "application/json",
-      "response": "{\"result\":{\"created_at\":\"example-created-at\",\"failure_reason\":\"example-failure-reason\",\"id\":270000225,\"modified_at\":\"example-modified-at\",\"name\":\"my_pipeline\",\"outdated\":false,\"sql\":\"insert into sink select * from source;\",\"status\":\"example-status\",\"tables\":[]}}\n"
+      "response": "{\"result\":{\"created_at\":\"example-created-at\",\"failure_reason\":\"example-failure-reason\",\"id\":270000224,\"modified_at\":\"example-modified-at\",\"name\":\"orders\",\"outdated\":false,\"sql\":\"INSERT INTO orders_sink SELECT * FROM orders_stream\",\"status\":\"example-status\",\"tables\":[]}}\n"
     },
     {
       "method": "GET",
-      "path": "/accounts/example-account-id/pipelines/v1/pipelines/270000225",
+      "path": "/accounts/example-account-id/pipelines/v1/pipelines/270000224",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"result\":{\"created_at\":\"example-created-at\",\"failure_reason\":\"example-failure-reason\",\"id\":270000225,\"modified_at\":\"example-modified-at\",\"name\":\"my_pipeline\",\"outdated\":false,\"sql\":\"insert into sink select * from source;\",\"status\":\"example-status\",\"tables\":[]}}\n"
+      "response": "{\"result\":{\"created_at\":\"example-created-at\",\"failure_reason\":\"example-failure-reason\",\"id\":270000224,\"modified_at\":\"example-modified-at\",\"name\":\"orders\",\"outdated\":false,\"sql\":\"INSERT INTO orders_sink SELECT * FROM orders_stream\",\"status\":\"example-status\",\"tables\":[]}}\n"
     },
     {
       "method": "DELETE",
-      "path": "/accounts/example-account-id/pipelines/v1/pipelines/270000225",
+      "path": "/accounts/example-account-id/pipelines/v1/pipelines/270000224",
       "status": 204
     },
     {
       "method": "GET",
-      "path": "/accounts/example-account-id/pipelines/v1/pipelines/270000225",
+      "path": "/accounts/example-account-id/pipelines/v1/pipelines/270000224",
       "status": 404,
       "contentType": "text/plain; charset=utf-8",
       "response": "{\"message\":\"Not Found\"}\n"

@@ -16,78 +16,78 @@
     {
       "method": "POST",
       "path": "/accounts/example-account-id/load_balancers",
-      "body": "{\"default_pools\":[],\"fallback_pool\":\"example-fallback-pool\",\"name\":\"www.example.com\"}",
+      "body": "{\"default_pools\":[\"example-pool-id\"],\"enabled\":true,\"fallback_pool\":\"example-pool-id\",\"name\":\"internal.example.com\"}",
       "status": 201,
       "contentType": "application/json",
-      "response": "{\"result\":{\"created_on\":\"2014-01-01T05:20:00.12345Z\",\"default_pools\":[],\"fallback_pool\":\"example-fallback-pool\",\"id\":270000189,\"modified_on\":\"2014-01-01T05:20:00.12345Z\",\"name\":\"www.example.com\",\"zone_name\":\"example.com\"}}\n"
+      "response": "{\"result\":{\"created_on\":\"2014-01-01T05:20:00.12345Z\",\"default_pools\":[\"example-pool-id\"],\"enabled\":true,\"fallback_pool\":\"example-pool-id\",\"id\":270000188,\"modified_on\":\"2014-01-01T05:20:00.12345Z\",\"name\":\"internal.example.com\",\"zone_name\":\"example.com\"}}\n"
     },
     {
       "method": "GET",
-      "path": "/accounts/example-account-id/load_balancers/270000189",
+      "path": "/accounts/example-account-id/load_balancers/270000188",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"result\":{\"created_on\":\"2014-01-01T05:20:00.12345Z\",\"default_pools\":[],\"fallback_pool\":\"example-fallback-pool\",\"id\":270000189,\"modified_on\":\"2014-01-01T05:20:00.12345Z\",\"name\":\"www.example.com\",\"zone_name\":\"example.com\"}}\n"
+      "response": "{\"result\":{\"created_on\":\"2014-01-01T05:20:00.12345Z\",\"default_pools\":[\"example-pool-id\"],\"enabled\":true,\"fallback_pool\":\"example-pool-id\",\"id\":270000188,\"modified_on\":\"2014-01-01T05:20:00.12345Z\",\"name\":\"internal.example.com\",\"zone_name\":\"example.com\"}}\n"
     },
     {
       "method": "GET",
-      "path": "/accounts/example-account-id/load_balancers/270000189",
+      "path": "/accounts/example-account-id/load_balancers/270000188",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"result\":{\"created_on\":\"2014-01-01T05:20:00.12345Z\",\"default_pools\":[],\"fallback_pool\":\"example-fallback-pool\",\"id\":270000189,\"modified_on\":\"2014-01-01T05:20:00.12345Z\",\"name\":\"www.example.com\",\"zone_name\":\"example.com\"}}\n"
+      "response": "{\"result\":{\"created_on\":\"2014-01-01T05:20:00.12345Z\",\"default_pools\":[\"example-pool-id\"],\"enabled\":true,\"fallback_pool\":\"example-pool-id\",\"id\":270000188,\"modified_on\":\"2014-01-01T05:20:00.12345Z\",\"name\":\"internal.example.com\",\"zone_name\":\"example.com\"}}\n"
     },
     {
       "method": "PATCH",
-      "path": "/accounts/example-account-id/load_balancers/270000189",
-      "body": "{\"default_pools\":[],\"fallback_pool\":\"changed-fallback_pool\",\"name\":\"www.example.com\"}",
+      "path": "/accounts/example-account-id/load_balancers/270000188",
+      "body": "{\"default_pools\":[\"example-pool-id\"],\"enabled\":true,\"fallback_pool\":\"changed-fallback_pool\",\"name\":\"internal.example.com\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"result\":{\"created_on\":\"2014-01-01T05:20:00.12345Z\",\"default_pools\":[],\"fallback_pool\":\"changed-fallback_pool\",\"id\":270000189,\"modified_on\":\"2014-01-01T05:20:00.12345Z\",\"name\":\"www.example.com\",\"zone_name\":\"example.com\"}}\n"
+      "response": "{\"result\":{\"created_on\":\"2014-01-01T05:20:00.12345Z\",\"default_pools\":[\"example-pool-id\"],\"enabled\":true,\"fallback_pool\":\"changed-fallback_pool\",\"id\":270000188,\"modified_on\":\"2014-01-01T05:20:00.12345Z\",\"name\":\"internal.example.com\",\"zone_name\":\"example.com\"}}\n"
     },
     {
       "method": "GET",
-      "path": "/accounts/example-account-id/load_balancers/270000189",
+      "path": "/accounts/example-account-id/load_balancers/270000188",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"result\":{\"created_on\":\"2014-01-01T05:20:00.12345Z\",\"default_pools\":[],\"fallback_pool\":\"changed-fallback_pool\",\"id\":270000189,\"modified_on\":\"2014-01-01T05:20:00.12345Z\",\"name\":\"www.example.com\",\"zone_name\":\"example.com\"}}\n"
+      "response": "{\"result\":{\"created_on\":\"2014-01-01T05:20:00.12345Z\",\"default_pools\":[\"example-pool-id\"],\"enabled\":true,\"fallback_pool\":\"changed-fallback_pool\",\"id\":270000188,\"modified_on\":\"2014-01-01T05:20:00.12345Z\",\"name\":\"internal.example.com\",\"zone_name\":\"example.com\"}}\n"
     },
     {
       "method": "PATCH",
-      "path": "/accounts/example-account-id/load_balancers/270000189",
+      "path": "/accounts/example-account-id/load_balancers/270000188",
       "body": "{\"fallback_pool\":\"hfl-live-drift\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"result\":{\"created_on\":\"2014-01-01T05:20:00.12345Z\",\"default_pools\":[],\"fallback_pool\":\"hfl-live-drift\",\"id\":270000189,\"modified_on\":\"2014-01-01T05:20:00.12345Z\",\"name\":\"www.example.com\",\"zone_name\":\"example.com\"}}\n"
+      "response": "{\"result\":{\"created_on\":\"2014-01-01T05:20:00.12345Z\",\"default_pools\":[\"example-pool-id\"],\"enabled\":true,\"fallback_pool\":\"hfl-live-drift\",\"id\":270000188,\"modified_on\":\"2014-01-01T05:20:00.12345Z\",\"name\":\"internal.example.com\",\"zone_name\":\"example.com\"}}\n"
     },
     {
       "method": "GET",
-      "path": "/accounts/example-account-id/load_balancers/270000189",
+      "path": "/accounts/example-account-id/load_balancers/270000188",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"result\":{\"created_on\":\"2014-01-01T05:20:00.12345Z\",\"default_pools\":[],\"fallback_pool\":\"hfl-live-drift\",\"id\":270000189,\"modified_on\":\"2014-01-01T05:20:00.12345Z\",\"name\":\"www.example.com\",\"zone_name\":\"example.com\"}}\n"
+      "response": "{\"result\":{\"created_on\":\"2014-01-01T05:20:00.12345Z\",\"default_pools\":[\"example-pool-id\"],\"enabled\":true,\"fallback_pool\":\"hfl-live-drift\",\"id\":270000188,\"modified_on\":\"2014-01-01T05:20:00.12345Z\",\"name\":\"internal.example.com\",\"zone_name\":\"example.com\"}}\n"
     },
     {
       "method": "PATCH",
-      "path": "/accounts/example-account-id/load_balancers/270000189",
-      "body": "{\"default_pools\":[],\"fallback_pool\":\"changed-fallback_pool\",\"name\":\"www.example.com\"}",
+      "path": "/accounts/example-account-id/load_balancers/270000188",
+      "body": "{\"default_pools\":[\"example-pool-id\"],\"enabled\":true,\"fallback_pool\":\"changed-fallback_pool\",\"name\":\"internal.example.com\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"result\":{\"created_on\":\"2014-01-01T05:20:00.12345Z\",\"default_pools\":[],\"fallback_pool\":\"changed-fallback_pool\",\"id\":270000189,\"modified_on\":\"2014-01-01T05:20:00.12345Z\",\"name\":\"www.example.com\",\"zone_name\":\"example.com\"}}\n"
+      "response": "{\"result\":{\"created_on\":\"2014-01-01T05:20:00.12345Z\",\"default_pools\":[\"example-pool-id\"],\"enabled\":true,\"fallback_pool\":\"changed-fallback_pool\",\"id\":270000188,\"modified_on\":\"2014-01-01T05:20:00.12345Z\",\"name\":\"internal.example.com\",\"zone_name\":\"example.com\"}}\n"
     },
     {
       "method": "GET",
-      "path": "/accounts/example-account-id/load_balancers/270000189",
+      "path": "/accounts/example-account-id/load_balancers/270000188",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"result\":{\"created_on\":\"2014-01-01T05:20:00.12345Z\",\"default_pools\":[],\"fallback_pool\":\"changed-fallback_pool\",\"id\":270000189,\"modified_on\":\"2014-01-01T05:20:00.12345Z\",\"name\":\"www.example.com\",\"zone_name\":\"example.com\"}}\n"
+      "response": "{\"result\":{\"created_on\":\"2014-01-01T05:20:00.12345Z\",\"default_pools\":[\"example-pool-id\"],\"enabled\":true,\"fallback_pool\":\"changed-fallback_pool\",\"id\":270000188,\"modified_on\":\"2014-01-01T05:20:00.12345Z\",\"name\":\"internal.example.com\",\"zone_name\":\"example.com\"}}\n"
     },
     {
       "method": "DELETE",
-      "path": "/accounts/example-account-id/load_balancers/270000189",
+      "path": "/accounts/example-account-id/load_balancers/270000188",
       "status": 204
     },
     {
       "method": "GET",
-      "path": "/accounts/example-account-id/load_balancers/270000189",
+      "path": "/accounts/example-account-id/load_balancers/270000188",
       "status": 404,
       "contentType": "text/plain; charset=utf-8",
       "response": "{\"message\":\"Not Found\"}\n"

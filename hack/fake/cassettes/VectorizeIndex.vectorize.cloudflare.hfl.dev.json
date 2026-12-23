@@ -16,26 +16,26 @@
     {
       "method": "POST",
       "path": "/accounts/example-account-id/vectorize/v2/indexes",
-      "body": "{\"config\":{},\"name\":\"example-index\"}",
+      "body": "{\"config\":{\"dimensions\":768,\"metric\":\"cosine\"},\"description\":\"Article embeddings\",\"name\":\"articles\"}",
       "status": 201,
       "contentType": "application/json",
-      "response": "{\"result\":{\"config\":{},\"created_on\":\"2022-11-15T18:25:44.442097Z\",\"id\":270000226,\"modified_on\":\"2022-11-15T18:25:44.442097Z\",\"name\":\"example-index\"}}\n"
+      "response": "{\"result\":{\"config\":{\"dimensions\":768,\"metric\":\"cosine\"},\"created_on\":\"2022-11-15T18:25:44.442097Z\",\"description\":\"Article embeddings\",\"modified_on\":\"2022-11-15T18:25:44.442097Z\",\"name\":\"articles\"}}\n"
     },
     {
       "method": "GET",
-      "path": "/accounts/example-account-id/vectorize/v2/indexes/270000226",
+      "path": "/accounts/example-account-id/vectorize/v2/indexes/articles",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"result\":{\"config\":{},\"created_on\":\"2022-11-15T18:25:44.442097Z\",\"id\":270000226,\"modified_on\":\"2022-11-15T18:25:44.442097Z\",\"name\":\"example-index\"}}\n"
+      "response": "{\"result\":{\"config\":{\"dimensions\":768,\"metric\":\"cosine\"},\"created_on\":\"2022-11-15T18:25:44.442097Z\",\"description\":\"Article embeddings\",\"modified_on\":\"2022-11-15T18:25:44.442097Z\",\"name\":\"articles\"}}\n"
     },
     {
       "method": "DELETE",
-      "path": "/accounts/example-account-id/vectorize/v2/indexes/270000226",
+      "path": "/accounts/example-account-id/vectorize/v2/indexes/articles",
       "status": 204
     },
     {
       "method": "GET",
-      "path": "/accounts/example-account-id/vectorize/v2/indexes/270000226",
+      "path": "/accounts/example-account-id/vectorize/v2/indexes/articles",
       "status": 404,
       "contentType": "text/plain; charset=utf-8",
       "response": "{\"message\":\"Not Found\"}\n"

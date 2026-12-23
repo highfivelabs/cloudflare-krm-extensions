@@ -19,21 +19,21 @@
       "multipart": true,
       "status": 201,
       "contentType": "application/json",
-      "response": "{\"result\":{\"created_at\":\"2014-01-01T05:20:00.12345Z\",\"kind\":\"openapi_v3\",\"schema_id\":270000035,\"source\":\"\\u003cschema file bytes\\u003e\"}}\n"
+      "response": "{\"result\":{\"created_at\":\"2014-01-01T05:20:00.12345Z\",\"kind\":\"openapi_v3\",\"schema\":{\"schema_id\":270000035},\"schema_id\":\"f174e90a-fafe-4643-bbbc-4a0ed4fc8415\",\"source\":\"\\u003cschema file bytes\\u003e\"}}\n"
     },
     {
       "method": "GET",
       "path": "/zones/example-zone-id/api_gateway/user_schemas/270000035",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"result\":{\"created_at\":\"2014-01-01T05:20:00.12345Z\",\"kind\":\"openapi_v3\",\"schema_id\":270000035,\"source\":\"\\u003cschema file bytes\\u003e\"}}\n"
+      "response": "{\"result\":{\"created_at\":\"2014-01-01T05:20:00.12345Z\",\"kind\":\"openapi_v3\",\"schema\":{\"schema_id\":270000035},\"schema_id\":\"f174e90a-fafe-4643-bbbc-4a0ed4fc8415\",\"source\":\"\\u003cschema file bytes\\u003e\"}}\n"
     },
     {
       "method": "GET",
       "path": "/zones/example-zone-id/api_gateway/user_schemas/270000035",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"result\":{\"created_at\":\"2014-01-01T05:20:00.12345Z\",\"kind\":\"openapi_v3\",\"schema_id\":270000035,\"source\":\"\\u003cschema file bytes\\u003e\"}}\n"
+      "response": "{\"result\":{\"created_at\":\"2014-01-01T05:20:00.12345Z\",\"kind\":\"openapi_v3\",\"schema\":{\"schema_id\":270000035},\"schema_id\":\"f174e90a-fafe-4643-bbbc-4a0ed4fc8415\",\"source\":\"\\u003cschema file bytes\\u003e\"}}\n"
     },
     {
       "method": "PATCH",
@@ -41,14 +41,14 @@
       "multipart": true,
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"result\":{\"created_at\":\"2014-01-01T05:20:00.12345Z\",\"kind\":\"changed-kind\",\"schema_id\":270000035,\"source\":\"\\u003cschema file bytes\\u003e\"}}\n"
+      "response": "{\"result\":{\"created_at\":\"2014-01-01T05:20:00.12345Z\",\"kind\":\"changed-kind\",\"schema\":{\"schema_id\":270000035},\"schema_id\":\"f174e90a-fafe-4643-bbbc-4a0ed4fc8415\",\"source\":\"\\u003cschema file bytes\\u003e\"}}\n"
     },
     {
       "method": "GET",
       "path": "/zones/example-zone-id/api_gateway/user_schemas/270000035",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"result\":{\"created_at\":\"2014-01-01T05:20:00.12345Z\",\"kind\":\"changed-kind\",\"schema_id\":270000035,\"source\":\"\\u003cschema file bytes\\u003e\"}}\n"
+      "response": "{\"result\":{\"created_at\":\"2014-01-01T05:20:00.12345Z\",\"kind\":\"changed-kind\",\"schema\":{\"schema_id\":270000035},\"schema_id\":\"f174e90a-fafe-4643-bbbc-4a0ed4fc8415\",\"source\":\"\\u003cschema file bytes\\u003e\"}}\n"
     },
     {
       "method": "PATCH",
@@ -56,14 +56,14 @@
       "multipart": true,
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"result\":{\"created_at\":\"2014-01-01T05:20:00.12345Z\",\"kind\":\"hfl-live-drift\",\"schema_id\":270000035,\"source\":\"\\u003cschema file bytes\\u003e\"}}\n"
+      "response": "{\"result\":{\"created_at\":\"2014-01-01T05:20:00.12345Z\",\"kind\":\"hfl-live-drift\",\"schema\":{\"schema_id\":270000035},\"schema_id\":\"f174e90a-fafe-4643-bbbc-4a0ed4fc8415\",\"source\":\"\\u003cschema file bytes\\u003e\"}}\n"
     },
     {
       "method": "GET",
       "path": "/zones/example-zone-id/api_gateway/user_schemas/270000035",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"result\":{\"created_at\":\"2014-01-01T05:20:00.12345Z\",\"kind\":\"hfl-live-drift\",\"schema_id\":270000035,\"source\":\"\\u003cschema file bytes\\u003e\"}}\n"
+      "response": "{\"result\":{\"created_at\":\"2014-01-01T05:20:00.12345Z\",\"kind\":\"hfl-live-drift\",\"schema\":{\"schema_id\":270000035},\"schema_id\":\"f174e90a-fafe-4643-bbbc-4a0ed4fc8415\",\"source\":\"\\u003cschema file bytes\\u003e\"}}\n"
     },
     {
       "method": "PATCH",
@@ -71,14 +71,14 @@
       "multipart": true,
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"result\":{\"created_at\":\"2014-01-01T05:20:00.12345Z\",\"kind\":\"changed-kind\",\"schema_id\":270000035,\"source\":\"\\u003cschema file bytes\\u003e\"}}\n"
+      "response": "{\"result\":{\"created_at\":\"2014-01-01T05:20:00.12345Z\",\"kind\":\"changed-kind\",\"schema\":{\"schema_id\":270000035},\"schema_id\":\"f174e90a-fafe-4643-bbbc-4a0ed4fc8415\",\"source\":\"\\u003cschema file bytes\\u003e\"}}\n"
     },
     {
       "method": "GET",
       "path": "/zones/example-zone-id/api_gateway/user_schemas/270000035",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"result\":{\"created_at\":\"2014-01-01T05:20:00.12345Z\",\"kind\":\"changed-kind\",\"schema_id\":270000035,\"source\":\"\\u003cschema file bytes\\u003e\"}}\n"
+      "response": "{\"result\":{\"created_at\":\"2014-01-01T05:20:00.12345Z\",\"kind\":\"changed-kind\",\"schema\":{\"schema_id\":270000035},\"schema_id\":\"f174e90a-fafe-4643-bbbc-4a0ed4fc8415\",\"source\":\"\\u003cschema file bytes\\u003e\"}}\n"
     },
     {
       "method": "DELETE",

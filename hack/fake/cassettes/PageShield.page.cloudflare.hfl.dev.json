@@ -28,11 +28,19 @@
       "response": "{\"result\":{\"updated_at\":\"2022-10-12T17:56:52.083582+01:00\"}}\n"
     },
     {
+      "method": "PUT",
+      "path": "/zones/example-zone-id/page_shield",
+      "body": "{\"enabled\":true,\"use_cloudflare_reporting_endpoint\":true}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"enabled\":true,\"updated_at\":\"2022-10-12T17:56:52.083582+01:00\",\"use_cloudflare_reporting_endpoint\":true}}\n"
+    },
+    {
       "method": "GET",
       "path": "/zones/example-zone-id/page_shield",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"result\":{\"updated_at\":\"2022-10-12T17:56:52.083582+01:00\"}}\n"
+      "response": "{\"result\":{\"enabled\":true,\"updated_at\":\"2022-10-12T17:56:52.083582+01:00\",\"use_cloudflare_reporting_endpoint\":true}}\n"
     },
     {
       "method": "PUT",
@@ -40,7 +48,7 @@
       "body": "{}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"result\":{\"updated_at\":\"2022-10-12T17:56:52.083582+01:00\"}}\n"
+      "response": "{\"result\":{\"enabled\":true,\"updated_at\":\"2022-10-12T17:56:52.083582+01:00\",\"use_cloudflare_reporting_endpoint\":true}}\n"
     }
   ]
 }

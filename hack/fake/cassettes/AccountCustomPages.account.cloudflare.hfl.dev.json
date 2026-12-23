@@ -30,39 +30,39 @@
     {
       "method": "PUT",
       "path": "/accounts/example-account-id/custom_pages/example-identifier",
-      "body": "{\"state\":\"default\",\"url\":\"http://www.example.com\"}",
+      "body": "{\"state\":\"customized\",\"url\":\"https://errors.example.com/500.html\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"result\":{\"created_on\":\"2014-01-01T05:20:00.12345Z\",\"description\":\"Basic Challenge\",\"modified_on\":\"2014-01-01T05:20:00.12345Z\",\"preview_target\":\"block:basic-sec-captcha\",\"required_tokens\":[],\"state\":\"default\",\"url\":\"http://www.example.com\"}}\n"
+      "response": "{\"result\":{\"created_on\":\"2014-01-01T05:20:00.12345Z\",\"description\":\"Basic Challenge\",\"modified_on\":\"2014-01-01T05:20:00.12345Z\",\"preview_target\":\"block:basic-sec-captcha\",\"required_tokens\":[],\"state\":\"customized\",\"url\":\"https://errors.example.com/500.html\"}}\n"
     },
     {
       "method": "GET",
       "path": "/accounts/example-account-id/custom_pages/example-identifier",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"result\":{\"created_on\":\"2014-01-01T05:20:00.12345Z\",\"description\":\"Basic Challenge\",\"modified_on\":\"2014-01-01T05:20:00.12345Z\",\"preview_target\":\"block:basic-sec-captcha\",\"required_tokens\":[],\"state\":\"default\",\"url\":\"http://www.example.com\"}}\n"
+      "response": "{\"result\":{\"created_on\":\"2014-01-01T05:20:00.12345Z\",\"description\":\"Basic Challenge\",\"modified_on\":\"2014-01-01T05:20:00.12345Z\",\"preview_target\":\"block:basic-sec-captcha\",\"required_tokens\":[],\"state\":\"customized\",\"url\":\"https://errors.example.com/500.html\"}}\n"
     },
     {
       "method": "GET",
       "path": "/accounts/example-account-id/custom_pages/example-identifier",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"result\":{\"created_on\":\"2014-01-01T05:20:00.12345Z\",\"description\":\"Basic Challenge\",\"modified_on\":\"2014-01-01T05:20:00.12345Z\",\"preview_target\":\"block:basic-sec-captcha\",\"required_tokens\":[],\"state\":\"default\",\"url\":\"http://www.example.com\"}}\n"
+      "response": "{\"result\":{\"created_on\":\"2014-01-01T05:20:00.12345Z\",\"description\":\"Basic Challenge\",\"modified_on\":\"2014-01-01T05:20:00.12345Z\",\"preview_target\":\"block:basic-sec-captcha\",\"required_tokens\":[],\"state\":\"customized\",\"url\":\"https://errors.example.com/500.html\"}}\n"
     },
     {
       "method": "PUT",
       "path": "/accounts/example-account-id/custom_pages/example-identifier",
-      "body": "{\"state\":\"changed-state\",\"url\":\"http://www.example.com\"}",
+      "body": "{\"state\":\"changed-state\",\"url\":\"https://errors.example.com/500.html\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"result\":{\"created_on\":\"2014-01-01T05:20:00.12345Z\",\"description\":\"Basic Challenge\",\"modified_on\":\"2014-01-01T05:20:00.12345Z\",\"preview_target\":\"block:basic-sec-captcha\",\"required_tokens\":[],\"state\":\"changed-state\",\"url\":\"http://www.example.com\"}}\n"
+      "response": "{\"result\":{\"created_on\":\"2014-01-01T05:20:00.12345Z\",\"description\":\"Basic Challenge\",\"modified_on\":\"2014-01-01T05:20:00.12345Z\",\"preview_target\":\"block:basic-sec-captcha\",\"required_tokens\":[],\"state\":\"changed-state\",\"url\":\"https://errors.example.com/500.html\"}}\n"
     },
     {
       "method": "GET",
       "path": "/accounts/example-account-id/custom_pages/example-identifier",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"result\":{\"created_on\":\"2014-01-01T05:20:00.12345Z\",\"description\":\"Basic Challenge\",\"modified_on\":\"2014-01-01T05:20:00.12345Z\",\"preview_target\":\"block:basic-sec-captcha\",\"required_tokens\":[],\"state\":\"changed-state\",\"url\":\"http://www.example.com\"}}\n"
+      "response": "{\"result\":{\"created_on\":\"2014-01-01T05:20:00.12345Z\",\"description\":\"Basic Challenge\",\"modified_on\":\"2014-01-01T05:20:00.12345Z\",\"preview_target\":\"block:basic-sec-captcha\",\"required_tokens\":[],\"state\":\"changed-state\",\"url\":\"https://errors.example.com/500.html\"}}\n"
     },
     {
       "method": "PUT",
@@ -70,29 +70,29 @@
       "body": "{\"state\":\"hfl-live-drift\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"result\":{\"created_on\":\"2014-01-01T05:20:00.12345Z\",\"description\":\"Basic Challenge\",\"modified_on\":\"2014-01-01T05:20:00.12345Z\",\"preview_target\":\"block:basic-sec-captcha\",\"required_tokens\":[],\"state\":\"hfl-live-drift\",\"url\":\"http://www.example.com\"}}\n"
+      "response": "{\"result\":{\"created_on\":\"2014-01-01T05:20:00.12345Z\",\"description\":\"Basic Challenge\",\"modified_on\":\"2014-01-01T05:20:00.12345Z\",\"preview_target\":\"block:basic-sec-captcha\",\"required_tokens\":[],\"state\":\"hfl-live-drift\",\"url\":\"https://errors.example.com/500.html\"}}\n"
     },
     {
       "method": "GET",
       "path": "/accounts/example-account-id/custom_pages/example-identifier",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"result\":{\"created_on\":\"2014-01-01T05:20:00.12345Z\",\"description\":\"Basic Challenge\",\"modified_on\":\"2014-01-01T05:20:00.12345Z\",\"preview_target\":\"block:basic-sec-captcha\",\"required_tokens\":[],\"state\":\"hfl-live-drift\",\"url\":\"http://www.example.com\"}}\n"
+      "response": "{\"result\":{\"created_on\":\"2014-01-01T05:20:00.12345Z\",\"description\":\"Basic Challenge\",\"modified_on\":\"2014-01-01T05:20:00.12345Z\",\"preview_target\":\"block:basic-sec-captcha\",\"required_tokens\":[],\"state\":\"hfl-live-drift\",\"url\":\"https://errors.example.com/500.html\"}}\n"
     },
     {
       "method": "PUT",
       "path": "/accounts/example-account-id/custom_pages/example-identifier",
-      "body": "{\"state\":\"changed-state\",\"url\":\"http://www.example.com\"}",
+      "body": "{\"state\":\"changed-state\",\"url\":\"https://errors.example.com/500.html\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"result\":{\"created_on\":\"2014-01-01T05:20:00.12345Z\",\"description\":\"Basic Challenge\",\"modified_on\":\"2014-01-01T05:20:00.12345Z\",\"preview_target\":\"block:basic-sec-captcha\",\"required_tokens\":[],\"state\":\"changed-state\",\"url\":\"http://www.example.com\"}}\n"
+      "response": "{\"result\":{\"created_on\":\"2014-01-01T05:20:00.12345Z\",\"description\":\"Basic Challenge\",\"modified_on\":\"2014-01-01T05:20:00.12345Z\",\"preview_target\":\"block:basic-sec-captcha\",\"required_tokens\":[],\"state\":\"changed-state\",\"url\":\"https://errors.example.com/500.html\"}}\n"
     },
     {
       "method": "GET",
       "path": "/accounts/example-account-id/custom_pages/example-identifier",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"result\":{\"created_on\":\"2014-01-01T05:20:00.12345Z\",\"description\":\"Basic Challenge\",\"modified_on\":\"2014-01-01T05:20:00.12345Z\",\"preview_target\":\"block:basic-sec-captcha\",\"required_tokens\":[],\"state\":\"changed-state\",\"url\":\"http://www.example.com\"}}\n"
+      "response": "{\"result\":{\"created_on\":\"2014-01-01T05:20:00.12345Z\",\"description\":\"Basic Challenge\",\"modified_on\":\"2014-01-01T05:20:00.12345Z\",\"preview_target\":\"block:basic-sec-captcha\",\"required_tokens\":[],\"state\":\"changed-state\",\"url\":\"https://errors.example.com/500.html\"}}\n"
     },
     {
       "method": "PUT",
@@ -100,7 +100,7 @@
       "body": "{}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"result\":{\"created_on\":\"2014-01-01T05:20:00.12345Z\",\"description\":\"Basic Challenge\",\"modified_on\":\"2014-01-01T05:20:00.12345Z\",\"preview_target\":\"block:basic-sec-captcha\",\"required_tokens\":[],\"state\":\"changed-state\",\"url\":\"http://www.example.com\"}}\n"
+      "response": "{\"result\":{\"created_on\":\"2014-01-01T05:20:00.12345Z\",\"description\":\"Basic Challenge\",\"modified_on\":\"2014-01-01T05:20:00.12345Z\",\"preview_target\":\"block:basic-sec-captcha\",\"required_tokens\":[],\"state\":\"changed-state\",\"url\":\"https://errors.example.com/500.html\"}}\n"
     }
   ]
 }

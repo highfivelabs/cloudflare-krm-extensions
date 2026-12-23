@@ -28,11 +28,19 @@
       "response": "{\"result\":{\"healthchecks_count\":5}}\n"
     },
     {
+      "method": "PATCH",
+      "path": "/zones/example-zone-id/smart_shield",
+      "body": "{\"smart_routing\":{\"value\":\"on\"},\"smart_tiered_cache\":{\"value\":\"on\"}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"healthchecks_count\":5,\"smart_routing\":{\"value\":\"on\"},\"smart_tiered_cache\":{\"value\":\"on\"}}}\n"
+    },
+    {
       "method": "GET",
       "path": "/zones/example-zone-id/smart_shield",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"result\":{\"healthchecks_count\":5}}\n"
+      "response": "{\"result\":{\"healthchecks_count\":5,\"smart_routing\":{\"value\":\"on\"},\"smart_tiered_cache\":{\"value\":\"on\"}}}\n"
     },
     {
       "method": "PATCH",
@@ -40,7 +48,7 @@
       "body": "{}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"result\":{\"healthchecks_count\":5}}\n"
+      "response": "{\"result\":{\"healthchecks_count\":5,\"smart_routing\":{\"value\":\"on\"},\"smart_tiered_cache\":{\"value\":\"on\"}}}\n"
     }
   ]
 }
