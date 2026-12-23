@@ -1,0 +1,44 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "app": "rehearsal-app",
+    "kv": "rehearsal-kv",
+    "list": "rehearsal-list",
+    "smartTopology": "rehearsal-smartTopology",
+    "store": "rehearsal-store",
+    "urlScope": "rehearsal-urlScope",
+    "urlType": "rehearsal-urlType",
+    "version": "rehearsal-version",
+    "worker": "rehearsal-worker"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/accounts/example-account-id/cni/interconnects",
+      "body": "{\"account\":\"example-account-id\",\"slot_id\":\"6c1c2a4e-1f0b-4e0e-9a53-6b2f6f0a7c11\",\"speed\":\"10G\",\"type\":\"direct\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"ccr_device_name\":\"example-ccr-device-name\",\"facility\":{\"address\":[],\"name\":\"example-name\"},\"name\":270000225,\"region\":\"example-region\",\"site\":\"example-site\",\"slot_id\":\"6c1c2a4e-1f0b-4e0e-9a53-6b2f6f0a7c11\",\"speed\":\"10G\",\"type\":\"direct\",\"virtual_port_reservation_id\":\"00000000-0000-0000-0000-000000000000\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/cni/interconnects/270000225",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"ccr_device_name\":\"example-ccr-device-name\",\"facility\":{\"address\":[],\"name\":\"example-name\"},\"name\":270000225,\"region\":\"example-region\",\"site\":\"example-site\",\"slot_id\":\"6c1c2a4e-1f0b-4e0e-9a53-6b2f6f0a7c11\",\"speed\":\"10G\",\"type\":\"direct\",\"virtual_port_reservation_id\":\"00000000-0000-0000-0000-000000000000\"}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/accounts/example-account-id/cni/interconnects/270000225",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/cni/interconnects/270000225",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

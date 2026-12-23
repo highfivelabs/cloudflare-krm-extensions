@@ -71,7 +71,7 @@ spec:
                       enum:
                       - cid
                       - content_path
-                description: Every entry of the list. Leave it out if Web3ContentListEntry objects set them, as with both, each undoes the other.
+                description: Every entry of the list. Compared only when the spec changes, as a read leaves the entries out. Do not use this kind beside Web3ContentListEntry objects.
               connectionRef:
                 type: object
                 description: The Connection to use; default "default" in the same namespace.
@@ -118,6 +118,8 @@ spec:
               message: spec.identifier is required (or set it from spec.fieldRefs.identifier)
             - rule: has(self.zoneID) || (has(self.fieldRefs) && 'zoneID' in self.fieldRefs)
               message: spec.zoneID is required (or set it from spec.fieldRefs.zoneID)
+            - rule: has(self.entries) || (has(self.fieldRefs) && 'entries' in self.fieldRefs) || (has(self.secretRefs) && 'entries' in self.secretRefs)
+              message: spec.entries is required (or set it from spec.fieldRefs.entries or spec.secretRefs.entries)
           status:
             type: object
             x-kubernetes-preserve-unknown-fields: true

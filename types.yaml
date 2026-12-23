@@ -11807,6 +11807,43 @@ kinds:
     created_on: '2000-01-01T00:00:00Z'
     modified_on: '2000-01-01T00:00:00Z'
   readiness: fake
+- kind: IntelSinkholeIngress
+  group: intel.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: intelsinkholeingresses
+  shape: crud
+  create:
+    method: POST
+    path: /zones/{zone_id}/intel/sinkholes/{sinkhole_id}/ingresses
+  read:
+    method: GET
+    path: /zones/{zone_id}/intel/sinkholes/{sinkhole_id}/ingresses/{ingress_id}
+  update:
+    method: PUT
+    path: /zones/{zone_id}/intel/sinkholes/{sinkhole_id}/ingresses/{ingress_id}
+  delete:
+    method: DELETE
+    path: /zones/{zone_id}/intel/sinkholes/{sinkhole_id}/ingresses/{ingress_id}
+  params:
+  - name: zone_id
+    field: zoneID
+  - name: sinkhole_id
+    field: sinkholeID
+  id:
+    param: ingress_id
+    from: id
+  envelope: result
+  terraform: []
+  sample:
+    zoneID: example-zone-id
+    sinkholeID: example-sinkhole-id
+    cidr: 192.0.2.0/24
+  serverFields:
+    created_on: '2000-01-01T00:00:00Z'
+    modified_on: '2000-01-01T00:00:00Z'
+    sinkhole_id: example-sinkhole-id
+    zone_tag: example-zone-tag
+  readiness: fake
 - kind: K2Stream
   group: k2.cloudflare.hfl.dev
   version: v1alpha1
@@ -12732,43 +12769,6 @@ kinds:
   serverFields:
     created: '2023-09-21T18:56:32.624632Z'
     modified: '2023-09-21T18:56:32.624632Z'
-  readiness: fake
-- kind: SinkholeIngress
-  group: sinkhole.cloudflare.hfl.dev
-  version: v1alpha1
-  plural: sinkholeingresses
-  shape: crud
-  create:
-    method: POST
-    path: /zones/{zone_id}/intel/sinkholes/{sinkhole_id}/ingresses
-  read:
-    method: GET
-    path: /zones/{zone_id}/intel/sinkholes/{sinkhole_id}/ingresses/{ingress_id}
-  update:
-    method: PUT
-    path: /zones/{zone_id}/intel/sinkholes/{sinkhole_id}/ingresses/{ingress_id}
-  delete:
-    method: DELETE
-    path: /zones/{zone_id}/intel/sinkholes/{sinkhole_id}/ingresses/{ingress_id}
-  params:
-  - name: zone_id
-    field: zoneID
-  - name: sinkhole_id
-    field: sinkholeID
-  id:
-    param: ingress_id
-    from: id
-  envelope: result
-  terraform: []
-  sample:
-    zoneID: example-zone-id
-    sinkholeID: example-sinkhole-id
-    cidr: 192.0.2.0/24
-  serverFields:
-    created_on: '2000-01-01T00:00:00Z'
-    modified_on: '2000-01-01T00:00:00Z'
-    sinkhole_id: example-sinkhole-id
-    zone_tag: example-zone-tag
   readiness: fake
 - kind: SmartShield
   group: smart.cloudflare.hfl.dev
@@ -14021,6 +14021,7 @@ kinds:
     status: empty
     updated_at: '2000-01-01T00:00:00Z'
     version: 1
+  protect: Deleting this fingerprint deletes the document uploaded to it.
   readiness: fake
 - kind: ZeroTrustDlpEmailRule
   group: zerotrust.cloudflare.hfl.dev

@@ -1,0 +1,96 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "app": "rehearsal-app",
+    "kv": "rehearsal-kv",
+    "list": "rehearsal-list",
+    "smartTopology": "rehearsal-smartTopology",
+    "store": "rehearsal-store",
+    "urlScope": "rehearsal-urlScope",
+    "urlType": "rehearsal-urlType",
+    "version": "rehearsal-version",
+    "worker": "rehearsal-worker"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/accounts/example-account-id/diagnostics/endpoint-healthchecks",
+      "body": "{\"check_type\":\"icmp\",\"endpoint\":\"203.0.113.1\",\"name\":\"branch-router\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"check_type\":\"icmp\",\"endpoint\":\"203.0.113.1\",\"id\":270000216,\"name\":\"branch-router\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/diagnostics/endpoint-healthchecks/270000216",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"check_type\":\"icmp\",\"endpoint\":\"203.0.113.1\",\"id\":270000216,\"name\":\"branch-router\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/diagnostics/endpoint-healthchecks/270000216",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"check_type\":\"icmp\",\"endpoint\":\"203.0.113.1\",\"id\":270000216,\"name\":\"branch-router\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/accounts/example-account-id/diagnostics/endpoint-healthchecks/270000216",
+      "body": "{\"check_type\":\"changed-check_type\",\"endpoint\":\"203.0.113.1\",\"name\":\"branch-router\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"check_type\":\"changed-check_type\",\"endpoint\":\"203.0.113.1\",\"id\":270000216,\"name\":\"branch-router\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/diagnostics/endpoint-healthchecks/270000216",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"check_type\":\"changed-check_type\",\"endpoint\":\"203.0.113.1\",\"id\":270000216,\"name\":\"branch-router\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/accounts/example-account-id/diagnostics/endpoint-healthchecks/270000216",
+      "body": "{\"check_type\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"check_type\":\"hfl-live-drift\",\"endpoint\":\"203.0.113.1\",\"id\":270000216,\"name\":\"branch-router\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/diagnostics/endpoint-healthchecks/270000216",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"check_type\":\"hfl-live-drift\",\"endpoint\":\"203.0.113.1\",\"id\":270000216,\"name\":\"branch-router\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/accounts/example-account-id/diagnostics/endpoint-healthchecks/270000216",
+      "body": "{\"check_type\":\"changed-check_type\",\"endpoint\":\"203.0.113.1\",\"name\":\"branch-router\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"check_type\":\"changed-check_type\",\"endpoint\":\"203.0.113.1\",\"id\":270000216,\"name\":\"branch-router\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/diagnostics/endpoint-healthchecks/270000216",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"check_type\":\"changed-check_type\",\"endpoint\":\"203.0.113.1\",\"id\":270000216,\"name\":\"branch-router\"}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/accounts/example-account-id/diagnostics/endpoint-healthchecks/270000216",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/diagnostics/endpoint-healthchecks/270000216",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

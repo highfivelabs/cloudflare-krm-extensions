@@ -1,0 +1,106 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "app": "rehearsal-app",
+    "kv": "rehearsal-kv",
+    "list": "rehearsal-list",
+    "smartTopology": "rehearsal-smartTopology",
+    "store": "rehearsal-store",
+    "urlScope": "rehearsal-urlScope",
+    "urlType": "rehearsal-urlType",
+    "version": "rehearsal-version",
+    "worker": "rehearsal-worker"
+  },
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/reporting/industry",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"unlock_time\":\"2026-01-01T00:00:00Z\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/reporting/industry",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"unlock_time\":\"2026-01-01T00:00:00Z\"}}\n"
+    },
+    {
+      "method": "PATCH",
+      "path": "/accounts/example-account-id/reporting/industry",
+      "body": "{\"industry\":\"internet\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"industry\":\"internet\",\"unlock_time\":\"2026-01-01T00:00:00Z\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/reporting/industry",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"industry\":\"internet\",\"unlock_time\":\"2026-01-01T00:00:00Z\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/reporting/industry",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"industry\":\"internet\",\"unlock_time\":\"2026-01-01T00:00:00Z\"}}\n"
+    },
+    {
+      "method": "PATCH",
+      "path": "/accounts/example-account-id/reporting/industry",
+      "body": "{\"industry\":\"changed-industry\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"industry\":\"changed-industry\",\"unlock_time\":\"2026-01-01T00:00:00Z\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/reporting/industry",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"industry\":\"changed-industry\",\"unlock_time\":\"2026-01-01T00:00:00Z\"}}\n"
+    },
+    {
+      "method": "PATCH",
+      "path": "/accounts/example-account-id/reporting/industry",
+      "body": "{\"industry\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"industry\":\"hfl-live-drift\",\"unlock_time\":\"2026-01-01T00:00:00Z\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/reporting/industry",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"industry\":\"hfl-live-drift\",\"unlock_time\":\"2026-01-01T00:00:00Z\"}}\n"
+    },
+    {
+      "method": "PATCH",
+      "path": "/accounts/example-account-id/reporting/industry",
+      "body": "{\"industry\":\"changed-industry\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"industry\":\"changed-industry\",\"unlock_time\":\"2026-01-01T00:00:00Z\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/reporting/industry",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"industry\":\"changed-industry\",\"unlock_time\":\"2026-01-01T00:00:00Z\"}}\n"
+    },
+    {
+      "method": "PATCH",
+      "path": "/accounts/example-account-id/reporting/industry",
+      "body": "{}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"industry\":\"changed-industry\",\"unlock_time\":\"2026-01-01T00:00:00Z\"}}\n"
+    }
+  ]
+}
