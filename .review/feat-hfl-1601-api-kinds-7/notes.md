@@ -1,1 +1,0 @@
-This PR also fixes the two notes left open on #72: C1-r3 (a refused change blocked all later ones; a new `commit_message`, which the approval keeps as it was sent, now asks again) and C2-r3 (`meta` left out).
