@@ -68,6 +68,7 @@ spec:
                 enum:
                 - Standard
                 - InfrequentAccess
+                default: Standard
                 description: For objects uploaded from now on. A change made elsewhere is not seen.
               jurisdiction:
                 type: string
@@ -77,6 +78,10 @@ spec:
                 - us
                 - fedramp
                 - fedramp-high
+                default: default
+                x-kubernetes-validations:
+                - rule: self == oldSelf
+                  message: "spec.jurisdiction is fixed once the object exists: make a new object"
                 description: Fixed once the bucket exists. A domain or notification of the bucket needs the same one.
               connectionRef:
                 type: object

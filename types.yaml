@@ -4553,6 +4553,9 @@ kinds:
     uses_functions: true
   protect: Deleting this project deletes every deployment of its site.
   readiness: fake
+  secretOutputs:
+  - deployment_configs.preview.env_vars
+  - deployment_configs.production.env_vars
 - kind: Pipeline
   group: pipeline.cloudflare.hfl.dev
   version: v1alpha1

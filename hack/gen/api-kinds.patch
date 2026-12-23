@@ -16,8 +16,8 @@
 +        if len(resources) != 1:
 +            sys.exit(f"overrides.apiKinds: expected one OpenAPI resource at {item}")
 +        res.append(dict(resources[0], tf=[], apiKind=kind))
-+    protect, gone_if, header_fields, optional_ = (ov.get(n) or {} for n in ("protect", "goneIf", "headerFields", "optional"))
-+    for name, given in (("apiSamples", api_samples), ("protect", protect), ("goneIf", gone_if), ("headerFields", header_fields), ("optional", optional_)):
++    protect, gone_if, header_fields, optional_, hide = (ov.get(n) or {} for n in ("protect", "goneIf", "headerFields", "optional", "hide"))
++    for name, given in (("apiSamples", api_samples), ("protect", protect), ("goneIf", gone_if), ("headerFields", header_fields), ("optional", optional_), ("hide", hide)):
 +        if unused := sorted(given.keys() - {r["item"] for r in res}):
 +            sys.exit(f"overrides.{name}: no kind at {', '.join(unused)}")
      states = ov.get("states") or {}
@@ -34,11 +34,12 @@
 -        words = tf0[len(prefix) + 1:].split("_")
 -        kind = camel(words)
 -        named = ((cfg.get("overrides") or {}).get("kindNames") or {}).get(r["item"]) if not (r.get("adopt") or r.get("element")) else None
+-        if named:
+-            # One API resource for several Terraform types (Okta's app_oauth, app_saml, ...).
 +        named = r.get("apiKind")
 +        if not named and not (r.get("adopt") or r.get("element")):
 +            named = (ov.get("kindNames") or {}).get(r["item"])
-         if named:
--            # One API resource for several Terraform types (Okta's app_oauth, app_saml, ...).
++        if named:
 +            # Named API-only kinds and Terraform mappings with an explicit kind name.
              kind = named
 -            words = [named[0].lower() + re.sub(r"([A-Z])", r"_\1", named[1:]).lower()][0].split("_")
@@ -97,10 +98,19 @@
          # "live" once the kind passed create, update, drift and delete against
          # the real API (kindtest.Live's record); "fake" until then.
          desc["readiness"] = "live" if (live.get(f"{kind}.{desc['group']}") or {}).get("result") == "pass" else "fake"
-@@ -2143,6 +2191,16 @@
+@@ -2143,6 +2191,25 @@
              spec_schema["x-kubernetes-preserve-unknown-fields"] = True
          if required:
              spec_schema["required"] = required
++        for f in header_fields.get(item) or ():
++            # It says where the resource is: a new value names another one.
++            schema_props[f] = dict(schema_props[f], **{"x-kubernetes-validations": [
++                {"rule": "self == oldSelf", "message": f"spec.{f} is fixed once the object exists: make a new object"}]})
++        if item in hide:
++            # Secrets of the spec's own, inside objects, that an answer may
++            # repeat: out of the status, as secretOutputs are, but with
++            # nothing for spec.writeSecretRef to write.
++            desc["secretOutputs"] = sorted({*(desc.get("secretOutputs") or ()), *hide[item]})
 +        for fpath in optional_.get(item) or ():
 +            # Required by the spec, but not by the API ([] for a list's items).
 +            node = spec_schema
@@ -114,7 +124,7 @@
          for fpath in any_value.get(item) or ():
              set_any_value(spec_schema, fpath, item)
              any_value_used.add(item)
-@@ -2990,9 +3048,11 @@
+@@ -2990,9 +3057,11 @@
  
  def crd(group, kind, plural_, item, r, spec_schema, desc):
      tfs = ", ".join(r["tf"])
@@ -127,7 +137,7 @@
          "spec": {"group": group, "scope": "Namespaced",
                   "names": {"kind": kind, "listKind": kind + "List", "plural": plural_, "singular": kind.lower(), "categories": ["hfl", group.split(".")[1]]},
                   "versions": [{"name": "v1alpha1", "served": True, "storage": True, "subresources": {"status": {}},
-@@ -3002,7 +3062,7 @@
+@@ -3002,7 +3071,7 @@
                                     {"name": "Age", "type": "date", "jsonPath": ".metadata.creationTimestamp"}],
                                 "schema": {"openAPIV3Schema": {
                                     "type": "object",
@@ -136,7 +146,7 @@
                                     "properties": {
                                         "apiVersion": {"type": "string"}, "kind": {"type": "string"}, "metadata": {"type": "object"},
                                         "spec": spec_schema,
-@@ -3149,8 +3209,11 @@
+@@ -3149,8 +3218,11 @@
      is_fo = lambda k: f"{k['kind']}.{k['group']}" in fo or f"{k['kind']}." in fo
      nfo = sum(1 for k in kinds if is_fo(k))
      tf_cov = sorted({t for k in kinds for t in k["terraform"]})
@@ -149,7 +159,7 @@
               "Readiness `fake`: proven against the fake API built from these descriptors only; not yet run against the real API."
               + (f" Readiness `live` ({nlive}): passed create, update, drift repair and delete against the real API too (`hack/live/records.json`)."
                  if (nlive := sum(k["readiness"] == "live" for k in kinds)) else "")
-@@ -3166,7 +3229,8 @@
+@@ -3166,7 +3238,8 @@
              api = f"`{k['read']['path']}`" + (f" GraphQL `{k['read']['graphql']['operation']}`" if k["read"].get("graphql") else "")
          if k.get("sql"):
              api = "`SQL: " + " ".join(w for w in (k["sql"].get("create") or sql_set_words(k["sql"])).split()[:4] if re.fullmatch(r"[A-Z][A-Z0-9_]*", w)) + "`"
