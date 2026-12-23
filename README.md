@@ -477,6 +477,8 @@ above). All have run on the fake only. What to know before using some of them:
 - `ZeroTrustAccessServiceToken`'s client secret, and an OIDC `ZeroTrustAccessApplication`'s, are answered once, when it is made. Set `spec.writeSecretRef` before that. The kinds do not rotate a token's secret: make a second token, move over, then delete the first.
 - `ZeroTrustAccessIdentityProvider` does not turn SCIM on: Cloudflare answers the SCIM token once and masked after that. What is set in the dashboard stays.
 - `ZeroTrustDeviceDefaultProfile` and `ZeroTrustGatewaySettings` are settings every account has. Fields left out stay as they are, and deleting the object changes nothing.
+- An application's policies come either from its own `spec.policies` or from `ZeroTrustAccessApplicationPolicy` objects. With both, each undoes the other.
+- A `ZeroTrustList` cannot be emptied: Cloudflare takes an empty list and keeps the items. The API server refuses one. Delete the list, or the rule that uses it.
 - An Access kind with `Zone` in its name belongs to one zone. The others belong to the account, which is where Cloudflare recommends to put them.
 - A deleted tunnel, route or virtual network still reads, with `deleted_at` set. The object then makes a new one, with a new ID.
 - A `PagesProject`'s environment variables are written when the spec changes and not compared: Cloudflare reads a secret back empty.

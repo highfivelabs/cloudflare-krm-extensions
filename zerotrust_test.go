@@ -165,6 +165,11 @@ func TestListIsReplacedWhole(t *testing.T) {
 	if !strings.HasPrefix(h.writes[1], "PUT ") {
 		t.Errorf("updated with %s", h.writes[1])
 	}
+	// Cloudflare would keep the items, so an address would stay allowed.
+	o.Object["spec"].(map[string]any)["items"] = []any{}
+	if len(h.problems(o)) == 0 {
+		t.Error("the API server takes an empty list")
+	}
 }
 
 func (h *harness) data(name string) map[string][]byte {
