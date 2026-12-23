@@ -468,12 +468,14 @@ overrides:
     /accounts/{account_id}/stream/keys:
       field: id
   # The spec requires these of the caller. Cloudflare gives a ruleset its ID,
-  # and a tunnel's last ingress rule has no hostname.
+  # and a tunnel's last ingress rule has no hostname. A Pages variable's value
+  # may come from a Secret (spec.secretRefs), which fills it in afterwards.
   serverNamed:
     /zones/{zone_id}/rulesets/{ruleset_id}: id
     /accounts/{account_id}/rulesets/{ruleset_id}: id
   optional:
     /accounts/{account_id}/cfd_tunnel/{tunnel_id}/configurations: ["config.ingress[].hostname"]
+    /accounts/{account_id}/pages/projects/{project_name}: ["deployment_configs.preview.env_vars{}.value", "deployment_configs.production.env_vars{}.value"]
   # A tunnel's create answers its token (cloudflared's cfapi/tunnel.go), and has
   # answered its credentials file; the spec leaves both out.
   secretOutputs:
@@ -553,7 +555,8 @@ overrides:
     # A read answers a secret variable's value empty.
     /accounts/{account_id}/pages/projects/{project_name}: [deployment_configs.preview.env_vars, deployment_configs.production.env_vars]
     /accounts/{account_id}/mtls_certificates/{mtls_certificate_id}: [certificates]
-    /certificates/{certificate_id}: [csr]
+    # A create answers requested_validity, a read does not (the live run).
+    /certificates/{certificate_id}: [csr, requested_validity]
     /accounts/{account_id}/workers/workers/{worker_id}/versions/{version_id}: [modules]
     # Read back as text, not as the object sent.
     /accounts/{account_id}/ai-gateway/custom-providers/costs/{id}: [token_pricing]

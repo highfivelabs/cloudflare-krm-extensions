@@ -1,0 +1,162 @@
+// Copyright 2026 High Five Labs
+// SPDX-License-Identifier: Apache-2.0
+
+package extensions
+
+import (
+	"bytes"
+	"context"
+	"io"
+	"net/http"
+	"net/http/httptest"
+	"os"
+	"strings"
+	"testing"
+
+	"github.com/highfivelabs/krm-rest-runtime/crdcheck"
+	"github.com/highfivelabs/krm-rest-runtime/descriptor"
+	apifake "github.com/highfivelabs/krm-rest-runtime/fake"
+	"github.com/highfivelabs/krm-rest-runtime/reconciler"
+	corev1 "k8s.io/api/core/v1"
+	"k8s.io/apimachinery/pkg/api/meta"
+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
+	"k8s.io/apimachinery/pkg/runtime"
+	"k8s.io/apimachinery/pkg/types"
+	ctrl "sigs.k8s.io/controller-runtime"
+	"sigs.k8s.io/controller-runtime/pkg/client"
+	"sigs.k8s.io/controller-runtime/pkg/client/fake"
+)
+
+// harness runs one kind's controller against the fake API and records what
+// it writes there, for tests of what a user of one kind meets.
+type harness struct {
+	t      *testing.T
+	kind   *descriptor.Kind
+	client client.Client
+	r      *reconciler.Reconciler
+	writes []string // "POST /certificates"
+	sent   []string // each write's body
+}
+
+const testNS = "default"
+
+func newHarness(t *testing.T, kind string) *harness {
+	t.Helper()
+	f, err := descriptor.Parse(Types)
+	if err != nil {
+		t.Fatal(err)
+	}
+	h := &harness{t: t}
+	for i := range f.Kinds {
+		if f.Kinds[i].Kind == kind {
+			h.kind = &f.Kinds[i]
+		}
+	}
+	if h.kind == nil {
+		t.Fatalf("no kind %s", kind)
+	}
+	api := apifake.New(f)
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, req *http.Request) {
+		if req.Method != http.MethodGet {
+			body, _ := io.ReadAll(req.Body)
+			req.Body = io.NopCloser(bytes.NewReader(body))
+			h.writes = append(h.writes, req.Method+" "+req.URL.Path)
+			h.sent = append(h.sent, string(body))
+		}
+		api.ServeHTTP(w, req)
+	}))
+	t.Cleanup(srv.Close)
+
+	mapper := meta.NewDefaultRESTMapper(nil)
+	mapper.Add(h.kind.GVK(), meta.RESTScopeNamespace)
+	mapper.Add(f.ConnectionGVK(), meta.RESTScopeNamespace)
+	mapper.Add(corev1.SchemeGroupVersion.WithKind("Secret"), meta.RESTScopeNamespace)
+	scheme := runtime.NewScheme()
+	if err := corev1.AddToScheme(scheme); err != nil {
+		t.Fatal(err)
+	}
+	conn := &unstructured.Unstructured{Object: map[string]any{"spec": map[string]any{
+		"baseURL": srv.URL, "secretRef": map[string]any{"name": "creds"}}}}
+	conn.SetGroupVersionKind(f.ConnectionGVK())
+	conn.SetNamespace(testNS)
+	conn.SetName("default")
+	h.client = fake.NewClientBuilder().WithScheme(scheme).WithRESTMapper(mapper).
+		WithStatusSubresource(h.object("")).WithObjects(conn).Build()
+	h.r = &reconciler.Reconciler{Client: h.client, Kind: h.kind, Vendor: Vendor, Connection: f.ConnectionGVK(),
+		Hooks: Hooks[h.kind.Kind], Kinds: reconciler.KindsByName(f)}
+	creds := map[string][]byte{}
+	for _, key := range Vendor.CredentialKeys {
+		creds[key] = []byte("test-" + key)
+	}
+	h.secret("creds", creds)
+	return h
+}
+
+// object is the kind's sample under a name, not yet in the cluster.
+func (h *harness) object(name string) *unstructured.Unstructured {
+	o := &unstructured.Unstructured{Object: map[string]any{"spec": runtime.DeepCopyJSONValue(map[string]any(h.kind.Sample))}}
+	o.SetGroupVersionKind(h.kind.GVK())
+	o.SetNamespace(testNS)
+	o.SetName(name)
+	return o
+}
+
+func (h *harness) secret(name string, data map[string][]byte) {
+	h.t.Helper()
+	h.create(&corev1.Secret{ObjectMeta: metav1.ObjectMeta{Namespace: testNS, Name: name}, Data: data})
+}
+
+func (h *harness) create(o client.Object) {
+	h.t.Helper()
+	if err := h.client.Create(context.Background(), o); err != nil {
+		h.t.Fatal(err)
+	}
+}
+
+// valid fails the test unless the API server would take the object.
+func (h *harness) valid(o *unstructured.Unstructured) {
+	h.t.Helper()
+	crds, err := crdcheck.Load(os.DirFS("config/crds"))
+	if err != nil {
+		h.t.Fatal(err)
+	}
+	problems, err := crdcheck.Validate(crdcheck.Schema(crds[h.kind.Kind+"."+h.kind.Group], h.kind.Version), o.Object)
+	if err != nil {
+		h.t.Fatal(err)
+	}
+	for _, p := range problems {
+		h.t.Errorf("the API server refuses it: %v", p)
+	}
+}
+
+func (h *harness) get(name string) *unstructured.Unstructured {
+	h.t.Helper()
+	got := h.object(name)
+	if err := h.client.Get(context.Background(), types.NamespacedName{Namespace: testNS, Name: name}, got); err != nil {
+		h.t.Fatal(err)
+	}
+	return got
+}
+
+// sync reconciles the object once and returns its ID; it must be Ready.
+func (h *harness) sync(name string) string {
+	h.t.Helper()
+	h.reconcile(name)
+	got := h.get(name)
+	conds, _, _ := unstructured.NestedSlice(got.Object, "status", "conditions")
+	if len(conds) == 0 || conds[0].(map[string]any)["status"] != "True" {
+		h.t.Fatalf("%s is not Ready: %v", name, conds)
+	}
+	id, _, _ := unstructured.NestedString(got.Object, "status", "id")
+	return id
+}
+
+func (h *harness) reconcile(name string) {
+	h.t.Helper()
+	if _, err := h.r.Reconcile(context.Background(), ctrl.Request{NamespacedName: types.NamespacedName{Namespace: testNS, Name: name}}); err != nil {
+		h.t.Fatalf("%s: %v", name, err)
+	}
+}
+
+func (h *harness) bodies() string { return strings.Join(h.sent, "\n") }

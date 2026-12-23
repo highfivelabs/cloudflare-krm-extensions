@@ -4,9 +4,11 @@
 package extensions
 
 import (
+	"fmt"
 	"os"
 	"path/filepath"
 	"slices"
+	"strings"
 	"testing"
 
 	"github.com/highfivelabs/krm-rest-runtime/descriptor"
@@ -86,5 +88,27 @@ func TestNestedSecretsStayOutOfStatus(t *testing.T) {
 	}
 	for kind := range want {
 		t.Errorf("no kind %s", kind)
+	}
+}
+
+// A Pages variable whose value comes from a Secret is one the API server
+// takes, and the controller sends the Secret's value and keeps it out of the
+// status.
+func TestPagesVariableFromSecret(t *testing.T) {
+	h := newHarness(t, "PagesProject")
+	h.secret("api", map[string][]byte{"key": []byte("s3cret-value")})
+	o := h.object("site")
+	spec := o.Object["spec"].(map[string]any)
+	spec["deployment_configs"] = map[string]any{"production": map[string]any{
+		"env_vars": map[string]any{"API_KEY": map[string]any{"type": "secret_text"}}}}
+	spec["secretRefs"] = map[string]any{"deployment_configs.production.env_vars.API_KEY.value": map[string]any{"name": "api", "key": "key"}}
+	h.valid(o)
+	h.create(o)
+	h.sync("site")
+	if !strings.Contains(h.bodies(), "s3cret-value") {
+		t.Errorf("the value was not sent: %s", h.bodies())
+	}
+	if st := fmt.Sprint(h.get("site").Object["status"]); strings.Contains(st, "s3cret-value") {
+		t.Errorf("the value is in the status: %s", st)
 	}
 }

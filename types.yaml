@@ -4169,6 +4169,7 @@ kinds:
     from: id
   writeOnly:
   - csr
+  - requested_validity
   - zone_id
   envelope: result
   terraform:
