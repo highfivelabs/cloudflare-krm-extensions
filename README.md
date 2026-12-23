@@ -2,7 +2,7 @@
 
 Kubernetes kinds for the Cloudflare configuration that Terraform's
 `cloudflare/cloudflare` provider manages and Cloudflare's operators do not, and
-for 53 API resources with no Terraform type. Cloudflare publishes no Kubernetes operator for its configuration. Community operators (StringKe's, adyanth's) cover part of it; this repository has kinds for zones, DNS records, rulesets, R2, Pages, tunnels and Zero Trust too, so one operator can manage them all. Do not manage one resource with both.
+for 93 API resources with no Terraform type. Cloudflare publishes no Kubernetes operator for its configuration. Community operators (StringKe's, adyanth's) cover part of it; this repository has kinds for zones, DNS records, rulesets, R2, Pages, tunnels and Zero Trust too, so one operator can manage them all. Do not manage one resource with both.
 
 The [generated kind report](zz_generated.report.md) counts Terraform equivalents
 from the tracked inventory, including resource names added on provider main
