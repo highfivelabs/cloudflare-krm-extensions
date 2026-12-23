@@ -2,7 +2,7 @@
 
 Kubernetes kinds for the Cloudflare configuration that Terraform's
 `cloudflare/cloudflare` provider manages and Cloudflare's operators do not, and
-for 119 API resources with no Terraform type. Cloudflare publishes no Kubernetes operator for its configuration. Community operators (StringKe's, adyanth's) cover part of it; this repository has kinds for zones, DNS records, rulesets, R2, Pages, tunnels and Zero Trust too, so one operator can manage them all. Do not manage one resource with both.
+for 118 API resources with no Terraform type. Cloudflare publishes no Kubernetes operator for its configuration. Community operators (StringKe's, adyanth's) cover part of it; this repository has kinds for zones, DNS records, rulesets, R2, Pages, tunnels and Zero Trust too, so one operator can manage them all. Do not manage one resource with both.
 
 The [generated kind report](zz_generated.report.md) counts Terraform equivalents
 from the tracked inventory, including resource names added on provider main
@@ -124,7 +124,6 @@ and pass `--groups` to the manager.
 | `cloud.cloudflare.hfl.dev/v1alpha1` `CloudConnectorRules` | `cloudflare_cloud_connector_rules` | settings | `GET /zones/{zone_id}/cloud_connector/rules` |
 | `cloudforce.cloudflare.hfl.dev/v1alpha1` `CloudforceOneAccountGroup` | — | crud | `GET /accounts/{account_id}/cloudforce-one/events/dataset/-/groups/{group_id}` |
 | `cloudforce.cloudflare.hfl.dev/v1alpha1` `CloudforceOneCollection` | — | crud | `GET /accounts/{account_id}/cloudforce-one/v2/collections/{collection_id}` |
-| `cloudforce.cloudflare.hfl.dev/v1alpha1` `CloudforceOneEmailRule` | — | crud | `GET /accounts/{account_id}/cloudforce-one/rules/structured/{id}` |
 | `cloudforce.cloudflare.hfl.dev/v1alpha1` `CloudforceOneRule` | — | crud | `GET /accounts/{account_id}/cloudforce-one/rules/{id}` |
 | `cloudforce.cloudflare.hfl.dev/v1alpha1` `CloudforceOneTakedownLetterTemplate` | — | crud | `GET /accounts/{account_id}/cloudforce-one/v2/brand-protection/letter/templates/{template_id}` |
 | `cloudforce.cloudflare.hfl.dev/v1alpha1` `CloudforceOneThreatSignalsFeedSkillSet` | — | settings | `GET /accounts/{account_id}/cloudforce-one/v2/threat-signals/feeds/{feed_id}/skills` |
@@ -475,7 +474,7 @@ and pass `--groups` to the manager.
 
 ## Kinds without a Terraform type
 
-119 kinds cover API resources Terraform has no type for (a dash in the table
+118 kinds cover API resources Terraform has no type for (a dash in the table
 above). All have run on the fake only. What to know before using some of them:
 
 - **Secrets**: `AiGatewayProviderConfig` `secret` and `IntelSinkhole`
@@ -507,8 +506,7 @@ above). All have run on the fake only. What to know before using some of them:
 - **Sent but not checked for drift**, because a read leaves them out: a
   `LogpushTransformer`'s `code`, a `MagicRedundancyGroup`'s `members`, an
   `AiGatewayCustomProviderCost`'s `token_pricing`, a `Web3ContentList`'s
-  `entries`, a `WorkersBuildConfiguration`'s `environment_variables`, a
-  `CloudforceOneEmailRule`'s `condition`, `status` and `strings`, and a
+  `entries`, a `WorkersBuildConfiguration`'s `environment_variables`, and a
   `CloudforceOneThreatSignalsFeedSkillSet`'s `skill_ids`.
 - `AddressBgpPrefix` makes the prefix. It does not advertise it: only an
   update takes `on_demand`, `auto_advertise_withdraw` and `asn_prepend_count`.
@@ -557,11 +555,10 @@ above). All have run on the fake only. What to know before using some of them:
 - `AccountUniqueTransformationsBilling` cannot be turned off again, and `AccountBusinessProfile` is shared by every account on the profile.
 - Deleting a `WorkersForPlatformsScript`, a `ZeroTrustAccessUser`, a `ZeroTrustAccessUserPopulationUser`, a `NetworkInterconnect` or a `NetworkInterconnectCni` waits for the deletion annotation.
 - A `CloudforceOneCollection` manages the collection and its first rows, not items added later. Deleting one waits for the deletion annotation.
-- `CloudforceOneRule` and `CloudforceOneEmailRule` use one list of rules in Cloudflare. Cloudflare holds some of them for approval: a blocking email rule, one with compiler warnings, and every deletion of an email rule.
-  - While a new rule or a change waits, the object is not ready and says which approval it waits for. Nothing is sent again.
+- Cloudflare applies a customer's `CloudforceOneRule` at once, unless it is a rule for email, which its reviewers approve first.
+  - While a rule or a change waits, the object is not ready and names the approval. Nothing is sent again, nor after the reviewers turn it down.
   - Once a new rule is approved, annotate its object with `krm.hfl.dev/adopt-id: <the rule's ID>`. The object's condition gives the ID.
-  - A rule that was turned down is not sent again until the spec changes.
-  - A deleted object lets go of its rule at once, but the rule stays in force until the deletion is approved.
+  - A deleted object lets go of its rule at once, but a deletion that needs approval leaves the rule in force until then.
   - A rule's `actions` are not offered. Only a create takes them and no read answers them, so set them in Cloudflare.
 - `SmartShield` sets what `TieredCache`, `RegionalTieredCache`, `ZoneCacheReserve` and `ArgoSmartRouting` set one at a time. Use it or them for a zone, not both.
 - Deleting a `VectorizeIndex` or the `WorkersAccountSubdomain` waits for the deletion annotation too.

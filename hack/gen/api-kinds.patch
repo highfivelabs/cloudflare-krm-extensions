@@ -1,50 +1,11 @@
 --- a/krmgen.py
 +++ b/krmgen.py
-@@ -287,7 +287,7 @@
-                 props = {}
-                 for p in parts:
-                     for k, v in p["properties"].items():
--                        props[k] = self.union(props[k], v) if k in props else v
-+                        props[k] = self.union(props[k], v, seen) if k in props else v
-                 req = set.intersection(*(set(p.get("required") or []) for p in parts))
-                 out = {k: v for k, v in s.items() if k not in ("oneOf", "anyOf", "discriminator")}
-                 out.update(type="object", properties=props, required=sorted(req))
-@@ -301,25 +301,25 @@
-                 props = dict(s["properties"])
-                 for p in parts:
-                     for k, v in p["properties"].items():
--                        props[k] = self.union(props[k], v) if k in props else v
-+                        props[k] = self.union(props[k], v, seen) if k in props else v
-                 req = set(s.get("required") or []) | set.intersection(*(set(p.get("required") or []) for p in parts))
-                 out = {k: v for k, v in s.items() if k not in ("oneOf", "anyOf", "discriminator")}
-                 out.update(type="object", properties=props, required=sorted(req))
-                 return out
-         return s
- 
--    def union(self, a, b):
-+    def union(self, a, b, seen=()):
-         """One property as two variants of a union describe it: a value of
-         either shape is valid. Objects take both variants' fields, required
-         only where both require them; enums join; two different types
-         accept either (no type)."""
--        a, b = self.flatten(a), self.flatten(b)
-+        a, b = self.flatten(a, seen), self.flatten(b, seen)
-         if a == b:
-             return a
-         if a.get("properties") and b.get("properties"):
-             props = dict(a["properties"])
-             for k, v in b["properties"].items():
--                props[k] = self.union(props[k], v) if k in props else v
-+                props[k] = self.union(props[k], v, seen) if k in props else v
-             out = dict(a, properties=props)
-             req = sorted(set(a.get("required") or []) & set(b.get("required") or []))
-             out.pop("required", None)
 @@ -332,6 +332,8 @@
              if a.get("description") or b.get("description"):
                  out["description"] = a.get("description") or b.get("description")
              return out
 +        if ta == tb == "array" and a.get("items") and b.get("items"):
-+            return dict(a, items=self.union(a["items"], b["items"], seen))
++            return dict(a, items=self.union(a["items"], b["items"]))
          if "enum" in a or "enum" in b:
              if "enum" in a and "enum" in b:
                  out = {k: v for k, v in a.items() if k != "x-hfl-default"}
@@ -82,12 +43,11 @@
 -        words = tf0[len(prefix) + 1:].split("_")
 -        kind = camel(words)
 -        named = ((cfg.get("overrides") or {}).get("kindNames") or {}).get(r["item"]) if not (r.get("adopt") or r.get("element")) else None
--        if named:
--            # One API resource for several Terraform types (Okta's app_oauth, app_saml, ...).
 +        named = r.get("apiKind")
 +        if not named and not (r.get("adopt") or r.get("element")):
 +            named = (ov.get("kindNames") or {}).get(r["item"])
-+        if named:
+         if named:
+-            # One API resource for several Terraform types (Okta's app_oauth, app_saml, ...).
 +            # Named API-only kinds and Terraform mappings with an explicit kind name.
              kind = named
 -            words = [named[0].lower() + re.sub(r"([A-Z])", r"_\1", named[1:]).lower()][0].split("_")

@@ -11351,58 +11351,6 @@ kinds:
     updated_at: example-updated-at
   protect: Deleting this collection deletes every item in it.
   readiness: fake
-- kind: CloudforceOneEmailRule
-  group: cloudforce.cloudflare.hfl.dev
-  version: v1alpha1
-  plural: cloudforceoneemailrules
-  shape: crud
-  create:
-    method: POST
-    path: /accounts/{account_id}/cloudforce-one/rules/structured
-  read:
-    method: GET
-    path: /accounts/{account_id}/cloudforce-one/rules/structured/{id}
-  update:
-    method: PUT
-    path: /accounts/{account_id}/cloudforce-one/rules/structured/{id}
-  delete:
-    method: DELETE
-    path: /accounts/{account_id}/cloudforce-one/rules/structured/{id}
-  params:
-  - name: account_id
-    field: accountID
-  id:
-    param: id
-    from: id
-  writeOnly:
-  - condition
-  - status
-  - strings
-  terraform: []
-  sample:
-    accountID: example-account-id
-    name: example-name
-    condition:
-      type: group
-      operator: and
-      conditions: []
-  serverFields:
-    content: "rule example { condition: true }"
-    created_at: 1679529600000
-    created_by: user@example.com
-    is_public: false
-    namespaces: []
-    path: yara/workers
-    pending_approval_id: 1
-    pending_change:
-      approval_id: 12345
-      type: update
-      requested_at: 1679529600000
-      requested_by: user@example.com
-    structured_source: example-structured-source
-    updated_at: 1679529600000
-    updated_by: user@example.com
-  readiness: fake
 - kind: CloudforceOneRule
   group: cloudforce.cloudflare.hfl.dev
   version: v1alpha1
