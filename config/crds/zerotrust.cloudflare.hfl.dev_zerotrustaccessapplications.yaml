@@ -307,7 +307,7 @@ spec:
                 items:
                   type: object
                   x-kubernetes-preserve-unknown-fields: true
-                description: In order. Give a ZeroTrustAccessPolicy by its ID, as an object ({id}), or a whole policy that belongs to this application alone.
+                description: In order. Give a ZeroTrustAccessPolicy by its ID, as an object ({id}), or a whole policy that belongs to this application alone. Leave it out if ZeroTrustAccessApplicationPolicy objects set this application's policies. With both, each undoes the other.
               saas_app:
                 type: object
                 properties:

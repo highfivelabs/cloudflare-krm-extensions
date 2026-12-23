@@ -62,7 +62,10 @@ spec:
                       type: string
                     value:
                       type: string
-                description: The whole list, in any order. Cloudflare ignores an empty one, so a list keeps its last items.
+                x-kubernetes-validations:
+                - rule: size(self) > 0
+                  message: "Cloudflare keeps a list's items when it is sent none: delete the list instead"
+                description: The whole list, in any order. It cannot be emptied, as Cloudflare ignores an empty one and keeps the items.
               name:
                 type: string
               type:

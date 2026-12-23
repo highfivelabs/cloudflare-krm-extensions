@@ -746,7 +746,7 @@ hardBlocks:
 # What a user needs to know and the schema can't say.
 describe:
   ZeroTrustAccessApplication:
-    spec.policies: In order. Give a ZeroTrustAccessPolicy by its ID, as an object ({id}), or a whole policy that belongs to this application alone. Leave it out if ZeroTrustAccessApplicationPolicy objects set this application's policies: with both, each undoes the other.
+    spec.policies: In order. Give a ZeroTrustAccessPolicy by its ID, as an object ({id}), or a whole policy that belongs to this application alone. Leave it out if ZeroTrustAccessApplicationPolicy objects set this application's policies. With both, each undoes the other.
     spec.scim_config.authentication: Compared only when the spec changes. Supply its secrets through spec.secretRefs, as scim_config.authentication.token, .password or .client_secret.
     spec.writeSecretRef.name: Cloudflare answers the client secret of an OIDC application only when it makes the application. It is under the key saas_app.client_secret.
   ZeroTrustAccessZoneApplication:
