@@ -34,11 +34,11 @@ overrides:
     /accounts/{account_id}/workflows/concurrency/{key_id}: WorkflowConcurrencyKey
     /accounts/{account_id}/workers/account-settings: WorkersAccountConfiguration
     /accounts/{account_id}/workflows/settings: WorkflowRetentionConfiguration
-    /accounts/{account_id}/access/idp_federation_grants/{grant_id}: AccessIdpFederationGrant
-    /accounts/{account_id}/access/organizations/doh: AccessOrganizationDohConfiguration
-    /accounts/{account_id}/access/user_populations/{user_population_id}: AccessUserPopulation
-    /accounts/{account_id}/addressing/prefixes/{prefix_id}/bgp/prefixes/{bgp_prefix_id}: AddressingBgpPrefix
-    /accounts/{account_id}/addressing/prefixes/{prefix_id}/bindings/{binding_id}: AddressingPrefixBinding
+    /accounts/{account_id}/access/idp_federation_grants/{grant_id}: ZeroTrustAccessIdpFederationGrant
+    /accounts/{account_id}/access/organizations/doh: ZeroTrustOrganizationDohConfiguration
+    /accounts/{account_id}/access/user_populations/{user_population_id}: ZeroTrustAccessUserPopulation
+    /accounts/{account_id}/addressing/prefixes/{prefix_id}/bgp/prefixes/{bgp_prefix_id}: AddressBgpPrefix
+    /accounts/{account_id}/addressing/prefixes/{prefix_id}/bindings/{binding_id}: AddressPrefixBinding
     /accounts/{account_id}/agent-memory/namespaces/{namespace_name}: AgentMemoryNamespace
     /accounts/{account_id}/ai-gateway/custom-providers/costs/{id}: AiGatewayCustomProviderCost
     /accounts/{account_id}/ai-gateway/custom-providers/{id}: AiGatewayCustomProvider
@@ -46,12 +46,11 @@ overrides:
     /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/datasets/{id}: AiGatewayDataset
     /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/evaluations/{id}: AiGatewayEvaluation
     /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/provider_configs/{id}: AiGatewayProviderConfig
-    /accounts/{account_id}/billing/spend-policies/{policy_id}: BillingSpendPolicy
     /accounts/{account_id}/builds/workers/{script_name}/deploy_hooks/{deploy_hook_uuid}: BuildsDeployHook
     /accounts/{account_id}/cni/settings: CniConfiguration
-    /accounts/{account_id}/dlp/custom_prompt_topics/{entry_id}: DlpCustomPromptTopic
-    /accounts/{account_id}/dlp/email/rules/{rule_id}: DlpEmailRule
-    /accounts/{account_id}/dlp/validators/worker/{validator_id}: DlpWorkerValidator
+    /accounts/{account_id}/dlp/custom_prompt_topics/{entry_id}: ZeroTrustDlpCustomPromptTopic
+    /accounts/{account_id}/dlp/email/rules/{rule_id}: ZeroTrustDlpEmailRule
+    /accounts/{account_id}/dlp/validators/worker/{validator_id}: ZeroTrustDlpWorkerValidator
     /accounts/{account_id}/email-security/settings/content_policies/{policy_id}: EmailSecurityContentPolicy
     /accounts/{account_id}/email-security/settings/sending_domain_restrictions/{sending_domain_restriction_id}: EmailSecuritySendingDomainRestriction
     /accounts/{account_id}/email-security/settings/url_ignore_patterns/{pattern_id}: EmailSecurityUrlIgnorePattern
@@ -59,11 +58,10 @@ overrides:
     /accounts/{account_id}/email/sending/suppressions/{suppression_id}: EmailSendingSuppression
     /accounts/{account_id}/event_subscriptions/subscriptions/{subscription_id}: EventSubscription
     /accounts/{account_id}/iam/resource_groups/{resource_group_id}: IamResourceGroup
-    /accounts/{account_id}/images/v2/sourcingkit/sources/{source_id}: ImagesSourcingkitSource
+    /accounts/{account_id}/images/v2/sourcingkit/sources/{source_id}: ImageSourcingkitSource
     /accounts/{account_id}/intel/sinkholes/{sinkhole_id}: IntelSinkhole
     /accounts/{account_id}/k2/streams/{stream_id}: K2Stream
     /accounts/{account_id}/logpush/transformers/{transformer_id}: LogpushTransformer
-    /accounts/{account_id}/logs/explorer/datasets/{dataset_id}: LogsExplorerDataset
     /accounts/{account_id}/magic/advanced_dns_protection/configs/dns_protection/rules/{rule_id}: MagicDnsProtectionRule
     /accounts/{account_id}/magic/advanced_tcp_protection/configs/allowlist/{prefix_id}: MagicTcpProtectionAllowlistEntry
     /accounts/{account_id}/magic/advanced_tcp_protection/configs/prefixes/{prefix_id}: MagicTcpProtectionPrefix
@@ -81,9 +79,6 @@ overrides:
     /organizations/{organization_id}/members/{member_id}: OrganizationMember
     /zones/{zone_id}/api_gateway/labels/user/{name}: ApiShieldUserLabel
     /zones/{zone_id}/fraud_detection/settings: FraudDetectionConfiguration
-    /zones/{zone_id}/schema_validation/settings/operations/{operation_id}: SchemaValidationOperationConfiguration
-    /zones/{zone_id}/smart_shield: SmartShieldConfiguration
-    /zones/{zone_id}/smart_shield/healthchecks/{healthcheck_id}: SmartShieldHealthcheck
     /zones/{zone_id}/web3/hostnames/{identifier}/ipfs_universal_path/content_list/entries/{content_list_entry_identifier}: Web3ContentListEntry
     /accounts/{account_id}/custom_csrs/{custom_csr_id}: AccountCustomCsr
   apiSamples:
@@ -104,8 +99,6 @@ overrides:
       cloudflare_asn: 13335
     /zones/{zone_id}/fraud_detection/settings:
       user_profiles: enabled
-    /zones/{zone_id}/smart_shield:
-      smart_routing: {value: "on"}
     /accounts/{account_id}/event_subscriptions/subscriptions/{subscription_id}:
       name: kv-changes
       enabled: true
@@ -492,16 +485,11 @@ overrides:
     /accounts/{account_id}/event_subscriptions/subscriptions/{subscription_id}: [source]
     /accounts/{account_id}/images/v2/sourcingkit/sources/{source_id}: [account, bucket, secret, vendor]
     /accounts/{account_id}/k2/streams/{stream_id}: [name]
-    /accounts/{account_id}/logs/explorer/datasets/{dataset_id}: [dataset]
     /accounts/{account_id}/magic/advanced_dns_protection/configs/dns_protection/rules/{rule_id}: [name, scope]
     /accounts/{account_id}/magic/advanced_tcp_protection/configs/allowlist/{prefix_id}: [prefix]
     /accounts/{account_id}/magic/advanced_tcp_protection/configs/prefixes/{prefix_id}: [prefix]
     /accounts/{account_id}/magic/advanced_tcp_protection/configs/syn_protection/rules/{rule_id}: [name, scope]
     /accounts/{account_id}/magic/advanced_tcp_protection/configs/tcp_flow_protection/rules/{rule_id}: [name, scope]
-  # Fields an update sends as last read.
-  carry:
-    # The update replaces these, which the create does not take.
-    /accounts/{account_id}/logs/explorer/datasets/{dataset_id}: [deletion_protection, enabled]
   # The bulk POST .../api_gateway/operations takes an array; leaving it out
   # pairs the single-operation POST .../operations/item (overrides.creates).
   excludeOperationIdPrefixes:

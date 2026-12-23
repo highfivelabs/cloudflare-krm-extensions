@@ -2,18 +2,18 @@
 apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
-  name: accessuserpopulations.access.cloudflare.hfl.dev
+  name: zerotrustdlpcustomprompttopics.zerotrust.cloudflare.hfl.dev
   annotations:
-    hfl.dev/api-path: /accounts/{account_id}/access/user_populations/{user_population_id}
+    hfl.dev/api-path: /accounts/{account_id}/dlp/custom_prompt_topics/{entry_id}
     hfl.dev/readiness: fake
 spec:
-  group: access.cloudflare.hfl.dev
+  group: zerotrust.cloudflare.hfl.dev
   scope: Namespaced
   names:
-    kind: AccessUserPopulation
-    listKind: AccessUserPopulationList
-    plural: accessuserpopulations
-    singular: accessuserpopulation
+    kind: ZeroTrustDlpCustomPromptTopic
+    listKind: ZeroTrustDlpCustomPromptTopicList
+    plural: zerotrustdlpcustomprompttopics
+    singular: zerotrustdlpcustomprompttopic
     categories:
     - hfl
     - cloudflare
@@ -36,7 +36,7 @@ spec:
     schema:
       openAPIV3Schema:
         type: object
-        description: "AccessUserPopulation: crud resource at /accounts/{account_id}/access/user_populations/{user_population_id}. Fields keep the API's own names."
+        description: "ZeroTrustDlpCustomPromptTopic: crud resource at /accounts/{account_id}/dlp/custom_prompt_topics/{entry_id}. Fields keep the API's own names."
         properties:
           apiVersion:
             type: string
@@ -49,8 +49,17 @@ spec:
             properties:
               accountID:
                 type: string
-                description: Fills {account_id} in /accounts/{account_id}/access/user_populations/{user_population_id}.
+                description: Fills {account_id} in /accounts/{account_id}/dlp/custom_prompt_topics/{entry_id}.
+              description:
+                nullable: true
+                type: string
+              enabled:
+                type: boolean
               name:
+                type: string
+              profile_id:
+                type: string
+              topic:
                 type: string
               connectionRef:
                 type: object
@@ -94,8 +103,12 @@ spec:
             x-kubernetes-validations:
             - rule: has(self.accountID) || (has(self.fieldRefs) && 'accountID' in self.fieldRefs)
               message: spec.accountID is required (or set it from spec.fieldRefs.accountID)
+            - rule: has(self.enabled) || (has(self.fieldRefs) && 'enabled' in self.fieldRefs) || (has(self.secretRefs) && 'enabled' in self.secretRefs)
+              message: spec.enabled is required (or set it from spec.fieldRefs.enabled or spec.secretRefs.enabled)
             - rule: has(self.name) || (has(self.fieldRefs) && 'name' in self.fieldRefs) || (has(self.secretRefs) && 'name' in self.secretRefs)
               message: spec.name is required (or set it from spec.fieldRefs.name or spec.secretRefs.name)
+            - rule: has(self.topic) || (has(self.fieldRefs) && 'topic' in self.fieldRefs) || (has(self.secretRefs) && 'topic' in self.secretRefs)
+              message: spec.topic is required (or set it from spec.fieldRefs.topic or spec.secretRefs.topic)
           status:
             type: object
             x-kubernetes-preserve-unknown-fields: true

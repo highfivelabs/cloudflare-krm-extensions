@@ -2,10 +2,7 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
-- access.cloudflare.hfl.dev_accessidpfederationgrants.yaml
-- access.cloudflare.hfl.dev_accessorganizationdohconfigurations.yaml
 - access.cloudflare.hfl.dev_accessrules.yaml
-- access.cloudflare.hfl.dev_accessuserpopulations.yaml
 - account.cloudflare.hfl.dev_accountcustomcsrs.yaml
 - account.cloudflare.hfl.dev_accountdnssettingses.yaml
 - account.cloudflare.hfl.dev_accountdnssettingsinternalviews.yaml
@@ -13,9 +10,9 @@ resources:
 - account.cloudflare.hfl.dev_accounts.yaml
 - account.cloudflare.hfl.dev_accountsubscriptions.yaml
 - account.cloudflare.hfl.dev_accounttokens.yaml
+- address.cloudflare.hfl.dev_addressbgpprefixes.yaml
 - address.cloudflare.hfl.dev_addressmaps.yaml
-- addressing.cloudflare.hfl.dev_addressingbgpprefixes.yaml
-- addressing.cloudflare.hfl.dev_addressingprefixbindings.yaml
+- address.cloudflare.hfl.dev_addressprefixbindings.yaml
 - agent.cloudflare.hfl.dev_agentmemorynamespaces.yaml
 - ai.cloudflare.hfl.dev_aigatewaycustomdomains.yaml
 - ai.cloudflare.hfl.dev_aigatewaycustomprovidercosts.yaml
@@ -44,7 +41,6 @@ resources:
 - authenticated.cloudflare.hfl.dev_authenticatedoriginpullses.yaml
 - authenticated.cloudflare.hfl.dev_authenticatedoriginpullshostnamecertificates.yaml
 - authenticated.cloudflare.hfl.dev_authenticatedoriginpullssettingses.yaml
-- billing.cloudflare.hfl.dev_billingspendpolicies.yaml
 - bot.cloudflare.hfl.dev_botmanagements.yaml
 - builds.cloudflare.hfl.dev_buildsdeployhooks.yaml
 - byo.cloudflare.hfl.dev_byoipprefixes.yaml
@@ -72,9 +68,6 @@ resources:
 - custom.cloudflare.hfl.dev_custompageses.yaml
 - custom.cloudflare.hfl.dev_customssls.yaml
 - d1.cloudflare.hfl.dev_d1databases.yaml
-- dlp.cloudflare.hfl.dev_dlpcustomprompttopics.yaml
-- dlp.cloudflare.hfl.dev_dlpemailrules.yaml
-- dlp.cloudflare.hfl.dev_dlpworkervalidators.yaml
 - dls.cloudflare.hfl.dev_dlsprefixbindings.yaml
 - dns.cloudflare.hfl.dev_dnsfirewallreversednses.yaml
 - dns.cloudflare.hfl.dev_dnsfirewalls.yaml
@@ -111,8 +104,8 @@ resources:
 - hyperdrive.cloudflare.hfl.dev_hyperdriveconfigs.yaml
 - iam.cloudflare.hfl.dev_iamresourcegroups.yaml
 - image.cloudflare.hfl.dev_images.yaml
+- image.cloudflare.hfl.dev_imagesourcingkitsources.yaml
 - image.cloudflare.hfl.dev_imagevariants.yaml
-- images.cloudflare.hfl.dev_imagessourcingkitsources.yaml
 - intel.cloudflare.hfl.dev_intelsinkholes.yaml
 - k2.cloudflare.hfl.dev_k2streams.yaml
 - keyless.cloudflare.hfl.dev_keylesscertificates.yaml
@@ -128,7 +121,6 @@ resources:
 - logpull.cloudflare.hfl.dev_logpullretentions.yaml
 - logpush.cloudflare.hfl.dev_logpushjobs.yaml
 - logpush.cloudflare.hfl.dev_logpushtransformers.yaml
-- logs.cloudflare.hfl.dev_logsexplorerdatasets.yaml
 - magic.cloudflare.hfl.dev_magicbgpconfigurations.yaml
 - magic.cloudflare.hfl.dev_magicdnsprotectionrules.yaml
 - magic.cloudflare.hfl.dev_magicnetworkmonitoringconfigurations.yaml
@@ -184,7 +176,6 @@ resources:
 - realtime.cloudflare.hfl.dev_realtimekitwebhooks.yaml
 - regional.cloudflare.hfl.dev_regionalhostnames.yaml
 - regional.cloudflare.hfl.dev_regionaltieredcaches.yaml
-- schema.cloudflare.hfl.dev_schemavalidationoperationconfigurations.yaml
 - schema.cloudflare.hfl.dev_schemavalidationoperationsettingses.yaml
 - schema.cloudflare.hfl.dev_schemavalidationschemases.yaml
 - schema.cloudflare.hfl.dev_schemavalidationsettingses.yaml
@@ -195,8 +186,6 @@ resources:
 - share.cloudflare.hfl.dev_sharerecipients.yaml
 - share.cloudflare.hfl.dev_shareresources.yaml
 - share.cloudflare.hfl.dev_shares.yaml
-- smart.cloudflare.hfl.dev_smartshieldconfigurations.yaml
-- smart.cloudflare.hfl.dev_smartshieldhealthchecks.yaml
 - snippet.cloudflare.hfl.dev_snippetruleses.yaml
 - snippet.cloudflare.hfl.dev_snippets.yaml
 - spectrum.cloudflare.hfl.dev_spectrumapplications.yaml
@@ -252,12 +241,14 @@ resources:
 - zerotrust.cloudflare.hfl.dev_zerotrustaccessaicontrolsmcpportals.yaml
 - zerotrust.cloudflare.hfl.dev_zerotrustaccessaicontrolsmcpservers.yaml
 - zerotrust.cloudflare.hfl.dev_zerotrustaccesscustompages.yaml
+- zerotrust.cloudflare.hfl.dev_zerotrustaccessidpfederationgrants.yaml
 - zerotrust.cloudflare.hfl.dev_zerotrustaccessinfrastructuretargets.yaml
 - zerotrust.cloudflare.hfl.dev_zerotrustaccesskeyconfigurations.yaml
 - zerotrust.cloudflare.hfl.dev_zerotrustaccessmtlscertificates.yaml
 - zerotrust.cloudflare.hfl.dev_zerotrustaccessmtlshostnamesettingses.yaml
 - zerotrust.cloudflare.hfl.dev_zerotrustaccessshortlivedcertificates.yaml
 - zerotrust.cloudflare.hfl.dev_zerotrustaccesstags.yaml
+- zerotrust.cloudflare.hfl.dev_zerotrustaccessuserpopulations.yaml
 - zerotrust.cloudflare.hfl.dev_zerotrustcasbfindingtypes.yaml
 - zerotrust.cloudflare.hfl.dev_zerotrustcasbintegrations.yaml
 - zerotrust.cloudflare.hfl.dev_zerotrustcasbpolicies.yaml
@@ -286,10 +277,12 @@ resources:
 - zerotrust.cloudflare.hfl.dev_zerotrustdexrules.yaml
 - zerotrust.cloudflare.hfl.dev_zerotrustdextests.yaml
 - zerotrust.cloudflare.hfl.dev_zerotrustdlpcustomprofiles.yaml
+- zerotrust.cloudflare.hfl.dev_zerotrustdlpcustomprompttopics.yaml
 - zerotrust.cloudflare.hfl.dev_zerotrustdlpdataclasses.yaml
 - zerotrust.cloudflare.hfl.dev_zerotrustdlpdatasets.yaml
 - zerotrust.cloudflare.hfl.dev_zerotrustdlpdatatagcategories.yaml
 - zerotrust.cloudflare.hfl.dev_zerotrustdlpdatatags.yaml
+- zerotrust.cloudflare.hfl.dev_zerotrustdlpemailrules.yaml
 - zerotrust.cloudflare.hfl.dev_zerotrustdlpentries.yaml
 - zerotrust.cloudflare.hfl.dev_zerotrustdlpintegrationentries.yaml
 - zerotrust.cloudflare.hfl.dev_zerotrustdlppredefinedentries.yaml
@@ -299,12 +292,14 @@ resources:
 - zerotrust.cloudflare.hfl.dev_zerotrustdlpsensitivitylevelorders.yaml
 - zerotrust.cloudflare.hfl.dev_zerotrustdlpsensitivitylevels.yaml
 - zerotrust.cloudflare.hfl.dev_zerotrustdlpsettingses.yaml
+- zerotrust.cloudflare.hfl.dev_zerotrustdlpworkervalidators.yaml
 - zerotrust.cloudflare.hfl.dev_zerotrustdnslocations.yaml
 - zerotrust.cloudflare.hfl.dev_zerotrustgatewaycertificates.yaml
 - zerotrust.cloudflare.hfl.dev_zerotrustgatewayloggings.yaml
 - zerotrust.cloudflare.hfl.dev_zerotrustgatewaypacfiles.yaml
 - zerotrust.cloudflare.hfl.dev_zerotrustgatewayproxyendpoints.yaml
 - zerotrust.cloudflare.hfl.dev_zerotrustnetworkhostnameroutes.yaml
+- zerotrust.cloudflare.hfl.dev_zerotrustorganizationdohconfigurations.yaml
 - zerotrust.cloudflare.hfl.dev_zerotrustorganizations.yaml
 - zerotrust.cloudflare.hfl.dev_zerotrustorganizationtrustsettingses.yaml
 - zerotrust.cloudflare.hfl.dev_zerotrustregionconfigurations.yaml

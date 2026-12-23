@@ -19,23 +19,23 @@
       "body": "{\"cidr\":\"192.0.2.0/24\",\"service_id\":\"2db684ee7ca04e159946fd05b99e1bcd\"}",
       "status": 201,
       "contentType": "application/json",
-      "response": "{\"result\":{\"cidr\":\"192.0.2.0/24\",\"id\":270000161,\"provisioning\":{},\"service_id\":\"2db684ee7ca04e159946fd05b99e1bcd\",\"service_name\":\"Magic Transit\"}}\n"
+      "response": "{\"result\":{\"cidr\":\"192.0.2.0/24\",\"id\":270000159,\"provisioning\":{},\"service_id\":\"2db684ee7ca04e159946fd05b99e1bcd\",\"service_name\":\"Magic Transit\"}}\n"
     },
     {
       "method": "GET",
-      "path": "/accounts/example-account-id/addressing/prefixes/example-prefix-id/bindings/270000161",
+      "path": "/accounts/example-account-id/addressing/prefixes/example-prefix-id/bindings/270000159",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"result\":{\"cidr\":\"192.0.2.0/24\",\"id\":270000161,\"provisioning\":{},\"service_id\":\"2db684ee7ca04e159946fd05b99e1bcd\",\"service_name\":\"Magic Transit\"}}\n"
+      "response": "{\"result\":{\"cidr\":\"192.0.2.0/24\",\"id\":270000159,\"provisioning\":{},\"service_id\":\"2db684ee7ca04e159946fd05b99e1bcd\",\"service_name\":\"Magic Transit\"}}\n"
     },
     {
       "method": "DELETE",
-      "path": "/accounts/example-account-id/addressing/prefixes/example-prefix-id/bindings/270000161",
+      "path": "/accounts/example-account-id/addressing/prefixes/example-prefix-id/bindings/270000159",
       "status": 204
     },
     {
       "method": "GET",
-      "path": "/accounts/example-account-id/addressing/prefixes/example-prefix-id/bindings/270000161",
+      "path": "/accounts/example-account-id/addressing/prefixes/example-prefix-id/bindings/270000159",
       "status": 404,
       "contentType": "text/plain; charset=utf-8",
       "response": "{\"message\":\"Not Found\"}\n"

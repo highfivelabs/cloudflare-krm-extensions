@@ -2,18 +2,18 @@
 apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
-  name: dlpworkervalidators.dlp.cloudflare.hfl.dev
+  name: zerotrustorganizationdohconfigurations.zerotrust.cloudflare.hfl.dev
   annotations:
-    hfl.dev/api-path: /accounts/{account_id}/dlp/validators/worker/{validator_id}
+    hfl.dev/api-path: /accounts/{account_id}/access/organizations/doh
     hfl.dev/readiness: fake
 spec:
-  group: dlp.cloudflare.hfl.dev
+  group: zerotrust.cloudflare.hfl.dev
   scope: Namespaced
   names:
-    kind: DlpWorkerValidator
-    listKind: DlpWorkerValidatorList
-    plural: dlpworkervalidators
-    singular: dlpworkervalidator
+    kind: ZeroTrustOrganizationDohConfiguration
+    listKind: ZeroTrustOrganizationDohConfigurationList
+    plural: zerotrustorganizationdohconfigurations
+    singular: zerotrustorganizationdohconfiguration
     categories:
     - hfl
     - cloudflare
@@ -36,7 +36,7 @@ spec:
     schema:
       openAPIV3Schema:
         type: object
-        description: "DlpWorkerValidator: crud resource at /accounts/{account_id}/dlp/validators/worker/{validator_id}. Fields keep the API's own names."
+        description: "ZeroTrustOrganizationDohConfiguration: settings resource at /accounts/{account_id}/access/organizations/doh. Fields keep the API's own names."
         properties:
           apiVersion:
             type: string
@@ -49,12 +49,10 @@ spec:
             properties:
               accountID:
                 type: string
-                description: Fills {account_id} in /accounts/{account_id}/dlp/validators/worker/{validator_id}.
-              default:
-                x-kubernetes-preserve-unknown-fields: true
-              name:
+                description: Fills {account_id} in /accounts/{account_id}/access/organizations/doh.
+              doh_jwt_duration:
                 type: string
-              script_tag:
+              service_token_id:
                 type: string
               connectionRef:
                 type: object
@@ -98,10 +96,6 @@ spec:
             x-kubernetes-validations:
             - rule: has(self.accountID) || (has(self.fieldRefs) && 'accountID' in self.fieldRefs)
               message: spec.accountID is required (or set it from spec.fieldRefs.accountID)
-            - rule: has(self.name) || (has(self.fieldRefs) && 'name' in self.fieldRefs) || (has(self.secretRefs) && 'name' in self.secretRefs)
-              message: spec.name is required (or set it from spec.fieldRefs.name or spec.secretRefs.name)
-            - rule: has(self.script_tag) || (has(self.fieldRefs) && 'script_tag' in self.fieldRefs) || (has(self.secretRefs) && 'script_tag' in self.secretRefs)
-              message: spec.script_tag is required (or set it from spec.fieldRefs.script_tag or spec.secretRefs.script_tag)
           status:
             type: object
             x-kubernetes-preserve-unknown-fields: true

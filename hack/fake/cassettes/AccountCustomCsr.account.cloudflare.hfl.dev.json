@@ -19,23 +19,23 @@
       "body": "{\"common_name\":\"example.com\",\"country\":\"US\",\"locality\":\"San Francisco\",\"organization\":\"Cloudflare, Inc.\",\"sans\":[],\"state\":\"California\"}",
       "status": 201,
       "contentType": "application/json",
-      "response": "{\"result\":{\"account_tag\":\"23e087bd19bc1d40ae95b6f297263ceb\",\"common_name\":\"example.com\",\"country\":\"US\",\"created_at\":\"2024-01-15T10:30:00Z\",\"csr\":\"-----BEGIN CERTIFICATE REQUEST-----\\nMIICYzCCAUsCAQAwHj...\",\"id\":270000159,\"locality\":\"San Francisco\",\"organization\":\"Cloudflare, Inc.\",\"sans\":[],\"state\":\"California\"}}\n"
+      "response": "{\"result\":{\"account_tag\":\"23e087bd19bc1d40ae95b6f297263ceb\",\"common_name\":\"example.com\",\"country\":\"US\",\"created_at\":\"2024-01-15T10:30:00Z\",\"csr\":\"-----BEGIN CERTIFICATE REQUEST-----\\nMIICYzCCAUsCAQAwHj...\",\"id\":270000157,\"locality\":\"San Francisco\",\"organization\":\"Cloudflare, Inc.\",\"sans\":[],\"state\":\"California\"}}\n"
     },
     {
       "method": "GET",
-      "path": "/accounts/example-account-id/custom_csrs/270000159",
+      "path": "/accounts/example-account-id/custom_csrs/270000157",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"result\":{\"account_tag\":\"23e087bd19bc1d40ae95b6f297263ceb\",\"common_name\":\"example.com\",\"country\":\"US\",\"created_at\":\"2024-01-15T10:30:00Z\",\"csr\":\"-----BEGIN CERTIFICATE REQUEST-----\\nMIICYzCCAUsCAQAwHj...\",\"id\":270000159,\"locality\":\"San Francisco\",\"organization\":\"Cloudflare, Inc.\",\"sans\":[],\"state\":\"California\"}}\n"
+      "response": "{\"result\":{\"account_tag\":\"23e087bd19bc1d40ae95b6f297263ceb\",\"common_name\":\"example.com\",\"country\":\"US\",\"created_at\":\"2024-01-15T10:30:00Z\",\"csr\":\"-----BEGIN CERTIFICATE REQUEST-----\\nMIICYzCCAUsCAQAwHj...\",\"id\":270000157,\"locality\":\"San Francisco\",\"organization\":\"Cloudflare, Inc.\",\"sans\":[],\"state\":\"California\"}}\n"
     },
     {
       "method": "DELETE",
-      "path": "/accounts/example-account-id/custom_csrs/270000159",
+      "path": "/accounts/example-account-id/custom_csrs/270000157",
       "status": 204
     },
     {
       "method": "GET",
-      "path": "/accounts/example-account-id/custom_csrs/270000159",
+      "path": "/accounts/example-account-id/custom_csrs/270000157",
       "status": 404,
       "contentType": "text/plain; charset=utf-8",
       "response": "{\"message\":\"Not Found\"}\n"

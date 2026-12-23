@@ -2,18 +2,18 @@
 apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
-  name: smartshieldconfigurations.smart.cloudflare.hfl.dev
+  name: zerotrustaccessuserpopulations.zerotrust.cloudflare.hfl.dev
   annotations:
-    hfl.dev/api-path: /zones/{zone_id}/smart_shield
+    hfl.dev/api-path: /accounts/{account_id}/access/user_populations/{user_population_id}
     hfl.dev/readiness: fake
 spec:
-  group: smart.cloudflare.hfl.dev
+  group: zerotrust.cloudflare.hfl.dev
   scope: Namespaced
   names:
-    kind: SmartShieldConfiguration
-    listKind: SmartShieldConfigurationList
-    plural: smartshieldconfigurations
-    singular: smartshieldconfiguration
+    kind: ZeroTrustAccessUserPopulation
+    listKind: ZeroTrustAccessUserPopulationList
+    plural: zerotrustaccessuserpopulations
+    singular: zerotrustaccessuserpopulation
     categories:
     - hfl
     - cloudflare
@@ -36,7 +36,7 @@ spec:
     schema:
       openAPIV3Schema:
         type: object
-        description: "SmartShieldConfiguration: settings resource at /zones/{zone_id}/smart_shield. Fields keep the API's own names."
+        description: "ZeroTrustAccessUserPopulation: crud resource at /accounts/{account_id}/access/user_populations/{user_population_id}. Fields keep the API's own names."
         properties:
           apiVersion:
             type: string
@@ -47,41 +47,11 @@ spec:
           spec:
             type: object
             properties:
-              zoneID:
+              accountID:
                 type: string
-                description: Fills {zone_id} in /zones/{zone_id}/smart_shield.
-              cache_reserve:
-                type: object
-                properties:
-                  value:
-                    type: string
-                    enum:
-                    - "on"
-                    - "off"
-              regional_tiered_cache:
-                type: object
-                properties:
-                  value:
-                    type: string
-                    enum:
-                    - "on"
-                    - "off"
-              smart_routing:
-                type: object
-                properties:
-                  value:
-                    type: string
-                    enum:
-                    - "on"
-                    - "off"
-              smart_tiered_cache:
-                type: object
-                properties:
-                  value:
-                    type: string
-                    enum:
-                    - "on"
-                    - "off"
+                description: Fills {account_id} in /accounts/{account_id}/access/user_populations/{user_population_id}.
+              name:
+                type: string
               connectionRef:
                 type: object
                 description: The Connection to use; default "default" in the same namespace.
@@ -122,8 +92,10 @@ spec:
                       type: string
                       description: Default status.id.
             x-kubernetes-validations:
-            - rule: has(self.zoneID) || (has(self.fieldRefs) && 'zoneID' in self.fieldRefs)
-              message: spec.zoneID is required (or set it from spec.fieldRefs.zoneID)
+            - rule: has(self.accountID) || (has(self.fieldRefs) && 'accountID' in self.fieldRefs)
+              message: spec.accountID is required (or set it from spec.fieldRefs.accountID)
+            - rule: has(self.name) || (has(self.fieldRefs) && 'name' in self.fieldRefs) || (has(self.secretRefs) && 'name' in self.secretRefs)
+              message: spec.name is required (or set it from spec.fieldRefs.name or spec.secretRefs.name)
           status:
             type: object
             x-kubernetes-preserve-unknown-fields: true

@@ -2,18 +2,18 @@
 apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
-  name: dlpemailrules.dlp.cloudflare.hfl.dev
+  name: addressprefixbindings.address.cloudflare.hfl.dev
   annotations:
-    hfl.dev/api-path: /accounts/{account_id}/dlp/email/rules/{rule_id}
+    hfl.dev/api-path: /accounts/{account_id}/addressing/prefixes/{prefix_id}/bindings/{binding_id}
     hfl.dev/readiness: fake
 spec:
-  group: dlp.cloudflare.hfl.dev
+  group: address.cloudflare.hfl.dev
   scope: Namespaced
   names:
-    kind: DlpEmailRule
-    listKind: DlpEmailRuleList
-    plural: dlpemailrules
-    singular: dlpemailrule
+    kind: AddressPrefixBinding
+    listKind: AddressPrefixBindingList
+    plural: addressprefixbindings
+    singular: addressprefixbinding
     categories:
     - hfl
     - cloudflare
@@ -36,7 +36,7 @@ spec:
     schema:
       openAPIV3Schema:
         type: object
-        description: "DlpEmailRule: crud resource at /accounts/{account_id}/dlp/email/rules/{rule_id}. Fields keep the API's own names."
+        description: "AddressPrefixBinding: crud resource at /accounts/{account_id}/addressing/prefixes/{prefix_id}/bindings/{binding_id}. Fields keep the API's own names."
         properties:
           apiVersion:
             type: string
@@ -49,49 +49,13 @@ spec:
             properties:
               accountID:
                 type: string
-                description: Fills {account_id} in /accounts/{account_id}/dlp/email/rules/{rule_id}.
-              action:
-                type: object
-                properties:
-                  action:
-                    type: string
-                    enum:
-                    - Block
-                  message:
-                    nullable: true
-                    type: string
-                required:
-                - action
-              conditions:
-                type: array
-                items:
-                  type: object
-                  properties:
-                    operator:
-                      type: string
-                      enum:
-                      - InList
-                      - NotInList
-                      - MatchRegex
-                      - NotMatchRegex
-                    selector:
-                      type: string
-                      enum:
-                      - Recipients
-                      - Sender
-                      - DLPProfiles
-                    value:
-                      x-kubernetes-preserve-unknown-fields: true
-                  required:
-                  - operator
-                  - selector
-                  - value
-              description:
-                nullable: true
+                description: Fills {account_id} in /accounts/{account_id}/addressing/prefixes/{prefix_id}/bindings/{binding_id}.
+              prefixID:
                 type: string
-              enabled:
-                type: boolean
-              name:
+                description: Fills {prefix_id} in /accounts/{account_id}/addressing/prefixes/{prefix_id}/bindings/{binding_id}.
+              cidr:
+                type: string
+              service_id:
                 type: string
               connectionRef:
                 type: object
@@ -135,14 +99,12 @@ spec:
             x-kubernetes-validations:
             - rule: has(self.accountID) || (has(self.fieldRefs) && 'accountID' in self.fieldRefs)
               message: spec.accountID is required (or set it from spec.fieldRefs.accountID)
-            - rule: has(self.action) || (has(self.fieldRefs) && 'action' in self.fieldRefs) || (has(self.secretRefs) && 'action' in self.secretRefs)
-              message: spec.action is required (or set it from spec.fieldRefs.action or spec.secretRefs.action)
-            - rule: has(self.conditions) || (has(self.fieldRefs) && 'conditions' in self.fieldRefs) || (has(self.secretRefs) && 'conditions' in self.secretRefs)
-              message: spec.conditions is required (or set it from spec.fieldRefs.conditions or spec.secretRefs.conditions)
-            - rule: has(self.enabled) || (has(self.fieldRefs) && 'enabled' in self.fieldRefs) || (has(self.secretRefs) && 'enabled' in self.secretRefs)
-              message: spec.enabled is required (or set it from spec.fieldRefs.enabled or spec.secretRefs.enabled)
-            - rule: has(self.name) || (has(self.fieldRefs) && 'name' in self.fieldRefs) || (has(self.secretRefs) && 'name' in self.secretRefs)
-              message: spec.name is required (or set it from spec.fieldRefs.name or spec.secretRefs.name)
+            - rule: has(self.cidr) || (has(self.fieldRefs) && 'cidr' in self.fieldRefs) || (has(self.secretRefs) && 'cidr' in self.secretRefs)
+              message: spec.cidr is required (or set it from spec.fieldRefs.cidr or spec.secretRefs.cidr)
+            - rule: has(self.prefixID) || (has(self.fieldRefs) && 'prefixID' in self.fieldRefs)
+              message: spec.prefixID is required (or set it from spec.fieldRefs.prefixID)
+            - rule: has(self.service_id) || (has(self.fieldRefs) && 'service_id' in self.fieldRefs) || (has(self.secretRefs) && 'service_id' in self.secretRefs)
+              message: spec.service_id is required (or set it from spec.fieldRefs.service_id or spec.secretRefs.service_id)
           status:
             type: object
             x-kubernetes-preserve-unknown-fields: true

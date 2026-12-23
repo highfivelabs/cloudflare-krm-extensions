@@ -2,18 +2,18 @@
 apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
-  name: addressingbgpprefixes.addressing.cloudflare.hfl.dev
+  name: imagesourcingkitsources.image.cloudflare.hfl.dev
   annotations:
-    hfl.dev/api-path: /accounts/{account_id}/addressing/prefixes/{prefix_id}/bgp/prefixes/{bgp_prefix_id}
+    hfl.dev/api-path: /accounts/{account_id}/images/v2/sourcingkit/sources/{source_id}
     hfl.dev/readiness: fake
 spec:
-  group: addressing.cloudflare.hfl.dev
+  group: image.cloudflare.hfl.dev
   scope: Namespaced
   names:
-    kind: AddressingBgpPrefix
-    listKind: AddressingBgpPrefixList
-    plural: addressingbgpprefixes
-    singular: addressingbgpprefix
+    kind: ImageSourcingkitSource
+    listKind: ImageSourcingkitSourceList
+    plural: imagesourcingkitsources
+    singular: imagesourcingkitsource
     categories:
     - hfl
     - cloudflare
@@ -36,7 +36,7 @@ spec:
     schema:
       openAPIV3Schema:
         type: object
-        description: "AddressingBgpPrefix: crud resource at /accounts/{account_id}/addressing/prefixes/{prefix_id}/bgp/prefixes/{bgp_prefix_id}. Fields keep the API's own names."
+        description: "ImageSourcingkitSource: crud resource at /accounts/{account_id}/images/v2/sourcingkit/sources/{source_id}. Fields keep the API's own names."
         properties:
           apiVersion:
             type: string
@@ -49,12 +49,21 @@ spec:
             properties:
               accountID:
                 type: string
-                description: Fills {account_id} in /accounts/{account_id}/addressing/prefixes/{prefix_id}/bgp/prefixes/{bgp_prefix_id}.
-              prefixID:
+                description: Fills {account_id} in /accounts/{account_id}/images/v2/sourcingkit/sources/{source_id}.
+              account:
                 type: string
-                description: Fills {prefix_id} in /accounts/{account_id}/addressing/prefixes/{prefix_id}/bgp/prefixes/{bgp_prefix_id}.
-              cidr:
+              bucket:
                 type: string
+              name:
+                type: string
+              secret:
+                type: object
+                x-kubernetes-preserve-unknown-fields: true
+              vendor:
+                type: string
+                enum:
+                - s3
+                - r2
               connectionRef:
                 type: object
                 description: The Connection to use; default "default" in the same namespace.
@@ -97,10 +106,12 @@ spec:
             x-kubernetes-validations:
             - rule: has(self.accountID) || (has(self.fieldRefs) && 'accountID' in self.fieldRefs)
               message: spec.accountID is required (or set it from spec.fieldRefs.accountID)
-            - rule: has(self.cidr) || (has(self.fieldRefs) && 'cidr' in self.fieldRefs) || (has(self.secretRefs) && 'cidr' in self.secretRefs)
-              message: spec.cidr is required (or set it from spec.fieldRefs.cidr or spec.secretRefs.cidr)
-            - rule: has(self.prefixID) || (has(self.fieldRefs) && 'prefixID' in self.fieldRefs)
-              message: spec.prefixID is required (or set it from spec.fieldRefs.prefixID)
+            - rule: has(self.bucket) || (has(self.fieldRefs) && 'bucket' in self.fieldRefs) || (has(self.secretRefs) && 'bucket' in self.secretRefs)
+              message: spec.bucket is required (or set it from spec.fieldRefs.bucket or spec.secretRefs.bucket)
+            - rule: has(self.name) || (has(self.fieldRefs) && 'name' in self.fieldRefs) || (has(self.secretRefs) && 'name' in self.secretRefs)
+              message: spec.name is required (or set it from spec.fieldRefs.name or spec.secretRefs.name)
+            - rule: has(self.vendor) || (has(self.fieldRefs) && 'vendor' in self.fieldRefs) || (has(self.secretRefs) && 'vendor' in self.secretRefs)
+              message: spec.vendor is required (or set it from spec.fieldRefs.vendor or spec.secretRefs.vendor)
           status:
             type: object
             x-kubernetes-preserve-unknown-fields: true

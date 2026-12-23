@@ -2,18 +2,18 @@
 apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
-  name: accessidpfederationgrants.access.cloudflare.hfl.dev
+  name: zerotrustaccessidpfederationgrants.zerotrust.cloudflare.hfl.dev
   annotations:
     hfl.dev/api-path: /accounts/{account_id}/access/idp_federation_grants/{grant_id}
     hfl.dev/readiness: fake
 spec:
-  group: access.cloudflare.hfl.dev
+  group: zerotrust.cloudflare.hfl.dev
   scope: Namespaced
   names:
-    kind: AccessIdpFederationGrant
-    listKind: AccessIdpFederationGrantList
-    plural: accessidpfederationgrants
-    singular: accessidpfederationgrant
+    kind: ZeroTrustAccessIdpFederationGrant
+    listKind: ZeroTrustAccessIdpFederationGrantList
+    plural: zerotrustaccessidpfederationgrants
+    singular: zerotrustaccessidpfederationgrant
     categories:
     - hfl
     - cloudflare
@@ -36,7 +36,7 @@ spec:
     schema:
       openAPIV3Schema:
         type: object
-        description: "AccessIdpFederationGrant: crud resource at /accounts/{account_id}/access/idp_federation_grants/{grant_id}. Fields keep the API's own names."
+        description: "ZeroTrustAccessIdpFederationGrant: crud resource at /accounts/{account_id}/access/idp_federation_grants/{grant_id}. Fields keep the API's own names."
         properties:
           apiVersion:
             type: string

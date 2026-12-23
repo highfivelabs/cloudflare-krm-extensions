@@ -9001,101 +9001,6 @@ kinds:
     zoneID: example-zone-id
     rules: []
   readiness: live
-- kind: AccessIdpFederationGrant
-  group: access.cloudflare.hfl.dev
-  version: v1alpha1
-  plural: accessidpfederationgrants
-  shape: crud
-  create:
-    method: POST
-    path: /accounts/{account_id}/access/idp_federation_grants
-  read:
-    method: GET
-    path: /accounts/{account_id}/access/idp_federation_grants/{grant_id}
-  delete:
-    method: DELETE
-    path: /accounts/{account_id}/access/idp_federation_grants/{grant_id}
-  params:
-  - name: account_id
-    field: accountID
-  id:
-    param: grant_id
-    from: id
-  envelope: result
-  terraform: []
-  sample:
-    accountID: example-account-id
-    idp_id: a79de439-0e7f-4ebb-8a02-222222222222
-  serverFields:
-    created_at: '2014-01-01T05:20:00.12345Z'
-  readiness: fake
-- kind: AccessOrganizationDohConfiguration
-  group: access.cloudflare.hfl.dev
-  version: v1alpha1
-  plural: accessorganizationdohconfigurations
-  shape: settings
-  read:
-    method: GET
-    path: /accounts/{account_id}/access/organizations/doh
-  update:
-    method: PUT
-    path: /accounts/{account_id}/access/organizations/doh
-  params:
-  - name: account_id
-    field: accountID
-  writeOnly:
-  - service_token_id
-  envelope: result
-  terraform: []
-  sample:
-    accountID: example-account-id
-    doh_jwt_duration: example-doh-jwt-duration
-  serverFields:
-    client_id: 88bf3b6d86161464f6509f7219099e57.access.example.com
-    created_at: '2014-01-01T05:20:00.12345Z'
-    duration: 60m
-    enabled: true
-    expires_at: '2014-01-01T05:20:00.12345Z'
-    last_seen_at: '2014-01-01T05:20:00.12345Z'
-    leak_report_url: https://github.com/example/repo/blob/main/config.yaml
-    leak_reported_at: '2014-01-01T05:20:00.12345Z'
-    leak_reporter: github
-    name: CI/CD token
-    tags: {}
-    updated_at: '2014-01-01T05:20:00.12345Z'
-  readiness: fake
-- kind: AccessUserPopulation
-  group: access.cloudflare.hfl.dev
-  version: v1alpha1
-  plural: accessuserpopulations
-  shape: crud
-  create:
-    method: POST
-    path: /accounts/{account_id}/access/user_populations
-  read:
-    method: GET
-    path: /accounts/{account_id}/access/user_populations/{user_population_id}
-  update:
-    method: PUT
-    path: /accounts/{account_id}/access/user_populations/{user_population_id}
-  delete:
-    method: DELETE
-    path: /accounts/{account_id}/access/user_populations/{user_population_id}
-  params:
-  - name: account_id
-    field: accountID
-  id:
-    param: user_population_id
-    from: id
-  envelope: result
-  terraform: []
-  sample:
-    accountID: example-account-id
-    name: Employees
-  serverFields:
-    created_at: '2014-01-01T05:20:00.12345Z'
-    updated_at: '2014-01-01T05:20:00.12345Z'
-  readiness: fake
 - kind: AccountCustomCsr
   group: account.cloudflare.hfl.dev
   version: v1alpha1
@@ -9133,10 +9038,10 @@ kinds:
 
       MIICYzCCAUsCAQAwHj...'
   readiness: fake
-- kind: AddressingBgpPrefix
-  group: addressing.cloudflare.hfl.dev
+- kind: AddressBgpPrefix
+  group: address.cloudflare.hfl.dev
   version: v1alpha1
-  plural: addressingbgpprefixes
+  plural: addressbgpprefixes
   shape: crud
   create:
     method: POST
@@ -9175,10 +9080,10 @@ kinds:
     modified_at: '2014-01-01T05:20:00.12345Z'
     on_demand: {}
   readiness: fake
-- kind: AddressingPrefixBinding
-  group: addressing.cloudflare.hfl.dev
+- kind: AddressPrefixBinding
+  group: address.cloudflare.hfl.dev
   version: v1alpha1
-  plural: addressingprefixbindings
+  plural: addressprefixbindings
   shape: crud
   create:
     method: POST
@@ -9517,54 +9422,6 @@ kinds:
     mapped_resources: {}
     source: user
   readiness: fake
-- kind: BillingSpendPolicy
-  group: billing.cloudflare.hfl.dev
-  version: v1alpha1
-  plural: billingspendpolicies
-  shape: crud
-  create:
-    method: POST
-    path: /accounts/{account_id}/billing/spend-policies
-  read:
-    method: GET
-    path: /accounts/{account_id}/billing/spend-policies/{policy_id}
-  update:
-    method: PUT
-    path: /accounts/{account_id}/billing/spend-policies/{policy_id}
-  delete:
-    method: DELETE
-    path: /accounts/{account_id}/billing/spend-policies/{policy_id}
-  params:
-  - name: account_id
-    field: accountID
-  id:
-    param: policy_id
-    from: id
-  envelope: result
-  terraform: []
-  sample:
-    accountID: example-account-id
-    name: Workers cap
-    product_id: workers
-    enabled: true
-    threshold_cents: 100
-    action: notification
-  serverFields:
-    account_id: 1234567
-    current_state:
-      status: disabled
-      billing_period_start: example-billing-period-start
-      billing_period_end: example-billing-period-end
-      balance_cents: 1
-      evaluated_at: example-evaluated-at
-      enforcement:
-        desired_state: active
-        delivery_status: pending
-        desired_generation: 1
-        applied_generation: 1
-        expires_at: example-expires-at
-    version: 1
-  readiness: fake
 - kind: BuildsDeployHook
   group: builds.cloudflare.hfl.dev
   version: v1alpha1
@@ -9620,115 +9477,6 @@ kinds:
   sample:
     accountID: example-account-id
     default_asn: 65000
-  readiness: fake
-- kind: DlpCustomPromptTopic
-  group: dlp.cloudflare.hfl.dev
-  version: v1alpha1
-  plural: dlpcustomprompttopics
-  shape: crud
-  create:
-    method: POST
-    path: /accounts/{account_id}/dlp/custom_prompt_topics
-  read:
-    method: GET
-    path: /accounts/{account_id}/dlp/custom_prompt_topics/{entry_id}
-  update:
-    method: PUT
-    path: /accounts/{account_id}/dlp/custom_prompt_topics/{entry_id}
-  delete:
-    method: DELETE
-    path: /accounts/{account_id}/dlp/custom_prompt_topics/{entry_id}
-  params:
-  - name: account_id
-    field: accountID
-  id:
-    param: entry_id
-    from: id
-  createOnly:
-  - profile_id
-  envelope: result
-  terraform: []
-  sample:
-    accountID: example-account-id
-    name: example-name
-    enabled: true
-    topic: example-topic
-  serverFields:
-    created_at: '2000-01-01T00:00:00Z'
-    updated_at: '2000-01-01T00:00:00Z'
-  readiness: fake
-- kind: DlpEmailRule
-  group: dlp.cloudflare.hfl.dev
-  version: v1alpha1
-  plural: dlpemailrules
-  shape: crud
-  create:
-    method: POST
-    path: /accounts/{account_id}/dlp/email/rules
-  read:
-    method: GET
-    path: /accounts/{account_id}/dlp/email/rules/{rule_id}
-  update:
-    method: PUT
-    path: /accounts/{account_id}/dlp/email/rules/{rule_id}
-  delete:
-    method: DELETE
-    path: /accounts/{account_id}/dlp/email/rules/{rule_id}
-  params:
-  - name: account_id
-    field: accountID
-  id:
-    param: rule_id
-    from: rule_id
-  envelope: result
-  terraform: []
-  sample:
-    accountID: example-account-id
-    name: example-name
-    enabled: true
-    conditions: []
-    action:
-      action: Block
-  serverFields:
-    created_at: '2000-01-01T00:00:00Z'
-    priority: 1
-    updated_at: '2000-01-01T00:00:00Z'
-  readiness: fake
-- kind: DlpWorkerValidator
-  group: dlp.cloudflare.hfl.dev
-  version: v1alpha1
-  plural: dlpworkervalidators
-  shape: crud
-  create:
-    method: POST
-    path: /accounts/{account_id}/dlp/validators/worker
-  read:
-    method: GET
-    path: /accounts/{account_id}/dlp/validators/worker/{validator_id}
-  update:
-    method: PUT
-    path: /accounts/{account_id}/dlp/validators/worker/{validator_id}
-  delete:
-    method: DELETE
-    path: /accounts/{account_id}/dlp/validators/worker/{validator_id}
-  params:
-  - name: account_id
-    field: accountID
-  id:
-    param: validator_id
-    from: id
-  envelope: result
-  terraform: []
-  sample:
-    accountID: example-account-id
-    name: Invoice scorer
-    script_tag: 0123456789abcdef0123456789abcdef
-  serverFields:
-    created_at: '2000-01-01T00:00:00Z'
-    referenced_by:
-      entries: []
-      entry_count: 3
-    updated_at: '2000-01-01T00:00:00Z'
   readiness: fake
 - kind: DnsFirewallReverseDns
   group: dns.cloudflare.hfl.dev
@@ -10066,10 +9814,10 @@ kinds:
   serverFields:
     meta: {}
   readiness: fake
-- kind: ImagesSourcingkitSource
-  group: images.cloudflare.hfl.dev
+- kind: ImageSourcingkitSource
+  group: image.cloudflare.hfl.dev
   version: v1alpha1
-  plural: imagessourcingkitsources
+  plural: imagesourcingkitsources
   shape: crud
   create:
     method: POST
@@ -10216,47 +9964,6 @@ kinds:
     created_at: '2026-08-01T12:00:00Z'
     dataset: http_requests
     updated_at: '2026-08-10T15:30:00Z'
-  readiness: fake
-- kind: LogsExplorerDataset
-  group: logs.cloudflare.hfl.dev
-  version: v1alpha1
-  plural: logsexplorerdatasets
-  shape: crud
-  create:
-    method: POST
-    path: /accounts/{account_id}/logs/explorer/datasets
-  read:
-    method: GET
-    path: /accounts/{account_id}/logs/explorer/datasets/{dataset_id}
-  update:
-    method: PUT
-    path: /accounts/{account_id}/logs/explorer/datasets/{dataset_id}
-    carry:
-    - deletion_protection
-    - enabled
-  delete:
-    method: DELETE
-    path: /accounts/{account_id}/logs/explorer/datasets/{dataset_id}
-  params:
-  - name: account_id
-    field: accountID
-  id:
-    param: dataset_id
-    from: dataset_id
-  createOnly:
-  - dataset
-  envelope: result
-  terraform: []
-  sample:
-    accountID: example-account-id
-    dataset: example-dataset
-  serverFields:
-    created_at: '2000-01-01T00:00:00Z'
-    deletion_protection: true
-    enabled: true
-    object_id: example-object-id
-    object_type: account
-    updated_at: '2000-01-01T00:00:00Z'
   readiness: fake
 - kind: MagicBgpConfiguration
   group: magic.cloudflare.hfl.dev
@@ -10815,92 +10522,6 @@ kinds:
     created_at: '2022-05-28T07:01:53.075Z'
     updated_at: '2022-05-28T07:01:53.075Z'
   readiness: fake
-- kind: SchemaValidationOperationConfiguration
-  group: schema.cloudflare.hfl.dev
-  version: v1alpha1
-  plural: schemavalidationoperationconfigurations
-  shape: upsert
-  read:
-    method: GET
-    path: /zones/{zone_id}/schema_validation/settings/operations/{operation_id}
-  update:
-    method: PUT
-    path: /zones/{zone_id}/schema_validation/settings/operations/{operation_id}
-  delete:
-    method: DELETE
-    path: /zones/{zone_id}/schema_validation/settings/operations/{operation_id}
-  params:
-  - name: zone_id
-    field: zoneID
-  - name: operation_id
-    field: operationID
-  envelope: result
-  terraform: []
-  sample:
-    zoneID: example-zone-id
-    operationID: example-operation-id
-    mitigation_action: block
-  serverFields:
-    operation_id: f174e90a-fafe-4643-bbbc-4a0ed4fc8415
-  readiness: fake
-- kind: SmartShieldConfiguration
-  group: smart.cloudflare.hfl.dev
-  version: v1alpha1
-  plural: smartshieldconfigurations
-  shape: settings
-  read:
-    method: GET
-    path: /zones/{zone_id}/smart_shield
-  update:
-    method: PATCH
-    path: /zones/{zone_id}/smart_shield
-  params:
-  - name: zone_id
-    field: zoneID
-  envelope: result
-  terraform: []
-  sample:
-    zoneID: example-zone-id
-    smart_routing:
-      value: "on"
-  serverFields:
-    healthchecks_count: 5
-  readiness: fake
-- kind: SmartShieldHealthcheck
-  group: smart.cloudflare.hfl.dev
-  version: v1alpha1
-  plural: smartshieldhealthchecks
-  shape: crud
-  create:
-    method: POST
-    path: /zones/{zone_id}/smart_shield/healthchecks
-  read:
-    method: GET
-    path: /zones/{zone_id}/smart_shield/healthchecks/{healthcheck_id}
-  update:
-    method: PATCH
-    path: /zones/{zone_id}/smart_shield/healthchecks/{healthcheck_id}
-  delete:
-    method: DELETE
-    path: /zones/{zone_id}/smart_shield/healthchecks/{healthcheck_id}
-  params:
-  - name: zone_id
-    field: zoneID
-  id:
-    param: healthcheck_id
-    from: id
-  envelope: result
-  terraform: []
-  sample:
-    zoneID: example-zone-id
-    name: server-1
-    address: www.example.com
-  serverFields:
-    created_on: '2014-01-01T05:20:00.12345Z'
-    failure_reason: example-failure-reason
-    modified_on: '2014-01-01T05:20:00.12345Z'
-    status: healthy
-  readiness: fake
 - kind: Web3ContentListEntry
   group: web3.cloudflare.hfl.dev
   version: v1alpha1
@@ -11051,6 +10672,210 @@ kinds:
     default_retention:
       error_retention: 604800000
       success_retention: 86400000
+  readiness: fake
+- kind: ZeroTrustAccessIdpFederationGrant
+  group: zerotrust.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: zerotrustaccessidpfederationgrants
+  shape: crud
+  create:
+    method: POST
+    path: /accounts/{account_id}/access/idp_federation_grants
+  read:
+    method: GET
+    path: /accounts/{account_id}/access/idp_federation_grants/{grant_id}
+  delete:
+    method: DELETE
+    path: /accounts/{account_id}/access/idp_federation_grants/{grant_id}
+  params:
+  - name: account_id
+    field: accountID
+  id:
+    param: grant_id
+    from: id
+  envelope: result
+  terraform: []
+  sample:
+    accountID: example-account-id
+    idp_id: a79de439-0e7f-4ebb-8a02-222222222222
+  serverFields:
+    created_at: '2014-01-01T05:20:00.12345Z'
+  readiness: fake
+- kind: ZeroTrustAccessUserPopulation
+  group: zerotrust.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: zerotrustaccessuserpopulations
+  shape: crud
+  create:
+    method: POST
+    path: /accounts/{account_id}/access/user_populations
+  read:
+    method: GET
+    path: /accounts/{account_id}/access/user_populations/{user_population_id}
+  update:
+    method: PUT
+    path: /accounts/{account_id}/access/user_populations/{user_population_id}
+  delete:
+    method: DELETE
+    path: /accounts/{account_id}/access/user_populations/{user_population_id}
+  params:
+  - name: account_id
+    field: accountID
+  id:
+    param: user_population_id
+    from: id
+  envelope: result
+  terraform: []
+  sample:
+    accountID: example-account-id
+    name: Employees
+  serverFields:
+    created_at: '2014-01-01T05:20:00.12345Z'
+    updated_at: '2014-01-01T05:20:00.12345Z'
+  readiness: fake
+- kind: ZeroTrustDlpCustomPromptTopic
+  group: zerotrust.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: zerotrustdlpcustomprompttopics
+  shape: crud
+  create:
+    method: POST
+    path: /accounts/{account_id}/dlp/custom_prompt_topics
+  read:
+    method: GET
+    path: /accounts/{account_id}/dlp/custom_prompt_topics/{entry_id}
+  update:
+    method: PUT
+    path: /accounts/{account_id}/dlp/custom_prompt_topics/{entry_id}
+  delete:
+    method: DELETE
+    path: /accounts/{account_id}/dlp/custom_prompt_topics/{entry_id}
+  params:
+  - name: account_id
+    field: accountID
+  id:
+    param: entry_id
+    from: id
+  createOnly:
+  - profile_id
+  envelope: result
+  terraform: []
+  sample:
+    accountID: example-account-id
+    name: example-name
+    enabled: true
+    topic: example-topic
+  serverFields:
+    created_at: '2000-01-01T00:00:00Z'
+    updated_at: '2000-01-01T00:00:00Z'
+  readiness: fake
+- kind: ZeroTrustDlpEmailRule
+  group: zerotrust.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: zerotrustdlpemailrules
+  shape: crud
+  create:
+    method: POST
+    path: /accounts/{account_id}/dlp/email/rules
+  read:
+    method: GET
+    path: /accounts/{account_id}/dlp/email/rules/{rule_id}
+  update:
+    method: PUT
+    path: /accounts/{account_id}/dlp/email/rules/{rule_id}
+  delete:
+    method: DELETE
+    path: /accounts/{account_id}/dlp/email/rules/{rule_id}
+  params:
+  - name: account_id
+    field: accountID
+  id:
+    param: rule_id
+    from: rule_id
+  envelope: result
+  terraform: []
+  sample:
+    accountID: example-account-id
+    name: example-name
+    enabled: true
+    conditions: []
+    action:
+      action: Block
+  serverFields:
+    created_at: '2000-01-01T00:00:00Z'
+    priority: 1
+    updated_at: '2000-01-01T00:00:00Z'
+  readiness: fake
+- kind: ZeroTrustDlpWorkerValidator
+  group: zerotrust.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: zerotrustdlpworkervalidators
+  shape: crud
+  create:
+    method: POST
+    path: /accounts/{account_id}/dlp/validators/worker
+  read:
+    method: GET
+    path: /accounts/{account_id}/dlp/validators/worker/{validator_id}
+  update:
+    method: PUT
+    path: /accounts/{account_id}/dlp/validators/worker/{validator_id}
+  delete:
+    method: DELETE
+    path: /accounts/{account_id}/dlp/validators/worker/{validator_id}
+  params:
+  - name: account_id
+    field: accountID
+  id:
+    param: validator_id
+    from: id
+  envelope: result
+  terraform: []
+  sample:
+    accountID: example-account-id
+    name: Invoice scorer
+    script_tag: 0123456789abcdef0123456789abcdef
+  serverFields:
+    created_at: '2000-01-01T00:00:00Z'
+    referenced_by:
+      entries: []
+      entry_count: 3
+    updated_at: '2000-01-01T00:00:00Z'
+  readiness: fake
+- kind: ZeroTrustOrganizationDohConfiguration
+  group: zerotrust.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: zerotrustorganizationdohconfigurations
+  shape: settings
+  read:
+    method: GET
+    path: /accounts/{account_id}/access/organizations/doh
+  update:
+    method: PUT
+    path: /accounts/{account_id}/access/organizations/doh
+  params:
+  - name: account_id
+    field: accountID
+  writeOnly:
+  - service_token_id
+  envelope: result
+  terraform: []
+  sample:
+    accountID: example-account-id
+    doh_jwt_duration: example-doh-jwt-duration
+  serverFields:
+    client_id: 88bf3b6d86161464f6509f7219099e57.access.example.com
+    created_at: '2014-01-01T05:20:00.12345Z'
+    duration: 60m
+    enabled: true
+    expires_at: '2014-01-01T05:20:00.12345Z'
+    last_seen_at: '2014-01-01T05:20:00.12345Z'
+    leak_report_url: https://github.com/example/repo/blob/main/config.yaml
+    leak_reported_at: '2014-01-01T05:20:00.12345Z'
+    leak_reporter: github
+    name: CI/CD token
+    tags: {}
+    updated_at: '2014-01-01T05:20:00.12345Z'
   readiness: fake
 - kind: ZeroTrustRegionConfiguration
   group: zerotrust.cloudflare.hfl.dev
