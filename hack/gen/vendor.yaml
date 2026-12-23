@@ -129,14 +129,15 @@ overrides:
     /zones/{zone_id}:
       paused: {type: boolean}
       vanity_name_servers: {type: array, items: {type: string, maxLength: 253}}
-    # R2 takes a bucket's jurisdiction in a header (headerFields, headers).
+    # R2 takes a bucket's jurisdiction in a header (headerFields, headers), so
+    # each needs a value: x-hfl-default is the CRD's default.
     /accounts/{account_id}/r2/buckets/{bucket_name}:
-      storageClass: {type: string, enum: [Standard, InfrequentAccess], default: Standard}
-      jurisdiction: {type: string, enum: [default, eu, us, fedramp, fedramp-high], default: default}
+      storageClass: {type: string, enum: [Standard, InfrequentAccess], x-hfl-default: Standard}
+      jurisdiction: {type: string, enum: [default, eu, us, fedramp, fedramp-high], x-hfl-default: default}
     /accounts/{account_id}/r2/buckets/{bucket_name}/domains/custom/{domain}:
-      jurisdiction: {type: string, enum: [default, eu, us, fedramp, fedramp-high], default: default}
+      jurisdiction: {type: string, enum: [default, eu, us, fedramp, fedramp-high], x-hfl-default: default}
     /accounts/{account_id}/event_notifications/r2/{bucket_name}/configuration/queues/{queue_id}:
-      jurisdiction: {type: string, enum: [default, eu, us, fedramp, fedramp-high], default: default}
+      jurisdiction: {type: string, enum: [default, eu, us, fedramp, fedramp-high], x-hfl-default: default}
     # Use milliseconds, the representation Cloudflare reads back.
     /accounts/{account_id}/workflows/settings:
       default_retention:
@@ -466,8 +467,6 @@ overrides:
   listReads:
     /accounts/{account_id}/stream/keys:
       field: id
-  # Deleting one of these loses what Cloudflare keeps no copy of, so it waits
-  # for the deletion annotation.
   # The spec requires these of the caller. Cloudflare gives a ruleset its ID,
   # and a tunnel's last ingress rule has no hostname.
   serverNamed:
@@ -480,6 +479,10 @@ overrides:
   secretOutputs:
     /accounts/{account_id}/cfd_tunnel/{tunnel_id}: [credentials_file, token]
     /accounts/{account_id}/warp_connector/{tunnel_id}: [credentials_file, token]
+  # The spec's own secrets, inside objects: an answer that repeats one stays
+  # out of the status.
+  hide:
+    /accounts/{account_id}/pages/projects/{project_name}: [deployment_configs.preview.env_vars, deployment_configs.production.env_vars]
   # Marked read-only in the spec, though a create requires it.
   writable:
     /accounts/{account_id}/teamnet/routes/{route_id}: [tunnel_id]
@@ -505,6 +508,8 @@ overrides:
     /accounts/{account_id}/r2/buckets/{bucket_name}: [jurisdiction]
     /accounts/{account_id}/r2/buckets/{bucket_name}/domains/custom/{domain}: [jurisdiction]
     /accounts/{account_id}/event_notifications/r2/{bucket_name}/configuration/queues/{queue_id}: [jurisdiction]
+  # Deleting one of these loses what Cloudflare keeps no copy of, so it waits
+  # for the deletion annotation.
   protect:
     /zones/{zone_id}: Deleting this zone deletes its DNS records, rules, certificates and settings, and takes the domain off Cloudflare.
     /accounts/{account_id}/pages/projects/{project_name}: Deleting this project deletes every deployment of its site.
