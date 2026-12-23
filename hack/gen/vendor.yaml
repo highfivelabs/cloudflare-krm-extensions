@@ -82,6 +82,22 @@ overrides:
     /zones/{zone_id}/web3/hostnames/{identifier}/ipfs_universal_path/content_list/entries/{content_list_entry_identifier}: Web3ContentListEntry
     /accounts/{account_id}/custom_csrs/{custom_csr_id}: AccountCustomCsr
   apiSamples:
+    /zones/{zone_id}: {account: {id: example-account-id}, paused: false}
+    /zones/{zone_id}/dns_records/{dns_record_id}: {type: A, name: www.example.com, content: 192.0.2.1, ttl: 3600, proxied: false}
+    /zones/{zone_id}/rulesets/{ruleset_id}:
+      kind: zone
+      rules: [{action: block, expression: http.request.uri.path eq "/admin", description: Block the admin page}]
+    /accounts/{account_id}/rulesets/{ruleset_id}:
+      kind: custom
+      rules: [{action: block, expression: http.request.uri.path eq "/admin", description: Block the admin page}]
+    /accounts/{account_id}/cfd_tunnel/{tunnel_id}/configurations:
+      config: {ingress: [{hostname: app.example.com, service: "http://app.default.svc:80"}, {service: "http_status:404"}]}
+    /accounts/{account_id}/event_notifications/r2/{bucket_name}/configuration/queues/{queue_id}:
+      jurisdiction: default
+      rules: [{actions: [PutObject], prefix: images/}]
+    /accounts/{account_id}/r2/buckets/{bucket_name}: {jurisdiction: default, storageClass: Standard}
+    /accounts/{account_id}/r2/buckets/{bucket_name}/domains/custom/{domain}: {jurisdiction: default, domain: files.example.com}
+    /certificates/{certificate_id}: {hostnames: [example.com, "*.example.com"]}
     /accounts/{account_id}/workers/account-settings:
       green_compute: false
     /accounts/{account_id}/workflows/settings:
@@ -109,6 +125,19 @@ overrides:
       name: primary-group
       members: [{id: example-tunnel-id, type: gre}]
   extraFields:
+    # Only PATCH /zones/{zone_id} takes these (actions).
+    /zones/{zone_id}:
+      paused: {type: boolean}
+      vanity_name_servers: {type: array, items: {type: string, maxLength: 253}}
+    # R2 takes a bucket's jurisdiction in a header (headerFields, headers), so
+    # each needs a value: x-hfl-default is the CRD's default.
+    /accounts/{account_id}/r2/buckets/{bucket_name}:
+      storageClass: {type: string, enum: [Standard, InfrequentAccess], x-hfl-default: Standard}
+      jurisdiction: {type: string, enum: [default, eu, us, fedramp, fedramp-high], x-hfl-default: default}
+    /accounts/{account_id}/r2/buckets/{bucket_name}/domains/custom/{domain}:
+      jurisdiction: {type: string, enum: [default, eu, us, fedramp, fedramp-high], x-hfl-default: default}
+    /accounts/{account_id}/event_notifications/r2/{bucket_name}/configuration/queues/{queue_id}:
+      jurisdiction: {type: string, enum: [default, eu, us, fedramp, fedramp-high], x-hfl-default: default}
     # Use milliseconds, the representation Cloudflare reads back.
     /accounts/{account_id}/workflows/settings:
       default_retention:
@@ -126,6 +155,19 @@ overrides:
     cloudflare_workers_kv_namespace: /accounts/{account_id}/storage/kv/namespaces/{namespace_id}
     cloudflare_page_rule: /zones/{zone_id}/pagerules/{pagerule_id}
     cloudflare_zone_setting: /zones/{zone_id}/settings/{setting_id}
+    # Two certificate APIs: a zone's mTLS client certificates, and Origin CA
+    # certificates, which belong to the user.
+    cloudflare_client_certificate: /zones/{zone_id}/client_certificates/{client_certificate_id}
+    cloudflare_origin_ca_certificate: /certificates/{certificate_id}
+    cloudflare_r2_bucket_event_notification: /accounts/{account_id}/event_notifications/r2/{bucket_name}/configuration/queues/{queue_id}
+    cloudflare_ruleset:
+    - /zones/{zone_id}/rulesets/{ruleset_id}
+    - /accounts/{account_id}/rulesets/{ruleset_id}
+    cloudflare_zero_trust_tunnel_cloudflared: /accounts/{account_id}/cfd_tunnel/{tunnel_id}
+    cloudflare_zero_trust_tunnel_cloudflared_config: /accounts/{account_id}/cfd_tunnel/{tunnel_id}/configurations
+    cloudflare_zero_trust_tunnel_cloudflared_route: /accounts/{account_id}/teamnet/routes/{route_id}
+    cloudflare_zero_trust_tunnel_cloudflared_virtual_network: /accounts/{account_id}/teamnet/virtual_networks/{virtual_network_id}
+    cloudflare_zero_trust_tunnel_warp_connector: /accounts/{account_id}/warp_connector/{tunnel_id}
     # Terraform types whose words differ from their API path's; each path is the one
     # the provider (v5, internal/services/<name>/resource.go) reads.
     cloudflare_account_dns_settings_internal_view: /accounts/{account_id}/dns_settings/views/{view_id}
@@ -425,15 +467,68 @@ overrides:
   listReads:
     /accounts/{account_id}/stream/keys:
       field: id
+  # The spec requires these of the caller. Cloudflare gives a ruleset its ID,
+  # and a tunnel's last ingress rule has no hostname. A Pages variable's value
+  # may come from a Secret (spec.secretRefs), which fills it in afterwards.
+  serverNamed:
+    /zones/{zone_id}/rulesets/{ruleset_id}: id
+    /accounts/{account_id}/rulesets/{ruleset_id}: id
+  optional:
+    /accounts/{account_id}/cfd_tunnel/{tunnel_id}/configurations: ["config.ingress[].hostname"]
+    /accounts/{account_id}/pages/projects/{project_name}: ["deployment_configs.preview.env_vars{}.value", "deployment_configs.production.env_vars{}.value"]
+  # A tunnel's create answers its token (cloudflared's cfapi/tunnel.go), and has
+  # answered its credentials file; the spec leaves both out.
+  secretOutputs:
+    /accounts/{account_id}/cfd_tunnel/{tunnel_id}: [credentials_file, token]
+    /accounts/{account_id}/warp_connector/{tunnel_id}: [credentials_file, token]
+  # The spec's own secrets, inside objects: an answer that repeats one stays
+  # out of the status.
+  hide:
+    /accounts/{account_id}/pages/projects/{project_name}: [deployment_configs.preview.env_vars, deployment_configs.production.env_vars]
+  # Marked read-only in the spec, though a create requires it.
+  writable:
+    /accounts/{account_id}/teamnet/routes/{route_id}: [tunnel_id]
+  # The API answers a deleted one with 200 and its deleted_at set.
+  goneIf:
+    /accounts/{account_id}/cfd_tunnel/{tunnel_id}: [deleted_at]
+    /accounts/{account_id}/warp_connector/{tunnel_id}: [deleted_at]
+    /accounts/{account_id}/teamnet/routes/{route_id}: [deleted_at]
+    /accounts/{account_id}/teamnet/virtual_networks/{virtual_network_id}: [deleted_at]
+    /accounts/{account_id}/zerotrust/routes/hostname/{hostname_route_id}: [deleted_at]
+    /accounts/{account_id}/zerotrust/subnets/warp/{subnet_id}: [deleted_at]
+  headers:
+    /accounts/{account_id}/r2/buckets/{bucket_name}: {create: {cf-r2-jurisdiction: "{jurisdiction}"}, read: {cf-r2-jurisdiction: "{jurisdiction}"}, update: {cf-r2-jurisdiction: "{jurisdiction}", cf-r2-storage-class: "{storageClass}"}, delete: {cf-r2-jurisdiction: "{jurisdiction}"}}
+    /accounts/{account_id}/r2/buckets/{bucket_name}/domains/custom/{domain}: {create: {cf-r2-jurisdiction: "{jurisdiction}"}, read: {cf-r2-jurisdiction: "{jurisdiction}"}, update: {cf-r2-jurisdiction: "{jurisdiction}"}, delete: {cf-r2-jurisdiction: "{jurisdiction}"}}
+    /accounts/{account_id}/event_notifications/r2/{bucket_name}/configuration/queues/{queue_id}: {read: {cf-r2-jurisdiction: "{jurisdiction}"}, update: {cf-r2-jurisdiction: "{jurisdiction}"}, delete: {cf-r2-jurisdiction: "{jurisdiction}"}}
+  # PATCH /zones/{zone_id} changes one property a call.
+  actions:
+    /zones/{zone_id}:
+    - {fields: [type], calls: [{method: PATCH, path: "/zones/{zone_id}", request: {type: type}}]}
+    - {fields: [paused], calls: [{method: PATCH, path: "/zones/{zone_id}", request: {paused: paused}}]}
+    - {fields: [vanity_name_servers], calls: [{method: PATCH, path: "/zones/{zone_id}", request: {vanity_name_servers: vanity_name_servers}}]}
+  headerFields:
+    /accounts/{account_id}/r2/buckets/{bucket_name}: [jurisdiction]
+    /accounts/{account_id}/r2/buckets/{bucket_name}/domains/custom/{domain}: [jurisdiction]
+    /accounts/{account_id}/event_notifications/r2/{bucket_name}/configuration/queues/{queue_id}: [jurisdiction]
+  # Deleting one of these loses what Cloudflare keeps no copy of, so it waits
+  # for the deletion annotation.
+  protect:
+    /zones/{zone_id}: Deleting this zone deletes its DNS records, rules, certificates and settings, and takes the domain off Cloudflare.
+    /accounts/{account_id}/pages/projects/{project_name}: Deleting this project deletes every deployment of its site.
   # One API resource for several Terraform types, or separate names for scopes.
   kindNames:
     /accounts/{account_id}/firewall/payload_logging/key: WafAccountPayloadLoggingKey
     /accounts/{account_id}/dlp/entries/{entry_id}: ZeroTrustDlpEntry
     /zones/{zone_id}/firewall/payload_logging/key: WafZonePayloadLoggingKey
+    /accounts/{account_id}/rulesets/{ruleset_id}: AccountRuleset
+    /zones/{zone_id}/rulesets/{ruleset_id}: Ruleset
     /zones/{zone_id}/snippets/{snippet_name}: Snippet
   # Where a create's response keeps the new object's ID, when it is not "id"
   # (found by the live run).
   idFrom:
+    /accounts/{account_id}/r2/buckets/{bucket_name}: name
+    /accounts/{account_id}/pages/projects/{project_name}: name
+    /accounts/{account_id}/pages/projects/{project_name}/domains/{domain_name}: name
     /accounts/{account_id}/d1/database/{database_id}: uuid
     /accounts/{account_id}/moq/relays/{relay_id}: uid
     /accounts/{account_id}/flagship/apps/{app_id}/flags/{flag_key}: key
@@ -457,14 +552,24 @@ overrides:
   # Sent but never read back as sent (the live run): a certificate is read
   # back re-encoded, a CSR and a version's module source not at all.
   writeOnly:
+    # A read answers a secret variable's value empty.
+    /accounts/{account_id}/pages/projects/{project_name}: [deployment_configs.preview.env_vars, deployment_configs.production.env_vars]
     /accounts/{account_id}/mtls_certificates/{mtls_certificate_id}: [certificates]
-    /certificates/{certificate_id}: [csr]
+    # A create answers requested_validity, a read does not (the live run).
+    /certificates/{certificate_id}: [csr, requested_validity]
     /accounts/{account_id}/workers/workers/{worker_id}/versions/{version_id}: [modules]
     # Read back as text, not as the object sent.
     /accounts/{account_id}/ai-gateway/custom-providers/costs/{id}: [token_pricing]
   # Fields only the create takes: the PATCH refuses them (the live run:
   # D1 7400 "Unrecognized key 'name'"; Flagship 400 "Unrecognized keys").
   createOnly:
+    /zones/{zone_id}: [account, name]
+    /accounts/{account_id}/r2/buckets/{bucket_name}: [locationHint, name]
+    /accounts/{account_id}/r2/buckets/{bucket_name}/domains/custom/{domain}: [domain, zoneId]
+    /accounts/{account_id}/cfd_tunnel/{tunnel_id}: [config_src]
+    /accounts/{account_id}/warp_connector/{tunnel_id}: [ha]
+    /accounts/{account_id}/pages/projects/{project_name}: [name]
+    /accounts/{account_id}/teamnet/virtual_networks/{virtual_network_id}: [is_default]
     # The nameserver-set PATCH only accepts name.
     /accounts/{account_id}/dns_settings/nameserver_sets/{nameserver_set_id}: [advanced, ip_set, nameservers]
     # The update request only accepts limit.
@@ -493,6 +598,10 @@ overrides:
   # The bulk POST .../api_gateway/operations takes an array; leaving it out
   # pairs the single-operation POST .../operations/item (overrides.creates).
   excludeOperationIdPrefixes:
+  # Not an update: one asks for a certificate's reactivation, the other tries
+  # a domain's validation again.
+  - client-certificate-for-a-zone-edit-client-certificate
+  - pages-domains-patch-domain
   - api-shield-endpoint-management-add-operations-to-a-zone
   # The provider sets the organization up with PUT (a settings kind), and
   # sets a waiting room's rules all at once with PUT; the POSTs beside them
@@ -544,3 +653,33 @@ hardBlocks:
   cloudflare_logpush_ownership_challenge: >-
     A one-off action (`POST .../logpush/ownership` sends a challenge file to a
     destination); the provider's resource has no read, update or delete.
+# What a user needs to know and the schema can't say.
+describe:
+  AccountRuleset:
+    spec.rules: The whole list, in order. A rule keeps its ID across a change only if it has a ref.
+  ClientCertificate:
+    spec.csr: Fixed once the certificate is issued, as is validity_days. Deleting the object revokes the certificate.
+  DnsRecord:
+    spec.ttl: In seconds. 1 means automatic, which a proxied record always reads back.
+    spec.data: The parts of a record that has no single content, such as SRV or CAA.
+  OriginCaCertificate:
+    spec.csr: A certificate signing request for a key you hold. Deleting the object revokes the certificate.
+  PagesProject:
+    spec.deployment_configs.preview.env_vars: Compared only when the spec changes, as Cloudflare never returns a secret's value. Fill a secret_text value through spec.secretRefs, under deployment_configs.preview.env_vars.NAME.value. Set a variable to null to remove it.
+    spec.deployment_configs.production.env_vars: Compared only when the spec changes, as Cloudflare never returns a secret's value. Fill a secret_text value through spec.secretRefs, under deployment_configs.production.env_vars.NAME.value. Set a variable to null to remove it.
+  R2Bucket:
+    spec.jurisdiction: Fixed once the bucket exists. A domain or notification of the bucket needs the same one.
+    spec.locationHint: Counts only when the bucket is made.
+    spec.storageClass: For objects uploaded from now on. A change made elsewhere is not seen.
+  Ruleset:
+    spec.kind: zone for the zone's own rules in a phase, of which there is one ruleset a phase.
+    spec.rules: The whole list, in order. A rule keeps its ID across a change only if it has a ref.
+  Zone:
+    spec.account.id: Fixed once the zone exists, as is name.
+    spec.vanity_name_servers: Custom name servers. Business and Enterprise plans only.
+  ZeroTrustTunnelCloudflared:
+    spec.config_src: cloudflare for a tunnel configured by a ZeroTrustTunnelCloudflaredConfig, local for one configured by its own file. Fixed once the tunnel exists.
+    spec.writeSecretRef.name: Cloudflare answers the token that cloudflared runs with when the tunnel is made. It is under the key token.
+    spec.tunnel_secret: At least 32 bytes in base64. Supply it through spec.secretRefs.tunnel_secret. Cloudflare never returns it.
+  ZeroTrustTunnelCloudflaredConfig:
+    spec.config.ingress: In order. The last rule has a service and no hostname, and catches the rest.

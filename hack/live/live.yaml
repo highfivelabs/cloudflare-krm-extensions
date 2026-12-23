@@ -231,7 +231,7 @@ kinds:
   spec: {accountID: "{{cred:accountId}}", hostname: "{{name}}.{{cred:zoneName}}", service: "{{run}}", zone_id: "{{cred:zoneId}}", zone_name: "{{cred:zoneName}}"}
 
 # Zone-scoped kinds.
-- kind: ClientCertificate
+- kind: OriginCaCertificate
   replaceSample: true
   stays: the delete revokes; a revoked Origin CA certificate still reads, with revoked_at set
   spec:

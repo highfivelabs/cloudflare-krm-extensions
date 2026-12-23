@@ -1267,95 +1267,51 @@ kinds:
   shape: crud
   create:
     method: POST
-    path: /certificates
+    path: /zones/{zone_id}/client_certificates
   read:
     method: GET
-    path: /certificates/{certificate_id}
+    path: /zones/{zone_id}/client_certificates/{client_certificate_id}
   delete:
     method: DELETE
-    path: /certificates/{certificate_id}
+    path: /zones/{zone_id}/client_certificates/{client_certificate_id}
+  params:
+  - name: zone_id
+    field: zoneID
   id:
-    param: certificate_id
+    param: client_certificate_id
     from: id
-  writeOnly:
-  - csr
-  - zone_id
   envelope: result
   terraform:
   - cloudflare_client_certificate
   sample:
-    hostnames: []
-    request_type: origin-rsa
+    zoneID: example-zone-id
     csr: '-----BEGIN CERTIFICATE REQUEST-----
 
-      MIICxzCCAa8CAQAwSDELMAkGA1UEBhMCVVMxFjAUBgNVBAgTDVNhbiBGcmFuY2lz
-
-      Y28xCzAJBgNVBAcTAkNBMRQwEgYDVQQDEwtleGFtcGxlLm5ldDCCASIwDQYJKoZI
-
-      hvcNAQEBBQADggEPADCCAQoCggEBALxejtu4b+jPdFeFi6OUsye8TYJQBm3WfCvL
-
-      Hu5EvijMO/4Z2TImwASbwUF7Ir8OLgH+mGlQZeqyNvGoSOMEaZVXcYfpR1hlVak8
-
-      4GGVr+04IGfOCqaBokaBFIwzclGZbzKmLGwIQioNxGfqFm6RGYGA3be2Je2iseBc
-
-      N8GV1wYmvYE0RR+yWweJCTJ157exyRzu7sVxaEW9F87zBQLyOnwXc64rflXslRqi
-
-      g7F7w5IaQYOl8yvmk/jEPCAha7fkiUfEpj4N12+oPRiMvleJF98chxjD4MH39c5I
-
-      uOslULhrWunfh7GB1jwWNA9y44H0snrf+xvoy2TcHmxvma9Eln8CAwEAAaA6MDgG
-
-      CSqGSIb3DQEJDjErMCkwJwYDVR0RBCAwHoILZXhhbXBsZS5uZXSCD3d3dy5leGFt
-
-      cGxlLm5ldDANBgkqhkiG9w0BAQsFAAOCAQEAcBaX6dOnI8ncARrI9ZSF2AJX+8mx
-
-      pTHY2+Y2C0VvrVDGMtbBRH8R9yMbqWtlxeeNGf//LeMkSKSFa4kbpdx226lfui8/
-
-      auRDBTJGx2R1ccUxmLZXx4my0W5iIMxunu+kez+BDlu7bTT2io0uXMRHue4i6quH
-
-      yc5ibxvbJMjR7dqbcanVE10/34oprzXQsJ/VmSuZNXtjbtSKDlmcpw6To/eeAJ+J
-
-      hXykcUihvHyG4A1m2R6qpANBjnA0pHexfwM/SgfzvpbvUg0T1ubmer8BgTwCKIWs
-
-      dcWYTthM51JIqRBfNqy4QcBnX+GY05yltEEswQI55wdiS3CjTTA67sdbcQ==
+      MIICY....
 
       -----END CERTIFICATE REQUEST-----'
+    validity_days: 3650
   serverFields:
     certificate: '-----BEGIN CERTIFICATE-----
 
-      MIICvDCCAaQCAQAwdzELMAkGA1UEBhMCVVMxDTALBgNVBAgMBFV0YWgxDzANBgNV
-
-      BAcMBkxpbmRvbjEWMBQGA1UECgwNRGlnaUNlcnQgSW5jLjERMA8GA1UECwwIRGln
-
-      aUNlcnQxHTAbBgNVBAMMFGV4YW1wbGUuZGlnaWNlcnQuY29tMIIBIjANBgkqhkiG
-
-      9w0BAQEFAAOCAQ8AMIIBCgKCAQEA8+To7d+2kPWeBv/orU3LVbJwDrSQbeKamCmo
-
-      wp5bqDxIwV20zqRb7APUOKYoVEFFOEQs6T6gImnIolhbiH6m4zgZ/CPvWBOkZc+c
-
-      1Po2EmvBz+AD5sBdT5kzGQA6NbWyZGldxRthNLOs1efOhdnWFuhI162qmcflgpiI
-
-      WDuwq4C9f+YkeJhNn9dF5+owm8cOQmDrV8NNdiTqin8q3qYAHHJRW28glJUCZkTZ
-
-      wIaSR6crBQ8TbYNE0dc+Caa3DOIkz1EOsHWzTx+n0zKfqcbgXi4DJx+C1bjptYPR
-
-      BPZL8DAeWuA8ebudVT44yEp82G96/Ggcf7F33xMxe0yc+Xa6owIDAQABoAAwDQYJ
-
-      KoZIhvcNAQEFBQADggEBAB0kcrFccSmFDmxox0Ne01UIqSsDqHgL+XmHTXJwre6D
-
-      hJSZwbvEtOK0G3+dr4Fs11WuUNt5qcLsx5a8uk4G6AKHMzuhLsJ7XZjgmQXGECpY
-
-      Q4mC3yT3ZoCGpIXbw+iP3lmEEXgaQL0Tx5LFl/okKbKYwIqNiyKWOMj7ZR/wxWg/
-
-      ZDGRs55xuoeLDJ/ZRFf9bI+IaCUd1YrfYcHIl3G87Av+r49YVwqRDT0VDV7uLgqn
-
-      29XI1PpVUNCPQGn9p/eX6Qo7vpDaPybRtA2R7XLKjQaF9oXWeCUqy1hvJac9QFO2
-
-      97Ob1alpHPoZ7mWiEuJwjBPii6a9M9G30nUo39lBi1w=
+      MIIDmDCCAoC...dhDDE
 
       -----END CERTIFICATE-----'
-    expires_on: 2014-01-01 05:20:00 +0000 UTC
-    revoked_at: '2024-09-06T18:43:47.928893Z'
-  readiness: live
+    certificate_authority: {}
+    common_name: Cloudflare
+    country: US
+    expires_on: '2033-02-20T23:18:00Z'
+    fingerprint_sha256: 256c24690243359fb8cf139a125bd05ebf1d968b71e4caf330718e9f5c8a89ea
+    issued_on: '2023-02-23T23:18:00Z'
+    location: Somewhere
+    organization: Organization
+    organizational_unit: Organizational Unit
+    serial_number: 3bb94ff144ac567b9f75ad664b6c55f8d5e48182
+    signature: SHA256WithRSA
+    ski: 8e375af1389a069a0f921f8cc8e1eb12d784b949
+    state: CA
+    status: active
+  readiness: fake
 - kind: CloudConnectorRules
   group: cloud.cloudflare.hfl.dev
   version: v1alpha1
@@ -2093,6 +2049,47 @@ kinds:
   serverFields:
     dns_firewall_ips: []
     modified_on: '2014-01-01T05:20:00.12345Z'
+  readiness: fake
+- kind: DnsRecord
+  group: dns.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: dnsrecords
+  shape: crud
+  create:
+    method: POST
+    path: /zones/{zone_id}/dns_records
+  read:
+    method: GET
+    path: /zones/{zone_id}/dns_records/{dns_record_id}
+  update:
+    method: PATCH
+    path: /zones/{zone_id}/dns_records/{dns_record_id}
+  delete:
+    method: DELETE
+    path: /zones/{zone_id}/dns_records/{dns_record_id}
+  params:
+  - name: zone_id
+    field: zoneID
+  id:
+    param: dns_record_id
+    from: id
+  envelope: result
+  terraform:
+  - cloudflare_dns_record
+  sample:
+    zoneID: example-zone-id
+    type: A
+    name: www.example.com
+    content: 192.0.2.1
+    ttl: 3600
+    proxied: false
+  serverFields:
+    comment_modified_on: '2024-01-01T05:20:00.12345Z'
+    created_on: '2014-01-01T05:20:00.12345Z'
+    meta: {}
+    modified_on: '2014-01-01T05:20:00.12345Z'
+    proxiable: true
+    tags_modified_on: '2025-01-01T05:20:00.12345Z'
   readiness: fake
 - kind: DnsZoneTransfersAcl
   group: dns.cloudflare.hfl.dev
@@ -4153,6 +4150,105 @@ kinds:
     organizationID: example-organization-id
     business_address: example-business-address
   readiness: fake
+- kind: OriginCaCertificate
+  group: origin.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: origincacertificates
+  shape: crud
+  create:
+    method: POST
+    path: /certificates
+  read:
+    method: GET
+    path: /certificates/{certificate_id}
+  delete:
+    method: DELETE
+    path: /certificates/{certificate_id}
+  id:
+    param: certificate_id
+    from: id
+  writeOnly:
+  - csr
+  - requested_validity
+  - zone_id
+  envelope: result
+  terraform:
+  - cloudflare_origin_ca_certificate
+  sample:
+    hostnames:
+    - example.com
+    - "*.example.com"
+    request_type: origin-rsa
+    csr: '-----BEGIN CERTIFICATE REQUEST-----
+
+      MIICxzCCAa8CAQAwSDELMAkGA1UEBhMCVVMxFjAUBgNVBAgTDVNhbiBGcmFuY2lz
+
+      Y28xCzAJBgNVBAcTAkNBMRQwEgYDVQQDEwtleGFtcGxlLm5ldDCCASIwDQYJKoZI
+
+      hvcNAQEBBQADggEPADCCAQoCggEBALxejtu4b+jPdFeFi6OUsye8TYJQBm3WfCvL
+
+      Hu5EvijMO/4Z2TImwASbwUF7Ir8OLgH+mGlQZeqyNvGoSOMEaZVXcYfpR1hlVak8
+
+      4GGVr+04IGfOCqaBokaBFIwzclGZbzKmLGwIQioNxGfqFm6RGYGA3be2Je2iseBc
+
+      N8GV1wYmvYE0RR+yWweJCTJ157exyRzu7sVxaEW9F87zBQLyOnwXc64rflXslRqi
+
+      g7F7w5IaQYOl8yvmk/jEPCAha7fkiUfEpj4N12+oPRiMvleJF98chxjD4MH39c5I
+
+      uOslULhrWunfh7GB1jwWNA9y44H0snrf+xvoy2TcHmxvma9Eln8CAwEAAaA6MDgG
+
+      CSqGSIb3DQEJDjErMCkwJwYDVR0RBCAwHoILZXhhbXBsZS5uZXSCD3d3dy5leGFt
+
+      cGxlLm5ldDANBgkqhkiG9w0BAQsFAAOCAQEAcBaX6dOnI8ncARrI9ZSF2AJX+8mx
+
+      pTHY2+Y2C0VvrVDGMtbBRH8R9yMbqWtlxeeNGf//LeMkSKSFa4kbpdx226lfui8/
+
+      auRDBTJGx2R1ccUxmLZXx4my0W5iIMxunu+kez+BDlu7bTT2io0uXMRHue4i6quH
+
+      yc5ibxvbJMjR7dqbcanVE10/34oprzXQsJ/VmSuZNXtjbtSKDlmcpw6To/eeAJ+J
+
+      hXykcUihvHyG4A1m2R6qpANBjnA0pHexfwM/SgfzvpbvUg0T1ubmer8BgTwCKIWs
+
+      dcWYTthM51JIqRBfNqy4QcBnX+GY05yltEEswQI55wdiS3CjTTA67sdbcQ==
+
+      -----END CERTIFICATE REQUEST-----'
+  serverFields:
+    certificate: '-----BEGIN CERTIFICATE-----
+
+      MIICvDCCAaQCAQAwdzELMAkGA1UEBhMCVVMxDTALBgNVBAgMBFV0YWgxDzANBgNV
+
+      BAcMBkxpbmRvbjEWMBQGA1UECgwNRGlnaUNlcnQgSW5jLjERMA8GA1UECwwIRGln
+
+      aUNlcnQxHTAbBgNVBAMMFGV4YW1wbGUuZGlnaWNlcnQuY29tMIIBIjANBgkqhkiG
+
+      9w0BAQEFAAOCAQ8AMIIBCgKCAQEA8+To7d+2kPWeBv/orU3LVbJwDrSQbeKamCmo
+
+      wp5bqDxIwV20zqRb7APUOKYoVEFFOEQs6T6gImnIolhbiH6m4zgZ/CPvWBOkZc+c
+
+      1Po2EmvBz+AD5sBdT5kzGQA6NbWyZGldxRthNLOs1efOhdnWFuhI162qmcflgpiI
+
+      WDuwq4C9f+YkeJhNn9dF5+owm8cOQmDrV8NNdiTqin8q3qYAHHJRW28glJUCZkTZ
+
+      wIaSR6crBQ8TbYNE0dc+Caa3DOIkz1EOsHWzTx+n0zKfqcbgXi4DJx+C1bjptYPR
+
+      BPZL8DAeWuA8ebudVT44yEp82G96/Ggcf7F33xMxe0yc+Xa6owIDAQABoAAwDQYJ
+
+      KoZIhvcNAQEFBQADggEBAB0kcrFccSmFDmxox0Ne01UIqSsDqHgL+XmHTXJwre6D
+
+      hJSZwbvEtOK0G3+dr4Fs11WuUNt5qcLsx5a8uk4G6AKHMzuhLsJ7XZjgmQXGECpY
+
+      Q4mC3yT3ZoCGpIXbw+iP3lmEEXgaQL0Tx5LFl/okKbKYwIqNiyKWOMj7ZR/wxWg/
+
+      ZDGRs55xuoeLDJ/ZRFf9bI+IaCUd1YrfYcHIl3G87Av+r49YVwqRDT0VDV7uLgqn
+
+      29XI1PpVUNCPQGn9p/eX6Qo7vpDaPybRtA2R7XLKjQaF9oXWeCUqy1hvJac9QFO2
+
+      97Ob1alpHPoZ7mWiEuJwjBPii6a9M9G30nUo39lBi1w=
+
+      -----END CERTIFICATE-----'
+    expires_on: 2014-01-01 05:20:00 +0000 UTC
+    revoked_at: '2024-09-06T18:43:47.928893Z'
+  readiness: live
 - kind: OriginCloudRegion
   group: origin.cloudflare.hfl.dev
   version: v1alpha1
@@ -4278,6 +4374,189 @@ kinds:
     enabled: true
     value: script-src 'none';
   readiness: fake
+- kind: PagesDomain
+  group: pages.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: pagesdomains
+  shape: crud
+  create:
+    method: POST
+    path: /accounts/{account_id}/pages/projects/{project_name}/domains
+  read:
+    method: GET
+    path: /accounts/{account_id}/pages/projects/{project_name}/domains/{domain_name}
+  delete:
+    method: DELETE
+    path: /accounts/{account_id}/pages/projects/{project_name}/domains/{domain_name}
+  params:
+  - name: account_id
+    field: accountID
+  - name: project_name
+    field: projectName
+  id:
+    param: domain_name
+    from: name
+  envelope: result
+  terraform:
+  - cloudflare_pages_domain
+  sample:
+    accountID: example-account-id
+    projectName: example-project-name
+    name: example.com
+  serverFields:
+    certificate_authority: lets_encrypt
+    created_on: example-created-on
+    domain_id: example-domain-id
+    id: example-id
+    status: initializing
+    validation_data:
+      status: initializing
+      method: http
+    verification_data:
+      status: pending
+    zone_tag: example-zone-tag
+  readiness: fake
+- kind: PagesProject
+  group: pages.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: pagesprojects
+  shape: crud
+  create:
+    method: POST
+    path: /accounts/{account_id}/pages/projects
+  read:
+    method: GET
+    path: /accounts/{account_id}/pages/projects/{project_name}
+  update:
+    method: PATCH
+    path: /accounts/{account_id}/pages/projects/{project_name}
+  delete:
+    method: DELETE
+    path: /accounts/{account_id}/pages/projects/{project_name}
+  params:
+  - name: account_id
+    field: accountID
+  id:
+    param: project_name
+    from: name
+  writeOnly:
+  - deployment_configs.preview.env_vars
+  - deployment_configs.production.env_vars
+  createOnly:
+  - name
+  envelope: result
+  terraform:
+  - cloudflare_pages_project
+  sample:
+    accountID: example-account-id
+    name: my-pages-app
+    production_branch: main
+  serverFields:
+    build_image_auto_upgrade:
+      from_version: 1
+      to_version: 3
+    canonical_deployment:
+      aliases: []
+      build_config:
+        web_analytics_tag: cee1c73f6e4743d0b5e6bb1a0bcaabcc
+        web_analytics_token: 021e1057c18547eca7b79f2516f06o7x
+      created_on: '2021-03-09T00:55:03.923456Z'
+      deployment_trigger:
+        type: ad_hoc
+        metadata:
+          branch: main
+          commit_hash: ad9ccd918a81025731e10e40267e11273a263421
+          commit_message: Update index.html
+          commit_dirty: false
+      env_vars: {}
+      environment: preview
+      id: f64788e9-fccd-4d4a-a28a-cb84f88f6
+      is_skipped: true
+      latest_stage:
+        name: deploy
+        started_on: '2021-03-09T00:55:03.923456Z'
+        ended_on: '2021-03-09T00:58:59.045655'
+        status: success
+      modified_on: '2021-03-09T00:58:59.045655'
+      project_id: 7b162ea7-7367-4d67-bcde-1160995d5
+      project_name: this-is-my-project-01
+      short_id: f64788e9
+      source:
+        type: github
+        config:
+          deployments_enabled: true
+          owner: my-org
+          owner_id: '12345678'
+          path_excludes: []
+          path_includes: []
+          pr_comments_enabled: true
+          preview_branch_excludes: []
+          preview_branch_includes: []
+          preview_deployment_setting: all
+          production_branch: main
+          production_deployments_enabled: true
+          repo_id: '12345678'
+          repo_name: my-repo
+      stages: []
+      url: https://f64788e9.ninjakittens.pages.dev
+    created_on: '2017-01-01T00:00:00Z'
+    domains: []
+    framework: example-framework
+    framework_version: example-framework-version
+    id: 7b162ea7-7367-4d67-bcde-1160995d5
+    latest_deployment:
+      aliases: []
+      build_config:
+        web_analytics_tag: cee1c73f6e4743d0b5e6bb1a0bcaabcc
+        web_analytics_token: 021e1057c18547eca7b79f2516f06o7x
+      created_on: '2021-03-09T00:55:03.923456Z'
+      deployment_trigger:
+        type: ad_hoc
+        metadata:
+          branch: main
+          commit_hash: ad9ccd918a81025731e10e40267e11273a263421
+          commit_message: Update index.html
+          commit_dirty: false
+      env_vars: {}
+      environment: preview
+      id: f64788e9-fccd-4d4a-a28a-cb84f88f6
+      is_skipped: true
+      latest_stage:
+        name: deploy
+        started_on: '2021-03-09T00:55:03.923456Z'
+        ended_on: '2021-03-09T00:58:59.045655'
+        status: success
+      modified_on: '2021-03-09T00:58:59.045655'
+      project_id: 7b162ea7-7367-4d67-bcde-1160995d5
+      project_name: this-is-my-project-01
+      short_id: f64788e9
+      source:
+        type: github
+        config:
+          deployments_enabled: true
+          owner: my-org
+          owner_id: '12345678'
+          path_excludes: []
+          path_includes: []
+          pr_comments_enabled: true
+          preview_branch_excludes: []
+          preview_branch_includes: []
+          preview_deployment_setting: all
+          production_branch: main
+          production_deployments_enabled: true
+          repo_id: '12345678'
+          repo_name: my-repo
+      stages: []
+      url: https://f64788e9.ninjakittens.pages.dev
+    preview_script_name: pages-worker--1234567-preview
+    production_script_name: pages-worker--1234567-production
+    subdomain: helloworld.pages.dev
+    uses_functions: true
+  protect: Deleting this project deletes every deployment of its site.
+  readiness: fake
+  secretOutputs:
+  - deployment_configs.preview.env_vars
+  - deployment_configs.production.env_vars
 - kind: Pipeline
   group: pipeline.cloudflare.hfl.dev
   version: v1alpha1
@@ -4489,6 +4768,59 @@ kinds:
     created_on: '2000-01-01T00:00:00Z'
     queue_name: example-queue
   readiness: fake
+- kind: R2Bucket
+  group: r2.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: r2buckets
+  shape: crud
+  create:
+    method: POST
+    path: /accounts/{account_id}/r2/buckets
+    headers:
+      cf-r2-jurisdiction: "{jurisdiction}"
+  read:
+    method: GET
+    path: /accounts/{account_id}/r2/buckets/{bucket_name}
+    headers:
+      cf-r2-jurisdiction: "{jurisdiction}"
+  update:
+    method: PATCH
+    path: /accounts/{account_id}/r2/buckets/{bucket_name}
+    headers:
+      cf-r2-jurisdiction: "{jurisdiction}"
+      cf-r2-storage-class: "{storageClass}"
+  delete:
+    method: DELETE
+    path: /accounts/{account_id}/r2/buckets/{bucket_name}
+    headers:
+      cf-r2-jurisdiction: "{jurisdiction}"
+  params:
+  - name: account_id
+    field: accountID
+  id:
+    param: bucket_name
+    from: name
+  writeOnly:
+  - locationHint
+  - storageClass
+  createOnly:
+  - locationHint
+  - name
+  envelope: result
+  terraform:
+  - cloudflare_r2_bucket
+  sample:
+    accountID: example-account-id
+    name: example-bucket
+    jurisdiction: default
+    storageClass: Standard
+  serverFields:
+    creation_date: example-creation-date
+    location: apac
+    storage_class: Standard
+  queryFields:
+  - jurisdiction
+  readiness: fake
 - kind: R2BucketCors
   group: r2.cloudflare.hfl.dev
   version: v1alpha1
@@ -4514,6 +4846,53 @@ kinds:
   sample:
     accountID: example-account-id
     bucketName: example-bucket-name
+  readiness: fake
+- kind: R2BucketEventNotification
+  group: r2.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: r2bucketeventnotifications
+  shape: upsert
+  read:
+    method: GET
+    path: /accounts/{account_id}/event_notifications/r2/{bucket_name}/configuration/queues/{queue_id}
+    headers:
+      cf-r2-jurisdiction: "{jurisdiction}"
+  update:
+    method: PUT
+    path: /accounts/{account_id}/event_notifications/r2/{bucket_name}/configuration/queues/{queue_id}
+    headers:
+      cf-r2-jurisdiction: "{jurisdiction}"
+  delete:
+    method: DELETE
+    path: /accounts/{account_id}/event_notifications/r2/{bucket_name}/configuration/queues/{queue_id}
+    headers:
+      cf-r2-jurisdiction: "{jurisdiction}"
+  params:
+  - name: account_id
+    field: accountID
+  - name: bucket_name
+    field: bucketName
+  - name: queue_id
+    field: queueID
+  writeOnly:
+  - jurisdiction
+  envelope: result
+  terraform:
+  - cloudflare_r2_bucket_event_notification
+  sample:
+    accountID: example-account-id
+    bucketName: example-bucket-name
+    queueID: example-queue-id
+    rules:
+    - actions:
+      - PutObject
+      prefix: images/
+    jurisdiction: default
+  serverFields:
+    queueId: 11111aa1-11aa-111a-a1a1-a1a111a11a11
+    queueName: first-queue
+  queryFields:
+  - jurisdiction
   readiness: fake
 - kind: R2BucketLifecycle
   group: r2.cloudflare.hfl.dev
@@ -4591,6 +4970,62 @@ kinds:
     bucketName: example-bucket-name
   serverFields:
     enabled: true
+  readiness: fake
+- kind: R2CustomDomain
+  group: r2.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: r2customdomains
+  shape: crud
+  create:
+    method: POST
+    path: /accounts/{account_id}/r2/buckets/{bucket_name}/domains/custom
+    headers:
+      cf-r2-jurisdiction: "{jurisdiction}"
+  read:
+    method: GET
+    path: /accounts/{account_id}/r2/buckets/{bucket_name}/domains/custom/{domain}
+    headers:
+      cf-r2-jurisdiction: "{jurisdiction}"
+  update:
+    method: PUT
+    path: /accounts/{account_id}/r2/buckets/{bucket_name}/domains/custom/{domain}
+    headers:
+      cf-r2-jurisdiction: "{jurisdiction}"
+  delete:
+    method: DELETE
+    path: /accounts/{account_id}/r2/buckets/{bucket_name}/domains/custom/{domain}
+    headers:
+      cf-r2-jurisdiction: "{jurisdiction}"
+  params:
+  - name: account_id
+    field: accountID
+  - name: bucket_name
+    field: bucketName
+  id:
+    param: domain
+    from: domain
+  writeOnly:
+  - jurisdiction
+  createOnly:
+  - domain
+  - zoneId
+  envelope: result
+  terraform:
+  - cloudflare_r2_custom_domain
+  sample:
+    accountID: example-account-id
+    bucketName: example-bucket-name
+    domain: files.example.com
+    zoneId: example-zoneId
+    enabled: true
+    jurisdiction: default
+  serverFields:
+    status:
+      ssl: initializing
+      ownership: pending
+    zoneName: example-zoneName
+  queryFields:
+  - jurisdiction
   readiness: fake
 - kind: R2ManagedDomain
   group: r2.cloudflare.hfl.dev
@@ -4675,6 +5110,88 @@ kinds:
   serverFields:
     editable: true
     modified_on: '2014-01-01T05:20:00.12345Z'
+  readiness: fake
+- kind: AccountRuleset
+  group: account.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: accountrulesets
+  shape: crud
+  create:
+    method: POST
+    path: /accounts/{account_id}/rulesets
+  read:
+    method: GET
+    path: /accounts/{account_id}/rulesets/{ruleset_id}
+  update:
+    method: PUT
+    path: /accounts/{account_id}/rulesets/{ruleset_id}
+    carry:
+    - id
+  delete:
+    method: DELETE
+    path: /accounts/{account_id}/rulesets/{ruleset_id}
+  params:
+  - name: account_id
+    field: accountID
+  id:
+    param: ruleset_id
+    from: id
+  envelope: result
+  terraform:
+  - cloudflare_ruleset
+  sample:
+    accountID: example-account-id
+    kind: custom
+    name: My ruleset
+    phase: http_request_firewall_custom
+    rules:
+    - action: block
+      expression: http.request.uri.path eq "/admin"
+      description: Block the admin page
+  serverFields:
+    last_updated: '2000-01-01T00:00:00Z'
+    version: '1'
+  readiness: fake
+- kind: Ruleset
+  group: ruleset.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: rulesets
+  shape: crud
+  create:
+    method: POST
+    path: /zones/{zone_id}/rulesets
+  read:
+    method: GET
+    path: /zones/{zone_id}/rulesets/{ruleset_id}
+  update:
+    method: PUT
+    path: /zones/{zone_id}/rulesets/{ruleset_id}
+    carry:
+    - id
+  delete:
+    method: DELETE
+    path: /zones/{zone_id}/rulesets/{ruleset_id}
+  params:
+  - name: zone_id
+    field: zoneID
+  id:
+    param: ruleset_id
+    from: id
+  envelope: result
+  terraform:
+  - cloudflare_ruleset
+  sample:
+    zoneID: example-zone-id
+    kind: zone
+    name: My ruleset
+    phase: http_request_firewall_custom
+    rules:
+    - action: block
+      expression: http.request.uri.path eq "/admin"
+      description: Block the admin page
+  serverFields:
+    last_updated: '2000-01-01T00:00:00Z'
+    version: '1'
   readiness: fake
 - kind: SchemaValidationOperationSettings
   group: schema.cloudflare.hfl.dev
@@ -7687,6 +8204,8 @@ kinds:
   read:
     method: GET
     path: /accounts/{account_id}/zerotrust/subnets/warp/{subnet_id}
+    goneIf:
+    - deleted_at
   update:
     method: PATCH
     path: /accounts/{account_id}/zerotrust/subnets/warp/{subnet_id}
@@ -7709,7 +8228,6 @@ kinds:
   serverFields:
     capacity: {}
     created_at: '2021-01-25T18:22:34.317854Z'
-    deleted_at: '2009-11-10T23:00:00Z'
     subnet_type: cloudflare_source
   readiness: fake
 - kind: ZeroTrustDexRule
@@ -8497,6 +9015,8 @@ kinds:
   read:
     method: GET
     path: /accounts/{account_id}/zerotrust/routes/hostname/{hostname_route_id}
+    goneIf:
+    - deleted_at
   update:
     method: PATCH
     path: /accounts/{account_id}/zerotrust/routes/hostname/{hostname_route_id}
@@ -8517,7 +9037,6 @@ kinds:
     comment: example-comment
   serverFields:
     created_at: '2021-01-25T18:22:34.317854Z'
-    deleted_at: '2009-11-10T23:00:00Z'
     tun_type: cfd_tunnel
     tunnel_name: api-tunnel
   readiness: fake
@@ -8670,6 +9189,213 @@ kinds:
     created_at: '2000-01-01T00:00:00Z'
     well_known_url: example-well-known-url
   readiness: fake
+- kind: ZeroTrustTunnelCloudflared
+  group: zerotrust.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: zerotrusttunnelcloudflareds
+  shape: crud
+  create:
+    method: POST
+    path: /accounts/{account_id}/cfd_tunnel
+  read:
+    method: GET
+    path: /accounts/{account_id}/cfd_tunnel/{tunnel_id}
+    goneIf:
+    - deleted_at
+  update:
+    method: PATCH
+    path: /accounts/{account_id}/cfd_tunnel/{tunnel_id}
+  delete:
+    method: DELETE
+    path: /accounts/{account_id}/cfd_tunnel/{tunnel_id}
+  params:
+  - name: account_id
+    field: accountID
+  id:
+    param: tunnel_id
+    from: id
+  writeOnly:
+  - tunnel_secret
+  createOnly:
+  - config_src
+  envelope: result
+  terraform:
+  - cloudflare_zero_trust_tunnel_cloudflared
+  sample:
+    accountID: example-account-id
+    name: blog
+  serverFields:
+    account_tag: 699d98642c564d2e855e9661899b7252
+    connections: []
+    conns_active_at: '2009-11-10T23:00:00Z'
+    conns_inactive_at: '2009-11-10T23:00:00Z'
+    created_at: '2021-01-25T18:22:34.317854Z'
+    metadata: {}
+    remote_config: true
+    status: healthy
+    tun_type: cfd_tunnel
+  secretOutputs:
+  - credentials_file
+  - token
+  readiness: fake
+- kind: ZeroTrustTunnelCloudflaredConfig
+  group: zerotrust.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: zerotrusttunnelcloudflaredconfigs
+  shape: upsert
+  read:
+    method: GET
+    path: /accounts/{account_id}/cfd_tunnel/{tunnel_id}/configurations
+  update:
+    method: PUT
+    path: /accounts/{account_id}/cfd_tunnel/{tunnel_id}/configurations
+  delete:
+    method: DELETE
+    path: /accounts/{account_id}/cfd_tunnel/{tunnel_id}/configurations
+  params:
+  - name: account_id
+    field: accountID
+  - name: tunnel_id
+    field: tunnelID
+  envelope: result
+  terraform:
+  - cloudflare_zero_trust_tunnel_cloudflared_config
+  sample:
+    accountID: example-account-id
+    tunnelID: example-tunnel-id
+    config:
+      ingress:
+      - hostname: app.example.com
+        service: http://app.default.svc:80
+      - service: http_status:404
+  serverFields:
+    account_id: 023e105f4ecef8ad9ca31a8372d0c353
+    created_at: '2014-01-01T05:20:00.12345Z'
+    source: cloudflare
+    tunnel_id: f70ff985-a4ef-4643-bbbc-4a0ed4fc8415
+    version: 1
+  readiness: fake
+- kind: ZeroTrustTunnelCloudflaredRoute
+  group: zerotrust.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: zerotrusttunnelcloudflaredroutes
+  shape: crud
+  create:
+    method: POST
+    path: /accounts/{account_id}/teamnet/routes
+  read:
+    method: GET
+    path: /accounts/{account_id}/teamnet/routes/{route_id}
+    goneIf:
+    - deleted_at
+  update:
+    method: PATCH
+    path: /accounts/{account_id}/teamnet/routes/{route_id}
+  delete:
+    method: DELETE
+    path: /accounts/{account_id}/teamnet/routes/{route_id}
+  params:
+  - name: account_id
+    field: accountID
+  id:
+    param: route_id
+    from: id
+  envelope: result
+  terraform:
+  - cloudflare_zero_trust_tunnel_cloudflared_route
+  sample:
+    accountID: example-account-id
+    network: 172.16.0.0/16
+    tunnel_id: f70ff985-a4ef-4643-bbbc-4a0ed4fc8415
+  serverFields:
+    created_at: '2021-01-25T18:22:34.317854Z'
+  readiness: fake
+- kind: ZeroTrustTunnelCloudflaredVirtualNetwork
+  group: zerotrust.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: zerotrusttunnelcloudflaredvirtualnetworks
+  shape: crud
+  create:
+    method: POST
+    path: /accounts/{account_id}/teamnet/virtual_networks
+  read:
+    method: GET
+    path: /accounts/{account_id}/teamnet/virtual_networks/{virtual_network_id}
+    goneIf:
+    - deleted_at
+  update:
+    method: PATCH
+    path: /accounts/{account_id}/teamnet/virtual_networks/{virtual_network_id}
+  delete:
+    method: DELETE
+    path: /accounts/{account_id}/teamnet/virtual_networks/{virtual_network_id}
+  params:
+  - name: account_id
+    field: accountID
+  id:
+    param: virtual_network_id
+    from: id
+  writeOnly:
+  - is_default
+  createOnly:
+  - is_default
+  envelope: result
+  terraform:
+  - cloudflare_zero_trust_tunnel_cloudflared_virtual_network
+  sample:
+    accountID: example-account-id
+    name: us-east-1-vpc
+  serverFields:
+    created_at: '2021-01-25T18:22:34.317854Z'
+  readiness: fake
+- kind: ZeroTrustTunnelWarpConnector
+  group: zerotrust.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: zerotrusttunnelwarpconnectors
+  shape: crud
+  create:
+    method: POST
+    path: /accounts/{account_id}/warp_connector
+  read:
+    method: GET
+    path: /accounts/{account_id}/warp_connector/{tunnel_id}
+    goneIf:
+    - deleted_at
+  update:
+    method: PATCH
+    path: /accounts/{account_id}/warp_connector/{tunnel_id}
+  delete:
+    method: DELETE
+    path: /accounts/{account_id}/warp_connector/{tunnel_id}
+  params:
+  - name: account_id
+    field: accountID
+  id:
+    param: tunnel_id
+    from: id
+  writeOnly:
+  - ha
+  createOnly:
+  - ha
+  envelope: result
+  terraform:
+  - cloudflare_zero_trust_tunnel_warp_connector
+  sample:
+    accountID: example-account-id
+    name: blog
+  serverFields:
+    account_tag: 699d98642c564d2e855e9661899b7252
+    connections: []
+    conns_active_at: '2009-11-10T23:00:00Z'
+    conns_inactive_at: '2009-11-10T23:00:00Z'
+    created_at: '2021-01-25T18:22:34.317854Z'
+    metadata: {}
+    status: healthy
+    tun_type: cfd_tunnel
+  secretOutputs:
+  - credentials_file
+  - token
+  readiness: fake
 - kind: ZeroTrustTunnelWarpConnectorConfig
   group: zerotrust.cloudflare.hfl.dev
   version: v1alpha1
@@ -8698,6 +9424,79 @@ kinds:
     created_at: '2021-01-25T18:22:34.317854Z'
     tunnel_id: f70ff985-a4ef-4643-bbbc-4a0ed4fc8415
     updated_at: '2021-01-25T18:22:34.317854Z'
+  readiness: fake
+- kind: Zone
+  group: zone.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: zones
+  shape: crud
+  create:
+    method: POST
+    path: /zones
+  read:
+    method: GET
+    path: /zones/{zone_id}
+  update:
+    method: PATCH
+    path: /zones/{zone_id}
+  delete:
+    method: DELETE
+    path: /zones/{zone_id}
+  actions:
+  - fields:
+    - type
+    calls:
+    - method: PATCH
+      path: /zones/{zone_id}
+      request:
+        type: type
+  - fields:
+    - paused
+    calls:
+    - method: PATCH
+      path: /zones/{zone_id}
+      request:
+        paused: paused
+  - fields:
+    - vanity_name_servers
+    calls:
+    - method: PATCH
+      path: /zones/{zone_id}
+      request:
+        vanity_name_servers: vanity_name_servers
+  id:
+    param: zone_id
+    from: id
+  createOnly:
+  - account
+  - name
+  envelope: result
+  terraform:
+  - cloudflare_zone
+  sample:
+    name: example.com
+    account:
+      id: example-account-id
+    paused: false
+  serverFields:
+    activated_on: '2014-01-02T00:01:00.12345Z'
+    cname_suffix: cdn.cloudflare.com
+    created_on: '2014-01-01T05:20:00.12345Z'
+    development_mode: 7200
+    meta: {}
+    modified_on: '2014-01-01T05:20:00.12345Z'
+    name_servers: []
+    original_dnshost: NameCheap
+    original_name_servers: []
+    original_registrar: GoDaddy
+    owner: {}
+    permissions: []
+    plan: {}
+    status: active
+    tenant: {}
+    tenant_unit: {}
+    verification_key: 284344499-1084221259
+  protect: Deleting this zone deletes its DNS records, rules, certificates and settings, and takes the domain off Cloudflare.
   readiness: fake
 - kind: ZoneAutoOriginTlsKex
   group: zone.cloudflare.hfl.dev

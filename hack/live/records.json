@@ -70,7 +70,7 @@
     "target": "Cloudflare free account (Free Website zone)",
     "lastPass": "2026-11-20T23:56:08Z"
   },
-  "ClientCertificate.client.cloudflare.hfl.dev": {
+  "OriginCaCertificate.origin.cloudflare.hfl.dev": {
     "result": "pass",
     "steps": [
       "create",
