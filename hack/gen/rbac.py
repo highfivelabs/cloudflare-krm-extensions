@@ -1,7 +1,12 @@
 #!/usr/bin/env python3
 # Copyright 2026 High Five Labs
 # SPDX-License-Identifier: Apache-2.0
-"""Generate the manager's resource rules from the installed CRD bundle."""
+"""Generate the manager's resource rules from the installed CRD bundle.
+
+Only the verbs the reconciler uses: it watches and updates an object (its
+finalizer is part of that update), updates its status, and reads a
+Connection by name. It never patches, creates or deletes them.
+"""
 
 import sys
 from collections import defaultdict
@@ -11,6 +16,8 @@ import yaml
 
 BEGIN = '# BEGIN generated CRD rules (hack/gen/rbac.py)\n'
 END = '# END generated CRD rules\n'
+SUFFIX = '.cloudflare.hfl.dev'
+CONNECTION = ('core' + SUFFIX, 'Connection')
 
 
 def format_rule(group, resources, verbs):
@@ -21,25 +28,39 @@ def format_rule(group, resources, verbs):
     )
 
 
-def rules_for_bundle(crd_dir):
+def writes_secrets(text):
+    """Whether the role's own rules let the manager create and update Secrets."""
+    for doc in yaml.safe_load_all(text):
+        for rule in (doc or {}).get('rules') or []:
+            if '' in rule['apiGroups'] and 'secrets' in rule['resources']:
+                return {'create', 'update'} <= set(rule['verbs'])
+    return False
+
+
+def rules_for_bundle(crd_dir, can_write_secrets):
     installed = yaml.safe_load((crd_dir / 'kustomization.yaml').read_text())
-    groups = defaultdict(list)
+    groups = defaultdict(set)
     for resource in installed['resources']:
-        crd = yaml.safe_load((crd_dir / resource).read_text())
-        group = crd['spec']['group']
-        names = crd['spec']['names']
-        if group == 'core.cloudflare.hfl.dev' and names['kind'] == 'Connection':
-            yield format_rule(group, [names['plural']], ['get', 'list', 'watch'])
-        else:
-            groups[group].append(names['plural'])
-    for group, resources in sorted(groups.items()):
-        resources = sorted(set(resources))
-        for suffix, verbs in (
-            ('', ['get', 'list', 'watch', 'update', 'patch']),
-            ('/status', ['get', 'update', 'patch']),
-            ('/finalizers', ['update']),
-        ):
-            yield format_rule(group, [name + suffix for name in resources], verbs)
+        spec = yaml.safe_load((crd_dir / resource).read_text())['spec']
+        group, kind, plural = spec['group'], spec['names']['kind'], spec['names']['plural']
+        if not group.endswith(SUFFIX):
+            sys.exit(f'{resource}: group {group} is not under {SUFFIX}; the manager gets no access to it')
+        if (group, kind) == CONNECTION:
+            yield format_rule(group, [plural], ['get'])
+            continue
+        fields = spec['versions'][0]['schema']['openAPIV3Schema']['properties']['spec']['properties']
+        if 'writeSecretRef' in fields and not can_write_secrets:
+            # Its create answers keys only once: without the Secret they are
+            # lost. Read only: the manager needs the watch to start, and stops
+            # at the object's finalizer, before it calls the vendor.
+            yield f'# {kind}: read only, as it saves new keys in a Secret, which this role may not write.\n'
+            yield format_rule(group, [plural], ['get', 'list', 'watch'])
+            yield format_rule(group, [plural + '/status'], ['update'])
+            continue
+        groups[group].add(plural)
+    for group, plurals in sorted(groups.items()):
+        yield format_rule(group, sorted(plurals), ['get', 'list', 'watch', 'update'])
+        yield format_rule(group, [p + '/status' for p in sorted(plurals)], ['update'])
 
 
 def main(root):
@@ -47,7 +68,7 @@ def main(root):
     text = path.read_text()
     before, rules = text.split(BEGIN)
     _, after = rules.split(END)
-    generated = ''.join(rules_for_bundle(root / 'config' / 'crds'))
+    generated = ''.join(rules_for_bundle(root / 'config' / 'crds', writes_secrets(before + after)))
     path.write_text(before + BEGIN + generated + END + after)
 
 
