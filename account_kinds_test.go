@@ -67,7 +67,7 @@ func TestTagsNameTheirResource(t *testing.T) {
 	}
 	for kind, fields := range map[string][]string{
 		"AccountResourceTagSet": {"resource_id", "resource_type"},
-		"ZoneResourceTagSet":    {"resource_id", "resource_type", "access_application_id"},
+		"ZoneResourceTagSet":    {"resource_id", "resource_type"},
 	} {
 		h := newHarness(t, kind)
 		h.valid(h.object("tags"))

@@ -1,0 +1,54 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "app": "rehearsal-app",
+    "kv": "rehearsal-kv",
+    "list": "rehearsal-list",
+    "smartTopology": "rehearsal-smartTopology",
+    "store": "rehearsal-store",
+    "urlScope": "rehearsal-urlScope",
+    "urlType": "rehearsal-urlType",
+    "version": "rehearsal-version",
+    "worker": "rehearsal-worker"
+  },
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/zones/example-zone-id/email/auth/dmarc-reports",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"approved_sources\":[],\"created\":\"2024-01-15T10:30:00.12345Z\",\"created_at\":\"2024-01-15T10:30:00.12345Z\",\"modified\":\"2024-01-15T11:45:00.12345Z\",\"modified_at\":\"2024-01-15T11:45:00.12345Z\",\"records\":{},\"rua_prefix\":\"9233c80fc89f43e3a7b749605f651868\",\"status\":\"missing-dmarc-report\",\"tag\":\"023e105f4ecef8ad9ca31a8372d0c353\",\"zone_id\":\"023e105f4ecef8ad9ca31a8372d0c353\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/zones/example-zone-id/email/auth/dmarc-reports",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"approved_sources\":[],\"created\":\"2024-01-15T10:30:00.12345Z\",\"created_at\":\"2024-01-15T10:30:00.12345Z\",\"modified\":\"2024-01-15T11:45:00.12345Z\",\"modified_at\":\"2024-01-15T11:45:00.12345Z\",\"records\":{},\"rua_prefix\":\"9233c80fc89f43e3a7b749605f651868\",\"status\":\"missing-dmarc-report\",\"tag\":\"023e105f4ecef8ad9ca31a8372d0c353\",\"zone_id\":\"023e105f4ecef8ad9ca31a8372d0c353\"}}\n"
+    },
+    {
+      "method": "PATCH",
+      "path": "/zones/example-zone-id/email/auth/dmarc-reports",
+      "body": "{\"enabled\":true}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"approved_sources\":[],\"created\":\"2024-01-15T10:30:00.12345Z\",\"created_at\":\"2024-01-15T10:30:00.12345Z\",\"enabled\":true,\"modified\":\"2024-01-15T11:45:00.12345Z\",\"modified_at\":\"2024-01-15T11:45:00.12345Z\",\"records\":{},\"rua_prefix\":\"9233c80fc89f43e3a7b749605f651868\",\"status\":\"missing-dmarc-report\",\"tag\":\"023e105f4ecef8ad9ca31a8372d0c353\",\"zone_id\":\"023e105f4ecef8ad9ca31a8372d0c353\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/zones/example-zone-id/email/auth/dmarc-reports",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"approved_sources\":[],\"created\":\"2024-01-15T10:30:00.12345Z\",\"created_at\":\"2024-01-15T10:30:00.12345Z\",\"enabled\":true,\"modified\":\"2024-01-15T11:45:00.12345Z\",\"modified_at\":\"2024-01-15T11:45:00.12345Z\",\"records\":{},\"rua_prefix\":\"9233c80fc89f43e3a7b749605f651868\",\"status\":\"missing-dmarc-report\",\"tag\":\"023e105f4ecef8ad9ca31a8372d0c353\",\"zone_id\":\"023e105f4ecef8ad9ca31a8372d0c353\"}}\n"
+    },
+    {
+      "method": "PATCH",
+      "path": "/zones/example-zone-id/email/auth/dmarc-reports",
+      "body": "{}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"approved_sources\":[],\"created\":\"2024-01-15T10:30:00.12345Z\",\"created_at\":\"2024-01-15T10:30:00.12345Z\",\"enabled\":true,\"modified\":\"2024-01-15T11:45:00.12345Z\",\"modified_at\":\"2024-01-15T11:45:00.12345Z\",\"records\":{},\"rua_prefix\":\"9233c80fc89f43e3a7b749605f651868\",\"status\":\"missing-dmarc-report\",\"tag\":\"023e105f4ecef8ad9ca31a8372d0c353\",\"zone_id\":\"023e105f4ecef8ad9ca31a8372d0c353\"}}\n"
+    }
+  ]
+}

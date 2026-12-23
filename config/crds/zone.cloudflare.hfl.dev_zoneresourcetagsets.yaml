@@ -60,7 +60,16 @@ spec:
                 description: What kind of resource it is.
                 type: string
                 enum:
-                - access_application_policy
+                - api_gateway_operation
+                - custom_certificate
+                - custom_hostname
+                - dns_record
+                - healthcheck
+                - load_balancer
+                - managed_client_certificate
+                - worker_route
+                - zone
+                - zone_ruleset
                 x-kubernetes-validations:
                 - rule: self == oldSelf
                   message: "this names the resource that has the tags: make a new object for another"
@@ -69,12 +78,6 @@ spec:
                 additionalProperties:
                   type: string
                 description: Every tag the resource has. One that is not here is removed.
-              access_application_id:
-                description: The application the policy belongs to.
-                type: string
-                x-kubernetes-validations:
-                - rule: self == oldSelf
-                  message: "this names the resource that has the tags: make a new object for another"
               connectionRef:
                 type: object
                 description: The Connection to use; default "default" in the same namespace.
@@ -115,10 +118,12 @@ spec:
                       type: string
                       description: Default status.id.
             x-kubernetes-validations:
-            - rule: has(self.access_application_id) || (has(self.fieldRefs) && 'access_application_id' in self.fieldRefs) || (has(self.secretRefs) && 'access_application_id' in self.secretRefs)
-              message: spec.access_application_id is required (or set it from spec.fieldRefs.access_application_id or spec.secretRefs.access_application_id)
             - rule: has(self.zoneID) || (has(self.fieldRefs) && 'zoneID' in self.fieldRefs)
               message: spec.zoneID is required (or set it from spec.fieldRefs.zoneID)
+            - rule: has(self.resource_id) || (has(self.fieldRefs) && 'resource_id' in self.fieldRefs) || (has(self.secretRefs) && 'resource_id' in self.secretRefs)
+              message: spec.resource_id is required (or set it from spec.fieldRefs.resource_id or spec.secretRefs.resource_id)
+            - rule: has(self.resource_type) || (has(self.fieldRefs) && 'resource_type' in self.fieldRefs) || (has(self.secretRefs) && 'resource_type' in self.secretRefs)
+              message: spec.resource_type is required (or set it from spec.fieldRefs.resource_type or spec.secretRefs.resource_type)
           status:
             type: object
             x-kubernetes-preserve-unknown-fields: true

@@ -1,0 +1,103 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "app": "rehearsal-app",
+    "kv": "rehearsal-kv",
+    "list": "rehearsal-list",
+    "smartTopology": "rehearsal-smartTopology",
+    "store": "rehearsal-store",
+    "urlScope": "rehearsal-urlScope",
+    "urlType": "rehearsal-urlType",
+    "version": "rehearsal-version",
+    "worker": "rehearsal-worker"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/accounts/example-account-id/billing/spend-policies",
+      "body": "{\"action\":\"notification\",\"enabled\":true,\"name\":\"Workers monthly limit\",\"notification_email\":\"billing@example.com\",\"product_id\":\"workers\",\"threshold_cents\":50000}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"account_id\":1234567,\"action\":\"notification\",\"current_state\":{\"balance_cents\":1,\"billing_period_end\":\"example-billing-period-end\",\"billing_period_start\":\"example-billing-period-start\",\"enforcement\":{\"applied_generation\":1,\"delivery_status\":\"pending\",\"desired_generation\":1,\"desired_state\":\"active\",\"expires_at\":\"example-expires-at\"},\"evaluated_at\":\"example-evaluated-at\",\"status\":\"disabled\"},\"enabled\":true,\"id\":270000226,\"name\":\"Workers monthly limit\",\"notification_email\":\"billing@example.com\",\"product_id\":\"workers\",\"threshold_cents\":50000,\"version\":1}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/billing/spend-policies/270000226",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"account_id\":1234567,\"action\":\"notification\",\"current_state\":{\"balance_cents\":1,\"billing_period_end\":\"example-billing-period-end\",\"billing_period_start\":\"example-billing-period-start\",\"enforcement\":{\"applied_generation\":1,\"delivery_status\":\"pending\",\"desired_generation\":1,\"desired_state\":\"active\",\"expires_at\":\"example-expires-at\"},\"evaluated_at\":\"example-evaluated-at\",\"status\":\"disabled\"},\"enabled\":true,\"id\":270000226,\"name\":\"Workers monthly limit\",\"notification_email\":\"billing@example.com\",\"product_id\":\"workers\",\"threshold_cents\":50000,\"version\":1}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/billing/spend-policies/270000226",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"account_id\":1234567,\"action\":\"notification\",\"current_state\":{\"balance_cents\":1,\"billing_period_end\":\"example-billing-period-end\",\"billing_period_start\":\"example-billing-period-start\",\"enforcement\":{\"applied_generation\":1,\"delivery_status\":\"pending\",\"desired_generation\":1,\"desired_state\":\"active\",\"expires_at\":\"example-expires-at\"},\"evaluated_at\":\"example-evaluated-at\",\"status\":\"disabled\"},\"enabled\":true,\"id\":270000226,\"name\":\"Workers monthly limit\",\"notification_email\":\"billing@example.com\",\"product_id\":\"workers\",\"threshold_cents\":50000,\"version\":1}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/accounts/example-account-id/billing/spend-policies/270000226",
+      "body": "{\"action\":\"changed-action\",\"enabled\":true,\"name\":\"Workers monthly limit\",\"notification_email\":\"billing@example.com\",\"product_id\":\"workers\",\"threshold_cents\":50000}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"account_id\":1234567,\"action\":\"changed-action\",\"current_state\":{\"balance_cents\":1,\"billing_period_end\":\"example-billing-period-end\",\"billing_period_start\":\"example-billing-period-start\",\"enforcement\":{\"applied_generation\":1,\"delivery_status\":\"pending\",\"desired_generation\":1,\"desired_state\":\"active\",\"expires_at\":\"example-expires-at\"},\"evaluated_at\":\"example-evaluated-at\",\"status\":\"disabled\"},\"enabled\":true,\"id\":270000226,\"name\":\"Workers monthly limit\",\"notification_email\":\"billing@example.com\",\"product_id\":\"workers\",\"threshold_cents\":50000,\"version\":1}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/billing/spend-policies/270000226",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"account_id\":1234567,\"action\":\"changed-action\",\"current_state\":{\"balance_cents\":1,\"billing_period_end\":\"example-billing-period-end\",\"billing_period_start\":\"example-billing-period-start\",\"enforcement\":{\"applied_generation\":1,\"delivery_status\":\"pending\",\"desired_generation\":1,\"desired_state\":\"active\",\"expires_at\":\"example-expires-at\"},\"evaluated_at\":\"example-evaluated-at\",\"status\":\"disabled\"},\"enabled\":true,\"id\":270000226,\"name\":\"Workers monthly limit\",\"notification_email\":\"billing@example.com\",\"product_id\":\"workers\",\"threshold_cents\":50000,\"version\":1}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/billing/spend-policies/270000226",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"account_id\":1234567,\"action\":\"changed-action\",\"current_state\":{\"balance_cents\":1,\"billing_period_end\":\"example-billing-period-end\",\"billing_period_start\":\"example-billing-period-start\",\"enforcement\":{\"applied_generation\":1,\"delivery_status\":\"pending\",\"desired_generation\":1,\"desired_state\":\"active\",\"expires_at\":\"example-expires-at\"},\"evaluated_at\":\"example-evaluated-at\",\"status\":\"disabled\"},\"enabled\":true,\"id\":270000226,\"name\":\"Workers monthly limit\",\"notification_email\":\"billing@example.com\",\"product_id\":\"workers\",\"threshold_cents\":50000,\"version\":1}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/accounts/example-account-id/billing/spend-policies/270000226",
+      "body": "{\"action\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"account_id\":1234567,\"action\":\"hfl-live-drift\",\"current_state\":{\"balance_cents\":1,\"billing_period_end\":\"example-billing-period-end\",\"billing_period_start\":\"example-billing-period-start\",\"enforcement\":{\"applied_generation\":1,\"delivery_status\":\"pending\",\"desired_generation\":1,\"desired_state\":\"active\",\"expires_at\":\"example-expires-at\"},\"evaluated_at\":\"example-evaluated-at\",\"status\":\"disabled\"},\"enabled\":true,\"id\":270000226,\"name\":\"Workers monthly limit\",\"notification_email\":\"billing@example.com\",\"product_id\":\"workers\",\"threshold_cents\":50000,\"version\":1}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/billing/spend-policies/270000226",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"account_id\":1234567,\"action\":\"hfl-live-drift\",\"current_state\":{\"balance_cents\":1,\"billing_period_end\":\"example-billing-period-end\",\"billing_period_start\":\"example-billing-period-start\",\"enforcement\":{\"applied_generation\":1,\"delivery_status\":\"pending\",\"desired_generation\":1,\"desired_state\":\"active\",\"expires_at\":\"example-expires-at\"},\"evaluated_at\":\"example-evaluated-at\",\"status\":\"disabled\"},\"enabled\":true,\"id\":270000226,\"name\":\"Workers monthly limit\",\"notification_email\":\"billing@example.com\",\"product_id\":\"workers\",\"threshold_cents\":50000,\"version\":1}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/accounts/example-account-id/billing/spend-policies/270000226",
+      "body": "{\"action\":\"changed-action\",\"enabled\":true,\"name\":\"Workers monthly limit\",\"notification_email\":\"billing@example.com\",\"product_id\":\"workers\",\"threshold_cents\":50000}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"account_id\":1234567,\"action\":\"changed-action\",\"current_state\":{\"balance_cents\":1,\"billing_period_end\":\"example-billing-period-end\",\"billing_period_start\":\"example-billing-period-start\",\"enforcement\":{\"applied_generation\":1,\"delivery_status\":\"pending\",\"desired_generation\":1,\"desired_state\":\"active\",\"expires_at\":\"example-expires-at\"},\"evaluated_at\":\"example-evaluated-at\",\"status\":\"disabled\"},\"enabled\":true,\"id\":270000226,\"name\":\"Workers monthly limit\",\"notification_email\":\"billing@example.com\",\"product_id\":\"workers\",\"threshold_cents\":50000,\"version\":1}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/billing/spend-policies/270000226",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"account_id\":1234567,\"action\":\"changed-action\",\"current_state\":{\"balance_cents\":1,\"billing_period_end\":\"example-billing-period-end\",\"billing_period_start\":\"example-billing-period-start\",\"enforcement\":{\"applied_generation\":1,\"delivery_status\":\"pending\",\"desired_generation\":1,\"desired_state\":\"active\",\"expires_at\":\"example-expires-at\"},\"evaluated_at\":\"example-evaluated-at\",\"status\":\"disabled\"},\"enabled\":true,\"id\":270000226,\"name\":\"Workers monthly limit\",\"notification_email\":\"billing@example.com\",\"product_id\":\"workers\",\"threshold_cents\":50000,\"version\":1}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/accounts/example-account-id/billing/spend-policies/270000226",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/billing/spend-policies/270000226",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

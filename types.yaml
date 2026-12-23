@@ -7516,6 +7516,8 @@ kinds:
     from: id
   writeOnly:
   - certificate
+  createOnly:
+  - certificate
   envelope: result
   terraform:
   - cloudflare_zero_trust_access_mtls_certificate
@@ -10595,7 +10597,7 @@ kinds:
   sample:
     accountID: example-account-id
     resource_id: example-resource-id
-    resource_type: zone
+    resource_type: worker
     tags:
       team: payments
   serverFields:
@@ -13304,18 +13306,20 @@ kinds:
     from: id
   writeOnly:
   - certificate
+  createOnly:
+  - certificate
   envelope: result
   terraform: []
   sample:
     zoneID: example-zone-id
-    name: Allow devs
+    name: office-devices
     certificate: '-----BEGIN CERTIFICATE-----
 
-      MIIGAjCCA+qgAwIBAgIJAI7kymlF7CWT...N4RI7KKB7nikiuUf8vhULKy5IX10
-
-      DrUtmu/B
+      example
 
       -----END CERTIFICATE-----'
+    associated_hostnames:
+    - admin.example.com
   serverFields:
     created_at: '2014-01-01T05:20:00.12345Z'
     expires_on: '2014-01-01T05:20:00.12345Z'
@@ -13669,7 +13673,6 @@ kinds:
     query:
       resource_id: "{resource_id}"
       resource_type: "{resource_type}"
-      access_application_id: "{access_application_id}"
   update:
     method: PUT
     path: /zones/{zone_id}/tags
@@ -13679,7 +13682,6 @@ kinds:
     query:
       resource_id: "{resource_id}"
       resource_type: "{resource_type}"
-      access_application_id: "{access_application_id}"
   params:
   - name: zone_id
     field: zoneID
@@ -13691,11 +13693,11 @@ kinds:
   sample:
     zoneID: example-zone-id
     resource_id: example-resource-id
-    resource_type: access_application_policy
-    access_application_id: 48626b7a-9ea3-4c1a-8a0e-5b6f3c0d1e2f
+    resource_type: dns_record
     tags:
       team: payments
   serverFields:
+    access_application_id: f174e90a-fafe-4643-bbbc-4a0ed4fc8415
     etag: v1:RBNvo1WzZ4oRRq0W9-hkng
     name: my-worker-script
     navigation:

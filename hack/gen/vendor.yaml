@@ -29,10 +29,10 @@ overrides:
   # These OpenAPI endpoints have no Terraform resource in the tracked inventory.
   readQuery:
     /accounts/{account_id}/tags: {resource_id: "{resource_id}", resource_type: "{resource_type}"}
-    /zones/{zone_id}/tags: {resource_id: "{resource_id}", resource_type: "{resource_type}", access_application_id: "{access_application_id}"}
+    /zones/{zone_id}/tags: {resource_id: "{resource_id}", resource_type: "{resource_type}"}
   deleteQuery:
     /accounts/{account_id}/tags: {resource_id: "{resource_id}", resource_type: "{resource_type}"}
-    /zones/{zone_id}/tags: {resource_id: "{resource_id}", resource_type: "{resource_type}", access_application_id: "{access_application_id}"}
+    /zones/{zone_id}/tags: {resource_id: "{resource_id}", resource_type: "{resource_type}"}
   apiKinds:
     /accounts/{account_id}/billing/spend-policies/{policy_id}: SpendPolicy
     /accounts/{account_id}/artifacts/namespaces/{namespace}: ArtifactsNamespace
@@ -129,8 +129,8 @@ overrides:
     /zones/{zone_id}/web3/hostnames/{identifier}/ipfs_universal_path/content_list/entries/{content_list_entry_identifier}: Web3ContentListEntry
     /accounts/{account_id}/custom_csrs/{custom_csr_id}: AccountCustomCsr
   apiSamples:
-    /accounts/{account_id}/tags: {resource_type: zone, tags: {team: payments}}
-    /zones/{zone_id}/tags: {resource_type: access_application_policy, access_application_id: 48626b7a-9ea3-4c1a-8a0e-5b6f3c0d1e2f, tags: {team: payments}}
+    /accounts/{account_id}/tags: {resource_type: worker, tags: {team: payments}}
+    /zones/{zone_id}/tags: {resource_type: dns_record, tags: {team: payments}}
     /accounts/{account_id}/billing/spend-policies/{policy_id}: {name: Workers monthly limit, product_id: workers, enabled: true, threshold_cents: 50000, action: notification, notification_email: billing@example.com}
     /accounts/{account_id}/artifacts/namespaces/{namespace}: {namespace: builds, jurisdiction: unrestricted}
     /accounts/{account_id}/artifacts/namespaces/{namespace}/repos/{name}: {name: website, default_branch: main, description: The website's source}
@@ -142,6 +142,7 @@ overrides:
     /zones/{zone_id}/email/auth/dmarc-reports: {enabled: true}
     /zones/{zone_id}/web3/hostnames/{identifier}/ipfs_universal_path/content_list: {action: block, entries: [{type: cid, content: QmPZ9gcCEpqKTo6aq61g2nXGUhM4iCL3ewB6LDXZCtioEB}]}
     /zones/{zone_id}/intel/sinkholes/{sinkhole_id}/ingresses/{ingress_id}: {cidr: 192.0.2.0/24}
+    /zones/{zone_id}/access/certificates/{certificate_id}: {name: office-devices, certificate: "-----BEGIN CERTIFICATE-----\nexample\n-----END CERTIFICATE-----", associated_hostnames: [admin.example.com]}
     /accounts/{account_id}/logpush/jobs/{job_id}: {name: gateway-http, dataset: gateway_http, destination_conf: "r2://logs/gateway?account-id=example", enabled: true}
     /accounts/{account_id}/load_balancers/{load_balancer_id}: {name: internal.example.com, default_pools: [example-pool-id], fallback_pool: example-pool-id, enabled: true}
     /accounts/{account_id}/custom_pages/{identifier}: {state: customized, url: https://errors.example.com/500.html}
@@ -212,12 +213,11 @@ overrides:
   extraFields:
     # Which resource the tags are on; every call needs it.
     /accounts/{account_id}/tags:
-      resource_id: {type: string, required: true, description: The ID of the resource that has the tags.}
-      resource_type: {type: string, required: true, enum: [access_application, access_group, access_service_token, account, account_ruleset, ai_gateway, ai_search_instance, ai_search_namespace, alerting_policy, alerting_webhook, app_library_application, cloudflared_tunnel, cws_deployment, cws_policy, cws_policy_set, cws_workload, d1_database, device, durable_object_namespace, gateway_list, gateway_rule, image, infrastructure_target, kv_namespace, load_balancer_monitor, load_balancer_pool, namespace_worker, pages_project, queue, r2_bucket, resource_share, stream_live_input, stream_video, vectorize_index, worker], description: What kind of resource it is.}
+      resource_id: {type: string, description: The ID of the resource that has the tags.}
+      resource_type: {type: string, enum: [access_application, access_group, access_service_token, account, account_ruleset, ai_gateway, ai_search_instance, ai_search_namespace, alerting_policy, alerting_webhook, app_library_application, cloudflared_tunnel, cws_deployment, cws_policy, cws_policy_set, cws_workload, d1_database, device, durable_object_namespace, gateway_list, gateway_rule, image, infrastructure_target, kv_namespace, load_balancer_monitor, load_balancer_pool, namespace_worker, pages_project, queue, r2_bucket, resource_share, stream_live_input, stream_video, vectorize_index, worker], description: What kind of resource it is.}
     /zones/{zone_id}/tags:
-      resource_id: {type: string, required: true, description: The ID of the resource that has the tags.}
-      resource_type: {type: string, required: true, enum: [access_application_policy], description: What kind of resource it is.}
-      access_application_id: {type: string, required: true, description: The application the policy belongs to.}
+      resource_id: {type: string, description: The ID of the resource that has the tags.}
+      resource_type: {type: string, enum: [api_gateway_operation, custom_certificate, custom_hostname, dns_record, healthcheck, load_balancer, managed_client_certificate, worker_route, zone, zone_ruleset], description: What kind of resource it is.}
     # A plain ID is read back as the policy's object, which never compares equal.
     /accounts/{account_id}/access/apps/{app_id}:
       policies: {type: array, items: {type: object, additionalProperties: true}}
@@ -591,20 +591,23 @@ overrides:
   # taken off the list would stay on it.
   rules:
     # With another resource named, the first one would keep its tags.
-    /accounts/{account_id}/tags: {resource_id: {rule: self == oldSelf, message: "this names the resource that has the tags: make a new object for another"}, resource_type: {rule: self == oldSelf, message: "this names the resource that has the tags: make a new object for another"}}
-    /zones/{zone_id}/tags: {resource_id: {rule: self == oldSelf, message: "this names the resource that has the tags: make a new object for another"}, resource_type: {rule: self == oldSelf, message: "this names the resource that has the tags: make a new object for another"}, access_application_id: {rule: self == oldSelf, message: "this names the resource that has the tags: make a new object for another"}}
+    /accounts/{account_id}/tags: {resource_id: {required: true, rule: self == oldSelf, message: "this names the resource that has the tags: make a new object for another"}, resource_type: {required: true, rule: self == oldSelf, message: "this names the resource that has the tags: make a new object for another"}}
+    /zones/{zone_id}/tags: {resource_id: {required: true, rule: self == oldSelf, message: "this names the resource that has the tags: make a new object for another"}, resource_type: {required: true, rule: self == oldSelf, message: "this names the resource that has the tags: make a new object for another"}}
     # Neither taken by the update nor read back as sent, so a new CA would be
-    # accepted here and never trusted there.
-    /accounts/{account_id}/access/certificates/{certificate_id}: {certificate: {rule: self == oldSelf, message: "an update cannot change the certificate: make a new object for a new CA"}}
-    /zones/{zone_id}/access/certificates/{certificate_id}: {certificate: {rule: self == oldSelf, message: "an update cannot change the certificate: make a new object for a new CA"}}
+    # accepted here and never trusted there. One in a Secret would get past the
+    # rule when the Secret changes (literal).
+    /accounts/{account_id}/access/certificates/{certificate_id}: {certificate: {literal: true, rule: self == oldSelf, message: "an update cannot change the certificate: make a new object for a new CA"}}
+    /zones/{zone_id}/access/certificates/{certificate_id}: {certificate: {literal: true, rule: self == oldSelf, message: "an update cannot change the certificate: make a new object for a new CA"}}
     /accounts/{account_id}/gateway/lists/{list_id}:
       items: {rule: size(self) > 0, message: "Cloudflare keeps a list's items when it is sent none: delete the list instead"}
   # Fields a kind does not offer.
   leaveOut:
     # Only to refuse an update over someone else's.
     /zones/{zone_id}/images/v1/flows: [etag]
-    # A Worker version's tags need a third name in every read.
+    # A Worker version's tags and an Access policy's need a third name in
+    # every read, which the other types do not take.
     /accounts/{account_id}/tags: [worker_id]
+    /zones/{zone_id}/tags: [access_application_id]
     # Turning SCIM on answers its token once; every later read answers it
     # masked, which would replace the one saved. carry keeps what is set.
     /accounts/{account_id}/access/identity_providers/{identity_provider_id}: [id, scim_config]
@@ -779,6 +782,8 @@ overrides:
     /accounts/{account_id}/builds/workers/{script_tag}: [script_tag, git_repository.grant_id, git_repository.provider_account_id, git_repository.provider_account_name, git_repository.provider_type, git_repository.repo_id, git_repository.repo_name]
     # The update requests do not take these.
     /accounts/{account_id}/logpush/jobs/{job_id}: [dataset]
+    /accounts/{account_id}/access/certificates/{certificate_id}: [certificate]
+    /zones/{zone_id}/access/certificates/{certificate_id}: [certificate]
     /accounts/{account_id}/custom_pages/assets/{asset_name}: [name]
     # A new image or instance type is a rollout, a call of its own.
     /accounts/{account_id}/containers/applications/{application_id}: [name, scheduling_policy, durable_objects, instances, configuration.command, configuration.entrypoint, configuration.environment_variables, configuration.image, configuration.instance_type, configuration.observability]

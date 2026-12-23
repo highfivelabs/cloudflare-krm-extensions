@@ -105,6 +105,8 @@ spec:
               message: spec.name is required (or set it from spec.fieldRefs.name or spec.secretRefs.name)
             - rule: has(self.zoneID) || (has(self.fieldRefs) && 'zoneID' in self.fieldRefs)
               message: spec.zoneID is required (or set it from spec.fieldRefs.zoneID)
+            - rule: has(self.certificate) && !(has(self.fieldRefs) && 'certificate' in self.fieldRefs) && !(has(self.secretRefs) && 'certificate' in self.secretRefs)
+              message: spec.certificate is required, and cannot come from spec.fieldRefs or spec.secretRefs
           status:
             type: object
             x-kubernetes-preserve-unknown-fields: true

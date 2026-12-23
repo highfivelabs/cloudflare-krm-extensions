@@ -75,6 +75,10 @@ func newHarness(t *testing.T, kind string) *harness {
 		}
 		rec := httptest.NewRecorder()
 		api.ServeHTTP(rec, req)
+		if rec.Body.Len() == 0 {
+			w.WriteHeader(rec.Code)
+			return
+		}
 		var answer map[string]any
 		if err := json.Unmarshal(rec.Body.Bytes(), &answer); err != nil {
 			t.Error(err)

@@ -145,6 +145,10 @@ spec:
             x-kubernetes-validations:
             - rule: has(self.accountID) || (has(self.fieldRefs) && 'accountID' in self.fieldRefs)
               message: spec.accountID is required (or set it from spec.fieldRefs.accountID)
+            - rule: has(self.resource_id) || (has(self.fieldRefs) && 'resource_id' in self.fieldRefs) || (has(self.secretRefs) && 'resource_id' in self.secretRefs)
+              message: spec.resource_id is required (or set it from spec.fieldRefs.resource_id or spec.secretRefs.resource_id)
+            - rule: has(self.resource_type) || (has(self.fieldRefs) && 'resource_type' in self.fieldRefs) || (has(self.secretRefs) && 'resource_type' in self.secretRefs)
+              message: spec.resource_type is required (or set it from spec.fieldRefs.resource_type or spec.secretRefs.resource_type)
           status:
             type: object
             x-kubernetes-preserve-unknown-fields: true

@@ -1,0 +1,96 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "app": "rehearsal-app",
+    "kv": "rehearsal-kv",
+    "list": "rehearsal-list",
+    "smartTopology": "rehearsal-smartTopology",
+    "store": "rehearsal-store",
+    "urlScope": "rehearsal-urlScope",
+    "urlType": "rehearsal-urlType",
+    "version": "rehearsal-version",
+    "worker": "rehearsal-worker"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/accounts/example-account-id/workers/observability/issues/automations",
+      "body": "{\"afterOccurrences\":10,\"enabled\":true,\"name\":\"Page on ten\",\"policyId\":\"example-policy-id\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"automation\":{\"ansPolicyId\":\"example-ansPolicyId\",\"created\":1,\"createdByUserId\":\"example-createdByUserId\",\"enabled\":true,\"id\":270000230,\"inactivitySeconds\":1,\"name\":\"Page on ten\",\"revision\":1,\"scope\":\"account\",\"serviceType\":\"example-serviceType\",\"threshold\":1,\"triggerType\":\"occurrence_threshold\",\"updated\":1,\"updatedByUserId\":\"example-updatedByUserId\"}}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/workers/observability/issues/automations/270000230",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"automation\":{\"ansPolicyId\":\"example-ansPolicyId\",\"created\":1,\"createdByUserId\":\"example-createdByUserId\",\"enabled\":true,\"id\":270000230,\"inactivitySeconds\":1,\"name\":\"Page on ten\",\"revision\":1,\"scope\":\"account\",\"serviceType\":\"example-serviceType\",\"threshold\":1,\"triggerType\":\"occurrence_threshold\",\"updated\":1,\"updatedByUserId\":\"example-updatedByUserId\"}}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/workers/observability/issues/automations/270000230",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"automation\":{\"ansPolicyId\":\"example-ansPolicyId\",\"created\":1,\"createdByUserId\":\"example-createdByUserId\",\"enabled\":true,\"id\":270000230,\"inactivitySeconds\":1,\"name\":\"Page on ten\",\"revision\":1,\"scope\":\"account\",\"serviceType\":\"example-serviceType\",\"threshold\":1,\"triggerType\":\"occurrence_threshold\",\"updated\":1,\"updatedByUserId\":\"example-updatedByUserId\"}}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/accounts/example-account-id/workers/observability/issues/automations/270000230",
+      "body": "{\"afterOccurrences\":10,\"enabled\":true,\"name\":\"changed-name\",\"policyId\":\"example-policy-id\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"automation\":{\"ansPolicyId\":\"example-ansPolicyId\",\"created\":1,\"createdByUserId\":\"example-createdByUserId\",\"enabled\":true,\"id\":270000230,\"inactivitySeconds\":1,\"name\":\"changed-name\",\"revision\":1,\"scope\":\"account\",\"serviceType\":\"example-serviceType\",\"threshold\":1,\"triggerType\":\"occurrence_threshold\",\"updated\":1,\"updatedByUserId\":\"example-updatedByUserId\"}}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/workers/observability/issues/automations/270000230",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"automation\":{\"ansPolicyId\":\"example-ansPolicyId\",\"created\":1,\"createdByUserId\":\"example-createdByUserId\",\"enabled\":true,\"id\":270000230,\"inactivitySeconds\":1,\"name\":\"changed-name\",\"revision\":1,\"scope\":\"account\",\"serviceType\":\"example-serviceType\",\"threshold\":1,\"triggerType\":\"occurrence_threshold\",\"updated\":1,\"updatedByUserId\":\"example-updatedByUserId\"}}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/accounts/example-account-id/workers/observability/issues/automations/270000230",
+      "body": "{\"name\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"automation\":{\"ansPolicyId\":\"example-ansPolicyId\",\"created\":1,\"createdByUserId\":\"example-createdByUserId\",\"enabled\":true,\"id\":270000230,\"inactivitySeconds\":1,\"name\":\"hfl-live-drift\",\"revision\":1,\"scope\":\"account\",\"serviceType\":\"example-serviceType\",\"threshold\":1,\"triggerType\":\"occurrence_threshold\",\"updated\":1,\"updatedByUserId\":\"example-updatedByUserId\"}}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/workers/observability/issues/automations/270000230",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"automation\":{\"ansPolicyId\":\"example-ansPolicyId\",\"created\":1,\"createdByUserId\":\"example-createdByUserId\",\"enabled\":true,\"id\":270000230,\"inactivitySeconds\":1,\"name\":\"hfl-live-drift\",\"revision\":1,\"scope\":\"account\",\"serviceType\":\"example-serviceType\",\"threshold\":1,\"triggerType\":\"occurrence_threshold\",\"updated\":1,\"updatedByUserId\":\"example-updatedByUserId\"}}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/accounts/example-account-id/workers/observability/issues/automations/270000230",
+      "body": "{\"afterOccurrences\":10,\"enabled\":true,\"name\":\"changed-name\",\"policyId\":\"example-policy-id\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"automation\":{\"ansPolicyId\":\"example-ansPolicyId\",\"created\":1,\"createdByUserId\":\"example-createdByUserId\",\"enabled\":true,\"id\":270000230,\"inactivitySeconds\":1,\"name\":\"changed-name\",\"revision\":1,\"scope\":\"account\",\"serviceType\":\"example-serviceType\",\"threshold\":1,\"triggerType\":\"occurrence_threshold\",\"updated\":1,\"updatedByUserId\":\"example-updatedByUserId\"}}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/workers/observability/issues/automations/270000230",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"automation\":{\"ansPolicyId\":\"example-ansPolicyId\",\"created\":1,\"createdByUserId\":\"example-createdByUserId\",\"enabled\":true,\"id\":270000230,\"inactivitySeconds\":1,\"name\":\"changed-name\",\"revision\":1,\"scope\":\"account\",\"serviceType\":\"example-serviceType\",\"threshold\":1,\"triggerType\":\"occurrence_threshold\",\"updated\":1,\"updatedByUserId\":\"example-updatedByUserId\"}}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/accounts/example-account-id/workers/observability/issues/automations/270000230",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/workers/observability/issues/automations/270000230",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}
