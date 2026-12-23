@@ -1,0 +1,96 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "app": "rehearsal-app",
+    "kv": "rehearsal-kv",
+    "list": "rehearsal-list",
+    "smartTopology": "rehearsal-smartTopology",
+    "store": "rehearsal-store",
+    "urlScope": "rehearsal-urlScope",
+    "urlType": "rehearsal-urlType",
+    "version": "rehearsal-version",
+    "worker": "rehearsal-worker"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/accounts/example-account-id/magic/advanced_tcp_protection/configs/syn_protection/filters",
+      "body": "{\"expression\":\"ip.dst in { 192.0.2.0/24 198.51.100.0/24 } and tcp.srcport in { 80 443 10000..65535 }\",\"mode\":\"example-mode\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"created_on\":\"2000-01-01T00:00:00Z\",\"expression\":\"ip.dst in { 192.0.2.0/24 198.51.100.0/24 } and tcp.srcport in { 80 443 10000..65535 }\",\"id\":270000190,\"mode\":\"example-mode\",\"modified_on\":\"2000-01-01T00:00:00Z\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/magic/advanced_tcp_protection/configs/syn_protection/filters/270000190",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"created_on\":\"2000-01-01T00:00:00Z\",\"expression\":\"ip.dst in { 192.0.2.0/24 198.51.100.0/24 } and tcp.srcport in { 80 443 10000..65535 }\",\"id\":270000190,\"mode\":\"example-mode\",\"modified_on\":\"2000-01-01T00:00:00Z\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/magic/advanced_tcp_protection/configs/syn_protection/filters/270000190",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"created_on\":\"2000-01-01T00:00:00Z\",\"expression\":\"ip.dst in { 192.0.2.0/24 198.51.100.0/24 } and tcp.srcport in { 80 443 10000..65535 }\",\"id\":270000190,\"mode\":\"example-mode\",\"modified_on\":\"2000-01-01T00:00:00Z\"}}\n"
+    },
+    {
+      "method": "PATCH",
+      "path": "/accounts/example-account-id/magic/advanced_tcp_protection/configs/syn_protection/filters/270000190",
+      "body": "{\"expression\":\"changed-expression\",\"mode\":\"example-mode\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"created_on\":\"2000-01-01T00:00:00Z\",\"expression\":\"changed-expression\",\"id\":270000190,\"mode\":\"example-mode\",\"modified_on\":\"2000-01-01T00:00:00Z\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/magic/advanced_tcp_protection/configs/syn_protection/filters/270000190",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"created_on\":\"2000-01-01T00:00:00Z\",\"expression\":\"changed-expression\",\"id\":270000190,\"mode\":\"example-mode\",\"modified_on\":\"2000-01-01T00:00:00Z\"}}\n"
+    },
+    {
+      "method": "PATCH",
+      "path": "/accounts/example-account-id/magic/advanced_tcp_protection/configs/syn_protection/filters/270000190",
+      "body": "{\"expression\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"created_on\":\"2000-01-01T00:00:00Z\",\"expression\":\"hfl-live-drift\",\"id\":270000190,\"mode\":\"example-mode\",\"modified_on\":\"2000-01-01T00:00:00Z\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/magic/advanced_tcp_protection/configs/syn_protection/filters/270000190",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"created_on\":\"2000-01-01T00:00:00Z\",\"expression\":\"hfl-live-drift\",\"id\":270000190,\"mode\":\"example-mode\",\"modified_on\":\"2000-01-01T00:00:00Z\"}}\n"
+    },
+    {
+      "method": "PATCH",
+      "path": "/accounts/example-account-id/magic/advanced_tcp_protection/configs/syn_protection/filters/270000190",
+      "body": "{\"expression\":\"changed-expression\",\"mode\":\"example-mode\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"created_on\":\"2000-01-01T00:00:00Z\",\"expression\":\"changed-expression\",\"id\":270000190,\"mode\":\"example-mode\",\"modified_on\":\"2000-01-01T00:00:00Z\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/magic/advanced_tcp_protection/configs/syn_protection/filters/270000190",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"created_on\":\"2000-01-01T00:00:00Z\",\"expression\":\"changed-expression\",\"id\":270000190,\"mode\":\"example-mode\",\"modified_on\":\"2000-01-01T00:00:00Z\"}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/accounts/example-account-id/magic/advanced_tcp_protection/configs/syn_protection/filters/270000190",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/magic/advanced_tcp_protection/configs/syn_protection/filters/270000190",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

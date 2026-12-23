@@ -15,533 +15,533 @@ kind: ClusterRole
 metadata:
   name: cloudflare-krm-extensions-manager
 rules:
-- apiGroups: &id001
-  - access.cloudflare.hfl.dev
-  - account.cloudflare.hfl.dev
-  - address.cloudflare.hfl.dev
-  - ai.cloudflare.hfl.dev
-  - api.cloudflare.hfl.dev
-  - argo.cloudflare.hfl.dev
-  - bot.cloudflare.hfl.dev
-  - certificate.cloudflare.hfl.dev
-  - client.cloudflare.hfl.dev
-  - cloud.cloudflare.hfl.dev
-  - cloudforce.cloudflare.hfl.dev
-  - connectivity.cloudflare.hfl.dev
-  - ct.cloudflare.hfl.dev
-  - custom.cloudflare.hfl.dev
-  - d1.cloudflare.hfl.dev
-  - dls.cloudflare.hfl.dev
-  - dns.cloudflare.hfl.dev
-  - email.cloudflare.hfl.dev
-  - field.cloudflare.hfl.dev
-  - filter.cloudflare.hfl.dev
-  - firewall.cloudflare.hfl.dev
-  - flagship.cloudflare.hfl.dev
-  - google.cloudflare.hfl.dev
-  - healthcheck.cloudflare.hfl.dev
-  - hyperdrive.cloudflare.hfl.dev
-  - image.cloudflare.hfl.dev
-  - keyless.cloudflare.hfl.dev
-  - list.cloudflare.hfl.dev
-  - load.cloudflare.hfl.dev
-  - log.cloudflare.hfl.dev
-  - logpush.cloudflare.hfl.dev
-  - monetization.cloudflare.hfl.dev
-  - moq.cloudflare.hfl.dev
-  - mtls.cloudflare.hfl.dev
-  - nel.cloudflare.hfl.dev
-  - oauth.cloudflare.hfl.dev
-  - organization.cloudflare.hfl.dev
-  - origin.cloudflare.hfl.dev
-  - page.cloudflare.hfl.dev
-  - pipeline.cloudflare.hfl.dev
-  - precursor.cloudflare.hfl.dev
-  - queue.cloudflare.hfl.dev
-  - r2.cloudflare.hfl.dev
-  - rate.cloudflare.hfl.dev
-  - regional.cloudflare.hfl.dev
-  - schema.cloudflare.hfl.dev
-  - secrets.cloudflare.hfl.dev
-  - share.cloudflare.hfl.dev
-  - snippet.cloudflare.hfl.dev
-  - sso.cloudflare.hfl.dev
-  - stream.cloudflare.hfl.dev
-  - token.cloudflare.hfl.dev
-  - universal.cloudflare.hfl.dev
-  - user.cloudflare.hfl.dev
-  - waiting.cloudflare.hfl.dev
-  - web3.cloudflare.hfl.dev
-  - worker.cloudflare.hfl.dev
-  - workers.cloudflare.hfl.dev
-  - workflow.cloudflare.hfl.dev
-  - zone.cloudflare.hfl.dev
-  resources:
-  - accessrules
-  - accountdnssettingses
-  - accountmembers
-  - accounts
-  - accountsubscriptions
-  - accounttokens
-  - addressmaps
-  - aigateways
-  - aisearchinstances
-  - aisearchnamespaces
-  - aisearchtokens
-  - aisecurities
-  - aisecuritycustomtopicses
-  - apishields
-  - apitokens
-  - argosmartroutings
-  - argotieredcachings
-  - botmanagements
-  - certificateauthoritieshostnameassociationses
-  - clientcertificates
-  - cloudconnectorruleses
-  - cloudforceonerequestassets
-  - cloudforceonerequestmessages
-  - cloudforceonerequestpriorities
-  - cloudforceonerequests
-  - connectivitydirectoryservices
-  - ctalertings
-  - customcsrs
-  - customhostnamefallbackorigins
-  - customhostnames
-  - custompageassets
-  - custompageses
-  - d1databases
-  - dlsprefixbindings
-  - dnsfirewalls
-  - emailroutingaddresses
-  - emailroutingcatchalls
-  - emailroutingrules
-  - emailsecurityallowpolicies
-  - emailsecurityblocksenders
-  - emailsecuritydomains
-  - emailsecurityimpersonationregistries
-  - emailsecuritytrusteddomainses
-  - emailsendingsubdomains
-  - fieldextractors
-  - filters
-  - firewallrules
-  - flagshipapps
-  - flagshipflags
-  - googletaggateways
-  - healthchecks
-  - hyperdriveconfigs
-  - images
-  - imagevariants
-  - keylesscertificates
-  - lists
-  - loadbalancermonitorgroups
-  - loadbalancermonitors
-  - loadbalancerpools
-  - loadbalancers
-  - logexplorerdatasets
-  - logpushjobs
-  - monetizationruleses
-  - moqrelays
-  - mtlscertificates
-  - nelsettings
-  - oauthclients
-  - organizationprofiles
-  - organizations
-  - origincloudregions
-  - origintlscompliancemodeses
-  - pagerules
-  - pageshieldpolicies
-  - pipelines
-  - pipelinesinks
-  - pipelinestreams
-  - precursors
-  - queueconsumers
-  - queues
-  - r2bucketcorses
-  - r2bucketlifecycles
-  - r2bucketlocks
-  - r2bucketsippies
-  - r2manageddomains
-  - ratelimits
-  - regionalhostnames
-  - regionaltieredcaches
-  - schemavalidationoperationsettingses
-  - schemavalidationschemases
-  - schemavalidationsettingses
-  - secretsstores
-  - sharerecipients
-  - shareresources
-  - shares
-  - snippetruleses
-  - snippets
-  - ssoconnectors
-  - streamliveinputs
-  - streams
-  - streamwatermarks
-  - streamwebhooks
-  - tokenvalidationconfigs
-  - tokenvalidationruleses
-  - universalsslsettings
-  - usergroupmemberses
-  - usergroups
-  - waitingroomevents
-  - waitingrooms
-  - waitingroomsettingses
-  - web3hostnames
-  - workers
-  - workersdeployments
-  - workerskvnamespaces
-  - workersroutes
-  - workersscripts
-  - workerversions
-  - workflows
-  - zoneautoorigintlskexes
-  - zonecachereserves
-  - zonednssettingses
-  - zonelockdowns
-  - zonesettings
-  - zonetracingruleses
-  verbs:
-  - get
-  - list
-  - watch
-  - update
-  - patch
-- apiGroups: *id001
-  resources:
-  - accessrules/status
-  - accountdnssettingses/status
-  - accountmembers/status
-  - accounts/status
-  - accountsubscriptions/status
-  - accounttokens/status
-  - addressmaps/status
-  - aigateways/status
-  - aisearchinstances/status
-  - aisearchnamespaces/status
-  - aisearchtokens/status
-  - aisecurities/status
-  - aisecuritycustomtopicses/status
-  - apishields/status
-  - apitokens/status
-  - argosmartroutings/status
-  - argotieredcachings/status
-  - botmanagements/status
-  - certificateauthoritieshostnameassociationses/status
-  - clientcertificates/status
-  - cloudconnectorruleses/status
-  - cloudforceonerequestassets/status
-  - cloudforceonerequestmessages/status
-  - cloudforceonerequestpriorities/status
-  - cloudforceonerequests/status
-  - connectivitydirectoryservices/status
-  - ctalertings/status
-  - customcsrs/status
-  - customhostnamefallbackorigins/status
-  - customhostnames/status
-  - custompageassets/status
-  - custompageses/status
-  - d1databases/status
-  - dlsprefixbindings/status
-  - dnsfirewalls/status
-  - emailroutingaddresses/status
-  - emailroutingcatchalls/status
-  - emailroutingrules/status
-  - emailsecurityallowpolicies/status
-  - emailsecurityblocksenders/status
-  - emailsecuritydomains/status
-  - emailsecurityimpersonationregistries/status
-  - emailsecuritytrusteddomainses/status
-  - emailsendingsubdomains/status
-  - fieldextractors/status
-  - filters/status
-  - firewallrules/status
-  - flagshipapps/status
-  - flagshipflags/status
-  - googletaggateways/status
-  - healthchecks/status
-  - hyperdriveconfigs/status
-  - images/status
-  - imagevariants/status
-  - keylesscertificates/status
-  - lists/status
-  - loadbalancermonitorgroups/status
-  - loadbalancermonitors/status
-  - loadbalancerpools/status
-  - loadbalancers/status
-  - logexplorerdatasets/status
-  - logpushjobs/status
-  - monetizationruleses/status
-  - moqrelays/status
-  - mtlscertificates/status
-  - nelsettings/status
-  - oauthclients/status
-  - organizationprofiles/status
-  - organizations/status
-  - origincloudregions/status
-  - origintlscompliancemodeses/status
-  - pagerules/status
-  - pageshieldpolicies/status
-  - pipelines/status
-  - pipelinesinks/status
-  - pipelinestreams/status
-  - precursors/status
-  - queueconsumers/status
-  - queues/status
-  - r2bucketcorses/status
-  - r2bucketlifecycles/status
-  - r2bucketlocks/status
-  - r2bucketsippies/status
-  - r2manageddomains/status
-  - ratelimits/status
-  - regionalhostnames/status
-  - regionaltieredcaches/status
-  - schemavalidationoperationsettingses/status
-  - schemavalidationschemases/status
-  - schemavalidationsettingses/status
-  - secretsstores/status
-  - sharerecipients/status
-  - shareresources/status
-  - shares/status
-  - snippetruleses/status
-  - snippets/status
-  - ssoconnectors/status
-  - streamliveinputs/status
-  - streams/status
-  - streamwatermarks/status
-  - streamwebhooks/status
-  - tokenvalidationconfigs/status
-  - tokenvalidationruleses/status
-  - universalsslsettings/status
-  - usergroupmemberses/status
-  - usergroups/status
-  - waitingroomevents/status
-  - waitingrooms/status
-  - waitingroomsettingses/status
-  - web3hostnames/status
-  - workers/status
-  - workersdeployments/status
-  - workerskvnamespaces/status
-  - workersroutes/status
-  - workersscripts/status
-  - workerversions/status
-  - workflows/status
-  - zoneautoorigintlskexes/status
-  - zonecachereserves/status
-  - zonednssettingses/status
-  - zonelockdowns/status
-  - zonesettings/status
-  - zonetracingruleses/status
-  verbs:
-  - get
-  - update
-  - patch
-- apiGroups: *id001
-  resources:
-  - accessrules/finalizers
-  - accountdnssettingses/finalizers
-  - accountmembers/finalizers
-  - accounts/finalizers
-  - accountsubscriptions/finalizers
-  - accounttokens/finalizers
-  - addressmaps/finalizers
-  - aigateways/finalizers
-  - aisearchinstances/finalizers
-  - aisearchnamespaces/finalizers
-  - aisearchtokens/finalizers
-  - aisecurities/finalizers
-  - aisecuritycustomtopicses/finalizers
-  - apishields/finalizers
-  - apitokens/finalizers
-  - argosmartroutings/finalizers
-  - argotieredcachings/finalizers
-  - botmanagements/finalizers
-  - certificateauthoritieshostnameassociationses/finalizers
-  - clientcertificates/finalizers
-  - cloudconnectorruleses/finalizers
-  - cloudforceonerequestassets/finalizers
-  - cloudforceonerequestmessages/finalizers
-  - cloudforceonerequestpriorities/finalizers
-  - cloudforceonerequests/finalizers
-  - connectivitydirectoryservices/finalizers
-  - ctalertings/finalizers
-  - customcsrs/finalizers
-  - customhostnamefallbackorigins/finalizers
-  - customhostnames/finalizers
-  - custompageassets/finalizers
-  - custompageses/finalizers
-  - d1databases/finalizers
-  - dlsprefixbindings/finalizers
-  - dnsfirewalls/finalizers
-  - emailroutingaddresses/finalizers
-  - emailroutingcatchalls/finalizers
-  - emailroutingrules/finalizers
-  - emailsecurityallowpolicies/finalizers
-  - emailsecurityblocksenders/finalizers
-  - emailsecuritydomains/finalizers
-  - emailsecurityimpersonationregistries/finalizers
-  - emailsecuritytrusteddomainses/finalizers
-  - emailsendingsubdomains/finalizers
-  - fieldextractors/finalizers
-  - filters/finalizers
-  - firewallrules/finalizers
-  - flagshipapps/finalizers
-  - flagshipflags/finalizers
-  - googletaggateways/finalizers
-  - healthchecks/finalizers
-  - hyperdriveconfigs/finalizers
-  - images/finalizers
-  - imagevariants/finalizers
-  - keylesscertificates/finalizers
-  - lists/finalizers
-  - loadbalancermonitorgroups/finalizers
-  - loadbalancermonitors/finalizers
-  - loadbalancerpools/finalizers
-  - loadbalancers/finalizers
-  - logexplorerdatasets/finalizers
-  - logpushjobs/finalizers
-  - monetizationruleses/finalizers
-  - moqrelays/finalizers
-  - mtlscertificates/finalizers
-  - nelsettings/finalizers
-  - oauthclients/finalizers
-  - organizationprofiles/finalizers
-  - organizations/finalizers
-  - origincloudregions/finalizers
-  - origintlscompliancemodeses/finalizers
-  - pagerules/finalizers
-  - pageshieldpolicies/finalizers
-  - pipelines/finalizers
-  - pipelinesinks/finalizers
-  - pipelinestreams/finalizers
-  - precursors/finalizers
-  - queueconsumers/finalizers
-  - queues/finalizers
-  - r2bucketcorses/finalizers
-  - r2bucketlifecycles/finalizers
-  - r2bucketlocks/finalizers
-  - r2bucketsippies/finalizers
-  - r2manageddomains/finalizers
-  - ratelimits/finalizers
-  - regionalhostnames/finalizers
-  - regionaltieredcaches/finalizers
-  - schemavalidationoperationsettingses/finalizers
-  - schemavalidationschemases/finalizers
-  - schemavalidationsettingses/finalizers
-  - secretsstores/finalizers
-  - sharerecipients/finalizers
-  - shareresources/finalizers
-  - shares/finalizers
-  - snippetruleses/finalizers
-  - snippets/finalizers
-  - ssoconnectors/finalizers
-  - streamliveinputs/finalizers
-  - streams/finalizers
-  - streamwatermarks/finalizers
-  - streamwebhooks/finalizers
-  - tokenvalidationconfigs/finalizers
-  - tokenvalidationruleses/finalizers
-  - universalsslsettings/finalizers
-  - usergroupmemberses/finalizers
-  - usergroups/finalizers
-  - waitingroomevents/finalizers
-  - waitingrooms/finalizers
-  - waitingroomsettingses/finalizers
-  - web3hostnames/finalizers
-  - workers/finalizers
-  - workersdeployments/finalizers
-  - workerskvnamespaces/finalizers
-  - workersroutes/finalizers
-  - workersscripts/finalizers
-  - workerversions/finalizers
-  - workflows/finalizers
-  - zoneautoorigintlskexes/finalizers
-  - zonecachereserves/finalizers
-  - zonednssettingses/finalizers
-  - zonelockdowns/finalizers
-  - zonesettings/finalizers
-  - zonetracingruleses/finalizers
-  verbs:
-  - update
-- apiGroups: &securityGroups
-  - security.cloudflare.hfl.dev
-  resources:
-  - securityinsightsconfigurations
-  - securitytxts
-  verbs: [get, list, watch, update, patch]
-- apiGroups: *securityGroups
-  resources:
-  - securityinsightsconfigurations/status
-  - securitytxts/status
-  verbs: [get, update, patch]
-- apiGroups: *securityGroups
-  resources:
-  - securityinsightsconfigurations/finalizers
-  - securitytxts/finalizers
+# BEGIN generated CRD rules (hack/gen/rbac.py)
+- apiGroups: [core.cloudflare.hfl.dev]
+  resources: [connections]
+  verbs: [get]
+- apiGroups: [access.cloudflare.hfl.dev]
+  resources: [accessrules]
+  verbs: [get, list, watch, update]
+- apiGroups: [access.cloudflare.hfl.dev]
+  resources: [accessrules/status]
   verbs: [update]
-- apiGroups: &wafGroups
-  - waf.cloudflare.hfl.dev
-  resources:
-  - wafaccountpayloadloggingkeys
-  - wafzonepayloadloggingkeys
-  verbs: [get, list, watch, update, patch]
-- apiGroups: *wafGroups
-  resources:
-  - wafaccountpayloadloggingkeys/status
-  - wafzonepayloadloggingkeys/status
-  verbs: [get, update, patch]
-- apiGroups: *wafGroups
-  resources:
-  - wafaccountpayloadloggingkeys/finalizers
-  - wafzonepayloadloggingkeys/finalizers
+- apiGroups: [account.cloudflare.hfl.dev]
+  resources: [accountcustomcsrs, accountdnssettingses, accountdnssettingsinternalviews, accountmembers, accounts, accountsubscriptions, accounttokens]
+  verbs: [get, list, watch, update]
+- apiGroups: [account.cloudflare.hfl.dev]
+  resources: [accountcustomcsrs/status, accountdnssettingses/status, accountdnssettingsinternalviews/status, accountmembers/status, accounts/status, accountsubscriptions/status, accounttokens/status]
   verbs: [update]
-- apiGroups: &dnsGroup
-  - dns.cloudflare.hfl.dev
-  resources: [dnsfirewallreversednses, dnsnameserversets]
-  verbs: [get, list, watch, update, patch]
-- apiGroups: *dnsGroup
-  resources: [dnsfirewallreversednses/status, dnsnameserversets/status]
-  verbs: [get, update, patch]
-- apiGroups: *dnsGroup
-  resources: [dnsfirewallreversednses/finalizers, dnsnameserversets/finalizers]
+- apiGroups: [address.cloudflare.hfl.dev]
+  resources: [addressbgpprefixes, addressmaps, addressprefixbindings]
+  verbs: [get, list, watch, update]
+- apiGroups: [address.cloudflare.hfl.dev]
+  resources: [addressbgpprefixes/status, addressmaps/status, addressprefixbindings/status]
   verbs: [update]
-- apiGroups: &r2Group
-  - r2.cloudflare.hfl.dev
-  resources: [r2bucketlocaluploadconfigurations]
-  verbs: [get, list, watch, update, patch]
-- apiGroups: *r2Group
-  resources: [r2bucketlocaluploadconfigurations/status]
-  verbs: [get, update, patch]
-- apiGroups: *r2Group
-  resources: [r2bucketlocaluploadconfigurations/finalizers]
+- apiGroups: [agent.cloudflare.hfl.dev]
+  resources: [agentmemorynamespaces]
+  verbs: [get, list, watch, update]
+- apiGroups: [agent.cloudflare.hfl.dev]
+  resources: [agentmemorynamespaces/status]
   verbs: [update]
-- apiGroups: &workflowGroup
-  - workflow.cloudflare.hfl.dev
-  resources: [workflowconcurrencykeys, workflowretentionconfigurations]
-  verbs: [get, list, watch, update, patch]
-- apiGroups: *workflowGroup
-  resources: [workflowconcurrencykeys/status, workflowretentionconfigurations/status]
-  verbs: [get, update, patch]
-- apiGroups: *workflowGroup
-  resources: [workflowconcurrencykeys/finalizers, workflowretentionconfigurations/finalizers]
+- apiGroups: [ai.cloudflare.hfl.dev]
+  resources: [aigatewaycustomdomains, aigatewaycustomprovidercosts, aigatewaycustomproviders, aigatewaydatasets, aigatewaydynamicroutings, aigatewayevaluations, aigatewayproviderconfigs, aigateways, aisearchinstances, aisearchnamespaces, aisearchtokens, aisecurities, aisecuritycustomtopicses]
+  verbs: [get, list, watch, update]
+- apiGroups: [ai.cloudflare.hfl.dev]
+  resources: [aigatewaycustomdomains/status, aigatewaycustomprovidercosts/status, aigatewaycustomproviders/status, aigatewaydatasets/status, aigatewaydynamicroutings/status, aigatewayevaluations/status, aigatewayproviderconfigs/status, aigateways/status, aisearchinstances/status, aisearchnamespaces/status, aisearchtokens/status, aisecurities/status, aisecuritycustomtopicses/status]
   verbs: [update]
-- apiGroups: &workersGroup
-  - workers.cloudflare.hfl.dev
-  resources: [workersaccountconfigurations]
-  verbs: [get, list, watch, update, patch]
-- apiGroups: *workersGroup
-  resources: [workersaccountconfigurations/status]
-  verbs: [get, update, patch]
-- apiGroups: *workersGroup
-  resources: [workersaccountconfigurations/finalizers]
+- apiGroups: [api.cloudflare.hfl.dev]
+  resources: [apishielddiscoveryoperations, apishieldoperations, apishieldoperationschemavalidationsettingses, apishields, apishieldschemas, apishieldschemavalidationsettingses, apishielduserlabels, apitokens]
+  verbs: [get, list, watch, update]
+- apiGroups: [api.cloudflare.hfl.dev]
+  resources: [apishielddiscoveryoperations/status, apishieldoperations/status, apishieldoperationschemavalidationsettingses/status, apishields/status, apishieldschemas/status, apishieldschemavalidationsettingses/status, apishielduserlabels/status, apitokens/status]
   verbs: [update]
-- apiGroups:
-  - core.cloudflare.hfl.dev
-  resources:
-  - connections
-  verbs:
-  - get
-  - list
-  - watch
+- apiGroups: [argo.cloudflare.hfl.dev]
+  resources: [argosmartroutings, argotieredcachings]
+  verbs: [get, list, watch, update]
+- apiGroups: [argo.cloudflare.hfl.dev]
+  resources: [argosmartroutings/status, argotieredcachings/status]
+  verbs: [update]
+- apiGroups: [authenticated.cloudflare.hfl.dev]
+  resources: [authenticatedoriginpullscertificates, authenticatedoriginpullses, authenticatedoriginpullshostnamecertificates, authenticatedoriginpullssettingses]
+  verbs: [get, list, watch, update]
+- apiGroups: [authenticated.cloudflare.hfl.dev]
+  resources: [authenticatedoriginpullscertificates/status, authenticatedoriginpullses/status, authenticatedoriginpullshostnamecertificates/status, authenticatedoriginpullssettingses/status]
+  verbs: [update]
+- apiGroups: [bot.cloudflare.hfl.dev]
+  resources: [botmanagements]
+  verbs: [get, list, watch, update]
+- apiGroups: [bot.cloudflare.hfl.dev]
+  resources: [botmanagements/status]
+  verbs: [update]
+- apiGroups: [builds.cloudflare.hfl.dev]
+  resources: [buildsdeployhooks]
+  verbs: [get, list, watch, update]
+- apiGroups: [builds.cloudflare.hfl.dev]
+  resources: [buildsdeployhooks/status]
+  verbs: [update]
+- apiGroups: [byo.cloudflare.hfl.dev]
+  resources: [byoipprefixes]
+  verbs: [get, list, watch, update]
+- apiGroups: [byo.cloudflare.hfl.dev]
+  resources: [byoipprefixes/status]
+  verbs: [update]
+- apiGroups: [calls.cloudflare.hfl.dev]
+  resources: [callssfuapps, callsturnapps]
+  verbs: [get, list, watch, update]
+- apiGroups: [calls.cloudflare.hfl.dev]
+  resources: [callssfuapps/status, callsturnapps/status]
+  verbs: [update]
+- apiGroups: [certificate.cloudflare.hfl.dev]
+  resources: [certificateauthoritieshostnameassociationses, certificatepacks]
+  verbs: [get, list, watch, update]
+- apiGroups: [certificate.cloudflare.hfl.dev]
+  resources: [certificateauthoritieshostnameassociationses/status, certificatepacks/status]
+  verbs: [update]
+- apiGroups: [client.cloudflare.hfl.dev]
+  resources: [clientcertificates]
+  verbs: [get, list, watch, update]
+- apiGroups: [client.cloudflare.hfl.dev]
+  resources: [clientcertificates/status]
+  verbs: [update]
+- apiGroups: [cloud.cloudflare.hfl.dev]
+  resources: [cloudconnectorruleses]
+  verbs: [get, list, watch, update]
+- apiGroups: [cloud.cloudflare.hfl.dev]
+  resources: [cloudconnectorruleses/status]
+  verbs: [update]
+- apiGroups: [cloudforce.cloudflare.hfl.dev]
+  resources: [cloudforceonerequestassets, cloudforceonerequestmessages, cloudforceonerequestpriorities, cloudforceonerequests]
+  verbs: [get, list, watch, update]
+- apiGroups: [cloudforce.cloudflare.hfl.dev]
+  resources: [cloudforceonerequestassets/status, cloudforceonerequestmessages/status, cloudforceonerequestpriorities/status, cloudforceonerequests/status]
+  verbs: [update]
+- apiGroups: [cni.cloudflare.hfl.dev]
+  resources: [cniconfigurations]
+  verbs: [get, list, watch, update]
+- apiGroups: [cni.cloudflare.hfl.dev]
+  resources: [cniconfigurations/status]
+  verbs: [update]
+- apiGroups: [connectivity.cloudflare.hfl.dev]
+  resources: [connectivitydirectoryservices]
+  verbs: [get, list, watch, update]
+- apiGroups: [connectivity.cloudflare.hfl.dev]
+  resources: [connectivitydirectoryservices/status]
+  verbs: [update]
+- apiGroups: [content.cloudflare.hfl.dev]
+  resources: [contentscanningexpressions, contentscannings]
+  verbs: [get, list, watch, update]
+- apiGroups: [content.cloudflare.hfl.dev]
+  resources: [contentscanningexpressions/status, contentscannings/status]
+  verbs: [update]
+- apiGroups: [ct.cloudflare.hfl.dev]
+  resources: [ctalertings]
+  verbs: [get, list, watch, update]
+- apiGroups: [ct.cloudflare.hfl.dev]
+  resources: [ctalertings/status]
+  verbs: [update]
+- apiGroups: [custom.cloudflare.hfl.dev]
+  resources: [customcsrs, customhostnamefallbackorigins, customhostnames, customorigintruststores, custompageassets, custompageses, customssls]
+  verbs: [get, list, watch, update]
+- apiGroups: [custom.cloudflare.hfl.dev]
+  resources: [customcsrs/status, customhostnamefallbackorigins/status, customhostnames/status, customorigintruststores/status, custompageassets/status, custompageses/status, customssls/status]
+  verbs: [update]
+- apiGroups: [d1.cloudflare.hfl.dev]
+  resources: [d1databases]
+  verbs: [get, list, watch, update]
+- apiGroups: [d1.cloudflare.hfl.dev]
+  resources: [d1databases/status]
+  verbs: [update]
+- apiGroups: [dls.cloudflare.hfl.dev]
+  resources: [dlsprefixbindings]
+  verbs: [get, list, watch, update]
+- apiGroups: [dls.cloudflare.hfl.dev]
+  resources: [dlsprefixbindings/status]
+  verbs: [update]
+- apiGroups: [dns.cloudflare.hfl.dev]
+  resources: [dnsfirewallreversednses, dnsfirewalls, dnsnameserversets, dnszonetransfersacls, dnszonetransfersincomings, dnszonetransfersoutgoings, dnszonetransferspeers, dnszonetransferstsigs]
+  verbs: [get, list, watch, update]
+- apiGroups: [dns.cloudflare.hfl.dev]
+  resources: [dnsfirewallreversednses/status, dnsfirewalls/status, dnsnameserversets/status, dnszonetransfersacls/status, dnszonetransfersincomings/status, dnszonetransfersoutgoings/status, dnszonetransferspeers/status, dnszonetransferstsigs/status]
+  verbs: [update]
+- apiGroups: [email.cloudflare.hfl.dev]
+  resources: [emaildomains, emailroutingaddresses, emailroutingcatchalls, emailroutingdnses, emailroutingrules, emailroutingsettingses, emailsecurityallowpolicies, emailsecurityblocksenders, emailsecuritycontentpolicies, emailsecuritydomains, emailsecurityimpersonationregistries, emailsecuritysendingdomainrestrictions, emailsecuritytrusteddomainses, emailsecurityurlignorepatterns, emailsendingsubdomains, emailsendingsuppressions]
+  verbs: [get, list, watch, update]
+- apiGroups: [email.cloudflare.hfl.dev]
+  resources: [emaildomains/status, emailroutingaddresses/status, emailroutingcatchalls/status, emailroutingdnses/status, emailroutingrules/status, emailroutingsettingses/status, emailsecurityallowpolicies/status, emailsecurityblocksenders/status, emailsecuritycontentpolicies/status, emailsecuritydomains/status, emailsecurityimpersonationregistries/status, emailsecuritysendingdomainrestrictions/status, emailsecuritytrusteddomainses/status, emailsecurityurlignorepatterns/status, emailsendingsubdomains/status, emailsendingsuppressions/status]
+  verbs: [update]
+- apiGroups: [event.cloudflare.hfl.dev]
+  resources: [eventsubscriptions]
+  verbs: [get, list, watch, update]
+- apiGroups: [event.cloudflare.hfl.dev]
+  resources: [eventsubscriptions/status]
+  verbs: [update]
+- apiGroups: [field.cloudflare.hfl.dev]
+  resources: [fieldextractors]
+  verbs: [get, list, watch, update]
+- apiGroups: [field.cloudflare.hfl.dev]
+  resources: [fieldextractors/status]
+  verbs: [update]
+- apiGroups: [flagship.cloudflare.hfl.dev]
+  resources: [flagshipapps, flagshipflags]
+  verbs: [get, list, watch, update]
+- apiGroups: [flagship.cloudflare.hfl.dev]
+  resources: [flagshipapps/status, flagshipflags/status]
+  verbs: [update]
+- apiGroups: [fraud.cloudflare.hfl.dev]
+  resources: [frauddetectionconfigurations]
+  verbs: [get, list, watch, update]
+- apiGroups: [fraud.cloudflare.hfl.dev]
+  resources: [frauddetectionconfigurations/status]
+  verbs: [update]
+- apiGroups: [google.cloudflare.hfl.dev]
+  resources: [googletaggateways]
+  verbs: [get, list, watch, update]
+- apiGroups: [google.cloudflare.hfl.dev]
+  resources: [googletaggateways/status]
+  verbs: [update]
+- apiGroups: [healthcheck.cloudflare.hfl.dev]
+  resources: [healthchecks]
+  verbs: [get, list, watch, update]
+- apiGroups: [healthcheck.cloudflare.hfl.dev]
+  resources: [healthchecks/status]
+  verbs: [update]
+- apiGroups: [hostname.cloudflare.hfl.dev]
+  resources: [hostnametlssettings]
+  verbs: [get, list, watch, update]
+- apiGroups: [hostname.cloudflare.hfl.dev]
+  resources: [hostnametlssettings/status]
+  verbs: [update]
+- apiGroups: [hyperdrive.cloudflare.hfl.dev]
+  resources: [hyperdriveconfigs]
+  verbs: [get, list, watch, update]
+- apiGroups: [hyperdrive.cloudflare.hfl.dev]
+  resources: [hyperdriveconfigs/status]
+  verbs: [update]
+- apiGroups: [iam.cloudflare.hfl.dev]
+  resources: [iamresourcegroups]
+  verbs: [get, list, watch, update]
+- apiGroups: [iam.cloudflare.hfl.dev]
+  resources: [iamresourcegroups/status]
+  verbs: [update]
+- apiGroups: [image.cloudflare.hfl.dev]
+  resources: [images, imagesourcingkitsources, imagevariants]
+  verbs: [get, list, watch, update]
+- apiGroups: [image.cloudflare.hfl.dev]
+  resources: [images/status, imagesourcingkitsources/status, imagevariants/status]
+  verbs: [update]
+- apiGroups: [intel.cloudflare.hfl.dev]
+  resources: [intelsinkholes]
+  verbs: [get, list, watch, update]
+- apiGroups: [intel.cloudflare.hfl.dev]
+  resources: [intelsinkholes/status]
+  verbs: [update]
+- apiGroups: [k2.cloudflare.hfl.dev]
+  resources: [k2streams]
+  verbs: [get, list, watch, update]
+- apiGroups: [k2.cloudflare.hfl.dev]
+  resources: [k2streams/status]
+  verbs: [update]
+- apiGroups: [keyless.cloudflare.hfl.dev]
+  resources: [keylesscertificates]
+  verbs: [get, list, watch, update]
+- apiGroups: [keyless.cloudflare.hfl.dev]
+  resources: [keylesscertificates/status]
+  verbs: [update]
+- apiGroups: [leaked.cloudflare.hfl.dev]
+  resources: [leakedcredentialcheckrules, leakedcredentialchecks]
+  verbs: [get, list, watch, update]
+- apiGroups: [leaked.cloudflare.hfl.dev]
+  resources: [leakedcredentialcheckrules/status, leakedcredentialchecks/status]
+  verbs: [update]
+- apiGroups: [list.cloudflare.hfl.dev]
+  resources: [listitems, lists]
+  verbs: [get, list, watch, update]
+- apiGroups: [list.cloudflare.hfl.dev]
+  resources: [listitems/status, lists/status]
+  verbs: [update]
+- apiGroups: [load.cloudflare.hfl.dev]
+  resources: [loadbalancermonitorgroups, loadbalancermonitors, loadbalancerpools, loadbalancers]
+  verbs: [get, list, watch, update]
+- apiGroups: [load.cloudflare.hfl.dev]
+  resources: [loadbalancermonitorgroups/status, loadbalancermonitors/status, loadbalancerpools/status, loadbalancers/status]
+  verbs: [update]
+- apiGroups: [log.cloudflare.hfl.dev]
+  resources: [logexplorerdatasets]
+  verbs: [get, list, watch, update]
+- apiGroups: [log.cloudflare.hfl.dev]
+  resources: [logexplorerdatasets/status]
+  verbs: [update]
+- apiGroups: [logpull.cloudflare.hfl.dev]
+  resources: [logpullretentions]
+  verbs: [get, list, watch, update]
+- apiGroups: [logpull.cloudflare.hfl.dev]
+  resources: [logpullretentions/status]
+  verbs: [update]
+- apiGroups: [logpush.cloudflare.hfl.dev]
+  resources: [logpushjobs, logpushtransformers]
+  verbs: [get, list, watch, update]
+- apiGroups: [logpush.cloudflare.hfl.dev]
+  resources: [logpushjobs/status, logpushtransformers/status]
+  verbs: [update]
+- apiGroups: [magic.cloudflare.hfl.dev]
+  resources: [magicbgpconfigurations, magicdnsprotectionrules, magicnetworkmonitoringconfigurations, magicnetworkmonitoringrules, magicredundancygroups, magicsynprotectionfilters, magicsynprotectionrules, magictcpflowprotectionfilters, magictcpflowprotectionrules, magictcpprotectionallowlistentries, magictcpprotectionconfigurations, magictcpprotectionprefixes, magictransitcf1sites, magictransitconnectors, magictransitsiteacls, magictransitsitelans, magictransitsites, magictransitsitewans, magicwanbgpfilterprofiles, magicwangretunnels, magicwanipsectunnels, magicwanstaticroutes]
+  verbs: [get, list, watch, update]
+- apiGroups: [magic.cloudflare.hfl.dev]
+  resources: [magicbgpconfigurations/status, magicdnsprotectionrules/status, magicnetworkmonitoringconfigurations/status, magicnetworkmonitoringrules/status, magicredundancygroups/status, magicsynprotectionfilters/status, magicsynprotectionrules/status, magictcpflowprotectionfilters/status, magictcpflowprotectionrules/status, magictcpprotectionallowlistentries/status, magictcpprotectionconfigurations/status, magictcpprotectionprefixes/status, magictransitcf1sites/status, magictransitconnectors/status, magictransitsiteacls/status, magictransitsitelans/status, magictransitsites/status, magictransitsitewans/status, magicwanbgpfilterprofiles/status, magicwangretunnels/status, magicwanipsectunnels/status, magicwanstaticroutes/status]
+  verbs: [update]
+- apiGroups: [managed.cloudflare.hfl.dev]
+  resources: [managedtransformses]
+  verbs: [get, list, watch, update]
+- apiGroups: [managed.cloudflare.hfl.dev]
+  resources: [managedtransformses/status]
+  verbs: [update]
+- apiGroups: [monetization.cloudflare.hfl.dev]
+  resources: [monetizationruleses]
+  verbs: [get, list, watch, update]
+- apiGroups: [monetization.cloudflare.hfl.dev]
+  resources: [monetizationruleses/status]
+  verbs: [update]
+- apiGroups: [moq.cloudflare.hfl.dev]
+  resources: [moqrelays]
+  verbs: [get, list, watch, update]
+- apiGroups: [moq.cloudflare.hfl.dev]
+  resources: [moqrelays/status]
+  verbs: [update]
+- apiGroups: [mtls.cloudflare.hfl.dev]
+  resources: [mtlscertificates]
+  verbs: [get, list, watch, update]
+- apiGroups: [mtls.cloudflare.hfl.dev]
+  resources: [mtlscertificates/status]
+  verbs: [update]
+- apiGroups: [nel.cloudflare.hfl.dev]
+  resources: [nelsettings]
+  verbs: [get, list, watch, update]
+- apiGroups: [nel.cloudflare.hfl.dev]
+  resources: [nelsettings/status]
+  verbs: [update]
+- apiGroups: [notification.cloudflare.hfl.dev]
+  resources: [notificationpolicies, notificationpolicywebhookses]
+  verbs: [get, list, watch, update]
+- apiGroups: [notification.cloudflare.hfl.dev]
+  resources: [notificationpolicies/status, notificationpolicywebhookses/status]
+  verbs: [update]
+- apiGroups: [oauth.cloudflare.hfl.dev]
+  resources: [oauthclients]
+  verbs: [get, list, watch, update]
+- apiGroups: [oauth.cloudflare.hfl.dev]
+  resources: [oauthclients/status]
+  verbs: [update]
+- apiGroups: [observatory.cloudflare.hfl.dev]
+  resources: [observatoryscheduledtests]
+  verbs: [get, list, watch, update]
+- apiGroups: [observatory.cloudflare.hfl.dev]
+  resources: [observatoryscheduledtests/status]
+  verbs: [update]
+- apiGroups: [organization.cloudflare.hfl.dev]
+  resources: [organizationmembers, organizationprofiles, organizations]
+  verbs: [get, list, watch, update]
+- apiGroups: [organization.cloudflare.hfl.dev]
+  resources: [organizationmembers/status, organizationprofiles/status, organizations/status]
+  verbs: [update]
+- apiGroups: [origin.cloudflare.hfl.dev]
+  resources: [origincloudregions, origintlscompliancemodeses]
+  verbs: [get, list, watch, update]
+- apiGroups: [origin.cloudflare.hfl.dev]
+  resources: [origincloudregions/status, origintlscompliancemodeses/status]
+  verbs: [update]
+- apiGroups: [page.cloudflare.hfl.dev]
+  resources: [pagerules, pageshieldpolicies]
+  verbs: [get, list, watch, update]
+- apiGroups: [page.cloudflare.hfl.dev]
+  resources: [pagerules/status, pageshieldpolicies/status]
+  verbs: [update]
+- apiGroups: [pipeline.cloudflare.hfl.dev]
+  resources: [pipelines, pipelinesinks, pipelinestreams]
+  verbs: [get, list, watch, update]
+- apiGroups: [pipeline.cloudflare.hfl.dev]
+  resources: [pipelines/status, pipelinesinks/status, pipelinestreams/status]
+  verbs: [update]
+- apiGroups: [precursor.cloudflare.hfl.dev]
+  resources: [precursors]
+  verbs: [get, list, watch, update]
+- apiGroups: [precursor.cloudflare.hfl.dev]
+  resources: [precursors/status]
+  verbs: [update]
+- apiGroups: [queue.cloudflare.hfl.dev]
+  resources: [queueconsumers, queues]
+  verbs: [get, list, watch, update]
+- apiGroups: [queue.cloudflare.hfl.dev]
+  resources: [queueconsumers/status, queues/status]
+  verbs: [update]
+- apiGroups: [r2.cloudflare.hfl.dev]
+  resources: [r2bucketcorses, r2bucketlifecycles, r2bucketlocaluploadconfigurations, r2bucketlocks, r2bucketsippies, r2datacatalogs, r2manageddomains]
+  verbs: [get, list, watch, update]
+- apiGroups: [r2.cloudflare.hfl.dev]
+  resources: [r2bucketcorses/status, r2bucketlifecycles/status, r2bucketlocaluploadconfigurations/status, r2bucketlocks/status, r2bucketsippies/status, r2datacatalogs/status, r2manageddomains/status]
+  verbs: [update]
+- apiGroups: [realtime.cloudflare.hfl.dev]
+  resources: [realtimekitpresets, realtimekitwebhooks]
+  verbs: [get, list, watch, update]
+- apiGroups: [realtime.cloudflare.hfl.dev]
+  resources: [realtimekitpresets/status, realtimekitwebhooks/status]
+  verbs: [update]
+- apiGroups: [regional.cloudflare.hfl.dev]
+  resources: [regionalhostnames, regionaltieredcaches]
+  verbs: [get, list, watch, update]
+- apiGroups: [regional.cloudflare.hfl.dev]
+  resources: [regionalhostnames/status, regionaltieredcaches/status]
+  verbs: [update]
+- apiGroups: [schema.cloudflare.hfl.dev]
+  resources: [schemavalidationoperationsettingses, schemavalidationschemases, schemavalidationsettingses]
+  verbs: [get, list, watch, update]
+- apiGroups: [schema.cloudflare.hfl.dev]
+  resources: [schemavalidationoperationsettingses/status, schemavalidationschemases/status, schemavalidationsettingses/status]
+  verbs: [update]
+- apiGroups: [secrets.cloudflare.hfl.dev]
+  resources: [secretsstores, secretsstoresecrets]
+  verbs: [get, list, watch, update]
+- apiGroups: [secrets.cloudflare.hfl.dev]
+  resources: [secretsstores/status, secretsstoresecrets/status]
+  verbs: [update]
+- apiGroups: [security.cloudflare.hfl.dev]
+  resources: [securityinsightsconfigurations, securitytxts]
+  verbs: [get, list, watch, update]
+- apiGroups: [security.cloudflare.hfl.dev]
+  resources: [securityinsightsconfigurations/status, securitytxts/status]
+  verbs: [update]
+- apiGroups: [share.cloudflare.hfl.dev]
+  resources: [sharerecipients, shareresources, shares]
+  verbs: [get, list, watch, update]
+- apiGroups: [share.cloudflare.hfl.dev]
+  resources: [sharerecipients/status, shareresources/status, shares/status]
+  verbs: [update]
+- apiGroups: [snippet.cloudflare.hfl.dev]
+  resources: [snippetruleses, snippets]
+  verbs: [get, list, watch, update]
+- apiGroups: [snippet.cloudflare.hfl.dev]
+  resources: [snippetruleses/status, snippets/status]
+  verbs: [update]
+- apiGroups: [spectrum.cloudflare.hfl.dev]
+  resources: [spectrumapplications]
+  verbs: [get, list, watch, update]
+- apiGroups: [spectrum.cloudflare.hfl.dev]
+  resources: [spectrumapplications/status]
+  verbs: [update]
+- apiGroups: [sso.cloudflare.hfl.dev]
+  resources: [ssoconnectors]
+  verbs: [get, list, watch, update]
+- apiGroups: [sso.cloudflare.hfl.dev]
+  resources: [ssoconnectors/status]
+  verbs: [update]
+- apiGroups: [stream.cloudflare.hfl.dev]
+  resources: [streamaudiotracks, streamcaptionlanguages, streamdownloads, streamkeys, streamliveinputs, streams, streamwatermarks, streamwebhooks]
+  verbs: [get, list, watch, update]
+- apiGroups: [stream.cloudflare.hfl.dev]
+  resources: [streamaudiotracks/status, streamcaptionlanguages/status, streamdownloads/status, streamkeys/status, streamliveinputs/status, streams/status, streamwatermarks/status, streamwebhooks/status]
+  verbs: [update]
+- apiGroups: [tiered.cloudflare.hfl.dev]
+  resources: [tieredcaches]
+  verbs: [get, list, watch, update]
+- apiGroups: [tiered.cloudflare.hfl.dev]
+  resources: [tieredcaches/status]
+  verbs: [update]
+- apiGroups: [token.cloudflare.hfl.dev]
+  resources: [tokenvalidationconfigs, tokenvalidationruleses]
+  verbs: [get, list, watch, update]
+- apiGroups: [token.cloudflare.hfl.dev]
+  resources: [tokenvalidationconfigs/status, tokenvalidationruleses/status]
+  verbs: [update]
+- apiGroups: [total.cloudflare.hfl.dev]
+  resources: [totaltlses]
+  verbs: [get, list, watch, update]
+- apiGroups: [total.cloudflare.hfl.dev]
+  resources: [totaltlses/status]
+  verbs: [update]
+- apiGroups: [turnstile.cloudflare.hfl.dev]
+  resources: [turnstilewidgets]
+  verbs: [get, list, watch, update]
+- apiGroups: [turnstile.cloudflare.hfl.dev]
+  resources: [turnstilewidgets/status]
+  verbs: [update]
+- apiGroups: [universal.cloudflare.hfl.dev]
+  resources: [universalsslsettings]
+  verbs: [get, list, watch, update]
+- apiGroups: [universal.cloudflare.hfl.dev]
+  resources: [universalsslsettings/status]
+  verbs: [update]
+- apiGroups: [url.cloudflare.hfl.dev]
+  resources: [urlnormalizationsettingses]
+  verbs: [get, list, watch, update]
+- apiGroups: [url.cloudflare.hfl.dev]
+  resources: [urlnormalizationsettingses/status]
+  verbs: [update]
+- apiGroups: [user.cloudflare.hfl.dev]
+  resources: [useragentblockingrules, usergroupmemberses, usergroups, users]
+  verbs: [get, list, watch, update]
+- apiGroups: [user.cloudflare.hfl.dev]
+  resources: [useragentblockingrules/status, usergroupmemberses/status, usergroups/status, users/status]
+  verbs: [update]
+- apiGroups: [vulnerability.cloudflare.hfl.dev]
+  resources: [vulnerabilityscannercredentials, vulnerabilityscannercredentialsets, vulnerabilityscannertargetenvironments]
+  verbs: [get, list, watch, update]
+- apiGroups: [vulnerability.cloudflare.hfl.dev]
+  resources: [vulnerabilityscannercredentials/status, vulnerabilityscannercredentialsets/status, vulnerabilityscannertargetenvironments/status]
+  verbs: [update]
+- apiGroups: [waf.cloudflare.hfl.dev]
+  resources: [wafaccountpayloadloggingkeys, wafzonepayloadloggingkeys]
+  verbs: [get, list, watch, update]
+- apiGroups: [waf.cloudflare.hfl.dev]
+  resources: [wafaccountpayloadloggingkeys/status, wafzonepayloadloggingkeys/status]
+  verbs: [update]
+- apiGroups: [waiting.cloudflare.hfl.dev]
+  resources: [waitingroomevents, waitingroomruleses, waitingrooms, waitingroomsettingses]
+  verbs: [get, list, watch, update]
+- apiGroups: [waiting.cloudflare.hfl.dev]
+  resources: [waitingroomevents/status, waitingroomruleses/status, waitingrooms/status, waitingroomsettingses/status]
+  verbs: [update]
+- apiGroups: [web.cloudflare.hfl.dev]
+  resources: [webanalyticsrules, webanalyticssites]
+  verbs: [get, list, watch, update]
+- apiGroups: [web.cloudflare.hfl.dev]
+  resources: [webanalyticsrules/status, webanalyticssites/status]
+  verbs: [update]
+- apiGroups: [web3.cloudflare.hfl.dev]
+  resources: [web3contentlistentries, web3hostnames]
+  verbs: [get, list, watch, update]
+- apiGroups: [web3.cloudflare.hfl.dev]
+  resources: [web3contentlistentries/status, web3hostnames/status]
+  verbs: [update]
+- apiGroups: [worker.cloudflare.hfl.dev]
+  resources: [workers, workerversions]
+  verbs: [get, list, watch, update]
+- apiGroups: [worker.cloudflare.hfl.dev]
+  resources: [workers/status, workerversions/status]
+  verbs: [update]
+- apiGroups: [workers.cloudflare.hfl.dev]
+  resources: [workersaccountconfigurations, workerscrontriggers, workerscustomdomains, workersdeployments, workersforplatformsdispatchnamespaces, workerskvnamespaces, workerskvs, workersobservabilityqueries, workersroutes, workersscripts, workersscriptsubdomains]
+  verbs: [get, list, watch, update]
+- apiGroups: [workers.cloudflare.hfl.dev]
+  resources: [workersaccountconfigurations/status, workerscrontriggers/status, workerscustomdomains/status, workersdeployments/status, workersforplatformsdispatchnamespaces/status, workerskvnamespaces/status, workerskvs/status, workersobservabilityqueries/status, workersroutes/status, workersscripts/status, workersscriptsubdomains/status]
+  verbs: [update]
+- apiGroups: [workflow.cloudflare.hfl.dev]
+  resources: [workflowconcurrencykeys, workflowretentionconfigurations, workflows]
+  verbs: [get, list, watch, update]
+- apiGroups: [workflow.cloudflare.hfl.dev]
+  resources: [workflowconcurrencykeys/status, workflowretentionconfigurations/status, workflows/status]
+  verbs: [update]
+- apiGroups: [zerotrust.cloudflare.hfl.dev]
+  resources: [zerotrustaccessaicontrolsmcpportals, zerotrustaccessaicontrolsmcpservers, zerotrustaccesscustompages, zerotrustaccessidpfederationgrants, zerotrustaccessinfrastructuretargets, zerotrustaccesskeyconfigurations, zerotrustaccessmtlscertificates, zerotrustaccessmtlshostnamesettingses, zerotrustaccessshortlivedcertificates, zerotrustaccesstags, zerotrustaccessuserpopulations, zerotrustcasbfindingtypes, zerotrustcasbintegrations, zerotrustcasbpolicies, zerotrustcasbwebhooks, zerotrustconnectivitysettingses, zerotrustcwsbasicauthcredentials, zerotrustcwsbasicauthsecrets, zerotrustcwsdeployments, zerotrustcwsdomainacls, zerotrustcwspolicies, zerotrustcwspolicysets, zerotrustcwsregometadatas, zerotrustcwsregomodules, zerotrustcwstenantstructurenodes, zerotrustcwstenantstructures, zerotrustcwsworkloads, zerotrustdevicecustomprofilelocaldomainfallbacks, zerotrustdevicedefaultprofilecertificateses, zerotrustdevicedefaultprofilelocaldomainfallbacks, zerotrustdevicedeploymentgroupses, zerotrustdeviceipprofiles, zerotrustdevicemanagednetworkses, zerotrustdevicepostureintegrations, zerotrustdevicesettingses, zerotrustdevicesubnets, zerotrustdexrules, zerotrustdextests, zerotrustdlpcustomprofiles, zerotrustdlpcustomprompttopics, zerotrustdlpdataclasses, zerotrustdlpdatasets, zerotrustdlpdatatagcategories, zerotrustdlpdatatags, zerotrustdlpemailrules, zerotrustdlpentries, zerotrustdlpintegrationentries, zerotrustdlppredefinedentries, zerotrustdlppredefinedprofiles, zerotrustdlpproximityvalidators, zerotrustdlpsensitivitygroups, zerotrustdlpsensitivitylevelorders, zerotrustdlpsensitivitylevels, zerotrustdlpsettingses, zerotrustdlpworkervalidators, zerotrustdnslocations, zerotrustgatewaycertificates, zerotrustgatewayloggings, zerotrustgatewaypacfiles, zerotrustgatewayproxyendpoints, zerotrustnetworkhostnameroutes, zerotrustorganizationdohconfigurations, zerotrustorganizations, zerotrustorganizationtrustsettingses, zerotrustregionconfigurations, zerotrustresourcelibraryapplications, zerotrustriskbehaviors, zerotrustriskscoringintegrations, zerotrusttunnelwarpconnectorconfigs]
+  verbs: [get, list, watch, update]
+- apiGroups: [zerotrust.cloudflare.hfl.dev]
+  resources: [zerotrustaccessaicontrolsmcpportals/status, zerotrustaccessaicontrolsmcpservers/status, zerotrustaccesscustompages/status, zerotrustaccessidpfederationgrants/status, zerotrustaccessinfrastructuretargets/status, zerotrustaccesskeyconfigurations/status, zerotrustaccessmtlscertificates/status, zerotrustaccessmtlshostnamesettingses/status, zerotrustaccessshortlivedcertificates/status, zerotrustaccesstags/status, zerotrustaccessuserpopulations/status, zerotrustcasbfindingtypes/status, zerotrustcasbintegrations/status, zerotrustcasbpolicies/status, zerotrustcasbwebhooks/status, zerotrustconnectivitysettingses/status, zerotrustcwsbasicauthcredentials/status, zerotrustcwsbasicauthsecrets/status, zerotrustcwsdeployments/status, zerotrustcwsdomainacls/status, zerotrustcwspolicies/status, zerotrustcwspolicysets/status, zerotrustcwsregometadatas/status, zerotrustcwsregomodules/status, zerotrustcwstenantstructurenodes/status, zerotrustcwstenantstructures/status, zerotrustcwsworkloads/status, zerotrustdevicecustomprofilelocaldomainfallbacks/status, zerotrustdevicedefaultprofilecertificateses/status, zerotrustdevicedefaultprofilelocaldomainfallbacks/status, zerotrustdevicedeploymentgroupses/status, zerotrustdeviceipprofiles/status, zerotrustdevicemanagednetworkses/status, zerotrustdevicepostureintegrations/status, zerotrustdevicesettingses/status, zerotrustdevicesubnets/status, zerotrustdexrules/status, zerotrustdextests/status, zerotrustdlpcustomprofiles/status, zerotrustdlpcustomprompttopics/status, zerotrustdlpdataclasses/status, zerotrustdlpdatasets/status, zerotrustdlpdatatagcategories/status, zerotrustdlpdatatags/status, zerotrustdlpemailrules/status, zerotrustdlpentries/status, zerotrustdlpintegrationentries/status, zerotrustdlppredefinedentries/status, zerotrustdlppredefinedprofiles/status, zerotrustdlpproximityvalidators/status, zerotrustdlpsensitivitygroups/status, zerotrustdlpsensitivitylevelorders/status, zerotrustdlpsensitivitylevels/status, zerotrustdlpsettingses/status, zerotrustdlpworkervalidators/status, zerotrustdnslocations/status, zerotrustgatewaycertificates/status, zerotrustgatewayloggings/status, zerotrustgatewaypacfiles/status, zerotrustgatewayproxyendpoints/status, zerotrustnetworkhostnameroutes/status, zerotrustorganizationdohconfigurations/status, zerotrustorganizations/status, zerotrustorganizationtrustsettingses/status, zerotrustregionconfigurations/status, zerotrustresourcelibraryapplications/status, zerotrustriskbehaviors/status, zerotrustriskscoringintegrations/status, zerotrusttunnelwarpconnectorconfigs/status]
+  verbs: [update]
+- apiGroups: [zone.cloudflare.hfl.dev]
+  resources: [zoneautoorigintlskexes, zonecachereserves, zonecachevariantses, zonednssecs, zonednssettingses, zoneholds, zonelockdowns, zonesettings, zonesubscriptions, zonetracingruleses, zonetracings]
+  verbs: [get, list, watch, update]
+- apiGroups: [zone.cloudflare.hfl.dev]
+  resources: [zoneautoorigintlskexes/status, zonecachereserves/status, zonecachevariantses/status, zonednssecs/status, zonednssettingses/status, zoneholds/status, zonelockdowns/status, zonesettings/status, zonesubscriptions/status, zonetracingruleses/status, zonetracings/status]
+  verbs: [update]
+# END generated CRD rules
 - apiGroups:
   - ''
   resources:

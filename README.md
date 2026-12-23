@@ -1,7 +1,8 @@
 # cloudflare-krm-extensions
 
 Kubernetes kinds for the Cloudflare configuration that Terraform's
-`cloudflare/cloudflare` provider manages and Cloudflare's operators do not. Cloudflare publishes no Kubernetes operator for its configuration. Community operators (StringKe's, adyanth's) cover Zero Trust, tunnels, DNS records, R2 and Pages.
+`cloudflare/cloudflare` provider manages and Cloudflare's operators do not, and
+for 53 API resources with no Terraform type. Cloudflare publishes no Kubernetes operator for its configuration. Community operators (StringKe's, adyanth's) cover Zero Trust, tunnels, DNS records, R2 and Pages.
 
 The [generated kind report](zz_generated.report.md) counts Terraform equivalents
 from the tracked inventory, including resource names added on provider main
@@ -61,13 +62,23 @@ and pass `--groups` to the manager.
 | Kind | Terraform equivalent | Shape | Read |
 | --- | --- | --- | --- |
 | `access.cloudflare.hfl.dev/v1alpha1` `AccessRule` | `cloudflare_access_rule` | crud | `GET /accounts/{account_id}/firewall/access_rules/rules/{rule_id}` |
+| `account.cloudflare.hfl.dev/v1alpha1` `AccountCustomCsr` | — | crud | `GET /accounts/{account_id}/custom_csrs/{custom_csr_id}` |
 | `account.cloudflare.hfl.dev/v1alpha1` `Account` | `cloudflare_account` | crud | `GET /accounts/{account_id}` |
 | `account.cloudflare.hfl.dev/v1alpha1` `AccountDnsSettings` | `cloudflare_account_dns_settings` | settings | `GET /accounts/{account_id}/dns_settings` |
 | `account.cloudflare.hfl.dev/v1alpha1` `AccountDnsSettingsInternalView` | `cloudflare_account_dns_settings_internal_view` | crud | `GET /accounts/{account_id}/dns_settings/views/{view_id}` |
 | `account.cloudflare.hfl.dev/v1alpha1` `AccountMember` | `cloudflare_account_member` | crud | `GET /accounts/{account_id}/members/{member_id}` |
 | `account.cloudflare.hfl.dev/v1alpha1` `AccountSubscription` | `cloudflare_account_subscription` | crud | `GET /accounts/{account_id}/subscriptions/{subscription_identifier}` |
 | `account.cloudflare.hfl.dev/v1alpha1` `AccountToken` | `cloudflare_account_token` | crud | `GET /accounts/{account_id}/tokens/{token_id}` |
+| `address.cloudflare.hfl.dev/v1alpha1` `AddressBgpPrefix` | — | crud | `GET /accounts/{account_id}/addressing/prefixes/{prefix_id}/bgp/prefixes/{bgp_prefix_id}` |
 | `address.cloudflare.hfl.dev/v1alpha1` `AddressMap` | `cloudflare_address_map` | crud | `GET /accounts/{account_id}/addressing/address_maps/{address_map_id}` |
+| `address.cloudflare.hfl.dev/v1alpha1` `AddressPrefixBinding` | — | crud | `GET /accounts/{account_id}/addressing/prefixes/{prefix_id}/bindings/{binding_id}` |
+| `agent.cloudflare.hfl.dev/v1alpha1` `AgentMemoryNamespace` | — | crud | `GET /accounts/{account_id}/agent-memory/namespaces/{namespace_name}` |
+| `ai.cloudflare.hfl.dev/v1alpha1` `AiGatewayCustomDomain` | — | crud | `GET /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/custom-domains/{hostname}` |
+| `ai.cloudflare.hfl.dev/v1alpha1` `AiGatewayCustomProviderCost` | — | crud | `GET /accounts/{account_id}/ai-gateway/custom-providers/costs/{id}` |
+| `ai.cloudflare.hfl.dev/v1alpha1` `AiGatewayCustomProvider` | — | crud | `GET /accounts/{account_id}/ai-gateway/custom-providers/{id}` |
+| `ai.cloudflare.hfl.dev/v1alpha1` `AiGatewayDataset` | — | crud | `GET /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/datasets/{id}` |
+| `ai.cloudflare.hfl.dev/v1alpha1` `AiGatewayEvaluation` | — | crud | `GET /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/evaluations/{id}` |
+| `ai.cloudflare.hfl.dev/v1alpha1` `AiGatewayProviderConfig` | — | crud | `GET /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/provider_configs/{id}` |
 | `ai.cloudflare.hfl.dev/v1alpha1` `AiGateway` | `cloudflare_ai_gateway` | crud | `GET /accounts/{account_id}/ai-gateway/gateways/{id}` |
 | `ai.cloudflare.hfl.dev/v1alpha1` `AiGatewayDynamicRouting` | `cloudflare_ai_gateway_dynamic_routing` | crud | `GET /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/routes/{id}` |
 | `ai.cloudflare.hfl.dev/v1alpha1` `AiSearchInstance` | `cloudflare_ai_search_instance` | crud | `GET /accounts/{account_id}/ai-search/instances/{id}` |
@@ -75,6 +86,7 @@ and pass `--groups` to the manager.
 | `ai.cloudflare.hfl.dev/v1alpha1` `AiSearchToken` | `cloudflare_ai_search_token` | crud | `GET /accounts/{account_id}/ai-search/tokens/{id}` |
 | `ai.cloudflare.hfl.dev/v1alpha1` `AiSecurity` | `cloudflare_ai_security` | settings | `GET /zones/{zone_id}/ai-security/settings` |
 | `ai.cloudflare.hfl.dev/v1alpha1` `AiSecurityCustomTopics` | `cloudflare_ai_security_custom_topics` | settings | `GET /zones/{zone_id}/ai-security/custom-topics` |
+| `api.cloudflare.hfl.dev/v1alpha1` `ApiShieldUserLabel` | — | crud | `GET /zones/{zone_id}/api_gateway/labels/user/{name}` |
 | `api.cloudflare.hfl.dev/v1alpha1` `ApiShield` | `cloudflare_api_shield` | settings | `GET /zones/{zone_id}/api_gateway/configuration` |
 | `api.cloudflare.hfl.dev/v1alpha1` `ApiShieldDiscoveryOperation` | `cloudflare_api_shield_discovery_operation` | settings | `GET /zones/{zone_id}/api_gateway/discovery/operations/{discovery_id}` |
 | `api.cloudflare.hfl.dev/v1alpha1` `ApiShieldOperation` | `cloudflare_api_shield_operation` | crud | `GET /zones/{zone_id}/api_gateway/operations/{operation_id}` |
@@ -89,6 +101,7 @@ and pass `--groups` to the manager.
 | `authenticated.cloudflare.hfl.dev/v1alpha1` `AuthenticatedOriginPullsHostnameCertificate` | `cloudflare_authenticated_origin_pulls_hostname_certificate` | crud | `GET /zones/{zone_id}/origin_tls_client_auth/hostnames/certificates/{certificate_id}` |
 | `authenticated.cloudflare.hfl.dev/v1alpha1` `AuthenticatedOriginPullsSettings` | `cloudflare_authenticated_origin_pulls_settings` | settings | `GET /zones/{zone_id}/origin_tls_client_auth/settings` |
 | `bot.cloudflare.hfl.dev/v1alpha1` `BotManagement` | `cloudflare_bot_management` | settings | `GET /zones/{zone_id}/bot_management` |
+| `builds.cloudflare.hfl.dev/v1alpha1` `BuildsDeployHook` | — | crud | `GET /accounts/{account_id}/builds/workers/{script_name}/deploy_hooks/{deploy_hook_uuid}` |
 | `byo.cloudflare.hfl.dev/v1alpha1` `ByoIpPrefix` | `cloudflare_byo_ip_prefix` | crud | `GET /accounts/{account_id}/addressing/prefixes/{prefix_id}` |
 | `calls.cloudflare.hfl.dev/v1alpha1` `CallsSfuApp` | `cloudflare_calls_sfu_app` | crud | `GET /accounts/{account_id}/calls/apps/{app_id}` |
 | `calls.cloudflare.hfl.dev/v1alpha1` `CallsTurnApp` | `cloudflare_calls_turn_app` | crud | `GET /accounts/{account_id}/calls/turn_keys/{key_id}` |
@@ -100,6 +113,7 @@ and pass `--groups` to the manager.
 | `cloudforce.cloudflare.hfl.dev/v1alpha1` `CloudforceOneRequestAsset` | `cloudflare_cloudforce_one_request_asset` | crud | `GET /accounts/{account_id}/cloudforce-one/requests/{request_id}/asset/{asset_id}` |
 | `cloudforce.cloudflare.hfl.dev/v1alpha1` `CloudforceOneRequestMessage` | `cloudflare_cloudforce_one_request_message` | settings | `GET /accounts/{account_id}/cloudforce-one/v2/requests/{project_type}/{request_id}/messages/{message_id}` |
 | `cloudforce.cloudflare.hfl.dev/v1alpha1` `CloudforceOneRequestPriority` | `cloudflare_cloudforce_one_request_priority` | crud | `GET /accounts/{account_id}/cloudforce-one/requests/priority/{priority_id}` |
+| `cni.cloudflare.hfl.dev/v1alpha1` `CniConfiguration` | — | settings | `GET /accounts/{account_id}/cni/settings` |
 | `connectivity.cloudflare.hfl.dev/v1alpha1` `ConnectivityDirectoryService` | `cloudflare_connectivity_directory_service` | crud | `GET /accounts/{account_id}/connectivity/directory/services/{service_id}` |
 | `content.cloudflare.hfl.dev/v1alpha1` `ContentScanning` | `cloudflare_content_scanning` | settings | `GET /zones/{zone_id}/content-upload-scan/settings` |
 | `content.cloudflare.hfl.dev/v1alpha1` `ContentScanningExpression` | `cloudflare_content_scanning_expression` | crud | `GET /zones/{zone_id}/content-upload-scan/payloads` |
@@ -121,6 +135,7 @@ and pass `--groups` to the manager.
 | `dns.cloudflare.hfl.dev/v1alpha1` `DnsZoneTransfersOutgoing` | `cloudflare_dns_zone_transfers_outgoing` | upsert | `GET /zones/{zone_id}/secondary_dns/outgoing` |
 | `dns.cloudflare.hfl.dev/v1alpha1` `DnsZoneTransfersPeer` | `cloudflare_dns_zone_transfers_peer` | crud | `GET /accounts/{account_id}/secondary_dns/peers/{peer_id}` |
 | `dns.cloudflare.hfl.dev/v1alpha1` `DnsZoneTransfersTsig` | `cloudflare_dns_zone_transfers_tsig` | crud | `GET /accounts/{account_id}/secondary_dns/tsigs/{tsig_id}` |
+| `email.cloudflare.hfl.dev/v1alpha1` `EmailDomain` | — | crud | `GET /accounts/{account_id}/email/domains/{email_domain_id}` |
 | `email.cloudflare.hfl.dev/v1alpha1` `EmailRoutingAddress` | `cloudflare_email_routing_address` | crud | `GET /accounts/{account_id}/email/routing/addresses/{destination_address_identifier}` |
 | `email.cloudflare.hfl.dev/v1alpha1` `EmailRoutingCatchAll` | `cloudflare_email_routing_catch_all` | settings | `GET /zones/{zone_id}/email/routing/rules/catch_all` |
 | `email.cloudflare.hfl.dev/v1alpha1` `EmailRoutingDns` | `cloudflare_email_routing_dns` | upsert | `GET /zones/{zone_id}/email/routing` |
@@ -128,19 +143,29 @@ and pass `--groups` to the manager.
 | `email.cloudflare.hfl.dev/v1alpha1` `EmailRoutingSettings` | `cloudflare_email_routing_settings` | settings | `GET /zones/{zone_id}/email/routing` |
 | `email.cloudflare.hfl.dev/v1alpha1` `EmailSecurityAllowPolicy` | `cloudflare_email_security_allow_policy` | crud | `GET /accounts/{account_id}/email-security/settings/allow_policies/{policy_id}` |
 | `email.cloudflare.hfl.dev/v1alpha1` `EmailSecurityBlockSender` | `cloudflare_email_security_block_sender` | crud | `GET /accounts/{account_id}/email-security/settings/block_senders/{pattern_id}` |
+| `email.cloudflare.hfl.dev/v1alpha1` `EmailSecurityContentPolicy` | — | crud | `GET /accounts/{account_id}/email-security/settings/content_policies/{policy_id}` |
 | `email.cloudflare.hfl.dev/v1alpha1` `EmailSecurityDomain` | `cloudflare_email_security_domain` | crud | `GET /accounts/{account_id}/email-security/settings/domains/{domain_id}` |
 | `email.cloudflare.hfl.dev/v1alpha1` `EmailSecurityImpersonationRegistry` | `cloudflare_email_security_impersonation_registry` | crud | `GET /accounts/{account_id}/email-security/settings/impersonation_registry/{impersonation_registry_id}` |
+| `email.cloudflare.hfl.dev/v1alpha1` `EmailSecuritySendingDomainRestriction` | — | crud | `GET /accounts/{account_id}/email-security/settings/sending_domain_restrictions/{sending_domain_restriction_id}` |
 | `email.cloudflare.hfl.dev/v1alpha1` `EmailSecurityTrustedDomains` | `cloudflare_email_security_trusted_domains` | crud | `GET /accounts/{account_id}/email-security/settings/trusted_domains/{trusted_domain_id}` |
+| `email.cloudflare.hfl.dev/v1alpha1` `EmailSecurityUrlIgnorePattern` | — | crud | `GET /accounts/{account_id}/email-security/settings/url_ignore_patterns/{pattern_id}` |
 | `email.cloudflare.hfl.dev/v1alpha1` `EmailSendingSubdomain` | `cloudflare_email_sending_subdomain` | crud | `GET /zones/{zone_id}/email/sending/subdomains/{subdomain_id}` |
+| `email.cloudflare.hfl.dev/v1alpha1` `EmailSendingSuppression` | — | crud | `GET /accounts/{account_id}/email/sending/suppressions/{suppression_id}` |
+| `event.cloudflare.hfl.dev/v1alpha1` `EventSubscription` | — | crud | `GET /accounts/{account_id}/event_subscriptions/subscriptions/{subscription_id}` |
 | `field.cloudflare.hfl.dev/v1alpha1` `FieldExtractor` | `cloudflare_field_extractor` | upsert | `GET /accounts/{account_id}/field_extractors/{extractor}` |
 | `flagship.cloudflare.hfl.dev/v1alpha1` `FlagshipApp` | `cloudflare_flagship_app` | crud | `GET /accounts/{account_id}/flagship/apps/{app_id}` |
 | `flagship.cloudflare.hfl.dev/v1alpha1` `FlagshipFlag` | `cloudflare_flagship_flag` | crud | `GET /accounts/{account_id}/flagship/apps/{app_id}/flags/{flag_key}` |
+| `fraud.cloudflare.hfl.dev/v1alpha1` `FraudDetectionConfiguration` | — | settings | `GET /zones/{zone_id}/fraud_detection/settings` |
 | `google.cloudflare.hfl.dev/v1alpha1` `GoogleTagGateway` | `cloudflare_google_tag_gateway` | settings | `GET /zones/{zone_id}/settings/google-tag-gateway/config` |
 | `healthcheck.cloudflare.hfl.dev/v1alpha1` `Healthcheck` | `cloudflare_healthcheck` | crud | `GET /zones/{zone_id}/healthchecks/{healthcheck_id}` |
 | `hostname.cloudflare.hfl.dev/v1alpha1` `HostnameTlsSetting` | `cloudflare_hostname_tls_setting` | upsert | `GET /zones/{zone_id}/hostnames/settings/{setting_id}/{hostname}` |
 | `hyperdrive.cloudflare.hfl.dev/v1alpha1` `HyperdriveConfig` | `cloudflare_hyperdrive_config` | crud | `GET /accounts/{account_id}/hyperdrive/configs/{hyperdrive_id}` |
+| `iam.cloudflare.hfl.dev/v1alpha1` `IamResourceGroup` | — | crud | `GET /accounts/{account_id}/iam/resource_groups/{resource_group_id}` |
+| `image.cloudflare.hfl.dev/v1alpha1` `ImageSourcingkitSource` | — | crud | `GET /accounts/{account_id}/images/v2/sourcingkit/sources/{source_id}` |
 | `image.cloudflare.hfl.dev/v1alpha1` `Image` | `cloudflare_image` | crud | `GET /accounts/{account_id}/images/v1/{image_id}` |
 | `image.cloudflare.hfl.dev/v1alpha1` `ImageVariant` | `cloudflare_image_variant` | crud | `GET /accounts/{account_id}/images/v1/variants/{variant_id}` |
+| `intel.cloudflare.hfl.dev/v1alpha1` `IntelSinkhole` | — | crud | `GET /accounts/{account_id}/intel/sinkholes/{sinkhole_id}` |
+| `k2.cloudflare.hfl.dev/v1alpha1` `K2Stream` | — | crud | `GET /accounts/{account_id}/k2/streams/{stream_id}` |
 | `keyless.cloudflare.hfl.dev/v1alpha1` `KeylessCertificate` | `cloudflare_keyless_certificate` | crud | `GET /zones/{zone_id}/keyless_certificates/{keyless_certificate_id}` |
 | `leaked.cloudflare.hfl.dev/v1alpha1` `LeakedCredentialCheck` | `cloudflare_leaked_credential_check` | settings | `GET /zones/{zone_id}/leaked-credential-checks` |
 | `leaked.cloudflare.hfl.dev/v1alpha1` `LeakedCredentialCheckRule` | `cloudflare_leaked_credential_check_rule` | crud | `GET /zones/{zone_id}/leaked-credential-checks/detections/{detection_id}` |
@@ -153,8 +178,19 @@ and pass `--groups` to the manager.
 | `log.cloudflare.hfl.dev/v1alpha1` `LogExplorerDataset` | `cloudflare_log_explorer_dataset` | crud | `GET /zones/{zone_id}/logs/explorer/datasets/{dataset_id}` |
 | `logpull.cloudflare.hfl.dev/v1alpha1` `LogpullRetention` | `cloudflare_logpull_retention` | settings | `GET /zones/{zone_id}/logs/control/retention/flag` |
 | `logpush.cloudflare.hfl.dev/v1alpha1` `LogpushJob` | `cloudflare_logpush_job` | crud | `GET /zones/{zone_id}/logpush/jobs/{job_id}` |
+| `logpush.cloudflare.hfl.dev/v1alpha1` `LogpushTransformer` | — | crud | `GET /accounts/{account_id}/logpush/transformers/{transformer_id}` |
+| `magic.cloudflare.hfl.dev/v1alpha1` `MagicBgpConfiguration` | — | settings | `GET /accounts/{account_id}/magic/bgp/settings` |
+| `magic.cloudflare.hfl.dev/v1alpha1` `MagicDnsProtectionRule` | — | crud | `GET /accounts/{account_id}/magic/advanced_dns_protection/configs/dns_protection/rules/{rule_id}` |
 | `magic.cloudflare.hfl.dev/v1alpha1` `MagicNetworkMonitoringConfiguration` | `cloudflare_magic_network_monitoring_configuration` | upsert | `GET /accounts/{account_id}/mnm/config` |
 | `magic.cloudflare.hfl.dev/v1alpha1` `MagicNetworkMonitoringRule` | `cloudflare_magic_network_monitoring_rule` | crud | `GET /accounts/{account_id}/mnm/rules/{rule_id}` |
+| `magic.cloudflare.hfl.dev/v1alpha1` `MagicRedundancyGroup` | — | crud | `GET /accounts/{account_id}/magic/redundancy_groups/{redundancy_group_id}` |
+| `magic.cloudflare.hfl.dev/v1alpha1` `MagicSynProtectionFilter` | — | crud | `GET /accounts/{account_id}/magic/advanced_tcp_protection/configs/syn_protection/filters/{filter_id}` |
+| `magic.cloudflare.hfl.dev/v1alpha1` `MagicSynProtectionRule` | — | crud | `GET /accounts/{account_id}/magic/advanced_tcp_protection/configs/syn_protection/rules/{rule_id}` |
+| `magic.cloudflare.hfl.dev/v1alpha1` `MagicTcpFlowProtectionFilter` | — | crud | `GET /accounts/{account_id}/magic/advanced_tcp_protection/configs/tcp_flow_protection/filters/{filter_id}` |
+| `magic.cloudflare.hfl.dev/v1alpha1` `MagicTcpFlowProtectionRule` | — | crud | `GET /accounts/{account_id}/magic/advanced_tcp_protection/configs/tcp_flow_protection/rules/{rule_id}` |
+| `magic.cloudflare.hfl.dev/v1alpha1` `MagicTcpProtectionAllowlistEntry` | — | crud | `GET /accounts/{account_id}/magic/advanced_tcp_protection/configs/allowlist/{prefix_id}` |
+| `magic.cloudflare.hfl.dev/v1alpha1` `MagicTcpProtectionConfiguration` | — | settings | `GET /accounts/{account_id}/magic/advanced_tcp_protection/configs/tcp_protection_status` |
+| `magic.cloudflare.hfl.dev/v1alpha1` `MagicTcpProtectionPrefix` | — | crud | `GET /accounts/{account_id}/magic/advanced_tcp_protection/configs/prefixes/{prefix_id}` |
 | `magic.cloudflare.hfl.dev/v1alpha1` `MagicTransitCf1Site` | `cloudflare_magic_transit_cf1_site` | crud | `GET /accounts/{account_id}/magic/cf1_sites/{cf1_site_id}` |
 | `magic.cloudflare.hfl.dev/v1alpha1` `MagicTransitConnector` | `cloudflare_magic_transit_connector` | crud | `GET /accounts/{account_id}/magic/connectors/{connector_id}` |
 | `magic.cloudflare.hfl.dev/v1alpha1` `MagicTransitSite` | `cloudflare_magic_transit_site` | crud | `GET /accounts/{account_id}/magic/sites/{site_id}` |
@@ -174,6 +210,7 @@ and pass `--groups` to the manager.
 | `notification.cloudflare.hfl.dev/v1alpha1` `NotificationPolicyWebhooks` | `cloudflare_notification_policy_webhooks` | crud | `GET /accounts/{account_id}/alerting/v3/destinations/webhooks/{webhook_id}` |
 | `oauth.cloudflare.hfl.dev/v1alpha1` `OauthClient` | `cloudflare_oauth_client` | crud | `GET /accounts/{account_id}/oauth_clients/{oauth_client_id}` |
 | `observatory.cloudflare.hfl.dev/v1alpha1` `ObservatoryScheduledTest` | `cloudflare_observatory_scheduled_test` | upsert | `GET /zones/{zone_id}/speed_api/schedule/{url}` |
+| `organization.cloudflare.hfl.dev/v1alpha1` `OrganizationMember` | — | crud | `GET /organizations/{organization_id}/members/{member_id}` |
 | `organization.cloudflare.hfl.dev/v1alpha1` `Organization` | `cloudflare_organization` | crud | `GET /organizations/{organization_id}` |
 | `organization.cloudflare.hfl.dev/v1alpha1` `OrganizationProfile` | `cloudflare_organization_profile` | settings | `GET /organizations/{organization_id}/profile` |
 | `origin.cloudflare.hfl.dev/v1alpha1` `OriginCloudRegion` | `cloudflare_origin_cloud_region` | upsert | `GET /zones/{zone_id}/origin/cloud_regions/{origin_ip}` |
@@ -193,6 +230,8 @@ and pass `--groups` to the manager.
 | `r2.cloudflare.hfl.dev/v1alpha1` `R2BucketSippy` | `cloudflare_r2_bucket_sippy` | upsert | `GET /accounts/{account_id}/r2/buckets/{bucket_name}/sippy` |
 | `r2.cloudflare.hfl.dev/v1alpha1` `R2DataCatalog` | `cloudflare_r2_data_catalog` | upsert | `GET /accounts/{account_id}/r2-catalog/{bucket_name}` |
 | `r2.cloudflare.hfl.dev/v1alpha1` `R2ManagedDomain` | `cloudflare_r2_managed_domain` | settings | `GET /accounts/{account_id}/r2/buckets/{bucket_name}/domains/managed` |
+| `realtime.cloudflare.hfl.dev/v1alpha1` `RealtimeKitPreset` | — | crud | `GET /accounts/{account_id}/realtime/kit/{app_id}/presets/{preset_id}` |
+| `realtime.cloudflare.hfl.dev/v1alpha1` `RealtimeKitWebhook` | — | crud | `GET /accounts/{account_id}/realtime/kit/{app_id}/webhooks/{webhook_id}` |
 | `regional.cloudflare.hfl.dev/v1alpha1` `RegionalHostname` | `cloudflare_regional_hostname` | crud | `GET /zones/{zone_id}/addressing/regional_hostnames/{hostname}` |
 | `regional.cloudflare.hfl.dev/v1alpha1` `RegionalTieredCache` | `cloudflare_regional_tiered_cache` | settings | `GET /zones/{zone_id}/cache/regional_tiered_cache` |
 | `schema.cloudflare.hfl.dev/v1alpha1` `SchemaValidationOperationSettings` | `cloudflare_schema_validation_operation_settings` | settings | `GET /zones/{zone_id}/schema_validation/settings/operations` |
@@ -239,6 +278,7 @@ and pass `--groups` to the manager.
 | `waiting.cloudflare.hfl.dev/v1alpha1` `WaitingRoomSettings` | `cloudflare_waiting_room_settings` | settings | `GET /zones/{zone_id}/waiting_rooms/settings` |
 | `web.cloudflare.hfl.dev/v1alpha1` `WebAnalyticsRule` | `cloudflare_web_analytics_rule` | crud | `GET /accounts/{account_id}/rum/v2/{ruleset_id}/rules` |
 | `web.cloudflare.hfl.dev/v1alpha1` `WebAnalyticsSite` | `cloudflare_web_analytics_site` | crud | `GET /accounts/{account_id}/rum/site_info/{site_id}` |
+| `web3.cloudflare.hfl.dev/v1alpha1` `Web3ContentListEntry` | — | crud | `GET /zones/{zone_id}/web3/hostnames/{identifier}/ipfs_universal_path/content_list/entries/{content_list_entry_identifier}` |
 | `web3.cloudflare.hfl.dev/v1alpha1` `Web3Hostname` | `cloudflare_web3_hostname` | crud | `GET /zones/{zone_id}/web3/hostnames/{identifier}` |
 | `worker.cloudflare.hfl.dev/v1alpha1` `Worker` | `cloudflare_worker` | crud | `GET /accounts/{account_id}/workers/workers/{worker_id}` |
 | `worker.cloudflare.hfl.dev/v1alpha1` `WorkerVersion` | `cloudflare_worker_version` | crud | `GET /accounts/{account_id}/workers/workers/{worker_id}/versions/{version_id}` |
@@ -249,6 +289,7 @@ and pass `--groups` to the manager.
 | `workers.cloudflare.hfl.dev/v1alpha1` `WorkersForPlatformsDispatchNamespace` | `cloudflare_workers_for_platforms_dispatch_namespace` | crud | `GET /accounts/{account_id}/workers/dispatch/namespaces/{dispatch_namespace}` |
 | `workers.cloudflare.hfl.dev/v1alpha1` `WorkersKv` | `cloudflare_workers_kv` | upsert | `GET /accounts/{account_id}/storage/kv/namespaces/{namespace_id}/values/{key_name}` |
 | `workers.cloudflare.hfl.dev/v1alpha1` `WorkersKvNamespace` | `cloudflare_workers_kv_namespace` | crud | `GET /accounts/{account_id}/storage/kv/namespaces/{namespace_id}` |
+| `workers.cloudflare.hfl.dev/v1alpha1` `WorkersObservabilityQuery` | — | crud | `GET /accounts/{account_id}/workers/observability/queries/{queryId}` |
 | `workers.cloudflare.hfl.dev/v1alpha1` `WorkersRoute` | `cloudflare_workers_route` | crud | `GET /zones/{zone_id}/workers/routes/{route_id}` |
 | `workers.cloudflare.hfl.dev/v1alpha1` `WorkersScript` | `cloudflare_workers_script` | upsert | `GET /accounts/{account_id}/workers/scripts/{script_name}` |
 | `workers.cloudflare.hfl.dev/v1alpha1` `WorkersScriptSubdomain` | `cloudflare_workers_script_subdomain` | upsert | `GET /accounts/{account_id}/workers/scripts/{script_name}/subdomain` |
@@ -258,12 +299,14 @@ and pass `--groups` to the manager.
 | `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustAccessAiControlsMcpPortal` | `cloudflare_zero_trust_access_ai_controls_mcp_portal` | crud | `GET /accounts/{account_id}/access/ai-controls/mcp/portals/{id}` |
 | `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustAccessAiControlsMcpServer` | `cloudflare_zero_trust_access_ai_controls_mcp_server` | crud | `GET /accounts/{account_id}/access/ai-controls/mcp/servers/{id}` |
 | `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustAccessCustomPage` | `cloudflare_zero_trust_access_custom_page` | crud | `GET /accounts/{account_id}/access/custom_pages/{custom_page_id}` |
+| `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustAccessIdpFederationGrant` | — | crud | `GET /accounts/{account_id}/access/idp_federation_grants/{grant_id}` |
 | `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustAccessInfrastructureTarget` | `cloudflare_zero_trust_access_infrastructure_target` | crud | `GET /accounts/{account_id}/infrastructure/targets/{target_id}` |
 | `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustAccessKeyConfiguration` | `cloudflare_zero_trust_access_key_configuration` | settings | `GET /accounts/{account_id}/access/keys` |
 | `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustAccessMtlsCertificate` | `cloudflare_zero_trust_access_mtls_certificate` | crud | `GET /accounts/{account_id}/access/certificates/{certificate_id}` |
 | `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustAccessMtlsHostnameSettings` | `cloudflare_zero_trust_access_mtls_hostname_settings` | settings | `GET /accounts/{account_id}/access/certificates/settings` |
 | `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustAccessShortLivedCertificate` | `cloudflare_zero_trust_access_short_lived_certificate` | upsert | `GET /accounts/{account_id}/access/apps/{app_id}/ca` |
 | `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustAccessTag` | `cloudflare_zero_trust_access_tag` | crud | `GET /accounts/{account_id}/access/tags/{tag_name}` |
+| `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustAccessUserPopulation` | — | crud | `GET /accounts/{account_id}/access/user_populations/{user_population_id}` |
 | `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustCasbFindingType` | `cloudflare_zero_trust_casb_finding_type` | crud | `GET /accounts/{account_id}/data-security/posture/finding_types/{finding_type_id}` |
 | `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustCasbIntegration` | `cloudflare_zero_trust_casb_integration` | crud | `GET /accounts/{account_id}/one/integrations/{id}` |
 | `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustCasbPolicy` | `cloudflare_zero_trust_casb_policy` | crud | `GET /accounts/{account_id}/data-security/posture/policies/{policy_id}` |
@@ -292,10 +335,12 @@ and pass `--groups` to the manager.
 | `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustDexRule` | `cloudflare_zero_trust_dex_rule` | crud | `GET /accounts/{account_id}/dex/rules/{rule_id}` |
 | `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustDexTest` | `cloudflare_zero_trust_dex_test` | crud | `GET /accounts/{account_id}/dex/devices/dex_tests/{dex_test_id}` |
 | `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustDlpCustomProfile` | `cloudflare_zero_trust_dlp_custom_profile` | crud | `GET /accounts/{account_id}/dlp/profiles/custom/{profile_id}` |
+| `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustDlpCustomPromptTopic` | — | crud | `GET /accounts/{account_id}/dlp/custom_prompt_topics/{entry_id}` |
 | `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustDlpDataClass` | `cloudflare_zero_trust_dlp_data_class` | crud | `GET /accounts/{account_id}/dlp/data_classes/{data_class_id}` |
 | `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustDlpDataTag` | `cloudflare_zero_trust_dlp_data_tag` | crud | `GET /accounts/{account_id}/dlp/data_tag_categories/{category_id}/data_tags/{tag_id}` |
 | `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustDlpDataTagCategory` | `cloudflare_zero_trust_dlp_data_tag_category` | crud | `GET /accounts/{account_id}/dlp/data_tag_categories/{category_id}` |
 | `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustDlpDataset` | `cloudflare_zero_trust_dlp_dataset` | crud | `GET /accounts/{account_id}/dlp/datasets/{dataset_id}` |
+| `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustDlpEmailRule` | — | crud | `GET /accounts/{account_id}/dlp/email/rules/{rule_id}` |
 | `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustDlpEntry` | `cloudflare_zero_trust_dlp_custom_entry`, `cloudflare_zero_trust_dlp_entry` | crud | `GET /accounts/{account_id}/dlp/entries/{entry_id}` |
 | `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustDlpIntegrationEntry` | `cloudflare_zero_trust_dlp_integration_entry` | crud | `GET /accounts/{account_id}/dlp/entries` |
 | `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustDlpPredefinedEntry` | `cloudflare_zero_trust_dlp_predefined_entry` | crud | `GET /accounts/{account_id}/dlp/entries` |
@@ -305,14 +350,17 @@ and pass `--groups` to the manager.
 | `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustDlpSensitivityLevel` | `cloudflare_zero_trust_dlp_sensitivity_level` | crud | `GET /accounts/{account_id}/dlp/sensitivity_groups/{sensitivity_group_id}/levels/{sensitivity_level_id}` |
 | `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustDlpSensitivityLevelOrder` | `cloudflare_zero_trust_dlp_sensitivity_level_order` | settings | `GET /accounts/{account_id}/dlp/sensitivity_groups/{sensitivity_group_id}/level_order` |
 | `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustDlpSettings` | `cloudflare_zero_trust_dlp_settings` | upsert | `GET /accounts/{account_id}/dlp/settings` |
+| `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustDlpWorkerValidator` | — | crud | `GET /accounts/{account_id}/dlp/validators/worker/{validator_id}` |
 | `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustDnsLocation` | `cloudflare_zero_trust_dns_location` | crud | `GET /accounts/{account_id}/gateway/locations/{location_id}` |
 | `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustGatewayCertificate` | `cloudflare_zero_trust_gateway_certificate` | crud | `GET /accounts/{account_id}/gateway/certificates/{certificate_id}` |
 | `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustGatewayLogging` | `cloudflare_zero_trust_gateway_logging` | settings | `GET /accounts/{account_id}/gateway/logging` |
 | `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustGatewayPacfile` | `cloudflare_zero_trust_gateway_pacfile` | crud | `GET /accounts/{account_id}/gateway/pacfiles/{pacfile_id}` |
 | `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustGatewayProxyEndpoint` | `cloudflare_zero_trust_gateway_proxy_endpoint` | crud | `GET /accounts/{account_id}/gateway/proxy_endpoints/{proxy_endpoint_id}` |
 | `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustNetworkHostnameRoute` | `cloudflare_zero_trust_network_hostname_route` | crud | `GET /accounts/{account_id}/zerotrust/routes/hostname/{hostname_route_id}` |
+| `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustOrganizationDohConfiguration` | — | settings | `GET /accounts/{account_id}/access/organizations/doh` |
 | `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustOrganization` | `cloudflare_zero_trust_organization` | settings | `GET /accounts/{account_id}/access/organizations` |
 | `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustOrganizationTrustSettings` | `cloudflare_zero_trust_organization_trust_settings` | upsert | `GET /accounts/{account_id}/access/organizations/trust_settings` |
+| `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustRegionConfiguration` | — | upsert | `GET /accounts/{account_id}/zerotrust/region` |
 | `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustResourceLibraryApplication` | `cloudflare_zero_trust_resource_library_application` | crud | `GET /accounts/{account_id}/resource-library/applications/{id}` |
 | `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustRiskBehavior` | `cloudflare_zero_trust_risk_behavior` | settings | `GET /accounts/{account_id}/zt_risk_scoring/behaviors` |
 | `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustRiskScoringIntegration` | `cloudflare_zero_trust_risk_scoring_integration` | crud | `GET /accounts/{account_id}/zt_risk_scoring/integrations/{integration_id}` |
@@ -328,6 +376,35 @@ and pass `--groups` to the manager.
 | `zone.cloudflare.hfl.dev/v1alpha1` `ZoneSubscription` | `cloudflare_zone_subscription` | upsert | `GET /zones/{zone_id}/subscription` |
 | `zone.cloudflare.hfl.dev/v1alpha1` `ZoneTracing` | `cloudflare_zone_tracing` | upsert | `GET /zones/{zone_id}/observability/tracing/settings` |
 | `zone.cloudflare.hfl.dev/v1alpha1` `ZoneTracingRules` | `cloudflare_zone_tracing_rules` | upsert | `GET /zones/{zone_id}/observability/tracing/rules` |
+
+## Kinds without a Terraform type
+
+53 kinds cover API resources Terraform has no type for (a dash in the table
+above). All have run on the fake only. What to know before using some of them:
+
+- **Secrets**: `AiGatewayProviderConfig` `secret` and `IntelSinkhole`
+  `r2_secret` are never read back, so they are sent when the spec changes and
+  not compared. An `ImageSourcingkitSource`'s `secret` and `account` are sent
+  only when it is made: to rotate them, delete and make the object again.
+- **A `BuildsDeployHook`'s `status.id` is a credential**: whoever has it can
+  start that Worker's builds. Restrict who can read the kind.
+- **Fields fixed at creation.** A change is reported as drift; delete and make
+  the object again: a Magic protection rule's `name` and `scope`, a Magic
+  prefix or allowlist entry's `prefix`, an `AiGatewayProviderConfig`'s
+  everything but its secret, an `EmailSendingSuppression`'s `email` and
+  `scope`, an `EventSubscription`'s `source`, an `ImageSourcingkitSource`'s
+  `bucket` and `vendor`, and a `K2Stream`'s `name`.
+- **No update at all**: `ZeroTrustAccessIdpFederationGrant`,
+  `AccountCustomCsr`, `AddressPrefixBinding`, `AgentMemoryNamespace`, `AiGatewayCustomDomain`,
+  `AiGatewayEvaluation`, `EmailDomain` and `OrganizationMember`.
+- **Sent but not checked for drift**, because a read leaves them out: a
+  `LogpushTransformer`'s `code`, a `MagicRedundancyGroup`'s `members`, an
+  `AiGatewayCustomProviderCost`'s `token_pricing`.
+- `AddressBgpPrefix` makes the prefix. It does not advertise it: only an
+  update takes `on_demand`, `auto_advertise_withdraw` and `asn_prepend_count`.
+- A `DnsNameserverSet`'s read leaves out `ip_count`, so setting it shows as drift
+  that never clears. Leave it out to take Cloudflare's default.
+- `OrganizationMember` invites a person, and deleting it removes them.
 
 ## Not covered
 

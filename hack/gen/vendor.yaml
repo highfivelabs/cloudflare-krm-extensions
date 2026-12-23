@@ -34,6 +34,53 @@ overrides:
     /accounts/{account_id}/workflows/concurrency/{key_id}: WorkflowConcurrencyKey
     /accounts/{account_id}/workers/account-settings: WorkersAccountConfiguration
     /accounts/{account_id}/workflows/settings: WorkflowRetentionConfiguration
+    /accounts/{account_id}/access/idp_federation_grants/{grant_id}: ZeroTrustAccessIdpFederationGrant
+    /accounts/{account_id}/access/organizations/doh: ZeroTrustOrganizationDohConfiguration
+    /accounts/{account_id}/access/user_populations/{user_population_id}: ZeroTrustAccessUserPopulation
+    /accounts/{account_id}/addressing/prefixes/{prefix_id}/bgp/prefixes/{bgp_prefix_id}: AddressBgpPrefix
+    /accounts/{account_id}/addressing/prefixes/{prefix_id}/bindings/{binding_id}: AddressPrefixBinding
+    /accounts/{account_id}/agent-memory/namespaces/{namespace_name}: AgentMemoryNamespace
+    /accounts/{account_id}/ai-gateway/custom-providers/costs/{id}: AiGatewayCustomProviderCost
+    /accounts/{account_id}/ai-gateway/custom-providers/{id}: AiGatewayCustomProvider
+    /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/custom-domains/{hostname}: AiGatewayCustomDomain
+    /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/datasets/{id}: AiGatewayDataset
+    /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/evaluations/{id}: AiGatewayEvaluation
+    /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/provider_configs/{id}: AiGatewayProviderConfig
+    /accounts/{account_id}/builds/workers/{script_name}/deploy_hooks/{deploy_hook_uuid}: BuildsDeployHook
+    /accounts/{account_id}/cni/settings: CniConfiguration
+    /accounts/{account_id}/dlp/custom_prompt_topics/{entry_id}: ZeroTrustDlpCustomPromptTopic
+    /accounts/{account_id}/dlp/email/rules/{rule_id}: ZeroTrustDlpEmailRule
+    /accounts/{account_id}/dlp/validators/worker/{validator_id}: ZeroTrustDlpWorkerValidator
+    /accounts/{account_id}/email-security/settings/content_policies/{policy_id}: EmailSecurityContentPolicy
+    /accounts/{account_id}/email-security/settings/sending_domain_restrictions/{sending_domain_restriction_id}: EmailSecuritySendingDomainRestriction
+    /accounts/{account_id}/email-security/settings/url_ignore_patterns/{pattern_id}: EmailSecurityUrlIgnorePattern
+    /accounts/{account_id}/email/domains/{email_domain_id}: EmailDomain
+    /accounts/{account_id}/email/sending/suppressions/{suppression_id}: EmailSendingSuppression
+    /accounts/{account_id}/event_subscriptions/subscriptions/{subscription_id}: EventSubscription
+    /accounts/{account_id}/iam/resource_groups/{resource_group_id}: IamResourceGroup
+    /accounts/{account_id}/images/v2/sourcingkit/sources/{source_id}: ImageSourcingkitSource
+    /accounts/{account_id}/intel/sinkholes/{sinkhole_id}: IntelSinkhole
+    /accounts/{account_id}/k2/streams/{stream_id}: K2Stream
+    /accounts/{account_id}/logpush/transformers/{transformer_id}: LogpushTransformer
+    /accounts/{account_id}/magic/advanced_dns_protection/configs/dns_protection/rules/{rule_id}: MagicDnsProtectionRule
+    /accounts/{account_id}/magic/advanced_tcp_protection/configs/allowlist/{prefix_id}: MagicTcpProtectionAllowlistEntry
+    /accounts/{account_id}/magic/advanced_tcp_protection/configs/prefixes/{prefix_id}: MagicTcpProtectionPrefix
+    /accounts/{account_id}/magic/advanced_tcp_protection/configs/syn_protection/filters/{filter_id}: MagicSynProtectionFilter
+    /accounts/{account_id}/magic/advanced_tcp_protection/configs/syn_protection/rules/{rule_id}: MagicSynProtectionRule
+    /accounts/{account_id}/magic/advanced_tcp_protection/configs/tcp_flow_protection/filters/{filter_id}: MagicTcpFlowProtectionFilter
+    /accounts/{account_id}/magic/advanced_tcp_protection/configs/tcp_flow_protection/rules/{rule_id}: MagicTcpFlowProtectionRule
+    /accounts/{account_id}/magic/advanced_tcp_protection/configs/tcp_protection_status: MagicTcpProtectionConfiguration
+    /accounts/{account_id}/magic/bgp/settings: MagicBgpConfiguration
+    /accounts/{account_id}/magic/redundancy_groups/{redundancy_group_id}: MagicRedundancyGroup
+    /accounts/{account_id}/realtime/kit/{app_id}/presets/{preset_id}: RealtimeKitPreset
+    /accounts/{account_id}/realtime/kit/{app_id}/webhooks/{webhook_id}: RealtimeKitWebhook
+    /accounts/{account_id}/workers/observability/queries/{queryId}: WorkersObservabilityQuery
+    /accounts/{account_id}/zerotrust/region: ZeroTrustRegionConfiguration
+    /organizations/{organization_id}/members/{member_id}: OrganizationMember
+    /zones/{zone_id}/api_gateway/labels/user/{name}: ApiShieldUserLabel
+    /zones/{zone_id}/fraud_detection/settings: FraudDetectionConfiguration
+    /zones/{zone_id}/web3/hostnames/{identifier}/ipfs_universal_path/content_list/entries/{content_list_entry_identifier}: Web3ContentListEntry
+    /accounts/{account_id}/custom_csrs/{custom_csr_id}: AccountCustomCsr
   apiSamples:
     /accounts/{account_id}/workers/account-settings:
       green_compute: false
@@ -43,6 +90,24 @@ overrides:
       ptr: {192.0.2.1: resolver.example.com}
     /accounts/{account_id}/dns_settings/nameserver_sets/{nameserver_set_id}:
       nameservers: [{name: ns1.example.com, ip_count: 2}]
+    /zones/{zone_id}/api_gateway/labels/user/{name}:
+      name: login
+      description: Log-in endpoints
+    /accounts/{account_id}/cni/settings:
+      default_asn: 65000
+    /accounts/{account_id}/magic/bgp/settings:
+      cloudflare_asn: 13335
+    /zones/{zone_id}/fraud_detection/settings:
+      user_profiles: enabled
+    /accounts/{account_id}/event_subscriptions/subscriptions/{subscription_id}:
+      name: kv-changes
+      enabled: true
+      events: [namespace.created]
+      source: {type: kv}
+      destination: {type: queues.queue, queue_id: example-queue-id}
+    /accounts/{account_id}/magic/redundancy_groups/{redundancy_group_id}:
+      name: primary-group
+      members: [{id: example-tunnel-id, type: gre}]
   extraFields:
     # Use milliseconds, the representation Cloudflare reads back.
     /accounts/{account_id}/workflows/settings:
@@ -301,6 +366,7 @@ overrides:
   - /accounts/{account_id}/secrets_store/stores/{store_id}/secrets/{secret_id}
   - /accounts/{account_id}/magic/cf1_sites/{cf1_site_id}
   - /zones/{zone_id}/content-upload-scan/payloads/{expression_id}
+  - /zones/{zone_id}/api_gateway/labels/user/{name}
   # A Cloudforce One asset's read answers {"result": [{...}]}.
   readFirst:
   - /accounts/{account_id}/cloudforce-one/requests/{request_id}/asset/{asset_id}
@@ -342,6 +408,9 @@ overrides:
   envelope:
     /accounts/{account_id}/workers/scripts/{script_name}/schedules:
       response: result/schedules
+    # RealtimeKit answers the object in data, not result.
+    /accounts/{account_id}/realtime/kit/{app_id}/presets/{preset_id}: {response: data}
+    /accounts/{account_id}/realtime/kit/{app_id}/webhooks/{webhook_id}: {response: data}
   readable:
     /accounts/{account_id}/workers/scripts/{script_name}/schedules: [schedules]
   # What a read answers, with 200, when there is none: a zone with no hold
@@ -384,12 +453,15 @@ overrides:
     /zones/{zone_id}/email/sending/subdomains/{subdomain_id}: tag
     /zones/{zone_id}/api_gateway/operations/{operation_id}: operation_id
     /accounts/{account_id}/stream/{identifier}/audio/{audio_identifier}: uid
+    /accounts/{account_id}/agent-memory/namespaces/{namespace_name}: name
   # Sent but never read back as sent (the live run): a certificate is read
   # back re-encoded, a CSR and a version's module source not at all.
   writeOnly:
     /accounts/{account_id}/mtls_certificates/{mtls_certificate_id}: [certificates]
     /certificates/{certificate_id}: [csr]
     /accounts/{account_id}/workers/workers/{worker_id}/versions/{version_id}: [modules]
+    # Read back as text, not as the object sent.
+    /accounts/{account_id}/ai-gateway/custom-providers/costs/{id}: [token_pricing]
   # Fields only the create takes: the PATCH refuses them (the live run:
   # D1 7400 "Unrecognized key 'name'"; Flagship 400 "Unrecognized keys").
   createOnly:
@@ -404,6 +476,20 @@ overrides:
     # The PUT that updates a predefined or integration entry takes enabled only.
     /accounts/{account_id}/dlp/entries/predefined/{entry_id}: [entry_id, profile_id]
     /accounts/{account_id}/dlp/entries/integration/{entry_id}: [entry_id, profile_id]
+    # The update requests do not take these.
+    /accounts/{account_id}/addressing/prefixes/{prefix_id}/bgp/prefixes/{bgp_prefix_id}: [cidr]
+    /accounts/{account_id}/ai-gateway/custom-providers/costs/{id}: [account_provider_id]
+    /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/provider_configs/{id}: [alias, default_config, provider_slug, rate_limit, rate_limit_period, secret_id]
+    /accounts/{account_id}/dlp/custom_prompt_topics/{entry_id}: [profile_id]
+    /accounts/{account_id}/email/sending/suppressions/{suppression_id}: [email, scope]
+    /accounts/{account_id}/event_subscriptions/subscriptions/{subscription_id}: [source]
+    /accounts/{account_id}/images/v2/sourcingkit/sources/{source_id}: [account, bucket, secret, vendor]
+    /accounts/{account_id}/k2/streams/{stream_id}: [name]
+    /accounts/{account_id}/magic/advanced_dns_protection/configs/dns_protection/rules/{rule_id}: [name, scope]
+    /accounts/{account_id}/magic/advanced_tcp_protection/configs/allowlist/{prefix_id}: [prefix]
+    /accounts/{account_id}/magic/advanced_tcp_protection/configs/prefixes/{prefix_id}: [prefix]
+    /accounts/{account_id}/magic/advanced_tcp_protection/configs/syn_protection/rules/{rule_id}: [name, scope]
+    /accounts/{account_id}/magic/advanced_tcp_protection/configs/tcp_flow_protection/rules/{rule_id}: [name, scope]
   # The bulk POST .../api_gateway/operations takes an array; leaving it out
   # pairs the single-operation POST .../operations/item (overrides.creates).
   excludeOperationIdPrefixes:

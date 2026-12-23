@@ -1,0 +1,44 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "app": "rehearsal-app",
+    "kv": "rehearsal-kv",
+    "list": "rehearsal-list",
+    "smartTopology": "rehearsal-smartTopology",
+    "store": "rehearsal-store",
+    "urlScope": "rehearsal-urlScope",
+    "urlType": "rehearsal-urlType",
+    "version": "rehearsal-version",
+    "worker": "rehearsal-worker"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/accounts/example-account-id/addressing/prefixes/example-prefix-id/bgp/prefixes",
+      "body": "{\"cidr\":\"192.0.2.0/24\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"asn\":13335,\"asn_prepend_count\":2,\"auto_advertise_withdraw\":true,\"bgp_signal_opts\":{},\"cidr\":\"192.0.2.0/24\",\"created_at\":\"2014-01-01T05:20:00.12345Z\",\"id\":270000158,\"modified_at\":\"2014-01-01T05:20:00.12345Z\",\"on_demand\":{}}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/addressing/prefixes/example-prefix-id/bgp/prefixes/270000158",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"asn\":13335,\"asn_prepend_count\":2,\"auto_advertise_withdraw\":true,\"bgp_signal_opts\":{},\"cidr\":\"192.0.2.0/24\",\"created_at\":\"2014-01-01T05:20:00.12345Z\",\"id\":270000158,\"modified_at\":\"2014-01-01T05:20:00.12345Z\",\"on_demand\":{}}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/accounts/example-account-id/addressing/prefixes/example-prefix-id/bgp/prefixes/270000158",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/addressing/prefixes/example-prefix-id/bgp/prefixes/270000158",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

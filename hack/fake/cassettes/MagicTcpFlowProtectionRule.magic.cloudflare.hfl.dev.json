@@ -1,0 +1,96 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "app": "rehearsal-app",
+    "kv": "rehearsal-kv",
+    "list": "rehearsal-list",
+    "smartTopology": "rehearsal-smartTopology",
+    "store": "rehearsal-store",
+    "urlScope": "rehearsal-urlScope",
+    "urlType": "rehearsal-urlType",
+    "version": "rehearsal-version",
+    "worker": "rehearsal-worker"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/accounts/example-account-id/magic/advanced_tcp_protection/configs/tcp_flow_protection/rules",
+      "body": "{\"burst_sensitivity\":\"example-burst-sensitivity\",\"mode\":\"example-mode\",\"name\":\"example-name\",\"rate_sensitivity\":\"example-rate-sensitivity\",\"scope\":\"example-scope\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"burst_sensitivity\":\"example-burst-sensitivity\",\"created_on\":\"2000-01-01T00:00:00Z\",\"id\":270000193,\"mode\":\"example-mode\",\"modified_on\":\"2000-01-01T00:00:00Z\",\"name\":\"example-name\",\"rate_sensitivity\":\"example-rate-sensitivity\",\"scope\":\"example-scope\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/magic/advanced_tcp_protection/configs/tcp_flow_protection/rules/270000193",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"burst_sensitivity\":\"example-burst-sensitivity\",\"created_on\":\"2000-01-01T00:00:00Z\",\"id\":270000193,\"mode\":\"example-mode\",\"modified_on\":\"2000-01-01T00:00:00Z\",\"name\":\"example-name\",\"rate_sensitivity\":\"example-rate-sensitivity\",\"scope\":\"example-scope\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/magic/advanced_tcp_protection/configs/tcp_flow_protection/rules/270000193",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"burst_sensitivity\":\"example-burst-sensitivity\",\"created_on\":\"2000-01-01T00:00:00Z\",\"id\":270000193,\"mode\":\"example-mode\",\"modified_on\":\"2000-01-01T00:00:00Z\",\"name\":\"example-name\",\"rate_sensitivity\":\"example-rate-sensitivity\",\"scope\":\"example-scope\"}}\n"
+    },
+    {
+      "method": "PATCH",
+      "path": "/accounts/example-account-id/magic/advanced_tcp_protection/configs/tcp_flow_protection/rules/270000193",
+      "body": "{\"burst_sensitivity\":\"changed-burst_sensitivity\",\"mode\":\"example-mode\",\"rate_sensitivity\":\"example-rate-sensitivity\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"burst_sensitivity\":\"changed-burst_sensitivity\",\"created_on\":\"2000-01-01T00:00:00Z\",\"id\":270000193,\"mode\":\"example-mode\",\"modified_on\":\"2000-01-01T00:00:00Z\",\"name\":\"example-name\",\"rate_sensitivity\":\"example-rate-sensitivity\",\"scope\":\"example-scope\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/magic/advanced_tcp_protection/configs/tcp_flow_protection/rules/270000193",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"burst_sensitivity\":\"changed-burst_sensitivity\",\"created_on\":\"2000-01-01T00:00:00Z\",\"id\":270000193,\"mode\":\"example-mode\",\"modified_on\":\"2000-01-01T00:00:00Z\",\"name\":\"example-name\",\"rate_sensitivity\":\"example-rate-sensitivity\",\"scope\":\"example-scope\"}}\n"
+    },
+    {
+      "method": "PATCH",
+      "path": "/accounts/example-account-id/magic/advanced_tcp_protection/configs/tcp_flow_protection/rules/270000193",
+      "body": "{\"burst_sensitivity\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"burst_sensitivity\":\"hfl-live-drift\",\"created_on\":\"2000-01-01T00:00:00Z\",\"id\":270000193,\"mode\":\"example-mode\",\"modified_on\":\"2000-01-01T00:00:00Z\",\"name\":\"example-name\",\"rate_sensitivity\":\"example-rate-sensitivity\",\"scope\":\"example-scope\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/magic/advanced_tcp_protection/configs/tcp_flow_protection/rules/270000193",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"burst_sensitivity\":\"hfl-live-drift\",\"created_on\":\"2000-01-01T00:00:00Z\",\"id\":270000193,\"mode\":\"example-mode\",\"modified_on\":\"2000-01-01T00:00:00Z\",\"name\":\"example-name\",\"rate_sensitivity\":\"example-rate-sensitivity\",\"scope\":\"example-scope\"}}\n"
+    },
+    {
+      "method": "PATCH",
+      "path": "/accounts/example-account-id/magic/advanced_tcp_protection/configs/tcp_flow_protection/rules/270000193",
+      "body": "{\"burst_sensitivity\":\"changed-burst_sensitivity\",\"mode\":\"example-mode\",\"rate_sensitivity\":\"example-rate-sensitivity\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"burst_sensitivity\":\"changed-burst_sensitivity\",\"created_on\":\"2000-01-01T00:00:00Z\",\"id\":270000193,\"mode\":\"example-mode\",\"modified_on\":\"2000-01-01T00:00:00Z\",\"name\":\"example-name\",\"rate_sensitivity\":\"example-rate-sensitivity\",\"scope\":\"example-scope\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/magic/advanced_tcp_protection/configs/tcp_flow_protection/rules/270000193",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"burst_sensitivity\":\"changed-burst_sensitivity\",\"created_on\":\"2000-01-01T00:00:00Z\",\"id\":270000193,\"mode\":\"example-mode\",\"modified_on\":\"2000-01-01T00:00:00Z\",\"name\":\"example-name\",\"rate_sensitivity\":\"example-rate-sensitivity\",\"scope\":\"example-scope\"}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/accounts/example-account-id/magic/advanced_tcp_protection/configs/tcp_flow_protection/rules/270000193",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/magic/advanced_tcp_protection/configs/tcp_flow_protection/rules/270000193",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}
