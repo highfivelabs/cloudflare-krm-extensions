@@ -508,6 +508,11 @@ overrides:
   listReads:
     /accounts/{account_id}/stream/keys:
       field: id
+  # Cloudflare takes an empty list and keeps the items it has, so an address
+  # taken off the list would stay on it.
+  rules:
+    /accounts/{account_id}/gateway/lists/{list_id}:
+      items: {rule: size(self) > 0, message: "Cloudflare keeps a list's items when it is sent none: delete the list instead"}
   # Fields a kind does not offer.
   leaveOut:
     # Turning SCIM on answers its token once; every later read answers it
@@ -741,7 +746,7 @@ hardBlocks:
 # What a user needs to know and the schema can't say.
 describe:
   ZeroTrustAccessApplication:
-    spec.policies: In order. Give a ZeroTrustAccessPolicy by its ID, as an object ({id}), or a whole policy that belongs to this application alone.
+    spec.policies: In order. Give a ZeroTrustAccessPolicy by its ID, as an object ({id}), or a whole policy that belongs to this application alone. Leave it out if ZeroTrustAccessApplicationPolicy objects set this application's policies: with both, each undoes the other.
     spec.scim_config.authentication: Compared only when the spec changes. Supply its secrets through spec.secretRefs, as scim_config.authentication.token, .password or .client_secret.
     spec.writeSecretRef.name: Cloudflare answers the client secret of an OIDC application only when it makes the application. It is under the key saas_app.client_secret.
   ZeroTrustAccessZoneApplication:
@@ -754,6 +759,8 @@ describe:
   ZeroTrustAccessServiceToken:
     spec.writeSecretRef.name: Cloudflare answers the client secret only when it makes the token. Without this it is lost, and the token has to be made again.
     spec.duration: How long the token is valid, as 8760h (a year, the default) or forever. Its expiry is not extended by itself.
+  ZeroTrustAccessApplicationPolicy:
+    spec.appID: An application whose own spec.policies is left out. With both, each undoes the other.
   ZeroTrustAccessZoneServiceToken:
     spec.writeSecretRef.name: Cloudflare answers the client secret only when it makes the token. Without this it is lost, and the token has to be made again.
     spec.duration: How long the token is valid, as 8760h (a year, the default) or forever. Its expiry is not extended by itself.
@@ -762,7 +769,7 @@ describe:
   ZeroTrustGatewaySettings:
     spec.settings: Settings left out stay as they are. Deleting the object changes nothing.
   ZeroTrustList:
-    spec.items: The whole list, in any order. Cloudflare ignores an empty one, so a list keeps its last items.
+    spec.items: The whole list, in any order. It cannot be emptied, as Cloudflare ignores an empty one and keeps the items.
     spec.type: Fixed once the list exists.
   AccountRuleset:
     spec.rules: The whole list, in order. A rule keeps its ID across a change only if it has a ref.
