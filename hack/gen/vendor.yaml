@@ -84,6 +84,19 @@ overrides:
     /zones/{zone_id}/web3/hostnames/{identifier}/ipfs_universal_path/content_list/entries/{content_list_entry_identifier}: Web3ContentListEntry
     /accounts/{account_id}/custom_csrs/{custom_csr_id}: AccountCustomCsr
   apiSamples:
+    /accounts/{account_id}/access/apps/{app_id}: {name: Wiki, type: self_hosted, domain: wiki.example.com, session_duration: 24h}
+    /zones/{zone_id}/access/apps/{app_id}: {name: Wiki, type: self_hosted, domain: wiki.example.com, session_duration: 24h}
+    /accounts/{account_id}/access/groups/{group_id}: {name: Staff, include: [{email_domain: {domain: example.com}}]}
+    /zones/{zone_id}/access/groups/{group_id}: {name: Staff, include: [{email_domain: {domain: example.com}}]}
+    /accounts/{account_id}/access/policies/{policy_id}: {name: Allow staff, decision: allow, include: [{email_domain: {domain: example.com}}]}
+    /accounts/{account_id}/access/apps/{app_id}/policies/{policy_id}: {name: Allow staff, decision: allow, include: [{email_domain: {domain: example.com}}]}
+    /zones/{zone_id}/access/apps/{app_id}/policies/{policy_id}: {name: Allow staff, decision: allow, include: [{email_domain: {domain: example.com}}]}
+    /accounts/{account_id}/gateway/rules/{rule_id}: {name: Block security risks, action: block, filters: [dns], traffic: "any(dns.security_category[*] in {80 83})"}
+    /accounts/{account_id}/gateway/lists/{list_id}: {name: Office addresses, type: IP, items: [{value: 198.51.100.4}]}
+    /accounts/{account_id}/gateway/configuration: {settings: {activity_log: {enabled: true}, tls_decrypt: {enabled: true}}}
+    /accounts/{account_id}/devices/policy: {switch_locked: true, auto_connect: 0}
+    /accounts/{account_id}/devices/policy/{policy_id}: {name: Developers, precedence: 100, match: 'identity.groups.name == "developers"'}
+    /accounts/{account_id}/devices/posture/{rule_id}: {name: Disk encryption, type: disk_encryption, schedule: 5m, input: {requireAll: true}}
     /zones/{zone_id}: {account: {id: example-account-id}, paused: false}
     /zones/{zone_id}/dns_records/{dns_record_id}: {type: A, name: www.example.com, content: 192.0.2.1, ttl: 3600, proxied: false}
     /zones/{zone_id}/rulesets/{ruleset_id}:
@@ -441,11 +454,14 @@ overrides:
   # those in its state, by id: so is the spec's list (any order, the others
   # left as they are).
   compare:
+    /accounts/{account_id}/gateway/lists/{list_id}: {items: unordered}
     /zones/{zone_id}/managed_headers:
       managed_request_headers: subsetByID
       managed_response_headers: subsetByID
   # Made by a POST elsewhere, or on their own path (then updated by PUT or PATCH there).
   creates:
+    # The collection's path is the default profile's too (its POST is left out below).
+    /accounts/{account_id}/devices/policy/{policy_id}: /accounts/{account_id}/devices/policy
     # POST /zones/{zone_id}/hold makes the hold (include_subdomains in its
     # query; the PATCH that follows sets it), GET answers hold: false when
     # there is none (absent below), DELETE lifts it.
@@ -489,6 +505,20 @@ overrides:
   listReads:
     /accounts/{account_id}/stream/keys:
       field: id
+  # Fields a kind does not offer.
+  leaveOut:
+    # Turning SCIM on answers its token once; every later read answers it
+    # masked, which would replace the one saved. carry keeps what is set.
+    /accounts/{account_id}/access/identity_providers/{identity_provider_id}: [id, scim_config]
+    /zones/{zone_id}/access/identity_providers/{identity_provider_id}: [id, scim_config]
+    # A rotation's new secret is not in the answer the API describes.
+    /accounts/{account_id}/access/service_tokens/{service_token_id}: [client_secret_version, previous_client_secret_expires_at]
+    /zones/{zone_id}/access/service_tokens/{service_token_id}: [client_secret_version, previous_client_secret_expires_at]
+    # A zone's application takes the model it answers.
+    /zones/{zone_id}/access/apps/{app_id}: [created_at, id, updated_at]
+  carry:
+    /accounts/{account_id}/access/identity_providers/{identity_provider_id}: {update: [scim_config]}
+    /zones/{zone_id}/access/identity_providers/{identity_provider_id}: {update: [scim_config]}
   # The spec requires these of the caller. Cloudflare gives a ruleset its ID,
   # and a tunnel's last ingress rule has no hostname.
   serverNamed:
@@ -499,17 +529,27 @@ overrides:
   # A tunnel's create answers its token (cloudflared's cfapi/tunnel.go), and has
   # answered its credentials file; the spec leaves both out.
   secretOutputs:
+    # Answered when it is made, never after.
+    /accounts/{account_id}/access/apps/{app_id}: [saas_app.client_secret]
+    /zones/{zone_id}/access/apps/{app_id}: [saas_app.client_secret]
+    /accounts/{account_id}/access/service_tokens/{service_token_id}: [client_secret]
+    /zones/{zone_id}/access/service_tokens/{service_token_id}: [client_secret]
     /accounts/{account_id}/cfd_tunnel/{tunnel_id}: [credentials_file, token]
     /accounts/{account_id}/warp_connector/{tunnel_id}: [credentials_file, token]
   # The spec's own secrets, inside objects: an answer that repeats one stays
   # out of the status.
   hide:
+    /accounts/{account_id}/access/apps/{app_id}: [scim_config.authentication]
+    /zones/{zone_id}/access/apps/{app_id}: [scim_config.authentication]
+    /accounts/{account_id}/access/identity_providers/{identity_provider_id}: [config.client_secret, scim_config.secret]
+    /zones/{zone_id}/access/identity_providers/{identity_provider_id}: [config.client_secret, scim_config.secret]
     /accounts/{account_id}/pages/projects/{project_name}: [deployment_configs.preview.env_vars, deployment_configs.production.env_vars]
   # Marked read-only in the spec, though a create requires it.
   writable:
     /accounts/{account_id}/teamnet/routes/{route_id}: [tunnel_id]
   # The API answers a deleted one with 200 and its deleted_at set.
   goneIf:
+    /accounts/{account_id}/gateway/rules/{rule_id}: [deleted_at]
     /accounts/{account_id}/cfd_tunnel/{tunnel_id}: [deleted_at]
     /accounts/{account_id}/warp_connector/{tunnel_id}: [deleted_at]
     /accounts/{account_id}/teamnet/routes/{route_id}: [deleted_at]
@@ -580,6 +620,10 @@ overrides:
   # Sent but never read back as sent (the live run): a certificate is read
   # back re-encoded, a CSR and a version's module source not at all.
   writeOnly:
+    /accounts/{account_id}/access/apps/{app_id}: [saas_app.client_secret, scim_config.authentication]
+    /zones/{zone_id}/access/apps/{app_id}: [saas_app.client_secret, scim_config.authentication]
+    /accounts/{account_id}/access/identity_providers/{identity_provider_id}: [config.client_secret]
+    /zones/{zone_id}/access/identity_providers/{identity_provider_id}: [config.client_secret]
     # A read answers a secret variable's value empty.
     /accounts/{account_id}/pages/projects/{project_name}: [deployment_configs.preview.env_vars, deployment_configs.production.env_vars]
     /accounts/{account_id}/mtls_certificates/{mtls_certificate_id}: [certificates]
@@ -590,6 +634,9 @@ overrides:
   # Fields only the create takes: the PATCH refuses them (the live run:
   # D1 7400 "Unrecognized key 'name'"; Flagship 400 "Unrecognized keys").
   createOnly:
+    # The update requests do not take these.
+    /accounts/{account_id}/gateway/lists/{list_id}: [type]
+    /accounts/{account_id}/devices/policy/{policy_id}: [fallback_domains, profile_type]
     /zones/{zone_id}: [account, name]
     /accounts/{account_id}/r2/buckets/{bucket_name}: [locationHint, name]
     /accounts/{account_id}/r2/buckets/{bucket_name}/domains/custom/{domain}: [domain, zoneId]
@@ -625,6 +672,11 @@ overrides:
   # The bulk POST .../api_gateway/operations takes an array; leaving it out
   # pairs the single-operation POST .../operations/item (overrides.creates).
   excludeOperationIdPrefixes:
+  # The PATCH of a list adds and removes items, and a Gateway rule's takes four
+  # of its fields: both are updated with PUT.
+  - zero-trust-lists-patch-zero-trust-list
+  - zero-trust-gateway-rules-patch-zero-trust-gateway-rule
+  - devices-create-device-settings-policy
   # Not an update: one asks for a certificate's reactivation, the other tries
   # a domain's validation again.
   - client-certificate-for-a-zone-edit-client-certificate
@@ -682,6 +734,30 @@ hardBlocks:
     destination); the provider's resource has no read, update or delete.
 # What a user needs to know and the schema can't say.
 describe:
+  ZeroTrustAccessApplication:
+    spec.policies: In order. Prefer the IDs of ZeroTrustAccessPolicy objects here to policies that belong to this application alone.
+    spec.scim_config.authentication: Compared only when the spec changes. Supply its secrets through spec.secretRefs, as scim_config.authentication.token, .password or .client_secret.
+    spec.writeSecretRef.name: Cloudflare answers the client secret of an OIDC application only when it makes the application. It is under the key saas_app.client_secret.
+  ZeroTrustAccessZoneApplication:
+    spec.scim_config.authentication: Compared only when the spec changes. Supply its secrets through spec.secretRefs, as scim_config.authentication.token, .password or .client_secret.
+    spec.writeSecretRef.name: Cloudflare answers the client secret of an OIDC application only when it makes the application. It is under the key saas_app.client_secret.
+  ZeroTrustAccessIdentityProvider:
+    spec.config.client_secret: Supply it through spec.secretRefs, under config.client_secret. Compared only when the spec changes.
+  ZeroTrustAccessZoneIdentityProvider:
+    spec.config.client_secret: Supply it through spec.secretRefs, under config.client_secret. Compared only when the spec changes.
+  ZeroTrustAccessServiceToken:
+    spec.writeSecretRef.name: Cloudflare answers the client secret only when it makes the token. Without this it is lost, and the token has to be made again.
+    spec.duration: How long the token is valid, as 8760h (a year, the default) or forever. Its expiry is not extended by itself.
+  ZeroTrustAccessZoneServiceToken:
+    spec.writeSecretRef.name: Cloudflare answers the client secret only when it makes the token. Without this it is lost, and the token has to be made again.
+    spec.duration: How long the token is valid, as 8760h (a year, the default) or forever. Its expiry is not extended by itself.
+  ZeroTrustDeviceCustomProfile:
+    spec.fallback_domains: Counts only when the profile is made. A ZeroTrustDeviceCustomProfileLocalDomainFallback manages it after that.
+  ZeroTrustGatewaySettings:
+    spec.settings: Settings left out stay as they are. Deleting the object changes nothing.
+  ZeroTrustList:
+    spec.items: The whole list, in any order. Cloudflare ignores an empty one, so a list keeps its last items.
+    spec.type: Fixed once the list exists.
   AccountRuleset:
     spec.rules: The whole list, in order. A rule keeps its ID across a change only if it has a ref.
   ClientCertificate:

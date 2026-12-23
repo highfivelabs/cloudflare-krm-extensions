@@ -230,6 +230,7 @@ spec:
                 properties:
                   authentication:
                     x-kubernetes-preserve-unknown-fields: true
+                    description: Compared only when the spec changes. Supply its secrets through spec.secretRefs, as scim_config.authentication.token, .password or .client_secret.
                   deactivate_on_delete:
                     type: boolean
                   enabled:
@@ -286,6 +287,7 @@ spec:
                 type: array
                 items:
                   x-kubernetes-preserve-unknown-fields: true
+                description: In order. Prefer the IDs of ZeroTrustAccessPolicy objects here to policies that belong to this application alone.
               saas_app:
                 type: object
                 properties:
@@ -562,6 +564,15 @@ spec:
                     fieldPath:
                       type: string
                       description: Default status.id.
+              writeSecretRef:
+                type: object
+                description: "A Secret in this namespace to write what the API answers in saas_app.client_secret to, one key each; this object owns it. The API may answer them only when it creates the resource: without this they are lost. They are never in the status."
+                properties:
+                  name:
+                    type: string
+                    description: Cloudflare answers the client secret of an OIDC application only when it makes the application. It is under the key saas_app.client_secret.
+                required:
+                - name
             x-kubernetes-validations:
             - rule: has(self.accountID) || (has(self.fieldRefs) && 'accountID' in self.fieldRefs)
               message: spec.accountID is required (or set it from spec.fieldRefs.accountID)

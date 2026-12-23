@@ -51,15 +51,12 @@ spec:
               zoneID:
                 type: string
                 description: Fills {zone_id} in /zones/{zone_id}/access/apps/{app_id}.
-              created_at:
-                type: string
-              id:
-                type: string
               scim_config:
                 type: object
                 properties:
                   authentication:
                     x-kubernetes-preserve-unknown-fields: true
+                    description: Compared only when the spec changes. Supply its secrets through spec.secretRefs, as scim_config.authentication.token, .password or .client_secret.
                   deactivate_on_delete:
                     type: boolean
                   enabled:
@@ -100,8 +97,6 @@ spec:
                 required:
                 - idp_uid
                 - remote_uri
-              updated_at:
-                type: string
               allow_iframe:
                 type: boolean
               allowed_idps:
@@ -348,6 +343,15 @@ spec:
                     fieldPath:
                       type: string
                       description: Default status.id.
+              writeSecretRef:
+                type: object
+                description: "A Secret in this namespace to write what the API answers in saas_app.client_secret to, one key each; this object owns it. The API may answer them only when it creates the resource: without this they are lost. They are never in the status."
+                properties:
+                  name:
+                    type: string
+                    description: Cloudflare answers the client secret of an OIDC application only when it makes the application. It is under the key saas_app.client_secret.
+                required:
+                - name
             x-kubernetes-validations:
             - rule: has(self.zoneID) || (has(self.fieldRefs) && 'zoneID' in self.fieldRefs)
               message: spec.zoneID is required (or set it from spec.fieldRefs.zoneID)

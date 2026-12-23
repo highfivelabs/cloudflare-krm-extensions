@@ -109,6 +109,7 @@ accounts,/accounts/{account_id}/data-security/posture/webhooks/{webhook_id},crud
 accounts,/accounts/{account_id}/devices/deployment-groups/{group_id},crud,cloudflare_zero_trust_device_deployment_groups,,ZeroTrustDeviceDeploymentGroups
 accounts,/accounts/{account_id}/devices/ip-profiles/{profile_id},crud,cloudflare_zero_trust_device_ip_profile,,ZeroTrustDeviceIpProfile
 accounts,/accounts/{account_id}/devices/networks/{network_id},crud,cloudflare_zero_trust_device_managed_networks,,ZeroTrustDeviceManagedNetworks
+accounts,/accounts/{account_id}/devices/policy,settings,cloudflare_zero_trust_device_default_profile,,ZeroTrustDeviceCustomProfile;ZeroTrustDeviceDefaultProfile
 accounts,/accounts/{account_id}/devices/policy/exclude,upsert,,,
 accounts,/accounts/{account_id}/devices/policy/fallback_domains,upsert,cloudflare_zero_trust_device_default_profile_local_domain_fallback,,ZeroTrustDeviceDefaultProfileLocalDomainFallback
 accounts,/accounts/{account_id}/devices/policy/include,settings,,,

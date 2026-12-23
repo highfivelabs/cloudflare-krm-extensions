@@ -58,6 +58,7 @@ spec:
                     type: string
                   client_secret:
                     type: string
+                    description: Supply it through spec.secretRefs, under config.client_secret. Compared only when the spec changes.
                   claims:
                     type: array
                     items:
@@ -142,27 +143,10 @@ spec:
                     type: boolean
                   login_page_auto_prompt:
                     type: boolean
-              id:
-                type: string
               name:
                 type: string
               saml_certificate_set_id:
                 type: string
-              scim_config:
-                type: object
-                properties:
-                  enabled:
-                    type: boolean
-                  identity_update_behavior:
-                    type: string
-                    enum:
-                    - automatic
-                    - reauth
-                    - no_action
-                  seat_deprovision:
-                    type: boolean
-                  user_deprovision:
-                    type: boolean
               type:
                 type: string
                 enum:

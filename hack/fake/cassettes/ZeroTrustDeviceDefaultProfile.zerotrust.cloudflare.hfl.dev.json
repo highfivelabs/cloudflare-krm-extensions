@@ -1,0 +1,106 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "app": "rehearsal-app",
+    "kv": "rehearsal-kv",
+    "list": "rehearsal-list",
+    "smartTopology": "rehearsal-smartTopology",
+    "store": "rehearsal-store",
+    "urlScope": "rehearsal-urlScope",
+    "urlType": "rehearsal-urlType",
+    "version": "rehearsal-version",
+    "worker": "rehearsal-worker"
+  },
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/devices/policy",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"default\":true,\"enabled\":true,\"fallback_domains\":[],\"gateway_unique_id\":\"699d98642c564d2e855e9661899b7252\",\"policy_id\":\"f174e90a-fafe-4643-bbbc-4a0ed4fc8415\",\"profile_type\":\"warp\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/devices/policy",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"default\":true,\"enabled\":true,\"fallback_domains\":[],\"gateway_unique_id\":\"699d98642c564d2e855e9661899b7252\",\"policy_id\":\"f174e90a-fafe-4643-bbbc-4a0ed4fc8415\",\"profile_type\":\"warp\"}}\n"
+    },
+    {
+      "method": "PATCH",
+      "path": "/accounts/example-account-id/devices/policy",
+      "body": "{\"auto_connect\":0,\"support_url\":\"example-support-url\",\"switch_locked\":true}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"auto_connect\":0,\"default\":true,\"enabled\":true,\"fallback_domains\":[],\"gateway_unique_id\":\"699d98642c564d2e855e9661899b7252\",\"policy_id\":\"f174e90a-fafe-4643-bbbc-4a0ed4fc8415\",\"profile_type\":\"warp\",\"support_url\":\"example-support-url\",\"switch_locked\":true}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/devices/policy",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"auto_connect\":0,\"default\":true,\"enabled\":true,\"fallback_domains\":[],\"gateway_unique_id\":\"699d98642c564d2e855e9661899b7252\",\"policy_id\":\"f174e90a-fafe-4643-bbbc-4a0ed4fc8415\",\"profile_type\":\"warp\",\"support_url\":\"example-support-url\",\"switch_locked\":true}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/devices/policy",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"auto_connect\":0,\"default\":true,\"enabled\":true,\"fallback_domains\":[],\"gateway_unique_id\":\"699d98642c564d2e855e9661899b7252\",\"policy_id\":\"f174e90a-fafe-4643-bbbc-4a0ed4fc8415\",\"profile_type\":\"warp\",\"support_url\":\"example-support-url\",\"switch_locked\":true}}\n"
+    },
+    {
+      "method": "PATCH",
+      "path": "/accounts/example-account-id/devices/policy",
+      "body": "{\"auto_connect\":0,\"support_url\":\"changed-support_url\",\"switch_locked\":true}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"auto_connect\":0,\"default\":true,\"enabled\":true,\"fallback_domains\":[],\"gateway_unique_id\":\"699d98642c564d2e855e9661899b7252\",\"policy_id\":\"f174e90a-fafe-4643-bbbc-4a0ed4fc8415\",\"profile_type\":\"warp\",\"support_url\":\"changed-support_url\",\"switch_locked\":true}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/devices/policy",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"auto_connect\":0,\"default\":true,\"enabled\":true,\"fallback_domains\":[],\"gateway_unique_id\":\"699d98642c564d2e855e9661899b7252\",\"policy_id\":\"f174e90a-fafe-4643-bbbc-4a0ed4fc8415\",\"profile_type\":\"warp\",\"support_url\":\"changed-support_url\",\"switch_locked\":true}}\n"
+    },
+    {
+      "method": "PATCH",
+      "path": "/accounts/example-account-id/devices/policy",
+      "body": "{\"support_url\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"auto_connect\":0,\"default\":true,\"enabled\":true,\"fallback_domains\":[],\"gateway_unique_id\":\"699d98642c564d2e855e9661899b7252\",\"policy_id\":\"f174e90a-fafe-4643-bbbc-4a0ed4fc8415\",\"profile_type\":\"warp\",\"support_url\":\"hfl-live-drift\",\"switch_locked\":true}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/devices/policy",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"auto_connect\":0,\"default\":true,\"enabled\":true,\"fallback_domains\":[],\"gateway_unique_id\":\"699d98642c564d2e855e9661899b7252\",\"policy_id\":\"f174e90a-fafe-4643-bbbc-4a0ed4fc8415\",\"profile_type\":\"warp\",\"support_url\":\"hfl-live-drift\",\"switch_locked\":true}}\n"
+    },
+    {
+      "method": "PATCH",
+      "path": "/accounts/example-account-id/devices/policy",
+      "body": "{\"auto_connect\":0,\"support_url\":\"changed-support_url\",\"switch_locked\":true}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"auto_connect\":0,\"default\":true,\"enabled\":true,\"fallback_domains\":[],\"gateway_unique_id\":\"699d98642c564d2e855e9661899b7252\",\"policy_id\":\"f174e90a-fafe-4643-bbbc-4a0ed4fc8415\",\"profile_type\":\"warp\",\"support_url\":\"changed-support_url\",\"switch_locked\":true}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/devices/policy",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"auto_connect\":0,\"default\":true,\"enabled\":true,\"fallback_domains\":[],\"gateway_unique_id\":\"699d98642c564d2e855e9661899b7252\",\"policy_id\":\"f174e90a-fafe-4643-bbbc-4a0ed4fc8415\",\"profile_type\":\"warp\",\"support_url\":\"changed-support_url\",\"switch_locked\":true}}\n"
+    },
+    {
+      "method": "PATCH",
+      "path": "/accounts/example-account-id/devices/policy",
+      "body": "{}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"auto_connect\":0,\"default\":true,\"enabled\":true,\"fallback_domains\":[],\"gateway_unique_id\":\"699d98642c564d2e855e9661899b7252\",\"policy_id\":\"f174e90a-fafe-4643-bbbc-4a0ed4fc8415\",\"profile_type\":\"warp\",\"support_url\":\"changed-support_url\",\"switch_locked\":true}}\n"
+    }
+  ]
+}

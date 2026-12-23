@@ -212,6 +212,7 @@ spec:
                     properties:
                       enabled:
                         type: boolean
+                description: Settings left out stay as they are. Deleting the object changes nothing.
               connectionRef:
                 type: object
                 description: The Connection to use; default "default" in the same namespace.

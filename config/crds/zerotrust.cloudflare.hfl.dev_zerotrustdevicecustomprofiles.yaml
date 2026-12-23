@@ -127,6 +127,7 @@ spec:
                       type: string
                   required:
                   - suffix
+                description: Counts only when the profile is made. A ZeroTrustDeviceCustomProfileLocalDomainFallback manages it after that.
               global_acceleration:
                 nullable: true
                 type: object

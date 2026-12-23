@@ -62,6 +62,7 @@ spec:
                       type: string
                     value:
                       type: string
+                description: The whole list, in any order. Cloudflare ignores an empty one, so a list keeps its last items.
               name:
                 type: string
               type:
@@ -76,6 +77,7 @@ spec:
                 - LOCATION
                 - DEVICE
                 - AAGUID
+                description: Fixed once the list exists.
               connectionRef:
                 type: object
                 description: The Connection to use; default "default" in the same namespace.

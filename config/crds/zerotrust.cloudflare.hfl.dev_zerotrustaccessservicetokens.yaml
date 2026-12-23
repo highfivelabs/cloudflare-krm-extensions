@@ -51,15 +51,12 @@ spec:
               accountID:
                 type: string
                 description: Fills {account_id} in /accounts/{account_id}/access/service_tokens/{service_token_id}.
-              client_secret_version:
-                type: number
               duration:
                 type: string
+                description: How long the token is valid, as 8760h (a year, the default) or forever. Its expiry is not extended by itself.
               enabled:
                 type: boolean
               name:
-                type: string
-              previous_client_secret_expires_at:
                 type: string
               tags:
                 nullable: true
@@ -105,6 +102,15 @@ spec:
                     fieldPath:
                       type: string
                       description: Default status.id.
+              writeSecretRef:
+                type: object
+                description: "A Secret in this namespace to write what the API answers in client_secret to, one key each; this object owns it. The API may answer them only when it creates the resource: without this they are lost. They are never in the status."
+                properties:
+                  name:
+                    type: string
+                    description: Cloudflare answers the client secret only when it makes the token. Without this it is lost, and the token has to be made again.
+                required:
+                - name
             x-kubernetes-validations:
             - rule: has(self.accountID) || (has(self.fieldRefs) && 'accountID' in self.fieldRefs)
               message: spec.accountID is required (or set it from spec.fieldRefs.accountID)
