@@ -1,0 +1,44 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "app": "rehearsal-app",
+    "kv": "rehearsal-kv",
+    "list": "rehearsal-list",
+    "smartTopology": "rehearsal-smartTopology",
+    "store": "rehearsal-store",
+    "urlScope": "rehearsal-urlScope",
+    "urlType": "rehearsal-urlType",
+    "version": "rehearsal-version",
+    "worker": "rehearsal-worker"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/zones",
+      "body": "{\"account\":{\"id\":\"example-account-id\"},\"name\":\"example.com\",\"paused\":false}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"account\":{\"id\":\"example-account-id\"},\"activated_on\":\"2014-01-02T00:01:00.12345Z\",\"cname_suffix\":\"cdn.cloudflare.com\",\"created_on\":\"2014-01-01T05:20:00.12345Z\",\"development_mode\":7200,\"id\":270000165,\"meta\":{},\"modified_on\":\"2014-01-01T05:20:00.12345Z\",\"name\":\"example.com\",\"name_servers\":[],\"original_dnshost\":\"NameCheap\",\"original_name_servers\":[],\"original_registrar\":\"GoDaddy\",\"owner\":{},\"paused\":false,\"permissions\":[],\"plan\":{},\"status\":\"active\",\"tenant\":{},\"tenant_unit\":{},\"verification_key\":\"284344499-1084221259\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/zones/270000165",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"account\":{\"id\":\"example-account-id\"},\"activated_on\":\"2014-01-02T00:01:00.12345Z\",\"cname_suffix\":\"cdn.cloudflare.com\",\"created_on\":\"2014-01-01T05:20:00.12345Z\",\"development_mode\":7200,\"id\":270000165,\"meta\":{},\"modified_on\":\"2014-01-01T05:20:00.12345Z\",\"name\":\"example.com\",\"name_servers\":[],\"original_dnshost\":\"NameCheap\",\"original_name_servers\":[],\"original_registrar\":\"GoDaddy\",\"owner\":{},\"paused\":false,\"permissions\":[],\"plan\":{},\"status\":\"active\",\"tenant\":{},\"tenant_unit\":{},\"verification_key\":\"284344499-1084221259\"}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/zones/270000165",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/zones/270000165",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

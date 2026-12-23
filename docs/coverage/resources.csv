@@ -58,8 +58,8 @@ accounts,/accounts/{account_id}/builds/workers/{script_tag},crud,,,
 accounts,/accounts/{account_id}/builds/workers/{script_tag}/previews/{preview_id},settings,,,
 accounts,/accounts/{account_id}/calls/apps/{app_id},crud,cloudflare_calls_sfu_app,,CallsSfuApp
 accounts,/accounts/{account_id}/calls/turn_keys/{key_id},crud,cloudflare_calls_turn_app,,CallsTurnApp
-accounts,/accounts/{account_id}/cfd_tunnel/{tunnel_id},crud,,,
-accounts,/accounts/{account_id}/cfd_tunnel/{tunnel_id}/configurations,upsert,,,
+accounts,/accounts/{account_id}/cfd_tunnel/{tunnel_id},crud,cloudflare_zero_trust_tunnel_cloudflared,,ZeroTrustTunnelCloudflared
+accounts,/accounts/{account_id}/cfd_tunnel/{tunnel_id}/configurations,upsert,cloudflare_zero_trust_tunnel_cloudflared_config,,ZeroTrustTunnelCloudflaredConfig
 accounts,/accounts/{account_id}/challenges/widgets/{sitekey},crud,cloudflare_turnstile_widget,,TurnstileWidget
 accounts,/accounts/{account_id}/cloudforce-one/events/dataset/-/groups/{group_id},crud,,,
 accounts,/accounts/{account_id}/cloudforce-one/events/datasets/preferences,upsert,,,
@@ -160,7 +160,7 @@ accounts,/accounts/{account_id}/email-security/settings/url_ignore_patterns/{pat
 accounts,/accounts/{account_id}/email/domains/{email_domain_id},crud,,,EmailDomain
 accounts,/accounts/{account_id}/email/routing/addresses/{destination_address_identifier},crud,cloudflare_email_routing_address,,EmailRoutingAddress
 accounts,/accounts/{account_id}/email/sending/suppressions/{suppression_id},crud,,,EmailSendingSuppression
-accounts,/accounts/{account_id}/event_notifications/r2/{bucket_name}/configuration/queues/{queue_id},upsert,,,
+accounts,/accounts/{account_id}/event_notifications/r2/{bucket_name}/configuration/queues/{queue_id},upsert,cloudflare_r2_bucket_event_notification,,R2BucketEventNotification
 accounts,/accounts/{account_id}/event_subscriptions/subscriptions/{subscription_id},crud,,,EventSubscription
 accounts,/accounts/{account_id}/field_extractors/{extractor},upsert,cloudflare_field_extractor,,FieldExtractor
 accounts,/accounts/{account_id}/firewall/access_rules/rules/{rule_id},crud,cloudflare_access_rule,,AccessRule
@@ -225,9 +225,9 @@ accounts,/accounts/{account_id}/moq/relays/{relay_id},crud,cloudflare_moq_relay,
 accounts,/accounts/{account_id}/mtls_certificates/{mtls_certificate_id},crud,cloudflare_mtls_certificate,,MtlsCertificate
 accounts,/accounts/{account_id}/oauth_clients/{oauth_client_id},crud,cloudflare_oauth_client,,OauthClient
 accounts,/accounts/{account_id}/one/integrations/{id},crud,cloudflare_zero_trust_casb_integration,,ZeroTrustCasbIntegration
-accounts,/accounts/{account_id}/pages/projects/{project_name},crud,,,
+accounts,/accounts/{account_id}/pages/projects/{project_name},crud,cloudflare_pages_project,,PagesProject
 accounts,/accounts/{account_id}/pages/projects/{project_name}/deployments/{deployment_id},crud,,,
-accounts,/accounts/{account_id}/pages/projects/{project_name}/domains/{domain_name},crud,,,
+accounts,/accounts/{account_id}/pages/projects/{project_name}/domains/{domain_name},crud,cloudflare_pages_domain,,PagesDomain
 accounts,/accounts/{account_id}/pay-per-use/operator/configuration,settings,,,
 accounts,/accounts/{account_id}/payment-methods/{payment_method_id},crud,,,
 accounts,/accounts/{account_id}/pipelines/v1/pipelines/{pipeline_id},crud,,,
@@ -237,9 +237,9 @@ accounts,/accounts/{account_id}/pipelines/{pipeline_name},crud,cloudflare_pipeli
 accounts,/accounts/{account_id}/profile,settings,,,
 accounts,/accounts/{account_id}/queues/{queue_id},crud,cloudflare_queue,,Queue
 accounts,/accounts/{account_id}/queues/{queue_id}/consumers/{consumer_id},crud,cloudflare_queue_consumer,,QueueConsumer
-accounts,/accounts/{account_id}/r2/buckets/{bucket_name},crud,,,
+accounts,/accounts/{account_id}/r2/buckets/{bucket_name},crud,cloudflare_r2_bucket,,R2Bucket
 accounts,/accounts/{account_id}/r2/buckets/{bucket_name}/cors,upsert,cloudflare_r2_bucket_cors,,R2BucketCors
-accounts,/accounts/{account_id}/r2/buckets/{bucket_name}/domains/custom/{domain},crud,,,
+accounts,/accounts/{account_id}/r2/buckets/{bucket_name}/domains/custom/{domain},crud,cloudflare_r2_custom_domain,,R2CustomDomain
 accounts,/accounts/{account_id}/r2/buckets/{bucket_name}/domains/managed,settings,cloudflare_r2_managed_domain,,R2ManagedDomain
 accounts,/accounts/{account_id}/r2/buckets/{bucket_name}/lifecycle,settings,cloudflare_r2_bucket_lifecycle,,R2BucketLifecycle
 accounts,/accounts/{account_id}/r2/buckets/{bucket_name}/local-uploads,settings,,,R2BucketLocalUploadConfiguration
@@ -253,7 +253,7 @@ accounts,/accounts/{account_id}/reporting/industry,settings,,,
 accounts,/accounts/{account_id}/resource-library/applications/{id},crud,cloudflare_zero_trust_resource_library_application,,ZeroTrustResourceLibraryApplication
 accounts,/accounts/{account_id}/rules/lists/{list_id},crud,cloudflare_list,,List
 accounts,/accounts/{account_id}/rulesets/phases/{ruleset_phase}/entrypoint,settings,,,
-accounts,/accounts/{account_id}/rulesets/{ruleset_id},crud,,,
+accounts,/accounts/{account_id}/rulesets/{ruleset_id},crud,cloudflare_ruleset,,AccountRuleset;Ruleset
 accounts,/accounts/{account_id}/rum/site_info/{site_id},crud,cloudflare_web_analytics_site,,WebAnalyticsSite
 accounts,/accounts/{account_id}/rum/v2/{ruleset_id}/rule/{rule_id},crud,cloudflare_web_analytics_rule,,WebAnalyticsRule
 accounts,/accounts/{account_id}/scim/v2/Groups/{group_id},crud,,,
@@ -282,8 +282,8 @@ accounts,/accounts/{account_id}/stream/{identifier}/audio/{audio_identifier},cru
 accounts,/accounts/{account_id}/stream/{identifier}/captions/{language},upsert,cloudflare_stream_caption_language,,StreamCaptionLanguage
 accounts,/accounts/{account_id}/subscriptions/{subscription_identifier},crud,cloudflare_account_subscription,,AccountSubscription
 accounts,/accounts/{account_id}/tags,upsert,,,
-accounts,/accounts/{account_id}/teamnet/routes/{route_id},crud,,,
-accounts,/accounts/{account_id}/teamnet/virtual_networks/{virtual_network_id},crud,,,
+accounts,/accounts/{account_id}/teamnet/routes/{route_id},crud,cloudflare_zero_trust_tunnel_cloudflared_route,,ZeroTrustTunnelCloudflaredRoute
+accounts,/accounts/{account_id}/teamnet/virtual_networks/{virtual_network_id},crud,cloudflare_zero_trust_tunnel_cloudflared_virtual_network,,ZeroTrustTunnelCloudflaredVirtualNetwork
 accounts,/accounts/{account_id}/tokens/{token_id},crud,cloudflare_account_token,,AccountToken
 accounts,/accounts/{account_id}/triggers/{script_name},upsert,,,
 accounts,/accounts/{account_id}/vectorize/indexes/{index_name},crud,,,
@@ -292,7 +292,7 @@ accounts,/accounts/{account_id}/vuln_scanner/credential_sets/{credential_set_id}
 accounts,/accounts/{account_id}/vuln_scanner/credential_sets/{credential_set_id}/credentials/{credential_id},crud,cloudflare_vulnerability_scanner_credential,,VulnerabilityScannerCredential
 accounts,/accounts/{account_id}/vuln_scanner/scans/{scan_id},crud,,,
 accounts,/accounts/{account_id}/vuln_scanner/target_environments/{target_environment_id},crud,cloudflare_vulnerability_scanner_target_environment,,VulnerabilityScannerTargetEnvironment
-accounts,/accounts/{account_id}/warp_connector/{tunnel_id},crud,,,
+accounts,/accounts/{account_id}/warp_connector/{tunnel_id},crud,cloudflare_zero_trust_tunnel_warp_connector,,ZeroTrustTunnelWarpConnector
 accounts,/accounts/{account_id}/warp_connector/{tunnel_id}/configurations,settings,cloudflare_zero_trust_tunnel_warp_connector_config,,ZeroTrustTunnelWarpConnectorConfig
 accounts,/accounts/{account_id}/workers/account-settings,settings,,,WorkersAccountConfiguration
 accounts,/accounts/{account_id}/workers/dispatch/namespaces/{dispatch_namespace},crud,cloudflare_workers_for_platforms_dispatch_namespace,,WorkersForPlatformsDispatchNamespace
@@ -334,7 +334,7 @@ accounts,/accounts/{account_id}/zerotrust/subnets/initial_resolved_ip/{address_f
 accounts,/accounts/{account_id}/zerotrust/subnets/warp/{subnet_id},crud,cloudflare_zero_trust_device_subnet,,ZeroTrustDeviceSubnet
 accounts,/accounts/{account_id}/zt_risk_scoring/behaviors,settings,cloudflare_zero_trust_risk_behavior,,ZeroTrustRiskBehavior
 accounts,/accounts/{account_id}/zt_risk_scoring/integrations/{integration_id},crud,cloudflare_zero_trust_risk_scoring_integration,,ZeroTrustRiskScoringIntegration
-certificates,/certificates/{certificate_id},crud,cloudflare_client_certificate,,ClientCertificate
+certificates,/certificates/{certificate_id},crud,cloudflare_origin_ca_certificate,,OriginCaCertificate
 memberships,/memberships/{membership_id},upsert,,,
 organizations,/organizations/{organization_id},crud,cloudflare_organization,,Organization
 organizations,/organizations/{organization_id}/members/{member_id},crud,,,OrganizationMember
@@ -347,7 +347,7 @@ user,/user/invites/{invite_id},settings,,,
 user,/user/load_balancers/monitors/{monitor_id},crud,,,
 user,/user/load_balancers/pools/{pool_id},crud,,,
 user,/user/tokens/{token_id},crud,cloudflare_api_token,,ApiToken
-zones,/zones/{zone_id},crud,,,
+zones,/zones/{zone_id},crud,cloudflare_zone,,Zone
 zones,/zones/{zone_id}/access/apps/{app_id},crud,,,
 zones,/zones/{zone_id}/access/apps/{app_id}/policies/{policy_id},crud,,,
 zones,/zones/{zone_id}/access/certificates/settings,settings,,,
@@ -378,7 +378,7 @@ zones,/zones/{zone_id}/cache/regional_tiered_cache,settings,cloudflare_regional_
 zones,/zones/{zone_id}/cache/tiered_cache_smart_topology_enable,upsert,cloudflare_tiered_cache,,TieredCache
 zones,/zones/{zone_id}/cache/variants,upsert,cloudflare_zone_cache_variants,,ZoneCacheVariants
 zones,/zones/{zone_id}/certificate_authorities/hostname_associations,settings,cloudflare_certificate_authorities_hostname_associations,,CertificateAuthoritiesHostnameAssociations
-zones,/zones/{zone_id}/client_certificates/{client_certificate_id},crud,,,
+zones,/zones/{zone_id}/client_certificates/{client_certificate_id},crud,cloudflare_client_certificate,,ClientCertificate
 zones,/zones/{zone_id}/cloud_connector/rules,settings,cloudflare_cloud_connector_rules,,CloudConnectorRules
 zones,/zones/{zone_id}/content-upload-scan/payloads/{expression_id},crud,cloudflare_content_scanning_expression,,ContentScanningExpression
 zones,/zones/{zone_id}/content-upload-scan/settings,settings,cloudflare_content_scanning,,ContentScanning
@@ -391,7 +391,7 @@ zones,/zones/{zone_id}/custom_ns,settings,,,
 zones,/zones/{zone_id}/custom_pages/assets/{asset_name},crud,cloudflare_custom_page_asset,,CustomPageAsset
 zones,/zones/{zone_id}/custom_pages/{identifier},settings,cloudflare_custom_pages,,CustomPages
 zones,/zones/{zone_id}/devices/policy/certificates,settings,cloudflare_zero_trust_device_default_profile_certificates,,ZeroTrustDeviceDefaultProfileCertificates
-zones,/zones/{zone_id}/dns_records/{dns_record_id},crud,,,
+zones,/zones/{zone_id}/dns_records/{dns_record_id},crud,cloudflare_dns_record,,DnsRecord
 zones,/zones/{zone_id}/dns_settings,settings,cloudflare_zone_dns_settings,,ZoneDnsSettings
 zones,/zones/{zone_id}/dnssec,upsert,cloudflare_zone_dnssec,,ZoneDnssec
 zones,/zones/{zone_id}/email/auth/dmarc-reports,settings,,,
@@ -438,7 +438,7 @@ zones,/zones/{zone_id}/pay-per-use/configuration,settings,,,
 zones,/zones/{zone_id}/precursor,settings,cloudflare_precursor,,Precursor
 zones,/zones/{zone_id}/rate_limits/{rate_limit_id},crud,,,
 zones,/zones/{zone_id}/rulesets/phases/{ruleset_phase}/entrypoint,settings,,,
-zones,/zones/{zone_id}/rulesets/{ruleset_id},crud,,,
+zones,/zones/{zone_id}/rulesets/{ruleset_id},crud,cloudflare_ruleset,,AccountRuleset;Ruleset
 zones,/zones/{zone_id}/schema_validation/schemas/{schema_id},crud,cloudflare_schema_validation_schemas,,SchemaValidationSchemas
 zones,/zones/{zone_id}/schema_validation/settings,settings,cloudflare_schema_validation_settings,,SchemaValidationSettings
 zones,/zones/{zone_id}/schema_validation/settings/operations,settings,cloudflare_schema_validation_operation_settings,,SchemaValidationOperationSettings

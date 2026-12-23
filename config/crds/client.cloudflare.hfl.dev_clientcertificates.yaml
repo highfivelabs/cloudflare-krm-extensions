@@ -5,8 +5,8 @@ metadata:
   name: clientcertificates.client.cloudflare.hfl.dev
   annotations:
     hfl.dev/terraform: cloudflare_client_certificate
-    hfl.dev/api-path: /certificates/{certificate_id}
-    hfl.dev/readiness: live
+    hfl.dev/api-path: /zones/{zone_id}/client_certificates/{client_certificate_id}
+    hfl.dev/readiness: fake
 spec:
   group: client.cloudflare.hfl.dev
   scope: Namespaced
@@ -37,7 +37,7 @@ spec:
     schema:
       openAPIV3Schema:
         type: object
-        description: "ClientCertificate: crud resource at /certificates/{certificate_id}. Terraform equivalent: cloudflare_client_certificate. Fields keep the API's own names."
+        description: "ClientCertificate: crud resource at /zones/{zone_id}/client_certificates/{client_certificate_id}. Terraform equivalent: cloudflare_client_certificate. Fields keep the API's own names."
         properties:
           apiVersion:
             type: string
@@ -48,22 +48,14 @@ spec:
           spec:
             type: object
             properties:
+              zoneID:
+                type: string
+                description: Fills {zone_id} in /zones/{zone_id}/client_certificates/{client_certificate_id}.
               csr:
                 type: string
-              hostnames:
-                type: array
-                items:
-                  type: string
-              request_type:
-                type: string
-                enum:
-                - origin-rsa
-                - origin-ecc
-                - keyless-certificate
-              requested_validity:
-                type: number
-              zone_id:
-                type: string
+                description: Fixed once the certificate is issued, as is validity_days. Deleting the object revokes the certificate.
+              validity_days:
+                type: integer
               connectionRef:
                 type: object
                 description: The Connection to use; default "default" in the same namespace.
@@ -104,10 +96,12 @@ spec:
                       type: string
                       description: Default status.id.
             x-kubernetes-validations:
-            - rule: has(self.hostnames) || (has(self.fieldRefs) && 'hostnames' in self.fieldRefs) || (has(self.secretRefs) && 'hostnames' in self.secretRefs)
-              message: spec.hostnames is required (or set it from spec.fieldRefs.hostnames or spec.secretRefs.hostnames)
-            - rule: has(self.request_type) || (has(self.fieldRefs) && 'request_type' in self.fieldRefs) || (has(self.secretRefs) && 'request_type' in self.secretRefs)
-              message: spec.request_type is required (or set it from spec.fieldRefs.request_type or spec.secretRefs.request_type)
+            - rule: has(self.csr) || (has(self.fieldRefs) && 'csr' in self.fieldRefs) || (has(self.secretRefs) && 'csr' in self.secretRefs)
+              message: spec.csr is required (or set it from spec.fieldRefs.csr or spec.secretRefs.csr)
+            - rule: has(self.validity_days) || (has(self.fieldRefs) && 'validity_days' in self.fieldRefs) || (has(self.secretRefs) && 'validity_days' in self.secretRefs)
+              message: spec.validity_days is required (or set it from spec.fieldRefs.validity_days or spec.secretRefs.validity_days)
+            - rule: has(self.zoneID) || (has(self.fieldRefs) && 'zoneID' in self.fieldRefs)
+              message: spec.zoneID is required (or set it from spec.fieldRefs.zoneID)
           status:
             type: object
             x-kubernetes-preserve-unknown-fields: true
