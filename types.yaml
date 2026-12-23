@@ -7522,6 +7522,8 @@ kinds:
     from: id
   writeOnly:
   - certificate
+  createOnly:
+  - certificate
   envelope: result
   terraform:
   - cloudflare_zero_trust_access_mtls_certificate
@@ -12755,18 +12757,20 @@ kinds:
     from: id
   writeOnly:
   - certificate
+  createOnly:
+  - certificate
   envelope: result
   terraform: []
   sample:
     zoneID: example-zone-id
-    name: Allow devs
+    name: office-devices
     certificate: '-----BEGIN CERTIFICATE-----
 
-      MIIGAjCCA+qgAwIBAgIJAI7kymlF7CWT...N4RI7KKB7nikiuUf8vhULKy5IX10
-
-      DrUtmu/B
+      example
 
       -----END CERTIFICATE-----'
+    associated_hostnames:
+    - admin.example.com
   serverFields:
     created_at: '2014-01-01T05:20:00.12345Z'
     expires_on: '2014-01-01T05:20:00.12345Z'

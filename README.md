@@ -449,7 +449,8 @@ above). All have run on the fake only. What to know before using some of them:
 - **The API server refuses a new `certificate`** on a
   `ZeroTrustAccessMtlsCertificate` or `ZeroTrustAccessZoneMtlsCertificate`.
   Cloudflare takes one only when the object is made, and does not read it back.
-  Make a new object for the new CA, then delete the old one.
+  It has to be in the object itself: a CA from `spec.secretRefs` could change
+  unseen. Make a new object for the new CA, then delete the old one.
 - **No update at all**: `ZeroTrustAccessIdpFederationGrant`,
   `AccountCustomCsr`, `AddressPrefixBinding`, `AgentMemoryNamespace`, `AiGatewayCustomDomain`,
   `AiGatewayEvaluation`, `EmailDomain` and `OrganizationMember`.

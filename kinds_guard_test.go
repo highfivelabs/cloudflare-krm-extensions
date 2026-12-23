@@ -144,7 +144,8 @@ func TestNamesAreUnique(t *testing.T) {
 }
 
 // An Access certificate's update takes no certificate, and a read answers
-// none: the API server refuses a new one rather than let it be ignored.
+// none: the API server refuses a new one rather than let it be ignored, and
+// one from elsewhere, which could change unseen.
 func TestAccessCertificateIsFixed(t *testing.T) {
 	f, err := descriptor.Parse(Types)
 	if err != nil {
@@ -158,6 +159,22 @@ func TestAccessCertificateIsFixed(t *testing.T) {
 		n++
 		if c := specField(t, k, "certificate"); len(c.Validations) != 1 || c.Validations[0].Rule != "self == oldSelf" {
 			t.Errorf("%s: spec.certificate can change: %v", k.Kind, c.Validations)
+		}
+		if !slices.Contains(k.CreateOnly, "certificate") {
+			t.Errorf("%s: an update sends the certificate", k.Kind)
+		}
+		h := newHarness(t, k.Kind)
+		o := h.object("ca")
+		spec := o.Object["spec"].(map[string]any)
+		spec["certificate"] = "-----BEGIN CERTIFICATE-----"
+		h.valid(o)
+		delete(spec, "certificate")
+		for _, refs := range []string{"secretRefs", "fieldRefs"} {
+			spec[refs] = map[string]any{"certificate": map[string]any{"name": "ca", "key": "ca.crt", "kind": "OriginCaCertificate"}}
+			if len(h.problems(o)) == 0 {
+				t.Errorf("%s: the API server takes a certificate from spec.%s", k.Kind, refs)
+			}
+			delete(spec, refs)
 		}
 	}
 	if n != 2 {
