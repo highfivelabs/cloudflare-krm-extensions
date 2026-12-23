@@ -52,36 +52,6 @@ spec:
                 type: string
                 description: Fills {account_id} in /accounts/{account_id}/one/integrations/{id}.
               application:
-                description: 'Vendor/application slug (e.g., GOOGLE_WORKSPACE).
-
-
-                  * `ANTHROPIC` - ANTHROPIC
-
-                  * `AWS` - AWS
-
-                  * `BITBUCKET` - BITBUCKET
-
-                  * `BOX` - BOX
-
-                  * `CONFLUENCE` - CONFLUENCE
-
-                  * `DROPBOX` - DROPBOX
-
-                  * `GITHUB` - GITHUB
-
-                  * `GOOGLE_CLOUD_PLATFORM` - GOOGLE_CLOUD_PLATFORM
-
-                  * `GOOGLE_WORKSPACE` - GOOGLE_WORKSPACE
-
-                  * `JIRA` - JIRA
-
-                  * `MICROSOFT_INTERNAL` - MICROSOFT_INTERNAL
-
-                  * `OPENAI` - OPENAI
-
-                  * `SALESFORCE` - SALESFORCE
-
-                  *'
                 type: string
                 enum:
                 - ANTHROPIC
@@ -101,35 +71,24 @@ spec:
                 - SLACK
                 - ZOOM
               auth_method:
-                description: Authentication method slug (uses default if omitted).
                 nullable: true
                 type: string
               credentials:
-                description: Credentials for the integration.
                 type: object
                 x-kubernetes-preserve-unknown-fields: true
               dlp_profiles:
-                description: List of DLP profile IDs to associate.
                 type: array
                 items:
                   type: string
               name:
-                description: Name of the integration.
                 type: string
               permissions:
-                description: List of permission scopes (uses policy defaults if empty).
                 type: array
                 items:
                   type: string
               use_cases:
-                description: List of use case or feature slugs to enroll. At least one use case (casb, ces) is required; auto_remediation may be added alongside casb (e.g., ['casb', 'ces', 'auto_remediation']).
                 type: array
                 items:
-                  description: '* `casb` - casb
-
-                    * `ces` - ces
-
-                    * `auto_remediation` - auto_remediation'
                   type: string
                   enum:
                   - casb

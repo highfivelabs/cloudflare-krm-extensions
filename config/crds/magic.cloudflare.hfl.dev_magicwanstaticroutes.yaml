@@ -52,35 +52,25 @@ spec:
                 type: string
                 description: Fills {account_id} in /accounts/{account_id}/magic/routes/{route_id}.
               description:
-                description: An optional human provided description of the static route.
                 type: string
               nexthop:
-                description: The next-hop IP Address for the static route.
                 type: string
               prefix:
-                description: IP Prefix in Classless Inter-Domain Routing format.
                 type: string
               priority:
-                description: Priority of the static route.
                 type: integer
               scope:
-                description: Used only for ECMP routes.
                 type: object
                 properties:
                   colo_names:
-                    description: List of colo names for the ECMP scope.
                     type: array
                     items:
-                      description: Scope colo name.
                       type: string
                   colo_regions:
-                    description: List of colo regions for the ECMP scope.
                     type: array
                     items:
-                      description: Scope colo region.
                       type: string
               weight:
-                description: Optional weight of the ECMP scope - if provided.
                 type: integer
               connectionRef:
                 type: object

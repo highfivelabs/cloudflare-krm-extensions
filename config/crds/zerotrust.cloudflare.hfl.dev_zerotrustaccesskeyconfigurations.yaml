@@ -52,7 +52,6 @@ spec:
                 type: string
                 description: Fills {account_id} in /accounts/{account_id}/access/keys.
               key_rotation_interval_days:
-                description: The number of days between key rotations.
                 type: number
               connectionRef:
                 type: object

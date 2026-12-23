@@ -52,23 +52,11 @@ spec:
                 type: string
                 description: Fills {zone_id} in /zones/{zone_id}/pagerules/{pagerule_id}.
               actions:
-                description: 'The set of actions to perform if the targets of this rule match the
-
-                  request. Actions can redirect to another URL or override settings, but
-
-                  not both.
-
-                  '
                 type: array
                 items:
                   type: object
                   properties:
                     id:
-                      description: 'If enabled, any `http://`` URL is converted to `https://` through a
-
-                        301 redirect.
-
-                        '
                       type: string
                       enum:
                       - always_use_https
@@ -107,41 +95,22 @@ spec:
                       - waf
                     value:
                       x-kubernetes-preserve-unknown-fields: true
-                      description: 'The status of Automatic HTTPS Rewrites.
-
-                        '
               priority:
-                description: 'The priority of the rule, used to define which Page Rule is processed
-
-                  over another. A higher number indicates a higher priority. For example,
-
-                  if you have a catch-all Page Rule (rule A: `/images/*`) but want a more
-
-                  specific Page Rule to take precedence (rule B: `/images/special/*`),
-
-                  specify a higher priority for rule B so it overrides rule A.
-
-                  '
                 type: integer
               status:
-                description: The status of the Page Rule.
                 type: string
                 enum:
                 - active
                 - disabled
               targets:
-                description: The rule targets to evaluate on each request.
                 type: array
                 items:
-                  description: A request condition target.
                   type: object
                   properties:
                     constraint:
-                      description: The constraint of a target.
                       type: object
                       properties:
                         operator:
-                          description: The matches operator can use asterisks and pipes as wildcard and 'or' operators.
                           type: string
                           enum:
                           - matches
@@ -151,12 +120,10 @@ spec:
                           - not_contain
                           default: contains
                         value:
-                          description: The value to apply the operator to.
                           type: string
                       required:
                       - value
                     target:
-                      description: A target based on the URL of the request.
                       type: string
                       enum:
                       - url

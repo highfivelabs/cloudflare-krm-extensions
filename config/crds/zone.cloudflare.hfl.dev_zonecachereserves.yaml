@@ -52,7 +52,6 @@ spec:
                 type: string
                 description: Fills {zone_id} in /zones/{zone_id}/cache/cache_reserve.
               value:
-                description: Value of the Cache Reserve zone setting.
                 type: string
                 enum:
                 - "on"

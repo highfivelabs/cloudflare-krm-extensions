@@ -52,7 +52,6 @@ spec:
                 type: string
                 description: Fills {zone_id} in /zones/{zone_id}/content-upload-scan/payloads/{expression_id}.
               payload:
-                description: Defines the custom content extraction expression used to reach content objects in the request.
                 type: string
               connectionRef:
                 type: object

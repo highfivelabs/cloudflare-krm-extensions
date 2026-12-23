@@ -52,10 +52,8 @@ spec:
                 type: string
                 description: Fills {zone_id} in /zones/{zone_id}/origin_tls_client_auth/hostnames/certificates/{certificate_id}.
               certificate:
-                description: The hostname certificate.
                 type: string
               private_key:
-                description: The hostname certificate's private key.
                 type: string
               connectionRef:
                 type: object

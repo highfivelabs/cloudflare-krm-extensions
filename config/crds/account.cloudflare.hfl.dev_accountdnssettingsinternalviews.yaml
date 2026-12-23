@@ -52,13 +52,10 @@ spec:
                 type: string
                 description: Fills {account_id} in /accounts/{account_id}/dns_settings/views/{view_id}.
               name:
-                description: The name of the view.
                 type: string
               zones:
-                description: The list of zones linked to this view.
                 type: array
                 items:
-                  description: The zone ID.
                   type: string
               connectionRef:
                 type: object

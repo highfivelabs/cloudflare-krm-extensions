@@ -52,10 +52,8 @@ spec:
                 type: string
                 description: Fills {account_id} in /accounts/{account_id}/zerotrust/connectivity_settings.
               icmp_proxy_enabled:
-                description: A flag to enable the ICMP proxy for the account network.
                 type: boolean
               offramp_warp_enabled:
-                description: A flag to enable WARP to WARP traffic.
                 type: boolean
               connectionRef:
                 type: object

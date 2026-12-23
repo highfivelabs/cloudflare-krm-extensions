@@ -55,10 +55,8 @@ spec:
                 type: string
                 description: Fills {identifier} in /accounts/{account_id}/stream/{identifier}/audio/{audio_identifier}.
               label:
-                description: A string to uniquely identify the track amongst other audio track labels for the specified video.
                 type: string
               url:
-                description: An audio track URL. The server must be publicly routable and support `HTTP HEAD` requests and `HTTP GET` range requests. The server should respond to `HTTP HEAD` requests with a `content-range` header that includes the size of the file.
                 type: string
               connectionRef:
                 type: object

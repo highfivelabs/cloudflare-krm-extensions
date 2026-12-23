@@ -59,10 +59,8 @@ spec:
                 description: Fills {key_name} in /accounts/{account_id}/storage/kv/namespaces/{namespace_id}/values/{key_name}.
               metadata:
                 x-kubernetes-preserve-unknown-fields: true
-                description: Associates arbitrary JSON data with a key/value pair.
               value:
                 x-kubernetes-preserve-unknown-fields: true
-                description: A byte sequence to be stored, up to 25 MiB in length.
               connectionRef:
                 type: object
                 description: The Connection to use; default "default" in the same namespace.

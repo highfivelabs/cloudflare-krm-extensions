@@ -52,18 +52,8 @@ spec:
                 type: string
                 description: Fills {account_id} in /accounts/{account_id}/challenges/widgets/{sitekey}.
               bot_fight_mode:
-                description: 'If bot_fight_mode is set to `true`, Cloudflare issues computationally
-
-                  expensive challenges in response to malicious bots (ENT only).
-
-                  '
                 type: boolean
               clearance_level:
-                description: 'If Turnstile is embedded on a Cloudflare site and the widget should grant challenge clearance,
-
-                  this setting can determine the clearance level to be set
-
-                  '
                 type: string
                 enum:
                 - no_clearance
@@ -73,42 +63,20 @@ spec:
               domains:
                 type: array
                 items:
-                  description: 'Hosts as a hostname or IPv4/IPv6 address represented by strings. The
-
-                    widget will only work on these domains, and their subdomains.
-
-                    '
                   type: string
               ephemeral_id:
-                description: 'Return the Ephemeral ID in /siteverify (ENT only).
-
-                  '
                 type: boolean
               mode:
-                description: Widget Mode
                 type: string
                 enum:
                 - non-interactive
                 - invisible
                 - managed
               name:
-                description: 'Human readable widget name. Not unique. Cloudflare suggests that you
-
-                  set this to a meaningful string to make it easier to identify your
-
-                  widget, and where it is used.
-
-                  '
                 type: string
               offlabel:
-                description: 'Do not show any Cloudflare branding on the widget (ENT only).
-
-                  '
                 type: boolean
               region:
-                description: 'Region where this widget can be used. This cannot be changed after creation.
-
-                  '
                 type: string
                 enum:
                 - world

@@ -52,62 +52,40 @@ spec:
                 type: string
                 description: Fills {zone_id} in /zones/{zone_id}/token_validation/rules/{rule_id}.
               action:
-                description: Action to take on requests that match operations included in `selector` and fail `expression`.
                 type: string
                 enum:
                 - log
                 - block
               description:
-                description: A human-readable description that gives more details than `title`.
                 type: string
               enabled:
-                description: Toggle rule on or off.
                 type: boolean
               expression:
-                description: 'Rule expression. Requests that fail to match this expression will be subject to `action`.
-
-
-                  For details on expressions, see the [Cloudflare Docs](https://developers.cloudflare.com/api-shield/security/jwt-validation/).
-
-                  '
                 type: string
               selector:
-                description: 'Select operations covered by this rule.
-
-
-                  For details on selectors, see the [Cloudflare Docs](https://developers.cloudflare.com/api-shield/security/jwt-validation/).
-
-                  '
                 type: object
                 properties:
                   exclude:
-                    description: Ignore operations that were otherwise included by `include`.
                     nullable: true
                     type: array
                     items:
                       type: object
                       properties:
                         operation_ids:
-                          description: Excluded operation IDs.
                           type: array
                           items:
-                            description: UUID.
                             type: string
                   include:
-                    description: Select all matching operations.
                     nullable: true
                     type: array
                     items:
                       type: object
                       properties:
                         host:
-                          description: Included hostnames.
                           type: array
                           items:
-                            description: RFC3986-compliant host.
                             type: string
               title:
-                description: A human-readable name for the rule.
                 type: string
               connectionRef:
                 type: object

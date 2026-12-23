@@ -55,18 +55,14 @@ spec:
                 type: object
                 properties:
                   sha256:
-                    description: The SHA-256 hash of the TLS certificate presented by the host found at tls_sockaddr. If absent, regular certificate verification (trusted roots, valid timestamp, etc) will be used to validate the certificate.
                     type: string
                   tls_sockaddr:
-                    description: A network address of the form "host:port" that the WARP client will use to detect the presence of a TLS host.
                     type: string
                 required:
                 - tls_sockaddr
               name:
-                description: The name of the device managed network. This name must be unique.
                 type: string
               type:
-                description: The type of device managed network.
                 type: string
                 enum:
                 - tls

@@ -52,36 +52,28 @@ spec:
                 type: string
                 description: Fills {account_id} in /accounts/{account_id}/pipelines/v1/sinks/{sink_id}.
               config:
-                description: Defines the configuration of the R2 Sink.
                 type: object
                 properties:
                   account_id:
-                    description: Cloudflare Account ID for the bucket
                     type: string
                   bucket:
-                    description: R2 Bucket to write to
                     type: string
                   credentials:
                     type: object
                     properties:
                       access_key_id:
-                        description: Cloudflare Account ID for the bucket
                         type: string
                       secret_access_key:
-                        description: Cloudflare Account ID for the bucket
                         type: string
                     required:
                     - access_key_id
                     - secret_access_key
                   file_naming:
-                    description: Controls filename prefix/suffix and strategy.
                     type: object
                     properties:
                       prefix:
-                        description: The prefix to use in file name. i.e prefix-<uuid>.parquet
                         type: string
                       strategy:
-                        description: Filename generation strategy.
                         type: string
                         enum:
                         - serial
@@ -89,48 +81,34 @@ spec:
                         - uuid_v7
                         - ulid
                       suffix:
-                        description: This will overwrite the default file suffix. i.e .parquet, use with caution
                         type: string
                   jurisdiction:
-                    description: Jurisdiction this bucket is hosted in
                     type: string
                   partitioning:
-                    description: Data-layout partitioning for sinks.
                     type: object
                     properties:
                       time_pattern:
-                        description: The pattern of the date string
                         type: string
                   path:
-                    description: Subpath within the bucket to write to
                     type: string
                   rolling_policy:
-                    description: Rolling policy for file sinks (when & why to close a file and open a new one).
                     type: object
                     properties:
                       file_size_bytes:
-                        description: Files will be rolled after reaching this number of bytes
                         type: integer
                       inactivity_seconds:
-                        description: Number of seconds of inactivity to wait before rolling over to a new file
                         type: integer
                       interval_seconds:
-                        description: Number of seconds to wait before rolling over to a new file
                         type: integer
                   namespace:
-                    description: Table namespace
                     type: string
                   table_name:
-                    description: Table name
                     type: string
                   token:
-                    description: Authentication token
                     type: string
                 required:
-                - account_id
                 - bucket
               format:
-                description: Defines the output data format of a sink.
                 type: object
                 properties:
                   decimal_encoding:
@@ -147,7 +125,6 @@ spec:
                   unstructured:
                     type: boolean
                   compression:
-                    description: Specifies the compression applied to JSON sink output.
                     type: string
                     enum:
                     - uncompressed
@@ -166,10 +143,8 @@ spec:
                 required:
                 - type
               name:
-                description: Defines the name of the Sink.
                 type: string
               schema:
-                description: Defines the schema of the events in the data stream.
                 type: object
                 properties:
                   fields:
@@ -262,7 +237,6 @@ spec:
                     nullable: true
                     type: boolean
               type:
-                description: Specifies the type of sink.
                 type: string
                 enum:
                 - r2
@@ -314,6 +288,8 @@ spec:
               message: spec.name is required (or set it from spec.fieldRefs.name or spec.secretRefs.name)
             - rule: has(self.type) || (has(self.fieldRefs) && 'type' in self.fieldRefs) || (has(self.secretRefs) && 'type' in self.secretRefs)
               message: spec.type is required (or set it from spec.fieldRefs.type or spec.secretRefs.type)
+            - rule: "!has(self.config) || has(self.config.account_id) || (has(self.fieldRefs) && 'config.account_id' in self.fieldRefs)"
+              message: spec.config.account_id is required (or set it from spec.fieldRefs.config.account_id)
           status:
             type: object
             x-kubernetes-preserve-unknown-fields: true

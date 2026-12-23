@@ -55,85 +55,62 @@ spec:
                 type: object
                 properties:
                   request_ip:
-                    description: Client IP restrictions.
                     type: object
                     properties:
                       in:
-                        description: List of IPv4/IPv6 CIDR addresses.
                         type: array
                         items:
-                          description: IPv4/IPv6 CIDR.
                           type: string
                       not_in:
-                        description: List of IPv4/IPv6 CIDR addresses.
                         type: array
                         items:
-                          description: IPv4/IPv6 CIDR.
                           type: string
               expires_on:
-                description: The expiration time on or after which the JWT MUST NOT be accepted for processing.
                 type: string
               name:
-                description: Token name.
                 type: string
               not_before:
-                description: The time before which the token MUST NOT be accepted for processing.
                 type: string
               policies:
-                description: List of access policies assigned to the token.
                 type: array
                 items:
                   type: object
                   properties:
                     effect:
-                      description: Allow or deny operations against the resources.
                       type: string
                       enum:
                       - allow
                       - deny
                     permission_groups:
-                      description: A set of permission groups that are specified to the policy.
                       type: array
                       items:
-                        description: A named group of permissions that map to a group of operations against resources.
                         type: object
                         properties:
                           id:
-                            description: Identifier of the permission group.
                             type: string
                           meta:
-                            description: Attributes associated to the permission group.
                             type: object
                             properties:
                               category:
-                                description: A category used to group permission groups.
                                 type: string
                               deprecated:
-                                description: Indicates whether the permission group is deprecated.
                                 type: string
                               description:
-                                description: Additional information about the permission group.
                                 type: string
                               editable:
-                                description: Indicates whether the permission group can be edited.
                                 type: string
                               eol_at:
-                                description: The planned end-of-life date and time, when provided.
                                 type: string
                               label:
-                                description: A label identifying the permission group.
                                 type: string
                               scopes:
-                                description: The scope associated with the permission group.
                                 type: string
                               visibility:
-                                description: Indicates the permission group's availability or visibility.
                                 type: string
                         required:
                         - id
                     resources:
                       x-kubernetes-preserve-unknown-fields: true
-                      description: A list of resource names that the policy applies to.
                   required:
                   - effect
                   - permission_groups

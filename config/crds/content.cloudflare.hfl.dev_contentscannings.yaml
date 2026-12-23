@@ -52,7 +52,6 @@ spec:
                 type: string
                 description: Fills {zone_id} in /zones/{zone_id}/content-upload-scan/settings.
               value:
-                description: The status value for Content Scanning.
                 type: string
                 enum:
                 - enabled

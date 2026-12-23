@@ -52,7 +52,6 @@ spec:
                 type: string
                 description: Fills {account_id} in /accounts/{account_id}/calls/apps/{app_id}.
               name:
-                description: A short description of a Realtime SFU app, not shown to end users.
                 type: string
               connectionRef:
                 type: object

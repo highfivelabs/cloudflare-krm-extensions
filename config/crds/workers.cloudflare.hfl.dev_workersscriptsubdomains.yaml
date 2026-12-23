@@ -55,10 +55,8 @@ spec:
                 type: string
                 description: Fills {script_name} in /accounts/{account_id}/workers/scripts/{script_name}/subdomain.
               enabled:
-                description: Whether the Worker should be available on the workers.dev subdomain.
                 type: boolean
               previews_enabled:
-                description: Whether the Worker's Preview URLs should be available on the workers.dev subdomain.
                 type: boolean
               connectionRef:
                 type: object

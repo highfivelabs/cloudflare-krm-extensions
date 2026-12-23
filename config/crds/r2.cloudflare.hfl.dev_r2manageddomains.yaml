@@ -55,7 +55,6 @@ spec:
                 type: string
                 description: Fills {bucket_name} in /accounts/{account_id}/r2/buckets/{bucket_name}/domains/managed.
               enabled:
-                description: Whether to enable public bucket access at the r2.dev domain.
                 type: boolean
               connectionRef:
                 type: object

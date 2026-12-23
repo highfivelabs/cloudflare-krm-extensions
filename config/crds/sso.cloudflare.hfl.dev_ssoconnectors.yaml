@@ -52,13 +52,10 @@ spec:
                 type: string
                 description: Fills {account_id} in /accounts/{account_id}/sso_connectors/{sso_connector_id}.
               begin_verification:
-                description: Begin the verification process after creation
                 type: boolean
               email_domain:
-                description: Email domain of the new SSO connector
                 type: string
               use_fedramp_language:
-                description: Controls the display of FedRAMP language to the user during SSO login
                 type: boolean
               connectionRef:
                 type: object

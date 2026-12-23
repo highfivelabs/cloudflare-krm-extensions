@@ -60,18 +60,14 @@ spec:
                   type: object
                   properties:
                     action:
-                      description: The action to take when the expression matches.
                       type: string
                       enum:
                       - bypass_waiting_room
                     description:
-                      description: The description of the rule.
                       type: string
                     enabled:
-                      description: When set to true, the rule is enabled.
                       type: boolean
                     expression:
-                      description: Criteria defining when there is a match for the current rule.
                       type: string
                   required:
                   - action
