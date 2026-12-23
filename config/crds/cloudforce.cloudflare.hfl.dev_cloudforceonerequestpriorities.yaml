@@ -52,10 +52,8 @@ spec:
                 type: string
                 description: Fills {account_id} in /accounts/{account_id}/cloudforce-one/requests/priority/{priority_id}.
               page:
-                description: Page number of results.
                 type: integer
               per_page:
-                description: Number of results per page.
                 type: integer
               connectionRef:
                 type: object

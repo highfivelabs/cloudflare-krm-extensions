@@ -55,31 +55,24 @@ spec:
                 type: string
                 description: Fills {script_name} in /accounts/{account_id}/workers/scripts/{script_name}/deployments/{deployment_id}.
               annotations:
-                description: Metadata attached to the deployment.
                 type: object
                 properties:
                   workers/message:
-                    description: Human-readable message about the deployment. Truncated to 1000 bytes if longer.
                     type: string
               code_update_strategy:
                 x-kubernetes-preserve-unknown-fields: true
-                description: Choose whether to apply Durable Object code updates immediately or defer them. When omitted, the default strategy applies.
               strategy:
-                description: Strategy for routing traffic across the listed versions. `percentage` splits traffic according to each version's `percentage`.
                 type: string
                 enum:
                 - percentage
               versions:
-                description: Worker versions included in this deployment. Each object must contain a `version_id` UUID and a `percentage`; percentages across all objects must total 100. In the `cf` CLI, pass the entire array as one JSON value to `--versions`, either inline, for example `--versions '[{"version_id":"023e105f-2a42-4f8b-a1c1-73f6a2a30c0f","percentage":100}]'`, or from a JSON file with `--versions @versions.json`.
                 type: array
                 items:
                   type: object
                   properties:
                     percentage:
-                      description: Percentage of traffic served by this version.
                       type: number
                     version_id:
-                      description: Identifier of the Worker Version.
                       type: string
                   required:
                   - percentage

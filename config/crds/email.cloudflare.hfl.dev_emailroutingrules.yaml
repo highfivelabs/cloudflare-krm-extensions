@@ -52,74 +52,49 @@ spec:
                 type: string
                 description: Fills {zone_id} in /zones/{zone_id}/email/routing/rules/{rule_identifier}.
               actions:
-                description: List actions patterns.
                 type: array
                 items:
-                  description: Actions pattern.
                   type: object
                   properties:
                     type:
-                      description: Type of supported action.
                       type: string
                       enum:
                       - drop
                       - forward
                       - worker
                     value:
-                      description: List of values for the action. Currently limited to a single value.
                       type: array
                       items:
-                        description: Value for action.
                         type: string
                   required:
                   - type
               enabled:
-                description: Routing rule status.
                 type: boolean
               matchers:
-                description: Matching patterns to forward to your actions.
                 type: array
                 items:
-                  description: Matching pattern to forward your actions.
                   type: object
                   properties:
                     field:
-                      description: Field for type matcher.
                       type: string
                       enum:
                       - to
                     type:
-                      description: Type of matcher.
                       type: string
                       enum:
                       - all
                       - literal
                     value:
-                      description: Value for matcher.
                       type: string
                   required:
                   - type
               name:
-                description: Routing rule name.
                 type: string
               owner_worker_tag:
-                description: 'Public tag (script_tag) of the Worker that owns this rule. Required when
-
-                  `source` is `wrangler`.
-
-                  '
                 type: string
               priority:
-                description: Priority of the routing rule.
                 type: number
               source:
-                description: 'Who manages the rule. `api` covers dashboard, generic API, and Terraform;
-
-                  `wrangler` means the rule is managed by a Worker''s wrangler.jsonc. Defaults
-
-                  to `api` when omitted on write.
-
-                  '
                 type: string
                 enum:
                 - api

@@ -52,7 +52,6 @@ spec:
                 type: string
                 description: Fills {account_id} in /accounts/{account_id}/pipelines/v1/streams/{stream_id}.
               format:
-                description: Defines the data format of the events.
                 type: object
                 properties:
                   decimal_encoding:
@@ -90,10 +89,8 @@ spec:
                 type: object
                 properties:
                   authentication:
-                    description: Indicates that authentication is required for the HTTP endpoint.
                     type: boolean
                   cors:
-                    description: Specifies the CORS options for the HTTP endpoint.
                     type: object
                     properties:
                       origins:
@@ -101,16 +98,13 @@ spec:
                         items:
                           type: string
                   enabled:
-                    description: Indicates that the HTTP endpoint is enabled.
                     type: boolean
                 required:
                 - authentication
                 - enabled
               name:
-                description: Specifies the name of the Stream.
                 type: string
               schema:
-                description: Defines the schema of the events in the data stream.
                 type: object
                 properties:
                   fields:
@@ -206,7 +200,6 @@ spec:
                 type: object
                 properties:
                   enabled:
-                    description: Indicates that the worker binding is enabled.
                     type: boolean
                 required:
                 - enabled

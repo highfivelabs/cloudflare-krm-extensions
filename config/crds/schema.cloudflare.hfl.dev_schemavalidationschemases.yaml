@@ -52,18 +52,14 @@ spec:
                 type: string
                 description: Fills {zone_id} in /zones/{zone_id}/schema_validation/schemas/{schema_id}.
               kind:
-                description: The kind of the schema
                 type: string
                 enum:
                 - openapi_v3
               name:
-                description: A human-readable name for the schema
                 type: string
               source:
-                description: The raw schema, e.g., the OpenAPI schema, either as JSON or YAML
                 type: string
               validation_enabled:
-                description: An indicator if this schema is enabled
                 type: boolean
               connectionRef:
                 type: object

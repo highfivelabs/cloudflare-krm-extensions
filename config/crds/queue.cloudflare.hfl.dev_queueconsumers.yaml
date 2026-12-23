@@ -57,28 +57,21 @@ spec:
               dead_letter_queue:
                 type: string
               script_name:
-                description: Name of a Worker
                 type: string
               settings:
                 type: object
                 properties:
                   batch_size:
-                    description: The maximum number of messages to include in a batch.
                     type: number
                   max_concurrency:
-                    description: Maximum number of concurrent consumers that may consume from this Queue. Set to `null` to automatically opt in to the platform's maximum (recommended).
                     type: number
                   max_retries:
-                    description: The maximum number of retries
                     type: number
                   max_wait_time_ms:
-                    description: The number of milliseconds to wait for a batch to fill up before attempting to deliver it
                     type: number
                   retry_delay:
-                    description: The number of seconds to delay before making the message available for another attempt.
                     type: number
                   visibility_timeout_ms:
-                    description: The number of milliseconds that a message is exclusively leased. After the timeout, the message becomes available for another attempt.
                     type: number
               type:
                 type: string

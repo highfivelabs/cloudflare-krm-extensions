@@ -52,14 +52,10 @@ spec:
                 type: string
                 description: Fills {zone_id} in /zones/{zone_id}/ct/alerting.
               emails:
-                description: 'Email addresses that receive CT alert notifications for the zone. A maximum of 100 addresses may be configured. Each address must be a valid RFC 5322 email address and must not contain a comma. Omitted from responses when no addresses are configured.
-
-                  '
                 type: array
                 items:
                   type: string
               enabled:
-                description: Whether CT alerting is enabled for the zone.
                 type: boolean
               connectionRef:
                 type: object

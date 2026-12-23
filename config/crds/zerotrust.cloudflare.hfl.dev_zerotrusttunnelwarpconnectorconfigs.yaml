@@ -56,9 +56,7 @@ spec:
                 description: Fills {tunnel_id} in /accounts/{account_id}/warp_connector/{tunnel_id}/configurations.
               config:
                 x-kubernetes-preserve-unknown-fields: true
-                description: Provider-specific configuration. Required shape depends on ha_mode. For `aws`, must contain `fnr_id`. For `local`, must contain `vips`. For `none` and `disabled`, must be empty or omitted.
               ha_mode:
-                description: High-availability mode for the Mesh node. `none` means HA is enabled but no provider is configured yet (newly created nodes default to this). `disabled` means HA is explicitly turned off. `aws` uses AWS ENI move for failover. `local` uses virtual IPs (VIPs) on the local interface.
                 type: string
                 enum:
                 - none

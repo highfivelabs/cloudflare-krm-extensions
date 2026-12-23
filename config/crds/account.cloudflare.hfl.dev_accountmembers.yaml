@@ -52,57 +52,41 @@ spec:
                 type: string
                 description: Fills {account_id} in /accounts/{account_id}/members/{member_id}.
               email:
-                description: The contact email address of the user.
                 type: string
               roles:
-                description: Array of roles associated with this member.
                 type: array
                 items:
-                  description: Role identifier tag.
                   type: string
               status:
-                description: 'Status of the member invitation. If not provided during creation, defaults to ''pending''.
-
-                  Changing from ''accepted'' back to ''pending'' will trigger a replacement of the member resource in Terraform.
-
-                  '
                 type: string
                 enum:
                 - accepted
                 - pending
               policies:
-                description: Array of policies associated with this member.
                 type: array
                 items:
                   type: object
                   properties:
                     access:
-                      description: Allow or deny operations against the resources.
                       type: string
                       enum:
                       - allow
                       - deny
                     permission_groups:
-                      description: A set of permission groups that are specified to the policy.
                       type: array
                       items:
-                        description: A group of permissions.
                         type: object
                         properties:
                           id:
-                            description: Identifier of the group.
                             type: string
                         required:
                         - id
                     resource_groups:
-                      description: A list of resource groups that the policy applies to.
                       type: array
                       items:
-                        description: A group of scoped resources.
                         type: object
                         properties:
                           id:
-                            description: Identifier of the group.
                             type: string
                         required:
                         - id

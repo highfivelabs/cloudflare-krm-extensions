@@ -55,7 +55,6 @@ spec:
                 type: string
                 description: Fills {site_id} in /accounts/{account_id}/magic/sites/{site_id}/wans/{wan_id}.
               health_check_rate:
-                description: Magic WAN health check rate for tunnels created on this link. The default value is `mid`.
                 type: string
                 enum:
                 - low
@@ -70,32 +69,24 @@ spec:
               priority:
                 type: integer
               provisioned_download_kbps:
-                description: Provisioned download rate of the WAN circuit in kilobits per second.
                 type: integer
               provisioned_upload_kbps:
-                description: Provisioned upload rate of the WAN circuit in kilobits per second.
                 type: integer
               static_addressing:
-                description: Static addressing configuration for a WAN. Omit to use DHCP. Submit secondary_address when the site is in high availability mode.
                 type: object
                 properties:
                   address:
-                    description: A valid CIDR notation representing an IP range.
                     type: string
                   gateway_address:
-                    description: A valid IPv4 address.
                     type: string
                   secondary_address:
-                    description: A valid CIDR notation representing an IP range.
                     type: string
                   secondary_gateway_address:
-                    description: Gateway address for the secondary connector of a high availability site.
                     type: string
                 required:
                 - address
                 - gateway_address
               vlan_tag:
-                description: VLAN ID. Use zero for untagged.
                 type: integer
               connectionRef:
                 type: object

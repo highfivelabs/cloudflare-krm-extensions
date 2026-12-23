@@ -52,23 +52,18 @@ spec:
                 type: string
                 description: Fills {zone_id} in /zones/{zone_id}/page_shield/policies/{policy_id}.
               action:
-                description: The action to take if the expression matches
                 type: string
                 enum:
                 - allow
                 - log
                 - add_reporting_directives
               description:
-                description: A description for the policy
                 type: string
               enabled:
-                description: Whether the policy is enabled
                 type: boolean
               expression:
-                description: The expression which must match for the policy to be applied, using the Cloudflare Firewall rule expression syntax
                 type: string
               value:
-                description: The policy which will be applied
                 type: string
               connectionRef:
                 type: object

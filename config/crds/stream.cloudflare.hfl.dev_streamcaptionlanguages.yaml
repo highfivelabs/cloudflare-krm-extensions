@@ -58,7 +58,6 @@ spec:
                 type: string
                 description: Fills {language} in /accounts/{account_id}/stream/{identifier}/captions/{language}.
               file:
-                description: The WebVTT file containing the caption or subtitle content.
                 type: object
                 properties:
                   name:

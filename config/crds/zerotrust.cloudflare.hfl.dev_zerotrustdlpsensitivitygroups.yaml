@@ -55,7 +55,6 @@ spec:
                 nullable: true
                 type: string
               levels:
-                description: Levels to create with the group. Mutually exclusive with `template_id`.
                 type: array
                 items:
                   type: object

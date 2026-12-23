@@ -52,16 +52,12 @@ spec:
                 type: string
                 description: Fills {account_id} in /accounts/{account_id}/access/certificates/{certificate_id}.
               associated_hostnames:
-                description: The hostnames of the applications that will use this certificate.
                 type: array
                 items:
-                  description: A fully-qualified domain name (FQDN).
                   type: string
               certificate:
-                description: The certificate content.
                 type: string
               name:
-                description: The name of the certificate.
                 type: string
               connectionRef:
                 type: object

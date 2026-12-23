@@ -55,17 +55,13 @@ spec:
                 type: string
                 description: Fills {share_id} in /accounts/{account_id}/shares/{share_id}/resources/{share_resource_id}.
               meta:
-                description: Resource Metadata.
                 type: object
                 x-kubernetes-preserve-unknown-fields: true
               resource_account_id:
-                description: The account that owns the resource. Must match the `account_id` in the path.
                 type: string
               resource_id:
-                description: Identifier assigned by the service that owns the shared resource.
                 type: string
               resource_type:
-                description: Resource Type.
                 type: string
                 enum:
                 - custom-ruleset

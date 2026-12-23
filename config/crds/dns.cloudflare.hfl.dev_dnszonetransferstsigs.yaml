@@ -52,13 +52,10 @@ spec:
                 type: string
                 description: Fills {account_id} in /accounts/{account_id}/secondary_dns/tsigs/{tsig_id}.
               algo:
-                description: TSIG algorithm.
                 type: string
               name:
-                description: TSIG key name.
                 type: string
               secret:
-                description: TSIG secret.
                 type: string
               connectionRef:
                 type: object

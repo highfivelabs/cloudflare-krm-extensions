@@ -55,10 +55,8 @@ spec:
                 type: string
                 description: Fills {origin_ip} in /zones/{zone_id}/origin/cloud_regions/{origin_ip}.
               region:
-                description: Cloud vendor region identifier. Must be a valid region for the specified vendor as returned by the supported_regions endpoint.
                 type: string
               vendor:
-                description: Cloud vendor hosting the origin. Must be one of the supported vendors.
                 type: string
                 enum:
                 - aws

@@ -55,11 +55,9 @@ spec:
                 type: string
                 description: Fills {snippet_name} in /zones/{zone_id}/snippets/{snippet_name}.
               metadata:
-                description: Provide metadata about the snippet.
                 type: object
                 properties:
                   main_module:
-                    description: Specify the name of the file that contains the main module of the snippet.
                     type: string
                 required:
                 - main_module

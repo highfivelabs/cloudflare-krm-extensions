@@ -52,16 +52,12 @@ spec:
                 type: string
                 description: Fills {zone_id} in /zones/{zone_id}/web3/hostnames/{identifier}.
               description:
-                description: Specify an optional description of the hostname.
                 type: string
               dnslink:
-                description: Specify the DNSLink value used if the target is ipfs.
                 type: string
               name:
-                description: Specify the hostname that points to the target gateway via CNAME.
                 type: string
               target:
-                description: Specify the target gateway of the hostname.
                 type: string
                 enum:
                 - ethereum

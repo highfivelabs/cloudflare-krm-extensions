@@ -52,21 +52,16 @@ spec:
                 type: string
                 description: Fills {account_id} in /accounts/{account_id}/access/custom_pages/{custom_page_id}.
               app_count:
-                description: Number of apps the custom page is assigned to.
                 type: integer
               contract_version:
-                description: Contract version of the page's Liquid template. Present (>= 1) marks a sanitized template; absent or 0 marks a legacy page served verbatim.
                 type: integer
               created_at:
                 type: string
               custom_html:
-                description: Custom page HTML.
                 type: string
               name:
-                description: Custom page name.
                 type: string
               type:
-                description: Custom page type.
                 type: string
                 enum:
                 - identity_denied
@@ -74,7 +69,6 @@ spec:
                 - login
                 - interstitial
               uid:
-                description: UUID.
                 type: string
               updated_at:
                 type: string

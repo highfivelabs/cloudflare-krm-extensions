@@ -52,11 +52,9 @@ spec:
                 type: string
                 description: Fills {account_id} in /accounts/{account_id}/firewall/access_rules/rules/{rule_id}.
               configuration:
-                description: The rule configuration.
                 type: object
                 properties:
                   target:
-                    description: The configuration target. You must set the target to `ip` when specifying an IP address in the rule.
                     type: string
                     enum:
                     - ip
@@ -65,10 +63,8 @@ spec:
                     - asn
                     - country
                   value:
-                    description: The IP address to match. This address will be compared to the IP address of incoming requests.
                     type: string
               mode:
-                description: The action to apply to a matched request.
                 type: string
                 enum:
                 - block

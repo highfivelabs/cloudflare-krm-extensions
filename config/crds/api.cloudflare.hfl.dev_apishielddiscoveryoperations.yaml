@@ -55,7 +55,6 @@ spec:
                 type: string
                 description: Fills {discovery_id} in /zones/{zone_id}/api_gateway/discovery/operations/{discovery_id}.
               state:
-                description: "Mark state of operation in API Discovery\n  * `review` - Mark operation as for review\n  * `ignored` - Mark operation as ignored\n"
                 type: string
                 enum:
                 - review

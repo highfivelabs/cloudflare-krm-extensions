@@ -54,14 +54,11 @@ spec:
               id:
                 type: string
               neverRequireSignedURLs:
-                description: Indicates whether the variant can access an image without a signature, regardless of image access control.
                 type: boolean
               options:
-                description: Allows you to define image resizing sizes for different use cases.
                 type: object
                 properties:
                   fit:
-                    description: The fit property describes how the width and height dimensions should be interpreted.
                     type: string
                     enum:
                     - scale-down
@@ -70,17 +67,14 @@ spec:
                     - crop
                     - pad
                   height:
-                    description: Maximum height in image pixels.
                     type: number
                   metadata:
-                    description: What EXIF data should be preserved in the output image.
                     type: string
                     enum:
                     - keep
                     - copyright
                     - none
                   width:
-                    description: Maximum width in image pixels.
                     type: number
                 required:
                 - fit

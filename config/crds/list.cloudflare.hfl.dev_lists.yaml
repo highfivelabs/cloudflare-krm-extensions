@@ -52,10 +52,8 @@ spec:
                 type: string
                 description: Fills {account_id} in /accounts/{account_id}/rules/lists/{list_id}.
               description:
-                description: An informative summary of the list.
                 type: string
               kind:
-                description: The type of the list. Each type supports specific list items (IP addresses, ASNs, hostnames or redirects).
                 type: string
                 enum:
                 - ip
@@ -63,7 +61,6 @@ spec:
                 - hostname
                 - asn
               name:
-                description: An informative name for the list. Use this name in filter and rule expressions.
                 type: string
               connectionRef:
                 type: object

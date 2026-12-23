@@ -52,28 +52,21 @@ spec:
                 type: string
                 description: Fills {account_id} in /accounts/{account_id}/magic/sites/{site_id}.
               connector_id:
-                description: Magic Connector identifier tag.
                 type: string
               description:
                 type: string
               ha_mode:
-                description: Site high availability mode. If set to true, the site can have two connectors and runs in high availability mode.
                 type: boolean
               location:
-                description: Location of site in latitude and longitude.
                 type: object
                 properties:
                   lat:
-                    description: Latitude
                     type: string
                   lon:
-                    description: Longitude
                     type: string
               name:
-                description: The name of the site.
                 type: string
               secondary_connector_id:
-                description: Magic Connector identifier tag. Used when high availability mode is on.
                 type: string
               connectionRef:
                 type: object

@@ -52,41 +52,30 @@ spec:
                 type: string
                 description: Fills {account_id} in /accounts/{account_id}/gateway/logging.
               redact_pii:
-                description: Indicate whether to redact personally identifiable information from activity logging (PII fields include source IP, user email, user ID, device ID, URL, referrer, and user agent).
                 type: boolean
               settings_by_rule_type:
-                description: Configure logging settings for each rule type.
                 type: object
                 properties:
                   dns:
-                    description: Configure logging settings for DNS firewall.
                     type: object
                     properties:
                       log_all:
-                        description: Specify whether to log all requests to this service.
                         type: boolean
                       log_blocks:
-                        description: Specify whether to log only blocking requests to this service.
                         type: boolean
                   http:
-                    description: Configure logging settings for HTTP/HTTPS firewall.
                     type: object
                     properties:
                       log_all:
-                        description: Specify whether to log all requests to this service.
                         type: boolean
                       log_blocks:
-                        description: Specify whether to log only blocking requests to this service.
                         type: boolean
                   l4:
-                    description: Configure logging settings for Network firewall.
                     type: object
                     properties:
                       log_all:
-                        description: Specify whether to log all requests to this service.
                         type: boolean
                       log_blocks:
-                        description: Specify whether to log only blocking requests to this service.
                         type: boolean
               connectionRef:
                 type: object

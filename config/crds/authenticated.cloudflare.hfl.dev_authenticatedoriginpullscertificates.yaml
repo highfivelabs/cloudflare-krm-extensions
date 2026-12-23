@@ -52,10 +52,8 @@ spec:
                 type: string
                 description: Fills {zone_id} in /zones/{zone_id}/origin_tls_client_auth/{certificate_id}.
               certificate:
-                description: The zone's leaf certificate.
                 type: string
               private_key:
-                description: The zone's private key.
                 type: string
               connectionRef:
                 type: object

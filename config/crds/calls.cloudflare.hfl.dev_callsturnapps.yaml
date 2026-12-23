@@ -52,7 +52,6 @@ spec:
                 type: string
                 description: Fills {account_id} in /accounts/{account_id}/calls/turn_keys/{key_id}.
               name:
-                description: A short description of a TURN key, not shown to end users.
                 type: string
               connectionRef:
                 type: object

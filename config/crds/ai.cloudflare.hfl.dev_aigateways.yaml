@@ -52,10 +52,8 @@ spec:
                 type: string
                 description: Fills {account_id} in /accounts/{account_id}/ai-gateway/gateways/{id}.
               authentication:
-                description: Require authentication for gateway access. New gateways must have authentication enabled. Once enabled, authentication cannot be disabled.
                 type: boolean
               byok_only:
-                description: Requires customer-provided provider credentials and prevents fallback to Unified Billing.
                 type: boolean
               cache_invalidate_on_update:
                 type: boolean
@@ -275,7 +273,6 @@ spec:
                 - prompt
                 - response
               id:
-                description: Unique identifier of the AI Gateway within the account.
                 type: string
               log_classification:
                 type: boolean
@@ -328,7 +325,6 @@ spec:
                 - fixed
                 - sliding
               retry_backoff:
-                description: Backoff strategy for retry delays
                 nullable: true
                 type: string
                 enum:
@@ -336,11 +332,9 @@ spec:
                 - linear
                 - exponential
               retry_delay:
-                description: Delay between retry attempts in milliseconds (0-60000)
                 nullable: true
                 type: integer
               retry_max_attempts:
-                description: Maximum number of retry attempts for failed requests (1-5)
                 nullable: true
                 type: integer
               spend_limits:
@@ -420,7 +414,6 @@ spec:
                       - limitType
                       - window
               store_id:
-                description: Secrets Store used by this gateway. Omit on update to keep the current store. Cannot be cleared while stored keys or secret references depend on it.
                 nullable: true
                 type: string
               stripe:
@@ -442,7 +435,6 @@ spec:
                 - authorization
                 - usage_events
               workers_ai_billing_mode:
-                description: Controls how Workers AI inference calls routed through this gateway are billed. 'postpaid' bills the account directly through Workers AI; 'unified' deducts credits via AI Gateway using neuron-based pricing and delegates billing to AI Gateway.
                 type: string
                 enum:
                 - postpaid
