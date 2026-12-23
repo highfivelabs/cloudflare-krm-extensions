@@ -5,11 +5,10 @@ package extensions
 
 import (
 	"context"
-	"encoding/json"
 	"errors"
 	"fmt"
 	"net/http"
-	"reflect"
+	"strconv"
 
 	"github.com/highfivelabs/krm-rest-runtime/descriptor"
 	"github.com/highfivelabs/krm-rest-runtime/reconciler"
@@ -23,7 +22,6 @@ var Hooks = map[string][]reconciler.Hook{
 	// missing origin IP address"); a path parameter is never in the body.
 	"OriginCloudRegion":         {ParamInBody("origin_ip")},
 	"AccountLogExplorerDataset": {logDataset},
-	"CloudforceOneEmailRule":    {ruleApproval},
 	"CloudforceOneRule":         {ruleApproval},
 	"LogExplorerDataset":        {logDataset},
 }
@@ -68,27 +66,30 @@ func logDataset(ctx context.Context, c *rest.Client, k *descriptor.Kind, params 
 }
 
 // ruleApproval keeps a Cloudforce One rule from being sent again while
-// Cloudflare holds it for approval. A write it holds answers an approval and no
-// rule, so without this each sync would ask the reviewers once more.
+// Cloudflare holds it for approval, or once its reviewers turned it down. A
+// write it holds answers an approval and no rule, so without this each sync
+// would ask the reviewers once more. Cloudflare applies a customer's rules at
+// once, except those for email.
 func ruleApproval(ctx context.Context, c *rest.Client, k *descriptor.Kind, params map[string]string, body map[string]any) error {
 	id, name := params[k.ID.Param], fmt.Sprint(body["name"])
 	last, err := lastApproval(ctx, c, params, id, name)
 	if err != nil || last == nil {
 		return err
 	}
-	proposed, _ := last["proposed_changes"].(map[string]any)
 	approval := descriptor.Text(last["id"])
 	switch last["status"] {
 	case "pending":
 		return fmt.Errorf("the rule's %v waits for approval %s in Cloudflare", last["change_type"], approval)
 	case "rejected", "cancelled":
-		if last["change_type"] != "delete" && sameRule(proposed, body) {
-			return fmt.Errorf("approval %s for this rule was %v in Cloudflare: change the spec to send it again", approval, last["status"])
+		if last["change_type"] == "delete" {
+			return nil
 		}
+		return fmt.Errorf("the rule's %v was %v in Cloudflare (approval %s) and is not sent again: resubmit it there, or give the rule another name in a new object", last["change_type"], last["status"], approval)
 	case "approved":
 		if id != "" {
 			return nil
 		}
+		proposed, _ := last["proposed_changes"].(map[string]any)
 		made, _ := proposed["id"].(string)
 		if made == "" {
 			made, _ = last["rule_id"].(string)
@@ -153,36 +154,8 @@ func lastApproval(ctx context.Context, c *rest.Client, params map[string]string,
 	}
 }
 
-// sameRule reports whether a proposal asked for what the body would ask for
-// again. An email rule's is the JSON it was written from.
-func sameRule(proposed, body map[string]any) bool {
-	source, _ := proposed["structured_source"].(string)
-	var from map[string]any
-	written := json.Unmarshal([]byte(source), &from) == nil
-	if written {
-		proposed = from
-	}
-	for f, want := range body {
-		if f == "commit_message" || f == "meta" && !written {
-			continue // not part of a proposal
-		}
-		if !reflect.DeepEqual(plain(proposed[f]), plain(want)) {
-			return false
-		}
-	}
-	return true
-}
-
-// plain is v as JSON decodes it, whatever types it was built from.
-func plain(v any) any {
-	var out any
-	if raw, err := json.Marshal(v); err != nil || json.Unmarshal(raw, &out) != nil {
-		return v
-	}
-	return out
-}
-
+// number is a JSON number, however the client decoded it; 0 for none.
 func number(v any) float64 {
-	n, _ := plain(v).(float64)
+	n, _ := strconv.ParseFloat(descriptor.Text(v), 64)
 	return n
 }

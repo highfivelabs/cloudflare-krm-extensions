@@ -67,7 +67,7 @@ accounts,/accounts/{account_id}/cloudforce-one/events/{event_id}/raw/{raw_id},se
 accounts,/accounts/{account_id}/cloudforce-one/requests/priority/{priority_id},crud,cloudflare_cloudforce_one_request_priority,,CloudforceOneRequestPriority
 accounts,/accounts/{account_id}/cloudforce-one/requests/{request_id},crud,cloudflare_cloudforce_one_request,,CloudforceOneRequest
 accounts,/accounts/{account_id}/cloudforce-one/requests/{request_id}/asset/{asset_id},crud,cloudflare_cloudforce_one_request_asset,,CloudforceOneRequestAsset
-accounts,/accounts/{account_id}/cloudforce-one/rules/structured/{id},crud,,,CloudforceOneEmailRule
+accounts,/accounts/{account_id}/cloudforce-one/rules/structured/{id},crud,,,
 accounts,/accounts/{account_id}/cloudforce-one/rules/{id},crud,,,CloudforceOneRule
 accounts,/accounts/{account_id}/cloudforce-one/v2/brand-protection/letter/templates/{template_id},crud,,,CloudforceOneTakedownLetterTemplate
 accounts,/accounts/{account_id}/cloudforce-one/v2/brand-protection/takedown-notices/{notice_id},crud,,,

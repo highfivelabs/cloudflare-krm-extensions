@@ -35,7 +35,6 @@ overrides:
     /zones/{zone_id}/tags: {resource_id: "{resource_id}", resource_type: "{resource_type}"}
   apiKinds:
     /accounts/{account_id}/cloudforce-one/rules/{id}: CloudforceOneRule
-    /accounts/{account_id}/cloudforce-one/rules/structured/{id}: CloudforceOneEmailRule
     /accounts/{account_id}/cloudforce-one/v2/threat-signals/skills/{skill_id}: CloudforceOneThreatSignalsSkill
     /accounts/{account_id}/cloudforce-one/v2/threat-signals/feeds/{feed_id}/skills: CloudforceOneThreatSignalsFeedSkillSet
     /accounts/{account_id}/cloudforce-one/v2/threat-signals/skills/{skill_id}/tag-categories: CloudforceOneThreatSignalsTagCategorySet
@@ -997,8 +996,6 @@ describe:
     spec.columns: Fixed once the collection exists, as are its rows, tags and description. Items added later are not managed here.
   CloudforceOneThreatSignalsTagCategorySet:
     spec.skillID: "Always default-tagging-skill: Cloudflare takes tag categories for its own tagging skill only."
-  CloudforceOneEmailRule:
-    spec.condition: Compared only when the spec changes, as are status and strings. A read answers the rule as text.
   CloudforceOneThreatSignalsFeedSkillSet:
     spec.skill_ids: Every custom skill of the feed, in order. Compared only when the spec changes, as a read mixes in the managed ones.
   AiSearchInstance:
