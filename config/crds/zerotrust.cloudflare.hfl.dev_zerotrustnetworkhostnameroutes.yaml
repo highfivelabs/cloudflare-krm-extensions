@@ -52,13 +52,10 @@ spec:
                 type: string
                 description: Fills {account_id} in /accounts/{account_id}/zerotrust/routes/hostname/{hostname_route_id}.
               comment:
-                description: An optional description of the hostname route.
                 type: string
               hostname:
-                description: The hostname of the route.
                 type: string
               tunnel_id:
-                description: UUID of the tunnel.
                 type: string
               connectionRef:
                 type: object

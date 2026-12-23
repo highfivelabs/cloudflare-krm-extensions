@@ -55,7 +55,6 @@ spec:
                 type: string
                 description: Fills {setting_id} in /zones/{zone_id}/settings/{setting_id}.
               enabled:
-                description: ssl-recommender enrollment setting.
                 type: boolean
               value:
                 x-kubernetes-preserve-unknown-fields: true

@@ -52,7 +52,6 @@ spec:
                 type: string
                 description: Fills {zone_id} in /zones/{zone_id}/acm/custom_trust_store/{custom_origin_trust_store_id}.
               certificate:
-                description: The root CA certificate in PEM format. Only root CA certificates are accepted; intermediate and leaf certificates are not supported.
                 type: string
               connectionRef:
                 type: object

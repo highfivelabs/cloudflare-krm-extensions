@@ -51,10 +51,8 @@ spec:
                 type: string
                 description: Fills {account_id} in /accounts/{account_id}/workflows/concurrency/{key_id}.
               limit:
-                description: Maximum number of steps that may concurrently hold this key.
                 type: integer
               name:
-                description: Unique (per account) name of the concurrency key. Referenced by workflow steps via step config.
                 type: string
               connectionRef:
                 type: object

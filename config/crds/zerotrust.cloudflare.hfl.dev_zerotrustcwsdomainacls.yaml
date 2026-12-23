@@ -52,32 +52,27 @@ spec:
                 type: string
                 description: Fills {account_id} in /accounts/{account_id}/cws/domain-acls/{domain_acl_id}.
               default_action:
-                description: Default action when no entry matches
                 type: string
                 enum:
                 - ALLOW
                 - BLOCK
               entries:
-                description: Domain entries for this ACL. Each domain must appear at most once.
                 nullable: true
                 type: array
                 items:
                   type: object
                   properties:
                     action:
-                      description: Per-domain decision overriding the parent ACL's default_action
                       type: string
                       enum:
                       - ALLOW
                       - BLOCK
                     domain:
-                      description: Hostname or domain pattern, capped at 255 UTF-8 bytes
                       type: string
                   required:
                   - action
                   - domain
               name:
-                description: Name of the domain ACL
                 type: string
               connectionRef:
                 type: object

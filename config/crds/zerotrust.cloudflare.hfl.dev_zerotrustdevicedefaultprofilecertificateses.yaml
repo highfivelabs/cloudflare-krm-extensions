@@ -52,7 +52,6 @@ spec:
                 type: string
                 description: Fills {zone_id} in /zones/{zone_id}/devices/policy/certificates.
               enabled:
-                description: The current status of the device policy certificate provisioning feature for WARP clients.
                 type: boolean
               connectionRef:
                 type: object

@@ -52,7 +52,6 @@ spec:
                 type: string
                 description: Fills {account_id} in /accounts/{account_id}/security-center/state.
               scans_enabled:
-                description: Enable or disable scans for the account.
                 type: boolean
               connectionRef:
                 type: object

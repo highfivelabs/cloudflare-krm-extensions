@@ -52,44 +52,22 @@ spec:
                 type: string
                 description: Fills {zone_id} in /zones/{zone_id}/logs/explorer/datasets/{dataset_id}.
               dataset:
-                description: Dataset type name to create (e.g. `http_requests`).
                 type: string
               fields:
-                description: 'Controls which fields the API ingests. Defaults to all available
-
-                  fields when absent.
-
-                  '
                 type: array
                 items:
                   type: object
                   properties:
                     enabled:
-                      description: Whether the API includes this field in log ingest.
                       type: boolean
                     name:
-                      description: Field name in lowercase.
                       type: string
                   required:
                   - enabled
                   - name
               filter:
-                description: 'Optional Logpush filter predicate to restrict which events are ingested.
-
-                  See [Logpush filters](https://developers.cloudflare.com/logs/reference/filters/)
-
-                  for syntax and examples.
-
-                  '
                 type: string
               filter_attack_traffic:
-                description: 'Whether to filter attack traffic from the Logpush job. Defaults to
-
-                  `true` for supported datasets when omitted. Supported datasets are
-
-                  `http_requests`, `firewall_events`, and `network_analytics_logs`.
-
-                  '
                 type: boolean
               connectionRef:
                 type: object

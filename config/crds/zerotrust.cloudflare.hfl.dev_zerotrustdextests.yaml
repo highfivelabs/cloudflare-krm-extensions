@@ -52,20 +52,16 @@ spec:
                 type: string
                 description: Fills {account_id} in /accounts/{account_id}/dex/devices/dex_tests/{dex_test_id}.
               data:
-                description: The configuration object which contains the details for the WARP client to conduct the test.
                 type: object
                 properties:
                   host:
-                    description: The desired endpoint to test.
                     type: string
                   kind:
-                    description: The type of test.
                     type: string
                     enum:
                     - http
                     - traceroute
                   method:
-                    description: The HTTP request method type.
                     type: string
                     enum:
                     - GET
@@ -73,31 +69,23 @@ spec:
                 - host
                 - kind
               description:
-                description: Additional details about the test.
                 type: string
               enabled:
-                description: Determines whether or not the test is active.
                 type: boolean
               interval:
-                description: How often the test will run.
                 type: string
               name:
-                description: The name of the DEX test. Must be unique.
                 type: string
               target_policies:
-                description: DEX rules targeted by this test
                 type: array
                 items:
                   type: object
                   properties:
                     default:
-                      description: Whether the DEX rule is the account default.
                       type: boolean
                     id:
-                      description: The id of the DEX rule.
                       type: string
                     name:
-                      description: The name of the DEX rule.
                       type: string
                   required:
                   - id

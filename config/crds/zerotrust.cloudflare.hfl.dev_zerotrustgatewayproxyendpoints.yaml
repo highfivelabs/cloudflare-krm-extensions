@@ -52,13 +52,11 @@ spec:
                 type: string
                 description: Fills {account_id} in /accounts/{account_id}/gateway/proxy_endpoints/{proxy_endpoint_id}.
               kind:
-                description: The proxy endpoint kind.
                 type: string
                 enum:
                 - ip
                 - identity
               name:
-                description: Specify the name of the proxy endpoint.
                 type: string
               connectionRef:
                 type: object

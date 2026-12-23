@@ -52,7 +52,6 @@ spec:
                 type: string
                 description: Fills {zone_id} in /zones/{zone_id}/custom_hostnames/fallback_origin.
               origin:
-                description: Your origin hostname that requests to your custom hostnames will be sent to.
                 type: string
               connectionRef:
                 type: object

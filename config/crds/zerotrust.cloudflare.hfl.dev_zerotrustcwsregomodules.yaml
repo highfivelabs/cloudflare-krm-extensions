@@ -52,10 +52,8 @@ spec:
                 type: string
                 description: Fills {account_id} in /accounts/{account_id}/cws/rego-modules/{rego_module_id}.
               name:
-                description: Name of the Rego module (unique per account)
                 type: string
               rego_source:
-                description: Library Rego source with a package beginning with "lib." Maximum 16384 UTF-8 bytes.
                 type: string
               connectionRef:
                 type: object

@@ -52,22 +52,17 @@ spec:
                 type: string
                 description: Fills {account_id} in /accounts/{account_id}/magic/bgp/filter_profiles/{profile_id}.
               description:
-                description: Description of the filter profile
                 type: string
               match_action:
-                description: Action to take when a route matches one of the targets in this profile
                 type: string
                 enum:
                 - allow
                 - deny
               name:
-                description: Friendly name for the filter profile
                 type: string
               targets:
-                description: "List of CIDR prefixes. Each entry may carry an optional suffix that specifies which prefix lengths to match relative to the prefix length N: '{X,Y}' matches prefix lengths in the inclusive range [X, Y] where N <= X <= Y <= max (max is 32 for IPv4, 128 for IPv6), '{X}' matches exactly length X (equivalent to {X,X}), '+' is shorthand for {N, max} (the prefix and all more-specific subnets, including "
                 type: array
                 items:
-                  description: CIDR notation prefix with optional + or {X,Y} suffix
                   type: string
               connectionRef:
                 type: object

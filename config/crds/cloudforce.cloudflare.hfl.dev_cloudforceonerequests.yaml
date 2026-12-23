@@ -52,37 +52,27 @@ spec:
                 type: string
                 description: Fills {account_id} in /accounts/{account_id}/cloudforce-one/requests/{request_id}.
               completed_after:
-                description: Retrieve requests completed after this time.
                 type: string
               completed_before:
-                description: Retrieve requests completed before this time.
                 type: string
               created_after:
-                description: Retrieve requests created after this time.
                 type: string
               created_before:
-                description: Retrieve requests created before this time.
                 type: string
               page:
-                description: Page number of results.
                 type: integer
               per_page:
-                description: Number of results per page.
                 type: integer
               request_type:
-                description: Requested information from request.
                 type: string
               sort_by:
-                description: Field to sort results by.
                 type: string
               sort_order:
-                description: Sort order (asc or desc).
                 type: string
                 enum:
                 - asc
                 - desc
               status:
-                description: Request Status.
                 type: string
                 enum:
                 - open

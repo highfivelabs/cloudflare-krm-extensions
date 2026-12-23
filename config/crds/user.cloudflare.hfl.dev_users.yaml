@@ -49,23 +49,18 @@ spec:
             type: object
             properties:
               country:
-                description: The country in which the user lives.
                 nullable: true
                 type: string
               first_name:
-                description: User's first name
                 nullable: true
                 type: string
               last_name:
-                description: User's last name
                 nullable: true
                 type: string
               telephone:
-                description: User's telephone number
                 nullable: true
                 type: string
               zipcode:
-                description: The zipcode or postal code where the user lives.
                 nullable: true
                 type: string
               connectionRef:

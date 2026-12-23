@@ -52,13 +52,10 @@ spec:
                 type: string
                 description: Fills {zone_id} in /zones/{zone_id}/email/routing.
               enabled:
-                description: State of your zone Email Routing settings. No-op on this endpoint - use `POST`/`DELETE /zones/{zone_id}/email/routing/dns`.
                 type: boolean
               skip_wizard:
-                description: Flag to check if the user skipped the configuration wizard.
                 type: boolean
               support_subaddress:
-                description: Whether subaddressing (plus-addressing) is honored when matching incoming mail against routing rules.
                 type: boolean
               connectionRef:
                 type: object

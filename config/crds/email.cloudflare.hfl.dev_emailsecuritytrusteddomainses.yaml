@@ -55,16 +55,12 @@ spec:
                 nullable: true
                 type: string
               is_recent:
-                description: Select to prevent recently registered domains from triggering a Suspicious or Malicious disposition.
                 type: boolean
               is_regex:
-                description: Whether `pattern` is a regular expression instead of a literal domain.
                 type: boolean
               is_similarity:
-                description: Select for partner or other approved domains that have similar spelling to your connected domains. Prevents listed domains from triggering a Spoof disposition.
                 type: boolean
               pattern:
-                description: The domain pattern to trust, e.g. `example.com`.
                 type: string
               connectionRef:
                 type: object

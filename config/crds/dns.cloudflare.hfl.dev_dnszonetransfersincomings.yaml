@@ -52,16 +52,11 @@ spec:
                 type: string
                 description: Fills {zone_id} in /zones/{zone_id}/secondary_dns/incoming.
               auto_refresh_seconds:
-                description: 'How often should a secondary zone auto refresh regardless of DNS NOTIFY.
-
-                  Not applicable for primary zones.'
                 type: number
                 default: 86400
               name:
-                description: Zone name.
                 type: string
               peers:
-                description: A list of peer tags.
                 type: array
                 items:
                   type: string

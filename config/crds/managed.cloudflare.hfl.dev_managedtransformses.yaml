@@ -52,31 +52,25 @@ spec:
                 type: string
                 description: Fills {zone_id} in /zones/{zone_id}/managed_headers.
               managed_request_headers:
-                description: The list of Managed Request Transforms.
                 type: array
                 items:
                   type: object
                   properties:
                     enabled:
-                      description: Whether the Managed Transform is enabled.
                       type: boolean
                     id:
-                      description: The human-readable identifier of the Managed Transform.
                       type: string
                   required:
                   - enabled
                   - id
               managed_response_headers:
-                description: The list of Managed Response Transforms.
                 type: array
                 items:
                   type: object
                   properties:
                     enabled:
-                      description: Whether the Managed Transform is enabled.
                       type: boolean
                     id:
-                      description: The human-readable identifier of the Managed Transform.
                       type: string
                   required:
                   - enabled

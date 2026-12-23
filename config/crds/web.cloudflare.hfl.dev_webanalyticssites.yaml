@@ -52,13 +52,10 @@ spec:
                 type: string
                 description: Fills {account_id} in /accounts/{account_id}/rum/site_info/{site_id}.
               auto_install:
-                description: If enabled, the JavaScript snippet is automatically injected for orange-clouded sites.
                 type: boolean
               host:
-                description: The hostname to use for gray-clouded sites.
                 type: string
               zone_tag:
-                description: The zone identifier.
                 type: string
               connectionRef:
                 type: object

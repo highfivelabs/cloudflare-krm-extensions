@@ -52,43 +52,34 @@ spec:
                 type: string
                 description: Fills {zone_id} in /zones/{zone_id}/security-center/securitytxt.
               acknowledgments:
-                description: Link(s) to a page where security researchers are recognised for their reports.
                 type: array
                 items:
                   type: string
               canonical:
-                description: Canonical URI where the security.txt file is located.
                 type: array
                 items:
                   type: string
               contact:
-                description: Methods that researchers should use for reporting vulnerabilities. Can be a URI for an email address, phone number, or URL.
                 type: array
                 items:
                   type: string
               enabled:
-                description: Whether or not to serve the security.txt file in this zone. If false, security.txt requests will pass through to the origin server.
                 type: boolean
               encryption:
-                description: URI(s) pointing to a location where an encryption key that researchers should use for encrypted communications can be retrieved. The key itself must not appear in this field.
                 type: array
                 items:
                   type: string
               expires:
-                description: RFC3339-formatted date and time string indicating the time that, after which, the contents of the security.txt file should be considered stale. It is recommended that this value is less than a year into the future.
                 type: string
               hiring:
-                description: Link(s) to any security-related job positions.
                 type: array
                 items:
                   type: string
               policy:
-                description: Link(s) to where a vulnerability disclosure policy is located.
                 type: array
                 items:
                   type: string
               preferred_languages:
-                description: Comma-separated list of natural languages that are preferred when submitting security reports. Language codes should be as defined in RFC5646.
                 type: string
               connectionRef:
                 type: object

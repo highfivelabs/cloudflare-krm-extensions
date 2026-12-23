@@ -55,7 +55,6 @@ spec:
                 type: string
                 description: Fills {share_id} in /accounts/{account_id}/shares/{share_id}/recipients/{recipient_id}.
               recipient_account_id:
-                description: The account that will receive the share.
                 type: string
               connectionRef:
                 type: object

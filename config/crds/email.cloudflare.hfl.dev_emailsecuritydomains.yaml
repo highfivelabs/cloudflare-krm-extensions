@@ -52,7 +52,6 @@ spec:
                 type: string
                 description: Fills {account_id} in /accounts/{account_id}/email-security/settings/domains/{domain_id}.
               allowed_delivery_modes:
-                description: Delivery modes to onboard the domain through.
                 type: array
                 items:
                   type: string
@@ -63,13 +62,10 @@ spec:
                   - API
                   - RETRO_SCAN
               domain:
-                description: The email domain to protect.
                 type: string
               drop_dispositions:
-                description: Dispositions to drop instead of delivering, e.g. `["MALICIOUS", "SPAM"]`.
                 type: array
                 items:
-                  description: The verdict Email Security assigns to a message.
                   type: string
                   enum:
                   - MALICIOUS
@@ -83,27 +79,21 @@ spec:
                   - UNKNOWN
                   - NONE
               folder:
-                description: The mailbox folder to scan, for API-scanning domains.
                 nullable: true
                 type: string
               integration_id:
-                description: Identifier of the CASB integration that authorizes this domain. The integration also enables API scanning, post-delivery actions, and directory sync.
                 nullable: true
                 type: string
               ip_restrictions:
-                description: Source IP ranges mail is accepted from. Any other source is rejected.
                 type: array
                 items:
                   type: string
               lookback_hops:
-                description: Number of hops to trace back through received headers when reconstructing the original message (1-20).
                 nullable: true
                 type: integer
               regions:
-                description: Regions that process messages for this domain, e.g. `["GLOBAL"]` or `["US"]`.
                 type: array
                 items:
-                  description: The region that processes messages for this domain.
                   type: string
                   enum:
                   - GLOBAL
@@ -112,15 +102,12 @@ spec:
                   - IN
                   - US
               require_tls_inbound:
-                description: Require TLS on inbound connections.
                 nullable: true
                 type: boolean
               require_tls_outbound:
-                description: Require TLS on outbound connections.
                 nullable: true
                 type: boolean
               transport:
-                description: The mail transport hostname for MX/Inline delivery — the MX record Cloudflare delivers email to (e.g. `mx.example.com`).
                 nullable: true
                 type: string
               connectionRef:
