@@ -103,6 +103,18 @@ overrides:
     /zones/{zone_id}/web3/hostnames/{identifier}/ipfs_universal_path/content_list/entries/{content_list_entry_identifier}: Web3ContentListEntry
     /accounts/{account_id}/custom_csrs/{custom_csr_id}: AccountCustomCsr
   apiSamples:
+    /accounts/{account_id}/logpush/jobs/{job_id}: {name: gateway-http, dataset: gateway_http, destination_conf: "r2://logs/gateway?account-id=example", enabled: true}
+    /accounts/{account_id}/load_balancers/{load_balancer_id}: {name: internal.example.com, default_pools: [example-pool-id], fallback_pool: example-pool-id, enabled: true}
+    /accounts/{account_id}/custom_pages/{identifier}: {state: customized, url: https://errors.example.com/500.html}
+    /accounts/{account_id}/vectorize/v2/indexes/{index_name}: {name: articles, description: Article embeddings, config: {dimensions: 768, metric: cosine}}
+    /accounts/{account_id}/pipelines/v1/pipelines/{pipeline_id}: {name: orders, sql: INSERT INTO orders_sink SELECT * FROM orders_stream}
+    /accounts/{account_id}/containers/applications/{application_id}: {name: thumbnails, scheduling_policy: durable_object, max_instances: 5, durable_objects: {namespace_id: example-namespace-id}, configuration: {image: registry.example.com/thumbnails:1.4.0}}
+    /accounts/{account_id}/workers/scripts/{script_name}/script-settings: {logpush: true, tags: [team-payments]}
+    /accounts/{account_id}/workers/scripts/{script_name}/secrets/{secret_name}: {name: API_KEY, type: secret_text}
+    /accounts/{account_id}/workers/dispatch/namespaces/{dispatch_namespace}/scripts/{script_name}/secrets/{secret_name}: {name: API_KEY, type: secret_text}
+    /zones/{zone_id}/smart_shield: {smart_tiered_cache: {value: "on"}, smart_routing: {value: "on"}}
+    /zones/{zone_id}/page_shield: {enabled: true, use_cloudflare_reporting_endpoint: true}
+    /zones/{zone_id}/access/certificates/settings: {settings: [{hostname: admin.example.com, china_network: false, client_certificate_forwarding: true}]}
     /accounts/{account_id}/access/apps/{app_id}: {name: Wiki, type: self_hosted, domain: wiki.example.com, session_duration: 24h}
     /zones/{zone_id}/access/apps/{app_id}: {name: Wiki, type: self_hosted, domain: wiki.example.com, session_duration: 24h}
     /accounts/{account_id}/access/groups/{group_id}: {name: Staff, include: [{email_domain: {domain: example.com}}]}
@@ -563,6 +575,8 @@ overrides:
   # The spec's own secrets, inside objects: an answer that repeats one stays
   # out of the status.
   hide:
+    # The create answers the secret's text where a read answers whether there is one.
+    /accounts/{account_id}/dlp/datasets/{dataset_id}: [secret]
     /zones/{zone_id}/settings/zaraz/config: [debugKey, variables]
     /accounts/{account_id}/access/apps/{app_id}: [scim_config.authentication]
     /zones/{zone_id}/access/apps/{app_id}: [scim_config.authentication]
@@ -598,6 +612,8 @@ overrides:
   # Deleting one of these loses what Cloudflare keeps no copy of, so it waits
   # for the deletion annotation.
   protect:
+    /accounts/{account_id}/vectorize/v2/indexes/{index_name}: Deleting this index deletes every vector in it.
+    /accounts/{account_id}/workers/subdomain: Deleting the subdomain takes every Worker's workers.dev address offline, and another account may take the name.
     /zones/{zone_id}: Deleting this zone deletes its DNS records, rules, certificates and settings, and takes the domain off Cloudflare.
     /accounts/{account_id}/pages/projects/{project_name}: Deleting this project deletes every deployment of its site.
   # One API resource for several Terraform types, or separate names for scopes.
@@ -619,6 +635,12 @@ overrides:
   # Where a create's response keeps the new object's ID, when it is not "id"
   # (found by the live run).
   idFrom:
+    # Named by the caller: the answers have no id.
+    /accounts/{account_id}/vectorize/v2/indexes/{index_name}: name
+    /accounts/{account_id}/custom_pages/assets/{asset_name}: name
+    # The create answers the resource inside an object of its own.
+    /accounts/{account_id}/dlp/datasets/{dataset_id}: dataset/id
+    /zones/{zone_id}/api_gateway/user_schemas/{schema_id}: schema/schema_id
     /accounts/{account_id}/r2/buckets/{bucket_name}: name
     /accounts/{account_id}/pages/projects/{project_name}: name
     /accounts/{account_id}/pages/projects/{project_name}/domains/{domain_name}: name
@@ -773,6 +795,18 @@ hardBlocks:
     destination); the provider's resource has no read, update or delete.
 # What a user needs to know and the schema can't say.
 describe:
+  ContainersApplication:
+    spec.scheduling_policy: durable_object for an application whose Durable Objects start its containers, default for one Cloudflare schedules. Fixed once the application exists.
+  SmartShield:
+    spec.smart_tiered_cache: The same setting as the TieredCache kind's. Use one of the two. So are cache_reserve, regional_tiered_cache and smart_routing, each with a kind of its own.
+  VectorizeIndex:
+    spec.config: Fixed once the index exists, as are its name and description.
+  WorkersForPlatformsScriptSecret:
+    spec.text: Supply it through spec.secretRefs.text. Written when the spec or the Secret changes, as Cloudflare never returns it.
+  WorkersScriptSecret:
+    spec.text: Supply it through spec.secretRefs.text. Written when the spec or the Secret changes, as Cloudflare never returns it.
+  ZarazConfig:
+    spec.variables: Compared only when the spec changes, as Cloudflare does not return a secret variable's value.
   ZeroTrustAccessApplication:
     spec.policies: In order. Give a ZeroTrustAccessPolicy by its ID, as an object ({id}), or a whole policy that belongs to this application alone.
     spec.scim_config.authentication: Compared only when the spec changes. Supply its secrets through spec.secretRefs, as scim_config.authentication.token, .password or .client_secret.

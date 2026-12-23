@@ -82,6 +82,7 @@ spec:
                     enum:
                     - "on"
                     - "off"
+                description: The same setting as the TieredCache kind's. Use one of the two. So are cache_reserve, regional_tiered_cache and smart_routing, each with a kind of its own.
               connectionRef:
                 type: object
                 description: The Connection to use; default "default" in the same namespace.

@@ -1,0 +1,106 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "app": "rehearsal-app",
+    "kv": "rehearsal-kv",
+    "list": "rehearsal-list",
+    "smartTopology": "rehearsal-smartTopology",
+    "store": "rehearsal-store",
+    "urlScope": "rehearsal-urlScope",
+    "urlType": "rehearsal-urlType",
+    "version": "rehearsal-version",
+    "worker": "rehearsal-worker"
+  },
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/zones/example-zone-id/settings/zaraz/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/zones/example-zone-id/settings/zaraz/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/zones/example-zone-id/settings/zaraz/config",
+      "body": "{\"dataLayer\":true,\"debugKey\":\"{{redacted}}\",\"settings\":{\"autoInjectScript\":true},\"tools\":{},\"triggers\":{},\"variables\":{},\"zarazVersion\":1}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"dataLayer\":true,\"debugKey\":\"{{redacted}}\",\"settings\":{\"autoInjectScript\":true},\"tools\":{},\"triggers\":{},\"zarazVersion\":1}}"
+    },
+    {
+      "method": "GET",
+      "path": "/zones/example-zone-id/settings/zaraz/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"dataLayer\":true,\"debugKey\":\"{{redacted}}\",\"settings\":{\"autoInjectScript\":true},\"tools\":{},\"triggers\":{},\"zarazVersion\":1}}"
+    },
+    {
+      "method": "GET",
+      "path": "/zones/example-zone-id/settings/zaraz/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"dataLayer\":true,\"debugKey\":\"{{redacted}}\",\"settings\":{\"autoInjectScript\":true},\"tools\":{},\"triggers\":{},\"zarazVersion\":1}}"
+    },
+    {
+      "method": "PUT",
+      "path": "/zones/example-zone-id/settings/zaraz/config",
+      "body": "{\"dataLayer\":true,\"debugKey\":\"{{redacted}}\",\"settings\":{\"autoInjectScript\":true},\"tools\":{},\"triggers\":{},\"variables\":{},\"zarazVersion\":1}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"dataLayer\":true,\"debugKey\":\"{{redacted}}\",\"settings\":{\"autoInjectScript\":true},\"tools\":{},\"triggers\":{},\"zarazVersion\":1}}"
+    },
+    {
+      "method": "GET",
+      "path": "/zones/example-zone-id/settings/zaraz/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"dataLayer\":true,\"debugKey\":\"{{redacted}}\",\"settings\":{\"autoInjectScript\":true},\"tools\":{},\"triggers\":{},\"zarazVersion\":1}}"
+    },
+    {
+      "method": "PUT",
+      "path": "/zones/example-zone-id/settings/zaraz/config",
+      "body": "{\"debugKey\":\"{{redacted}}\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"dataLayer\":true,\"debugKey\":\"{{redacted}}\",\"settings\":{\"autoInjectScript\":true},\"tools\":{},\"triggers\":{},\"zarazVersion\":1}}"
+    },
+    {
+      "method": "GET",
+      "path": "/zones/example-zone-id/settings/zaraz/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"dataLayer\":true,\"debugKey\":\"{{redacted}}\",\"settings\":{\"autoInjectScript\":true},\"tools\":{},\"triggers\":{},\"zarazVersion\":1}}"
+    },
+    {
+      "method": "PUT",
+      "path": "/zones/example-zone-id/settings/zaraz/config",
+      "body": "{\"dataLayer\":true,\"debugKey\":\"{{redacted}}\",\"settings\":{\"autoInjectScript\":true},\"tools\":{},\"triggers\":{},\"variables\":{},\"zarazVersion\":1}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"dataLayer\":true,\"debugKey\":\"{{redacted}}\",\"settings\":{\"autoInjectScript\":true},\"tools\":{},\"triggers\":{},\"zarazVersion\":1}}"
+    },
+    {
+      "method": "GET",
+      "path": "/zones/example-zone-id/settings/zaraz/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"dataLayer\":true,\"debugKey\":\"{{redacted}}\",\"settings\":{\"autoInjectScript\":true},\"tools\":{},\"triggers\":{},\"zarazVersion\":1}}"
+    },
+    {
+      "method": "PUT",
+      "path": "/zones/example-zone-id/settings/zaraz/config",
+      "body": "{}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"dataLayer\":true,\"debugKey\":\"{{redacted}}\",\"settings\":{\"autoInjectScript\":true},\"tools\":{},\"triggers\":{},\"zarazVersion\":1}}"
+    }
+  ]
+}

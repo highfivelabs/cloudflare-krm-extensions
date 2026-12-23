@@ -644,7 +644,7 @@ kinds:
     field: zoneID
   id:
     param: schema_id
-    from: schema_id
+    from: schema/schema_id
   writeOnly:
   - file
   envelope: result
@@ -659,6 +659,7 @@ kinds:
     kind: openapi_v3
   serverFields:
     created_at: '2014-01-01T05:20:00.12345Z'
+    schema_id: f174e90a-fafe-4643-bbbc-4a0ed4fc8415
     source: <schema file bytes>
   readiness: fake
 - kind: ApiShieldSchemaValidationSettings
@@ -8986,7 +8987,7 @@ kinds:
     field: accountID
   id:
     param: dataset_id
-    from: id
+    from: dataset/id
   envelope: result
   terraform:
   - cloudflare_zero_trust_dlp_dataset
@@ -8996,11 +8997,14 @@ kinds:
   serverFields:
     columns: []
     created_at: '2000-01-01T00:00:00Z'
+    id: 00000000-0000-0000-0000-000000000000
     num_cells: 1
     status: empty
     updated_at: '2000-01-01T00:00:00Z'
     uploads: []
   readiness: fake
+  secretOutputs:
+  - secret
 - kind: ZeroTrustDlpIntegrationEntry
   group: zerotrust.cloudflare.hfl.dev
   version: v1alpha1
@@ -10443,7 +10447,7 @@ kinds:
     field: accountID
   id:
     param: asset_name
-    from: id
+    from: name
   envelope: result
   terraform: []
   sample:
@@ -10476,8 +10480,8 @@ kinds:
   sample:
     accountID: example-account-id
     identifier: example-identifier
-    url: http://www.example.com
-    state: default
+    url: https://errors.example.com/500.html
+    state: customized
   serverFields:
     created_on: '2014-01-01T05:20:00.12345Z'
     description: Basic Challenge
@@ -10512,9 +10516,11 @@ kinds:
   terraform: []
   sample:
     accountID: example-account-id
-    default_pools: []
-    fallback_pool: example-fallback-pool
-    name: www.example.com
+    default_pools:
+    - example-pool-id
+    fallback_pool: example-pool-id
+    name: internal.example.com
+    enabled: true
   serverFields:
     created_on: '2014-01-01T05:20:00.12345Z'
     modified_on: '2014-01-01T05:20:00.12345Z'
@@ -10550,7 +10556,10 @@ kinds:
   terraform: []
   sample:
     accountID: example-account-id
-    destination_conf: s3://mybucket/logs?region=us-west-2
+    destination_conf: r2://logs/gateway?account-id=example
+    name: gateway-http
+    dataset: gateway_http
+    enabled: true
   serverFields:
     destination_name: s3://mybucket?region=us-west-2
     error_message: example-error-message
@@ -11024,8 +11033,13 @@ kinds:
   terraform: []
   sample:
     accountID: example-account-id
-    name: example-name
-    scheduling_policy: default
+    name: thumbnails
+    scheduling_policy: durable_object
+    max_instances: 5
+    durable_objects:
+      namespace_id: example-namespace-id
+    configuration:
+      image: registry.example.com/thumbnails:1.4.0
   serverFields:
     account_id: example-account-id
     active_rollout_id: example-active-rollout-id
@@ -11918,6 +11932,8 @@ kinds:
   terraform: []
   sample:
     zoneID: example-zone-id
+    enabled: true
+    use_cloudflare_reporting_endpoint: true
   serverFields:
     updated_at: '2022-10-12T17:56:52.083582+01:00'
   readiness: fake
@@ -12147,6 +12163,10 @@ kinds:
   terraform: []
   sample:
     zoneID: example-zone-id
+    smart_tiered_cache:
+      value: "on"
+    smart_routing:
+      value: "on"
   serverFields:
     healthchecks_count: 5
   readiness: fake
@@ -12209,8 +12229,8 @@ kinds:
   terraform: []
   sample:
     accountID: example-account-id
-    name: my_pipeline
-    sql: insert into sink select * from source;
+    name: orders
+    sql: INSERT INTO orders_sink SELECT * FROM orders_stream
   serverFields:
     created_at: example-created-at
     failure_reason: example-failure-reason
@@ -12238,16 +12258,20 @@ kinds:
     field: accountID
   id:
     param: index_name
-    from: id
+    from: name
   envelope: result
   terraform: []
   sample:
     accountID: example-account-id
-    name: example-index
-    config: {}
+    name: articles
+    config:
+      dimensions: 768
+      metric: cosine
+    description: Article embeddings
   serverFields:
     created_on: '2022-11-15T18:25:44.442097Z'
     modified_on: '2022-11-15T18:25:44.442097Z'
+  protect: Deleting this index deletes every vector in it.
   readiness: fake
 - kind: Web3ContentListEntry
   group: web3.cloudflare.hfl.dev
@@ -12328,6 +12352,7 @@ kinds:
   sample:
     accountID: example-account-id
     subdomain: my-subdomain
+  protect: Deleting the subdomain takes every Worker's workers.dev address offline, and another account may take the name.
   readiness: fake
 - kind: WorkersForPlatformsScriptSecret
   group: workers.cloudflare.hfl.dev
@@ -12363,7 +12388,7 @@ kinds:
     accountID: example-account-id
     dispatchNamespace: example-dispatch-namespace
     scriptName: example-script-name
-    name: myBinding
+    name: API_KEY
     type: secret_text
   readiness: fake
 - kind: WorkersObservabilityQuery
@@ -12434,7 +12459,7 @@ kinds:
   sample:
     accountID: example-account-id
     scriptName: example-script-name
-    name: myBinding
+    name: API_KEY
     type: secret_text
   readiness: fake
 - kind: WorkersScriptSettings
@@ -12458,6 +12483,9 @@ kinds:
   sample:
     accountID: example-account-id
     scriptName: example-script-name
+    logpush: true
+    tags:
+    - team-payments
   readiness: fake
 - kind: WorkflowConcurrencyKey
   group: workflow.cloudflare.hfl.dev
@@ -12749,7 +12777,10 @@ kinds:
   terraform: []
   sample:
     zoneID: example-zone-id
-    settings: []
+    settings:
+    - hostname: admin.example.com
+      china_network: false
+      client_certificate_forwarding: true
   readiness: fake
 - kind: ZeroTrustDlpCustomPromptTopic
   group: zerotrust.cloudflare.hfl.dev
