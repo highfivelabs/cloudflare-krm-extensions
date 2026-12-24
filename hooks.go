@@ -81,10 +81,12 @@ func ruleApproval(ctx context.Context, c *rest.Client, k *descriptor.Kind, param
 	case "pending":
 		return fmt.Errorf("the rule's %v waits for approval %s in Cloudflare", last["change_type"], approval)
 	case "rejected", "cancelled":
-		if last["change_type"] == "delete" {
+		// The approval keeps the message the request came with: a new one is
+		// how the user asks again.
+		if last["change_type"] == "delete" || descriptor.Text(last["commit_message"]) != descriptor.Text(body["commit_message"]) {
 			return nil
 		}
-		return fmt.Errorf("the rule's %v was %v in Cloudflare (approval %s) and is not sent again: resubmit it there, or give the rule another name in a new object", last["change_type"], last["status"], approval)
+		return fmt.Errorf("the rule's %v was %v in Cloudflare (approval %s) and is not sent again: to ask again, change spec.commit_message", last["change_type"], last["status"], approval)
 	case "approved":
 		if id != "" {
 			return nil

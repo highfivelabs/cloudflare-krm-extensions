@@ -39,6 +39,7 @@ overrides:
     /accounts/{account_id}/cloudforce-one/v2/threat-signals/feeds/{feed_id}/skills: CloudforceOneThreatSignalsFeedSkillSet
     /accounts/{account_id}/cloudforce-one/v2/threat-signals/skills/{skill_id}/tag-categories: CloudforceOneThreatSignalsTagCategorySet
     /accounts/{account_id}/cloudforce-one/v2/collections/{collection_id}: CloudforceOneCollection
+    /accounts/{account_id}/cloudforce-one/v2/collections/{collection_id}/items/{item_id}: CloudforceOneCollectionItem
     /accounts/{account_id}/cloudforce-one/events/dataset/-/groups/{group_id}: CloudforceOneAccountGroup
     /accounts/{account_id}/cloudforce-one/v2/brand-protection/letter/templates/{template_id}: CloudforceOneTakedownLetterTemplate
     /accounts/{account_id}/workers/dispatch/namespaces/{dispatch_namespace}/scripts/{script_name}: WorkersForPlatformsScript
@@ -155,6 +156,7 @@ overrides:
     /accounts/{account_id}/custom_csrs/{custom_csr_id}: AccountCustomCsr
   apiSamples:
     /accounts/{account_id}/cloudforce-one/rules/{id}: {name: block-miners, path: yara/workers, content: "rule miner { strings: $a = \"coinhive\" condition: $a }", enabled: true}
+    /accounts/{account_id}/cloudforce-one/v2/collections/{collection_id}/items/{item_id}: {data: {domain: example.com}}
     /accounts/{account_id}/cloudforce-one/v2/collections/{collection_id}: {name: watched_domains, columns: [{name: domain, type: text}]}
     /accounts/{account_id}/cloudforce-one/events/dataset/-/groups/{group_id}: {name: subsidiaries, description: Accounts of our subsidiaries}
     /accounts/{account_id}/cloudforce-one/v2/brand-protection/letter/templates/{template_id}: {name: first-notice, category: trademark, body: "Please take down {{domain}}."}
@@ -259,6 +261,8 @@ overrides:
       name: primary-group
       members: [{id: example-tunnel-id, type: gre}]
   extraFields:
+    # One item: a list of them answers a count and no ID.
+    /accounts/{account_id}/cloudforce-one/v2/collections/{collection_id}/items/{item_id}: {data: {type: object, additionalProperties: true, required: true}}
     # Only the PUT takes these (hooks.go).
     /accounts/{account_id}/logs/explorer/datasets/{dataset_id}: {enabled: {type: boolean}, deletion_protection: {type: boolean}}
     /zones/{zone_id}/logs/explorer/datasets/{dataset_id}: {enabled: {type: boolean}, deletion_protection: {type: boolean}}
@@ -664,9 +668,10 @@ overrides:
       items: {rule: size(self) > 0, message: "Cloudflare keeps a list's items when it is sent none: delete the list instead"}
   # Fields a kind does not offer.
   leaveOut:
-    # Only the create takes them and no read answers them, so a change would be
-    # accepted here and never reach Cloudflare.
-    /accounts/{account_id}/cloudforce-one/rules/{id}: [actions]
+    # Only the create takes actions and no read answers them, so a change would
+    # be accepted here and never reach Cloudflare. It writes meta into the rule's
+    # text, which then never reads back as sent: the entries go in the text.
+    /accounts/{account_id}/cloudforce-one/rules/{id}: [actions, meta]
     # Only to refuse an update over someone else's.
     /zones/{zone_id}/images/v1/flows: [etag]
     # A Worker version's tags and an Access policy's need a third name in
@@ -968,6 +973,69 @@ overrides:
   - cloudflare_filter
   - cloudflare_firewall_rule
   - cloudflare_rate_limit
+  # API paths that are not resources of their own, and why. What could have a kind
+  # and does not is left in the count (README, "API resources without a kind").
+  excludePathPrefixes:
+  # Retired: Cloudflare answers 410, or says to use what the kind on the right calls.
+  - /zones/{zone_id}/filters/   # Ruleset
+  - /zones/{zone_id}/firewall/rules/   # Ruleset
+  - /zones/{zone_id}/firewall/waf/   # Ruleset
+  - /zones/{zone_id}/rate_limits/   # Ruleset
+  - /accounts/{account_id}/access/bookmarks/   # ZeroTrustAccessApplication
+  - /accounts/{account_id}/addressing/prefixes/{prefix_id}/bgp/status   # AddressBgpPrefix
+  - /accounts/{account_id}/dlp/payload_log   # ZeroTrustDlpSettings
+  - /accounts/{account_id}/vectorize/indexes/   # VectorizeIndex
+  - /zones/{zone_id}/cache/origin_cloud_regions   # OriginCloudRegion
+  - /zones/{zone_id}/custom_ns   # ZoneDnsSettings
+  # A second name for something that has a kind. Two kinds would undo each other.
+  - /zones/{zone_id}/settings/automatic_platform_optimization   # ZoneSetting
+  - /zones/{zone_id}/settings/binary_ast   # ZoneSetting
+  - /zones/{zone_id}/settings/csam_scanner_third_party   # ZoneSetting
+  - /zones/{zone_id}/settings/fonts   # ZoneSetting
+  - /zones/{zone_id}/settings/h2_prioritization   # ZoneSetting
+  - /zones/{zone_id}/settings/image_resizing   # ZoneSetting
+  - /zones/{zone_id}/settings/origin_h2_max_streams   # ZoneSetting
+  - /zones/{zone_id}/settings/origin_max_http_version   # ZoneSetting
+  - /zones/{zone_id}/settings/rum   # ZoneSetting
+  - /zones/{zone_id}/settings/speed_brain   # ZoneSetting
+  - /zones/{zone_id}/settings/ssl_automatic_mode   # ZoneSetting
+  - /zones/{zone_id}/settings/transformations_   # ZoneSetting
+  - /accounts/{account_id}/devices/policy/exclude   # ZeroTrustDeviceDefaultProfile
+  - /accounts/{account_id}/devices/policy/include   # ZeroTrustDeviceDefaultProfile
+  - /accounts/{account_id}/devices/policy/{policy_id}/exclude   # ZeroTrustDeviceCustomProfile
+  - /accounts/{account_id}/devices/policy/{policy_id}/include   # ZeroTrustDeviceCustomProfile
+  - /accounts/{account_id}/rulesets/phases/   # AccountRuleset
+  - /zones/{zone_id}/rulesets/phases/   # Ruleset
+  - /accounts/{account_id}/scim/v2/Groups   # UserGroup
+  - /accounts/{account_id}/scim/v2/Users   # AccountMember
+  - /accounts/{account_id}/workers/dispatch/namespaces/{dispatch_namespace}/scripts/{script_name}/content   # WorkersForPlatformsScript
+  - /accounts/{account_id}/workers/dispatch/namespaces/{dispatch_namespace}/scripts/{script_name}/settings   # WorkersForPlatformsScript
+  - /accounts/{account_id}/workers/scripts/{script_name}/settings   # WorkersScript
+  - /accounts/{account_id}/workers/scripts/{script_name}/usage-model   # WorkersScript
+  - /accounts/{account_id}/workers/services/   # WorkersScript
+  - /accounts/{account_id}/workers/workers/{worker_id}/versions/latest   # WorkerVersion
+  # A job or a run: it starts, ends, and is not kept in a state.
+  - /accounts/{account_id}/browser-rendering/crawl/
+  - /accounts/{account_id}/email-security/investigate/bulk/
+  - /accounts/{account_id}/images/v2/sourcingkit/migrations/
+  - /accounts/{account_id}/pages/projects/{project_name}/deployments/
+  - /accounts/{account_id}/slurper/jobs/
+  - /accounts/{account_id}/vuln_scanner/scans/
+  - /accounts/{account_id}/workflows/{workflow_name}/instances/
+  - /zones/{zone_id}/healthchecks/preview/
+  # An action: the write restores an old version, or migrates for good.
+  - /accounts/{account_id}/ai-gateway/logging-state
+  - /zones/{zone_id}/settings/zaraz/history
+  # Data Cloudflare collects, which a person marks or triages.
+  - /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/logs/
+  - /accounts/{account_id}/brand-protection/alerts
+  - /accounts/{account_id}/cloudforce-one/events/{event_id}/raw/
+  - /accounts/{account_id}/cloudforce-one/v2/priority-intelligence/{priority_id}/matches
+  - /accounts/{account_id}/cloudforce-one/v2/threat-signals/articles
+  - /accounts/{account_id}/workers/observability/issues/{issueId}
+  # A person's own answer to an invitation.
+  - /memberships/
+  - /user/invites/
   excludePaths:
   - /zones/{zone_id}/settings
   # Retired APIs.
@@ -992,6 +1060,11 @@ hardBlocks:
 describe:
   CloudforceOneAccountGroup:
     spec.name: The group's members are added outside this kind.
+  CloudforceOneRule:
+    spec.commit_message: Why the rule changes, for its reviewers. After they turn a change down, a new message asks them again.
+    spec.content: The rule's text, with its meta block.
+  CloudforceOneCollectionItem:
+    spec.data: One item, as the collection's columns describe it. An update leaves a column as it is when it is taken out here.
   CloudforceOneCollection:
     spec.columns: Fixed once the collection exists, as are its rows, tags and description. Items added later are not managed here.
   CloudforceOneThreatSignalsTagCategorySet:

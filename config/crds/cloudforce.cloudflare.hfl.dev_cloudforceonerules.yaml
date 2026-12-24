@@ -52,26 +52,16 @@ spec:
                 description: Fills {account_id} in /accounts/{account_id}/cloudforce-one/rules/{id}.
               commit_message:
                 type: string
+                description: Why the rule changes, for its reviewers. After they turn a change down, a new message asks them again.
               content:
                 type: string
+                description: The rule's text, with its meta block.
               description:
                 type: string
               enabled:
                 type: boolean
               is_public:
                 type: boolean
-              meta:
-                type: array
-                items:
-                  type: object
-                  properties:
-                    key:
-                      type: string
-                    value:
-                      x-kubernetes-preserve-unknown-fields: true
-                  required:
-                  - key
-                  - value
               name:
                 type: string
               namespaces:
