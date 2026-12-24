@@ -108,7 +108,7 @@ func ruleApproval(ctx context.Context, c *rest.Client, k *descriptor.Kind, param
 		} else if err != nil {
 			return err
 		}
-		return fmt.Errorf("Cloudflare has a rule named %q, made by approval %s: annotate this object with %s: %s to manage it", name, approval, reconciler.AnnAdoptID, made)
+		return fmt.Errorf("a rule named %q is already in Cloudflare, made by approval %s: annotate this object with %s: %s to manage it", name, approval, reconciler.AnnAdoptID, made)
 	}
 	return nil
 }
