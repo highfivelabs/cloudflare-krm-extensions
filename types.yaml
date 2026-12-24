@@ -406,6 +406,7 @@ kinds:
     paused: true
     public_endpoint_id: example-public-endpoint-id
     status: example-status
+  protect: Deleting this instance deletes the items uploaded to it.
   readiness: fake
 - kind: AiSearchNamespace
   group: ai.cloudflare.hfl.dev

@@ -689,6 +689,7 @@ overrides:
   # Deleting one of these loses what Cloudflare keeps no copy of, so it waits
   # for the deletion annotation.
   protect:
+    /accounts/{account_id}/ai-search/instances/{id}: Deleting this instance deletes the items uploaded to it.
     /accounts/{account_id}/dlp/document_fingerprints/{document_fingerprint_id}: Deleting this fingerprint deletes the document uploaded to it.
     /accounts/{account_id}/ai-search/namespaces/{namespace}/instances/{id}: Deleting this instance deletes the items uploaded to it.
     /accounts/{account_id}/artifacts/namespaces/{namespace}: Deleting this namespace deletes every repository in it.
@@ -896,6 +897,10 @@ hardBlocks:
     destination); the provider's resource has no read, update or delete.
 # What a user needs to know and the schema can't say.
 describe:
+  AiSearchInstance:
+    spec.id: An AiSearchNamespaceInstance in this instance's namespace reaches the same instance. Use one of the two.
+  AiSearchNamespaceInstance:
+    spec.id: An AiSearchInstance with this ID reaches the same instance if it is in that kind's namespace. Use one of the two.
   AccountResourceTagSet:
     spec.resource_id: The ID of the resource that has the tags. Fixed once the object exists, as is resource_type.
     spec.tags: Every tag the resource has. One that is not here is removed.

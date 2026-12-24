@@ -517,6 +517,7 @@ above). All have run on the fake only. What to know before using some of them:
 - `WorkersBuildConfiguration`: fill a secret build variable through `spec.secretRefs`, under `production_settings.environment_variables.NAME.value`. A variable dropped from the object stays in Cloudflare: set it to null to remove it.
 - `ZeroTrustDlpDocumentFingerprint` makes the fingerprint; its sample document is uploaded outside Kubernetes.
 - Deleting an `ArtifactsNamespace`, an `ArtifactsRepository`, an `AiSearchNamespaceInstance` or a `ZeroTrustDlpDocumentFingerprint` waits for the deletion annotation.
+- `AiSearchInstance` and `AiSearchNamespaceInstance` can reach the same instance. Use one of the two. Deleting either waits for the deletion annotation.
 - `SmartShield` sets what `TieredCache`, `RegionalTieredCache`, `ZoneCacheReserve` and `ArgoSmartRouting` set one at a time. Use it or them for a zone, not both.
 - Deleting a `VectorizeIndex` or the `WorkersAccountSubdomain` waits for the deletion annotation too.
 - `ZeroTrustDlpDataset` makes a dataset and does not upload to it. The secret an exact-match dataset needs is answered again by the upload call.

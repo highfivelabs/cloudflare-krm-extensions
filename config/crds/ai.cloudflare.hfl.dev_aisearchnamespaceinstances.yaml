@@ -105,6 +105,7 @@ spec:
                 type: boolean
               id:
                 type: string
+                description: An AiSearchInstance with this ID reaches the same instance if it is in that kind's namespace. Use one of the two.
               index_method:
                 type: object
                 properties:
