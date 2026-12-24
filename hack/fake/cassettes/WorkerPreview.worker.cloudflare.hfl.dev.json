@@ -1,0 +1,96 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "app": "rehearsal-app",
+    "kv": "rehearsal-kv",
+    "list": "rehearsal-list",
+    "smartTopology": "rehearsal-smartTopology",
+    "store": "rehearsal-store",
+    "urlScope": "rehearsal-urlScope",
+    "urlType": "rehearsal-urlType",
+    "version": "rehearsal-version",
+    "worker": "rehearsal-worker"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/accounts/example-account-id/workers/workers/example-worker-id/previews",
+      "body": "{\"logpush\":false,\"name\":\"feature/my-branch\",\"observability\":{},\"tags\":[],\"tail_consumers\":[]}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"created_on\":\"2000-01-01T00:00:00Z\",\"deployed_on\":\"2000-01-01T00:00:00Z\",\"id\":270000229,\"logpush\":false,\"name\":\"feature/my-branch\",\"observability\":{},\"slug\":\"feature-my-branch\",\"tags\":[],\"tail_consumers\":[],\"updated_on\":\"2000-01-01T00:00:00Z\",\"urls\":[]}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/workers/workers/example-worker-id/previews/270000229",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"created_on\":\"2000-01-01T00:00:00Z\",\"deployed_on\":\"2000-01-01T00:00:00Z\",\"id\":270000229,\"logpush\":false,\"name\":\"feature/my-branch\",\"observability\":{},\"slug\":\"feature-my-branch\",\"tags\":[],\"tail_consumers\":[],\"updated_on\":\"2000-01-01T00:00:00Z\",\"urls\":[]}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/workers/workers/example-worker-id/previews/270000229",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"created_on\":\"2000-01-01T00:00:00Z\",\"deployed_on\":\"2000-01-01T00:00:00Z\",\"id\":270000229,\"logpush\":false,\"name\":\"feature/my-branch\",\"observability\":{},\"slug\":\"feature-my-branch\",\"tags\":[],\"tail_consumers\":[],\"updated_on\":\"2000-01-01T00:00:00Z\",\"urls\":[]}}\n"
+    },
+    {
+      "method": "PATCH",
+      "path": "/accounts/example-account-id/workers/workers/example-worker-id/previews/270000229",
+      "body": "{\"logpush\":false,\"name\":\"changed-name\",\"observability\":{},\"tags\":[],\"tail_consumers\":[]}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"created_on\":\"2000-01-01T00:00:00Z\",\"deployed_on\":\"2000-01-01T00:00:00Z\",\"id\":270000229,\"logpush\":false,\"name\":\"changed-name\",\"observability\":{},\"slug\":\"feature-my-branch\",\"tags\":[],\"tail_consumers\":[],\"updated_on\":\"2000-01-01T00:00:00Z\",\"urls\":[]}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/workers/workers/example-worker-id/previews/270000229",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"created_on\":\"2000-01-01T00:00:00Z\",\"deployed_on\":\"2000-01-01T00:00:00Z\",\"id\":270000229,\"logpush\":false,\"name\":\"changed-name\",\"observability\":{},\"slug\":\"feature-my-branch\",\"tags\":[],\"tail_consumers\":[],\"updated_on\":\"2000-01-01T00:00:00Z\",\"urls\":[]}}\n"
+    },
+    {
+      "method": "PATCH",
+      "path": "/accounts/example-account-id/workers/workers/example-worker-id/previews/270000229",
+      "body": "{\"name\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"created_on\":\"2000-01-01T00:00:00Z\",\"deployed_on\":\"2000-01-01T00:00:00Z\",\"id\":270000229,\"logpush\":false,\"name\":\"hfl-live-drift\",\"observability\":{},\"slug\":\"feature-my-branch\",\"tags\":[],\"tail_consumers\":[],\"updated_on\":\"2000-01-01T00:00:00Z\",\"urls\":[]}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/workers/workers/example-worker-id/previews/270000229",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"created_on\":\"2000-01-01T00:00:00Z\",\"deployed_on\":\"2000-01-01T00:00:00Z\",\"id\":270000229,\"logpush\":false,\"name\":\"hfl-live-drift\",\"observability\":{},\"slug\":\"feature-my-branch\",\"tags\":[],\"tail_consumers\":[],\"updated_on\":\"2000-01-01T00:00:00Z\",\"urls\":[]}}\n"
+    },
+    {
+      "method": "PATCH",
+      "path": "/accounts/example-account-id/workers/workers/example-worker-id/previews/270000229",
+      "body": "{\"logpush\":false,\"name\":\"changed-name\",\"observability\":{},\"tags\":[],\"tail_consumers\":[]}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"created_on\":\"2000-01-01T00:00:00Z\",\"deployed_on\":\"2000-01-01T00:00:00Z\",\"id\":270000229,\"logpush\":false,\"name\":\"changed-name\",\"observability\":{},\"slug\":\"feature-my-branch\",\"tags\":[],\"tail_consumers\":[],\"updated_on\":\"2000-01-01T00:00:00Z\",\"urls\":[]}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/workers/workers/example-worker-id/previews/270000229",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"created_on\":\"2000-01-01T00:00:00Z\",\"deployed_on\":\"2000-01-01T00:00:00Z\",\"id\":270000229,\"logpush\":false,\"name\":\"changed-name\",\"observability\":{},\"slug\":\"feature-my-branch\",\"tags\":[],\"tail_consumers\":[],\"updated_on\":\"2000-01-01T00:00:00Z\",\"urls\":[]}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/accounts/example-account-id/workers/workers/example-worker-id/previews/270000229",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/workers/workers/example-worker-id/previews/270000229",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

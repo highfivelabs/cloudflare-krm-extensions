@@ -145,7 +145,7 @@ spec:
                               type: string
                           required:
                           - type
-                        description: Compared only when the spec changes, as Cloudflare never returns a secret's value. Fill a secret_text value through spec.secretRefs, under deployment_configs.preview.env_vars.NAME.value. Set a variable to null to remove it.
+                        description: Compared only when the spec changes, as Cloudflare never returns a secret's value. Fill a secret_text value through spec.secretRefs, under deployment_configs.preview.env_vars.NAME.value. Set a variable to null to remove it, with kubectl apply --server-side or kubectl replace. A plain kubectl apply or edit drops the null, and the variable stays.
                       fail_open:
                         type: boolean
                       hyperdrive_bindings:
@@ -322,7 +322,7 @@ spec:
                               type: string
                           required:
                           - type
-                        description: Compared only when the spec changes, as Cloudflare never returns a secret's value. Fill a secret_text value through spec.secretRefs, under deployment_configs.production.env_vars.NAME.value. Set a variable to null to remove it.
+                        description: Compared only when the spec changes, as Cloudflare never returns a secret's value. Fill a secret_text value through spec.secretRefs, under deployment_configs.production.env_vars.NAME.value. Set a variable to null to remove it, with kubectl apply --server-side or kubectl replace. A plain kubectl apply or edit drops the null, and the variable stays.
                       fail_open:
                         type: boolean
                       hyperdrive_bindings:

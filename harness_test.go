@@ -38,6 +38,7 @@ type harness struct {
 	r      *reconciler.Reconciler
 	writes []string // "POST /certificates"
 	sent   []string // each write's body
+	match  []string // each write's If-Match header
 	// answer changes what the API answers in result.
 	answer func(method string, result map[string]any)
 }
@@ -66,6 +67,7 @@ func newHarness(t *testing.T, kind string) *harness {
 			req.Body = io.NopCloser(bytes.NewReader(body))
 			h.writes = append(h.writes, req.Method+" "+req.URL.Path)
 			h.sent = append(h.sent, string(body))
+			h.match = append(h.match, req.Header.Get("If-Match"))
 		}
 		if h.answer == nil {
 			api.ServeHTTP(w, req)
@@ -73,6 +75,10 @@ func newHarness(t *testing.T, kind string) *harness {
 		}
 		rec := httptest.NewRecorder()
 		api.ServeHTTP(rec, req)
+		if rec.Body.Len() == 0 {
+			w.WriteHeader(rec.Code)
+			return
+		}
 		var answer map[string]any
 		if err := json.Unmarshal(rec.Body.Bytes(), &answer); err != nil {
 			t.Error(err)

@@ -1,0 +1,44 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "app": "rehearsal-app",
+    "kv": "rehearsal-kv",
+    "list": "rehearsal-list",
+    "smartTopology": "rehearsal-smartTopology",
+    "store": "rehearsal-store",
+    "urlScope": "rehearsal-urlScope",
+    "urlType": "rehearsal-urlType",
+    "version": "rehearsal-version",
+    "worker": "rehearsal-worker"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/accounts/example-account-id/builds/workers",
+      "body": "{\"git_repository\":{\"branch\":\"main\",\"provider_account_id\":\"cloudflare\",\"provider_account_name\":\"Cloudflare\",\"provider_type\":\"github\",\"repo_id\":\"workers-sdk\",\"repo_name\":\"workers-sdk\"},\"previews_base_config\":{\"build_command\":\"npm run build\",\"build_token_uuid\":\"example-build-token-uuid\",\"deploy_command\":\"npx wrangler deploy\"},\"previews_enabled\":false,\"production_settings\":{\"build_command\":\"npm run build\",\"build_token_uuid\":\"example-build-token-uuid\",\"deploy_command\":\"npx wrangler deploy\"},\"script_tag\":\"0123456789abcdef0123456789abcdef\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"git_repository\":{\"branch\":\"main\",\"provider_account_id\":\"cloudflare\",\"provider_account_name\":\"Cloudflare\",\"provider_type\":\"github\",\"repo_id\":\"workers-sdk\",\"repo_name\":\"workers-sdk\"},\"previews_base_config\":{\"build_command\":\"npm run build\",\"build_token_uuid\":\"example-build-token-uuid\",\"deploy_command\":\"npx wrangler deploy\"},\"previews_enabled\":false,\"production_settings\":{\"build_command\":\"npm run build\",\"build_token_uuid\":\"example-build-token-uuid\",\"deploy_command\":\"npx wrangler deploy\"},\"script_tag\":\"0123456789abcdef0123456789abcdef\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/builds/workers/0123456789abcdef0123456789abcdef",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"git_repository\":{\"branch\":\"main\",\"provider_account_id\":\"cloudflare\",\"provider_account_name\":\"Cloudflare\",\"provider_type\":\"github\",\"repo_id\":\"workers-sdk\",\"repo_name\":\"workers-sdk\"},\"previews_base_config\":{\"build_command\":\"npm run build\",\"build_token_uuid\":\"example-build-token-uuid\",\"deploy_command\":\"npx wrangler deploy\"},\"previews_enabled\":false,\"production_settings\":{\"build_command\":\"npm run build\",\"build_token_uuid\":\"example-build-token-uuid\",\"deploy_command\":\"npx wrangler deploy\"},\"script_tag\":\"0123456789abcdef0123456789abcdef\"}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/accounts/example-account-id/builds/workers/0123456789abcdef0123456789abcdef",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/builds/workers/0123456789abcdef0123456789abcdef",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

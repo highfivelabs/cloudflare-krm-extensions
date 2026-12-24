@@ -84,6 +84,7 @@ func TestNestedSecretsStayOutOfStatus(t *testing.T) {
 		"PagesProject":                        {"deployment_configs.preview.env_vars", "deployment_configs.production.env_vars"},
 		"ZeroTrustAccessApplication":          {"saas_app.client_secret", "scim_config.authentication"},
 		"ZeroTrustAccessZoneApplication":      {"saas_app.client_secret", "scim_config.authentication"},
+		"WorkersBuildConfiguration":           {"previews_base_config.environment_variables", "production_settings.environment_variables"},
 		"ZeroTrustAccessIdentityProvider":     {"config.client_secret"},
 		"ZeroTrustAccessZoneIdentityProvider": {"config.client_secret"},
 	}

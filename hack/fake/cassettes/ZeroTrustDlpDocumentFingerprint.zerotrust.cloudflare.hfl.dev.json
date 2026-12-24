@@ -1,0 +1,96 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "app": "rehearsal-app",
+    "kv": "rehearsal-kv",
+    "list": "rehearsal-list",
+    "smartTopology": "rehearsal-smartTopology",
+    "store": "rehearsal-store",
+    "urlScope": "rehearsal-urlScope",
+    "urlType": "rehearsal-urlType",
+    "version": "rehearsal-version",
+    "worker": "rehearsal-worker"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/accounts/example-account-id/dlp/document_fingerprints",
+      "body": "{\"match_percent\":80,\"name\":\"offer-letter\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"created_at\":\"2000-01-01T00:00:00Z\",\"entry_id\":\"00000000-0000-0000-0000-000000000000\",\"file_name\":\"example-file-name\",\"id\":270000239,\"match_percent\":80,\"name\":\"offer-letter\",\"status\":\"empty\",\"updated_at\":\"2000-01-01T00:00:00Z\",\"version\":1}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/dlp/document_fingerprints/270000239",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"created_at\":\"2000-01-01T00:00:00Z\",\"entry_id\":\"00000000-0000-0000-0000-000000000000\",\"file_name\":\"example-file-name\",\"id\":270000239,\"match_percent\":80,\"name\":\"offer-letter\",\"status\":\"empty\",\"updated_at\":\"2000-01-01T00:00:00Z\",\"version\":1}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/dlp/document_fingerprints/270000239",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"created_at\":\"2000-01-01T00:00:00Z\",\"entry_id\":\"00000000-0000-0000-0000-000000000000\",\"file_name\":\"example-file-name\",\"id\":270000239,\"match_percent\":80,\"name\":\"offer-letter\",\"status\":\"empty\",\"updated_at\":\"2000-01-01T00:00:00Z\",\"version\":1}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/accounts/example-account-id/dlp/document_fingerprints/270000239",
+      "body": "{\"match_percent\":80,\"name\":\"changed-name\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"created_at\":\"2000-01-01T00:00:00Z\",\"entry_id\":\"00000000-0000-0000-0000-000000000000\",\"file_name\":\"example-file-name\",\"id\":270000239,\"match_percent\":80,\"name\":\"changed-name\",\"status\":\"empty\",\"updated_at\":\"2000-01-01T00:00:00Z\",\"version\":1}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/dlp/document_fingerprints/270000239",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"created_at\":\"2000-01-01T00:00:00Z\",\"entry_id\":\"00000000-0000-0000-0000-000000000000\",\"file_name\":\"example-file-name\",\"id\":270000239,\"match_percent\":80,\"name\":\"changed-name\",\"status\":\"empty\",\"updated_at\":\"2000-01-01T00:00:00Z\",\"version\":1}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/accounts/example-account-id/dlp/document_fingerprints/270000239",
+      "body": "{\"name\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"created_at\":\"2000-01-01T00:00:00Z\",\"entry_id\":\"00000000-0000-0000-0000-000000000000\",\"file_name\":\"example-file-name\",\"id\":270000239,\"match_percent\":80,\"name\":\"hfl-live-drift\",\"status\":\"empty\",\"updated_at\":\"2000-01-01T00:00:00Z\",\"version\":1}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/dlp/document_fingerprints/270000239",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"created_at\":\"2000-01-01T00:00:00Z\",\"entry_id\":\"00000000-0000-0000-0000-000000000000\",\"file_name\":\"example-file-name\",\"id\":270000239,\"match_percent\":80,\"name\":\"hfl-live-drift\",\"status\":\"empty\",\"updated_at\":\"2000-01-01T00:00:00Z\",\"version\":1}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/accounts/example-account-id/dlp/document_fingerprints/270000239",
+      "body": "{\"match_percent\":80,\"name\":\"changed-name\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"created_at\":\"2000-01-01T00:00:00Z\",\"entry_id\":\"00000000-0000-0000-0000-000000000000\",\"file_name\":\"example-file-name\",\"id\":270000239,\"match_percent\":80,\"name\":\"changed-name\",\"status\":\"empty\",\"updated_at\":\"2000-01-01T00:00:00Z\",\"version\":1}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/dlp/document_fingerprints/270000239",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"created_at\":\"2000-01-01T00:00:00Z\",\"entry_id\":\"00000000-0000-0000-0000-000000000000\",\"file_name\":\"example-file-name\",\"id\":270000239,\"match_percent\":80,\"name\":\"changed-name\",\"status\":\"empty\",\"updated_at\":\"2000-01-01T00:00:00Z\",\"version\":1}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/accounts/example-account-id/dlp/document_fingerprints/270000239",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/dlp/document_fingerprints/270000239",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

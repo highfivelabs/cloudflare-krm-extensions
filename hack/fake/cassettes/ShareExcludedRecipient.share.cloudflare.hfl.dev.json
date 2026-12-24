@@ -1,0 +1,44 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "app": "rehearsal-app",
+    "kv": "rehearsal-kv",
+    "list": "rehearsal-list",
+    "smartTopology": "rehearsal-smartTopology",
+    "store": "rehearsal-store",
+    "urlScope": "rehearsal-urlScope",
+    "urlType": "rehearsal-urlType",
+    "version": "rehearsal-version",
+    "worker": "rehearsal-worker"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/accounts/example-account-id/shares/example-share-id/excluded-recipients",
+      "body": "{\"account_id\":\"023e105f4ecef8ad9ca31a8372d0c353\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"account_id\":\"023e105f4ecef8ad9ca31a8372d0c353\",\"created\":\"2023-09-21T18:56:32.624632Z\",\"id\":270000223,\"modified\":\"2023-09-21T18:56:32.624632Z\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/shares/example-share-id/excluded-recipients/270000223",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"account_id\":\"023e105f4ecef8ad9ca31a8372d0c353\",\"created\":\"2023-09-21T18:56:32.624632Z\",\"id\":270000223,\"modified\":\"2023-09-21T18:56:32.624632Z\"}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/accounts/example-account-id/shares/example-share-id/excluded-recipients/270000223",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/shares/example-share-id/excluded-recipients/270000223",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

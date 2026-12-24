@@ -1,0 +1,51 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "app": "rehearsal-app",
+    "kv": "rehearsal-kv",
+    "list": "rehearsal-list",
+    "smartTopology": "rehearsal-smartTopology",
+    "store": "rehearsal-store",
+    "urlScope": "rehearsal-urlScope",
+    "urlType": "rehearsal-urlType",
+    "version": "rehearsal-version",
+    "worker": "rehearsal-worker"
+  },
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/tags?resource_id=example-resource-id\u0026resource_type=worker",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/accounts/example-account-id/tags",
+      "body": "{\"resource_id\":\"example-resource-id\",\"resource_type\":\"worker\",\"tags\":{\"team\":\"payments\"}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"access_application_id\":\"f174e90a-fafe-4643-bbbc-4a0ed4fc8415\",\"etag\":\"v1:RBNvo1WzZ4oRRq0W9-hkng\",\"name\":\"my-worker-script\",\"navigation\":{\"namespace_id\":\"example-namespace-id\",\"namespace_name\":\"example-namespace-name\",\"script_name\":\"example-script-name\"},\"tags\":{\"team\":\"payments\"},\"tags_updated_at\":\"2024-01-15T10:30:00Z\",\"type\":\"access_application\",\"worker_id\":\"3f72a691-44b3-4c11-8642-c18a88ddaa5e\",\"zone_id\":\"023e105f4ecef8ad9ca31a8372d0c353\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/tags?resource_id=example-resource-id\u0026resource_type=worker",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"access_application_id\":\"f174e90a-fafe-4643-bbbc-4a0ed4fc8415\",\"etag\":\"v1:RBNvo1WzZ4oRRq0W9-hkng\",\"name\":\"my-worker-script\",\"navigation\":{\"namespace_id\":\"example-namespace-id\",\"namespace_name\":\"example-namespace-name\",\"script_name\":\"example-script-name\"},\"tags\":{\"team\":\"payments\"},\"tags_updated_at\":\"2024-01-15T10:30:00Z\",\"type\":\"access_application\",\"worker_id\":\"3f72a691-44b3-4c11-8642-c18a88ddaa5e\",\"zone_id\":\"023e105f4ecef8ad9ca31a8372d0c353\"}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/accounts/example-account-id/tags?resource_id=example-resource-id\u0026resource_type=worker",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/tags?resource_id=example-resource-id\u0026resource_type=worker",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

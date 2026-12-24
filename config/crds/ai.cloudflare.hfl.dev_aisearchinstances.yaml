@@ -103,6 +103,7 @@ spec:
                 type: boolean
               id:
                 type: string
+                description: An AiSearchNamespaceInstance in this instance's namespace reaches the same instance. Use one of the two. Deleting this object deletes the uploaded items, without waiting for the deletion annotation.
               index_method:
                 type: object
                 properties:

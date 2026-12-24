@@ -2,7 +2,7 @@
 
 Kubernetes kinds for the Cloudflare configuration that Terraform's
 `cloudflare/cloudflare` provider manages and Cloudflare's operators do not, and
-for 53 API resources with no Terraform type. Cloudflare publishes no Kubernetes operator for its configuration. Community operators (StringKe's, adyanth's) cover part of it; this repository has kinds for zones, DNS records, rulesets, R2, Pages, tunnels and Zero Trust too, so one operator can manage them all. Do not manage one resource with both.
+for 93 API resources with no Terraform type. Cloudflare publishes no Kubernetes operator for its configuration. Community operators (StringKe's, adyanth's) cover part of it; this repository has kinds for zones, DNS records, rulesets, R2, Pages, tunnels and Zero Trust too, so one operator can manage them all. Do not manage one resource with both.
 
 The [generated kind report](zz_generated.report.md) counts Terraform equivalents
 from the tracked inventory, including resource names added on provider main
@@ -67,6 +67,7 @@ and pass `--groups` to the manager.
 | `account.cloudflare.hfl.dev/v1alpha1` `AccountCustomPages` | — | settings | `GET /accounts/{account_id}/custom_pages/{identifier}` |
 | `account.cloudflare.hfl.dev/v1alpha1` `AccountLoadBalancer` | — | crud | `GET /accounts/{account_id}/load_balancers/{load_balancer_id}` |
 | `account.cloudflare.hfl.dev/v1alpha1` `AccountLogpushJob` | — | crud | `GET /accounts/{account_id}/logpush/jobs/{job_id}` |
+| `account.cloudflare.hfl.dev/v1alpha1` `AccountResourceTagSet` | — | upsert | `GET /accounts/{account_id}/tags` |
 | `account.cloudflare.hfl.dev/v1alpha1` `Account` | `cloudflare_account` | crud | `GET /accounts/{account_id}` |
 | `account.cloudflare.hfl.dev/v1alpha1` `AccountDnsSettings` | `cloudflare_account_dns_settings` | settings | `GET /accounts/{account_id}/dns_settings` |
 | `account.cloudflare.hfl.dev/v1alpha1` `AccountDnsSettingsInternalView` | `cloudflare_account_dns_settings_internal_view` | crud | `GET /accounts/{account_id}/dns_settings/views/{view_id}` |
@@ -84,6 +85,7 @@ and pass `--groups` to the manager.
 | `ai.cloudflare.hfl.dev/v1alpha1` `AiGatewayDataset` | — | crud | `GET /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/datasets/{id}` |
 | `ai.cloudflare.hfl.dev/v1alpha1` `AiGatewayEvaluation` | — | crud | `GET /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/evaluations/{id}` |
 | `ai.cloudflare.hfl.dev/v1alpha1` `AiGatewayProviderConfig` | — | crud | `GET /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/provider_configs/{id}` |
+| `ai.cloudflare.hfl.dev/v1alpha1` `AiSearchNamespaceInstance` | — | crud | `GET /accounts/{account_id}/ai-search/namespaces/{namespace}/instances/{id}` |
 | `ai.cloudflare.hfl.dev/v1alpha1` `AiGateway` | `cloudflare_ai_gateway` | crud | `GET /accounts/{account_id}/ai-gateway/gateways/{id}` |
 | `ai.cloudflare.hfl.dev/v1alpha1` `AiGatewayDynamicRouting` | `cloudflare_ai_gateway_dynamic_routing` | crud | `GET /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/routes/{id}` |
 | `ai.cloudflare.hfl.dev/v1alpha1` `AiSearchInstance` | `cloudflare_ai_search_instance` | crud | `GET /accounts/{account_id}/ai-search/instances/{id}` |
@@ -101,6 +103,8 @@ and pass `--groups` to the manager.
 | `api.cloudflare.hfl.dev/v1alpha1` `ApiToken` | `cloudflare_api_token` | crud | `GET /user/tokens/{token_id}` |
 | `argo.cloudflare.hfl.dev/v1alpha1` `ArgoSmartRouting` | `cloudflare_argo_smart_routing` | settings | `GET /zones/{zone_id}/argo/smart_routing` |
 | `argo.cloudflare.hfl.dev/v1alpha1` `ArgoTieredCaching` | `cloudflare_argo_tiered_caching` | settings | `GET /zones/{zone_id}/argo/tiered_caching` |
+| `artifacts.cloudflare.hfl.dev/v1alpha1` `ArtifactsNamespace` | — | crud | `GET /accounts/{account_id}/artifacts/namespaces/{namespace}` |
+| `artifacts.cloudflare.hfl.dev/v1alpha1` `ArtifactsRepository` | — | crud | `GET /accounts/{account_id}/artifacts/namespaces/{namespace}/repos/{name}` |
 | `authenticated.cloudflare.hfl.dev/v1alpha1` `AuthenticatedOriginPulls` | `cloudflare_authenticated_origin_pulls` | upsert | `GET /zones/{zone_id}/origin_tls_client_auth/hostnames/{hostname}` |
 | `authenticated.cloudflare.hfl.dev/v1alpha1` `AuthenticatedOriginPullsCertificate` | `cloudflare_authenticated_origin_pulls_certificate` | crud | `GET /zones/{zone_id}/origin_tls_client_auth/{certificate_id}` |
 | `authenticated.cloudflare.hfl.dev/v1alpha1` `AuthenticatedOriginPullsHostnameCertificate` | `cloudflare_authenticated_origin_pulls_hostname_certificate` | crud | `GET /zones/{zone_id}/origin_tls_client_auth/hostnames/certificates/{certificate_id}` |
@@ -142,6 +146,7 @@ and pass `--groups` to the manager.
 | `dns.cloudflare.hfl.dev/v1alpha1` `DnsZoneTransfersOutgoing` | `cloudflare_dns_zone_transfers_outgoing` | upsert | `GET /zones/{zone_id}/secondary_dns/outgoing` |
 | `dns.cloudflare.hfl.dev/v1alpha1` `DnsZoneTransfersPeer` | `cloudflare_dns_zone_transfers_peer` | crud | `GET /accounts/{account_id}/secondary_dns/peers/{peer_id}` |
 | `dns.cloudflare.hfl.dev/v1alpha1` `DnsZoneTransfersTsig` | `cloudflare_dns_zone_transfers_tsig` | crud | `GET /accounts/{account_id}/secondary_dns/tsigs/{tsig_id}` |
+| `email.cloudflare.hfl.dev/v1alpha1` `EmailDmarcReporting` | — | settings | `GET /zones/{zone_id}/email/auth/dmarc-reports` |
 | `email.cloudflare.hfl.dev/v1alpha1` `EmailDomain` | — | crud | `GET /accounts/{account_id}/email/domains/{email_domain_id}` |
 | `email.cloudflare.hfl.dev/v1alpha1` `EmailSecurityContentPolicy` | — | crud | `GET /accounts/{account_id}/email-security/settings/content_policies/{policy_id}` |
 | `email.cloudflare.hfl.dev/v1alpha1` `EmailSecuritySendingDomainRestriction` | — | crud | `GET /accounts/{account_id}/email-security/settings/sending_domain_restrictions/{sending_domain_restriction_id}` |
@@ -169,9 +174,11 @@ and pass `--groups` to the manager.
 | `hyperdrive.cloudflare.hfl.dev/v1alpha1` `HyperdriveConfig` | `cloudflare_hyperdrive_config` | crud | `GET /accounts/{account_id}/hyperdrive/configs/{hyperdrive_id}` |
 | `iam.cloudflare.hfl.dev/v1alpha1` `IamResourceGroup` | — | crud | `GET /accounts/{account_id}/iam/resource_groups/{resource_group_id}` |
 | `image.cloudflare.hfl.dev/v1alpha1` `ImageSourcingkitSource` | — | crud | `GET /accounts/{account_id}/images/v2/sourcingkit/sources/{source_id}` |
+| `image.cloudflare.hfl.dev/v1alpha1` `ImageTransformationFlow` | — | settings | `GET /zones/{zone_id}/images/v1/flows` |
 | `image.cloudflare.hfl.dev/v1alpha1` `Image` | `cloudflare_image` | crud | `GET /accounts/{account_id}/images/v1/{image_id}` |
 | `image.cloudflare.hfl.dev/v1alpha1` `ImageVariant` | `cloudflare_image_variant` | crud | `GET /accounts/{account_id}/images/v1/variants/{variant_id}` |
 | `intel.cloudflare.hfl.dev/v1alpha1` `IntelSinkhole` | — | crud | `GET /accounts/{account_id}/intel/sinkholes/{sinkhole_id}` |
+| `intel.cloudflare.hfl.dev/v1alpha1` `IntelSinkholeIngress` | — | crud | `GET /zones/{zone_id}/intel/sinkholes/{sinkhole_id}/ingresses/{ingress_id}` |
 | `k2.cloudflare.hfl.dev/v1alpha1` `K2Stream` | — | crud | `GET /accounts/{account_id}/k2/streams/{stream_id}` |
 | `keyless.cloudflare.hfl.dev/v1alpha1` `KeylessCertificate` | `cloudflare_keyless_certificate` | crud | `GET /zones/{zone_id}/keyless_certificates/{keyless_certificate_id}` |
 | `leaked.cloudflare.hfl.dev/v1alpha1` `LeakedCredentialCheck` | `cloudflare_leaked_credential_check` | settings | `GET /zones/{zone_id}/leaked-credential-checks` |
@@ -257,6 +264,7 @@ and pass `--groups` to the manager.
 | `secrets.cloudflare.hfl.dev/v1alpha1` `SecretsStoreSecret` | `cloudflare_secrets_store_secret` | crud | `GET /accounts/{account_id}/secrets_store/stores/{store_id}/secrets/{secret_id}` |
 | `security.cloudflare.hfl.dev/v1alpha1` `SecurityInsightsConfiguration` | `cloudflare_security_insights_configuration` | settings | `GET /accounts/{account_id}/security-center/state` |
 | `security.cloudflare.hfl.dev/v1alpha1` `SecurityTxt` | `cloudflare_security_txt` | upsert | `GET /zones/{zone_id}/security-center/securitytxt` |
+| `share.cloudflare.hfl.dev/v1alpha1` `ShareExcludedRecipient` | — | crud | `GET /accounts/{account_id}/shares/{share_id}/excluded-recipients/{excluded_recipient_id}` |
 | `share.cloudflare.hfl.dev/v1alpha1` `Share` | `cloudflare_share` | crud | `GET /accounts/{account_id}/shares/{share_id}` |
 | `share.cloudflare.hfl.dev/v1alpha1` `ShareRecipient` | `cloudflare_share_recipient` | crud | `GET /accounts/{account_id}/shares/{share_id}/recipients/{recipient_id}` |
 | `share.cloudflare.hfl.dev/v1alpha1` `ShareResource` | `cloudflare_share_resource` | crud | `GET /accounts/{account_id}/shares/{share_id}/resources/{share_resource_id}` |
@@ -265,6 +273,7 @@ and pass `--groups` to the manager.
 | `snippet.cloudflare.hfl.dev/v1alpha1` `Snippet` | `cloudflare_snippet`, `cloudflare_snippets` | upsert | `GET /zones/{zone_id}/snippets/{snippet_name}` |
 | `snippet.cloudflare.hfl.dev/v1alpha1` `SnippetRules` | `cloudflare_snippet_rules` | upsert | `GET /zones/{zone_id}/snippets/snippet_rules` |
 | `spectrum.cloudflare.hfl.dev/v1alpha1` `SpectrumApplication` | `cloudflare_spectrum_application` | crud | `GET /zones/{zone_id}/spectrum/apps/{app_id}` |
+| `spend.cloudflare.hfl.dev/v1alpha1` `SpendPolicy` | — | crud | `GET /accounts/{account_id}/billing/spend-policies/{policy_id}` |
 | `sql.cloudflare.hfl.dev/v1alpha1` `SqlPipeline` | — | crud | `GET /accounts/{account_id}/pipelines/v1/pipelines/{pipeline_id}` |
 | `sso.cloudflare.hfl.dev/v1alpha1` `SsoConnector` | `cloudflare_sso_connector` | crud | `GET /accounts/{account_id}/sso_connectors/{sso_connector_id}` |
 | `stream.cloudflare.hfl.dev/v1alpha1` `Stream` | `cloudflare_stream` | crud | `GET /accounts/{account_id}/stream/{identifier}` |
@@ -298,13 +307,18 @@ and pass `--groups` to the manager.
 | `waiting.cloudflare.hfl.dev/v1alpha1` `WaitingRoomSettings` | `cloudflare_waiting_room_settings` | settings | `GET /zones/{zone_id}/waiting_rooms/settings` |
 | `web.cloudflare.hfl.dev/v1alpha1` `WebAnalyticsRule` | `cloudflare_web_analytics_rule` | crud | `GET /accounts/{account_id}/rum/v2/{ruleset_id}/rules` |
 | `web.cloudflare.hfl.dev/v1alpha1` `WebAnalyticsSite` | `cloudflare_web_analytics_site` | crud | `GET /accounts/{account_id}/rum/site_info/{site_id}` |
+| `web3.cloudflare.hfl.dev/v1alpha1` `Web3ContentList` | — | settings | `GET /zones/{zone_id}/web3/hostnames/{identifier}/ipfs_universal_path/content_list` |
 | `web3.cloudflare.hfl.dev/v1alpha1` `Web3ContentListEntry` | — | crud | `GET /zones/{zone_id}/web3/hostnames/{identifier}/ipfs_universal_path/content_list/entries/{content_list_entry_identifier}` |
 | `web3.cloudflare.hfl.dev/v1alpha1` `Web3Hostname` | `cloudflare_web3_hostname` | crud | `GET /zones/{zone_id}/web3/hostnames/{identifier}` |
+| `worker.cloudflare.hfl.dev/v1alpha1` `WorkerPreview` | — | crud | `GET /accounts/{account_id}/workers/workers/{worker_id}/previews/{preview_id}` |
 | `worker.cloudflare.hfl.dev/v1alpha1` `Worker` | `cloudflare_worker` | crud | `GET /accounts/{account_id}/workers/workers/{worker_id}` |
 | `worker.cloudflare.hfl.dev/v1alpha1` `WorkerVersion` | `cloudflare_worker_version` | crud | `GET /accounts/{account_id}/workers/workers/{worker_id}/versions/{version_id}` |
 | `workers.cloudflare.hfl.dev/v1alpha1` `WorkersAccountConfiguration` | — | settings | `GET /accounts/{account_id}/workers/account-settings` |
 | `workers.cloudflare.hfl.dev/v1alpha1` `WorkersAccountSubdomain` | — | upsert | `GET /accounts/{account_id}/workers/subdomain` |
+| `workers.cloudflare.hfl.dev/v1alpha1` `WorkersBuildConfiguration` | — | crud | `GET /accounts/{account_id}/builds/workers/{script_tag}` |
+| `workers.cloudflare.hfl.dev/v1alpha1` `WorkersEventTrigger` | — | upsert | `GET /accounts/{account_id}/triggers/{script_name}` |
 | `workers.cloudflare.hfl.dev/v1alpha1` `WorkersForPlatformsScriptSecret` | — | upsert | `GET /accounts/{account_id}/workers/dispatch/namespaces/{dispatch_namespace}/scripts/{script_name}/secrets/{secret_name}` |
+| `workers.cloudflare.hfl.dev/v1alpha1` `WorkersIssueAutomation` | — | crud | `GET /accounts/{account_id}/workers/observability/issues/automations/{automationId}` |
 | `workers.cloudflare.hfl.dev/v1alpha1` `WorkersObservabilityQuery` | — | crud | `GET /accounts/{account_id}/workers/observability/queries/{queryId}` |
 | `workers.cloudflare.hfl.dev/v1alpha1` `WorkersScriptSecret` | — | upsert | `GET /accounts/{account_id}/workers/scripts/{script_name}/secrets/{secret_name}` |
 | `workers.cloudflare.hfl.dev/v1alpha1` `WorkersScriptSettings` | — | settings | `GET /accounts/{account_id}/workers/scripts/{script_name}/script-settings` |
@@ -327,11 +341,16 @@ and pass `--groups` to the manager.
 | `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustAccessZoneApplicationPolicy` | — | crud | `GET /zones/{zone_id}/access/apps/{app_id}/policies/{policy_id}` |
 | `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustAccessZoneMtlsCertificate` | — | crud | `GET /zones/{zone_id}/access/certificates/{certificate_id}` |
 | `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustAccessZoneMtlsHostnameSettings` | — | settings | `GET /zones/{zone_id}/access/certificates/settings` |
+| `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustCloudflareSourceSubnet` | — | settings | `GET /accounts/{account_id}/zerotrust/subnets/cloudflare_source/{address_family}` |
 | `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustDlpCustomPromptTopic` | — | crud | `GET /accounts/{account_id}/dlp/custom_prompt_topics/{entry_id}` |
+| `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustDlpDocumentFingerprint` | — | crud | `GET /accounts/{account_id}/dlp/document_fingerprints/{document_fingerprint_id}` |
 | `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustDlpEmailRule` | — | crud | `GET /accounts/{account_id}/dlp/email/rules/{rule_id}` |
 | `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustDlpWorkerValidator` | — | crud | `GET /accounts/{account_id}/dlp/validators/worker/{validator_id}` |
+| `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustGatewayAppReviewStatus` | — | settings | `GET /accounts/{account_id}/gateway/apps/review_status` |
+| `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustInitialResolvedIpSubnet` | — | settings | `GET /accounts/{account_id}/zerotrust/subnets/initial_resolved_ip/{address_family}` |
 | `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustOrganizationDohConfiguration` | — | settings | `GET /accounts/{account_id}/access/organizations/doh` |
 | `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustRegionConfiguration` | — | upsert | `GET /accounts/{account_id}/zerotrust/region` |
+| `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustSshLogSettings` | — | settings | `GET /accounts/{account_id}/gateway/audit_ssh_settings` |
 | `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustAccessAiControlsMcpPortal` | `cloudflare_zero_trust_access_ai_controls_mcp_portal` | crud | `GET /accounts/{account_id}/access/ai-controls/mcp/portals/{id}` |
 | `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustAccessAiControlsMcpServer` | `cloudflare_zero_trust_access_ai_controls_mcp_server` | crud | `GET /accounts/{account_id}/access/ai-controls/mcp/servers/{id}` |
 | `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustAccessApplication` | `cloudflare_zero_trust_access_application` | crud | `GET /accounts/{account_id}/access/apps/{app_id}` |
@@ -414,6 +433,7 @@ and pass `--groups` to the manager.
 | `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustTunnelCloudflaredVirtualNetwork` | `cloudflare_zero_trust_tunnel_cloudflared_virtual_network` | crud | `GET /accounts/{account_id}/teamnet/virtual_networks/{virtual_network_id}` |
 | `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustTunnelWarpConnector` | `cloudflare_zero_trust_tunnel_warp_connector` | crud | `GET /accounts/{account_id}/warp_connector/{tunnel_id}` |
 | `zerotrust.cloudflare.hfl.dev/v1alpha1` `ZeroTrustTunnelWarpConnectorConfig` | `cloudflare_zero_trust_tunnel_warp_connector_config` | settings | `GET /accounts/{account_id}/warp_connector/{tunnel_id}/configurations` |
+| `zone.cloudflare.hfl.dev/v1alpha1` `ZoneResourceTagSet` | — | upsert | `GET /zones/{zone_id}/tags` |
 | `zone.cloudflare.hfl.dev/v1alpha1` `Zone` | `cloudflare_zone` | crud | `GET /zones/{zone_id}` |
 | `zone.cloudflare.hfl.dev/v1alpha1` `ZoneAutoOriginTlsKex` | `cloudflare_zone_auto_origin_tls_kex` | settings | `GET /zones/{zone_id}/settings/auto_origin_tls_kex` |
 | `zone.cloudflare.hfl.dev/v1alpha1` `ZoneCacheReserve` | `cloudflare_zone_cache_reserve` | settings | `GET /zones/{zone_id}/cache/cache_reserve` |
@@ -429,7 +449,7 @@ and pass `--groups` to the manager.
 
 ## Kinds without a Terraform type
 
-53 kinds cover API resources Terraform has no type for (a dash in the table
+93 kinds cover API resources Terraform has no type for (a dash in the table
 above). All have run on the fake only. What to know before using some of them:
 
 - **Secrets**: `AiGatewayProviderConfig` `secret` and `IntelSinkhole`
@@ -444,19 +464,21 @@ above). All have run on the fake only. What to know before using some of them:
   everything but its secret, an `EmailSendingSuppression`'s `email` and
   `scope`, an `EventSubscription`'s `source`, an `ImageSourcingkitSource`'s
   `bucket` and `vendor`, a `K2Stream`'s `name`, an `AccountLogpushJob`'s
-  `dataset`, and a `ContainersApplication`'s name, image and most of its
-  configuration.
+  `dataset`, a `ContainersApplication`'s name, image and most of its
+  configuration, an `AiSearchNamespaceInstance`'s `type`, and a
+  `WorkersBuildConfiguration`'s repository.
 - **The API server refuses a new `certificate`** on a
   `ZeroTrustAccessMtlsCertificate` or `ZeroTrustAccessZoneMtlsCertificate`.
   Cloudflare takes one only when the object is made, and does not read it back.
   It has to be in the object itself: a CA from `spec.secretRefs` could change
   unseen. Make a new object for the new CA, then delete the old one.
 - **No update at all**: `ZeroTrustAccessIdpFederationGrant`,
-  `AccountCustomCsr`, `AddressPrefixBinding`, `AgentMemoryNamespace`, `AiGatewayCustomDomain`,
+  `AccountCustomCsr`, `AddressPrefixBinding`, `ArtifactsNamespace`, `ArtifactsRepository`, `ShareExcludedRecipient`, `AgentMemoryNamespace`, `AiGatewayCustomDomain`,
   `AiGatewayEvaluation`, `EmailDomain` and `OrganizationMember`.
 - **Sent but not checked for drift**, because a read leaves them out: a
   `LogpushTransformer`'s `code`, a `MagicRedundancyGroup`'s `members`, an
-  `AiGatewayCustomProviderCost`'s `token_pricing`.
+  `AiGatewayCustomProviderCost`'s `token_pricing`, a `Web3ContentList`'s
+  `entries`, and a `WorkersBuildConfiguration`'s `environment_variables`.
 - `AddressBgpPrefix` makes the prefix. It does not advertise it: only an
   update takes `on_demand`, `auto_advertise_withdraw` and `asn_prepend_count`.
 - A `DnsNameserverSet`'s read leaves out `ip_count`, so setting it shows as drift
@@ -488,6 +510,14 @@ above). All have run on the fake only. What to know before using some of them:
 - A `ZeroTrustList` cannot be emptied: Cloudflare takes an empty list and keeps the items. The API server refuses one. Delete the list, or the rule that uses it.
 - `WorkersScriptSecret` and `WorkersForPlatformsScriptSecret` make a new version of the Worker each time they write a secret. Cloudflare never returns the value, so one changed elsewhere is not noticed.
 - A `WorkersScript` upload replaces the Worker's bindings and tags. Beside a `WorkersScriptSecret`, set its `metadata.keep_bindings` to `[secret_text, secret_key]`. Set `tags`, `logpush` and `observability` on it or on a `WorkersScriptSettings`, not both.
+- `AccountResourceTagSet` and `ZoneResourceTagSet` hold every tag of one resource: a tag that is not in the object is removed. They do not cover a Worker version's tags or an Access policy's.
+- `SpendPolicy` with `action: usage_block` stops the product for the whole account at the threshold. Cloudflare changes or deletes a policy only over its current version. If someone changes one while its object is being deleted, the deletion fails with a 412 until the policy is deleted in Cloudflare.
+- `Web3ContentList` sets the whole list. Use it or `Web3ContentListEntry` objects, not both.
+- `ShareExcludedRecipient`: `spec.account_id` is the account to leave out, `spec.accountID` the one that shares.
+- `WorkersBuildConfiguration`: fill a secret build variable through `spec.secretRefs`, under `production_settings.environment_variables.NAME.value`. A variable dropped from the object stays in Cloudflare. To remove it, set it to null with `kubectl apply --server-side` or `kubectl replace`: a plain `kubectl apply` or `kubectl edit` drops the null, and the variable stays.
+- `ZeroTrustDlpDocumentFingerprint` makes the fingerprint; its sample document is uploaded outside Kubernetes.
+- Deleting an `ArtifactsNamespace`, an `ArtifactsRepository`, an `AiSearchNamespaceInstance` or a `ZeroTrustDlpDocumentFingerprint` waits for the deletion annotation.
+- `AiSearchInstance` and `AiSearchNamespaceInstance` can reach the same instance. Use one of the two. Deleting an `AiSearchInstance` deletes its uploaded items at once; only an `AiSearchNamespaceInstance` waits for the deletion annotation.
 - `SmartShield` sets what `TieredCache`, `RegionalTieredCache`, `ZoneCacheReserve` and `ArgoSmartRouting` set one at a time. Use it or them for a zone, not both.
 - Deleting a `VectorizeIndex` or the `WorkersAccountSubdomain` waits for the deletion annotation too.
 - `ZeroTrustDlpDataset` makes a dataset and does not upload to it. The secret an exact-match dataset needs is answered again by the upload call.

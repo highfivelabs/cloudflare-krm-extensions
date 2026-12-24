@@ -25,8 +25,8 @@
 +        if len(resources) != 1:
 +            sys.exit(f"overrides.apiKinds: expected one OpenAPI resource at {item}")
 +        res.append(dict(resources[0], tf=[], apiKind=kind))
-+    protect, gone_if, header_fields, optional_, hide, leave_out, field_rules = (ov.get(n) or {} for n in ("protect", "goneIf", "headerFields", "optional", "hide", "leaveOut", "rules"))
-+    for name, given in (("apiSamples", api_samples), ("protect", protect), ("goneIf", gone_if), ("headerFields", header_fields), ("optional", optional_), ("hide", hide), ("leaveOut", leave_out), ("rules", field_rules)):
++    protect, gone_if, header_fields, optional_, hide, leave_out, field_rules, nullable_ = (ov.get(n) or {} for n in ("protect", "goneIf", "headerFields", "optional", "hide", "leaveOut", "rules", "nullable"))
++    for name, given in (("apiSamples", api_samples), ("protect", protect), ("goneIf", gone_if), ("headerFields", header_fields), ("optional", optional_), ("hide", hide), ("leaveOut", leave_out), ("rules", field_rules), ("nullable", nullable_)):
 +        if unused := sorted(given.keys() - {r["item"] for r in res}):
 +            sys.exit(f"overrides.{name}: no kind at {', '.join(unused)}")
      states = ov.get("states") or {}
@@ -65,7 +65,21 @@
              if r.get("adopt") or r.get("element"):
                  sys.exit(f"overrides.{'adopt' if r.get('adopt') else 'elements'}: {r['tf'][0]}: kind {kind} in {group} is another's")
              continue
-@@ -1551,6 +1574,8 @@
+@@ -1469,8 +1492,11 @@
+             resp = sp.flatten(sp.response_schema(wop) or {}) if wop else {}
+         if env_ov is not None and "response" in env_ov:
+             envelope = env_ov["response"] or ""
+-            if envelope and envelope in (resp.get("properties") or {}):
+-                resp = sp.flatten(resp["properties"][envelope])  # else the spec describes the inner object
++            inner = resp
++            for step in filter(None, envelope.split("/")):
++                inner = sp.flatten(((inner or {}).get("properties") or {}).get(step) or {}) or None
++            if envelope and inner:
++                resp = inner  # else the spec describes the inner object
+         for e in ([] if env_ov is not None and "response" in env_ov else env_cfg.get("response", [])):
+             if e in (resp.get("properties") or {}):
+                 envelope = e
+@@ -1551,6 +1577,8 @@
              # one is refused, 400 "metadata.name should be empty"): the field
              # is no spec field; the ID comes from it, and updates send it back.
              body = drop_field(sp, body, server_named[item], item)
@@ -74,7 +88,7 @@
          if item in writable_ov:
              # Fields the spec marks read-only that the request does take
              # (PagerDuty's change_tags names a tag by its id): overrides.writable.
-@@ -2005,6 +2030,13 @@
+@@ -2005,6 +2033,13 @@
          for req in (body.get("required") or []):
              if req in bprops and req not in sample:
                  sample[req] = sample_value(sp, req, bprops[req])
@@ -88,7 +102,7 @@
          for f, v in ((r.get("adopt") or {}).get("sample") or {}).items():
              # An adopted object's sample: what it already holds (Okta's
              # default authorization server is named default).
-@@ -2097,6 +2129,26 @@
+@@ -2097,6 +2132,26 @@
              if not slashed:
                  sys.exit(f"overrides.keepSlashes: {item} has no {{{name}}}")
              keep_slashes_used.add(item)
@@ -115,7 +129,7 @@
          # "live" once the kind passed create, update, drift and delete against
          # the real API (kindtest.Live's record); "fake" until then.
          desc["readiness"] = "live" if (live.get(f"{kind}.{desc['group']}") or {}).get("result") == "pass" else "fake"
-@@ -2143,6 +2195,41 @@
+@@ -2143,6 +2198,52 @@
              spec_schema["x-kubernetes-preserve-unknown-fields"] = True
          if required:
              spec_schema["required"] = required
@@ -129,7 +143,8 @@
 +                sys.exit(f"overrides.rules: {item} has no field {f}")
 +            given = dict(given)
 +            needed, literal = given.pop("required", False), given.pop("literal", False)
-+            schema_props[f] = dict(schema_props[f], **{"x-kubernetes-validations": [given]})
++            if given:
++                schema_props[f] = dict(schema_props[f], **{"x-kubernetes-validations": [given]})
 +            if needed:
 +                more, _ = required_rules([f], param_fields, schema_props)
 +                spec_schema.setdefault("x-kubernetes-validations", []).extend(more)
@@ -143,6 +158,16 @@
 +            # repeat: out of the status, as secretOutputs are, but with
 +            # nothing for spec.writeSecretRef to write.
 +            desc["secretOutputs"] = sorted({*(desc.get("secretOutputs") or ()), *hide[item]})
++        for fpath in nullable_.get(item) or ():
++            # The create's schema has no null; the update deletes a map's entry
++            # by one ({} for the map's entries).
++            node = spec_schema
++            for part in fpath.split("."):
++                node = (node.get("properties") or {}).get(part.removesuffix("{}")) or {}
++                node = node.get("additionalProperties") or {} if part.endswith("{}") else node
++            if not node:
++                sys.exit(f"overrides.nullable: {item} has no {fpath}")
++            node["nullable"] = True
 +        for fpath in optional_.get(item) or ():
 +            # Required by the spec, but not by the API, or filled from a Secret
 +            # ([] for a list's items, {} for a map's entries).
@@ -157,7 +182,7 @@
          for fpath in any_value.get(item) or ():
              set_any_value(spec_schema, fpath, item)
              any_value_used.add(item)
-@@ -2990,9 +3077,11 @@
+@@ -2990,9 +3091,11 @@
  
  def crd(group, kind, plural_, item, r, spec_schema, desc):
      tfs = ", ".join(r["tf"])
@@ -170,7 +195,7 @@
          "spec": {"group": group, "scope": "Namespaced",
                   "names": {"kind": kind, "listKind": kind + "List", "plural": plural_, "singular": kind.lower(), "categories": ["hfl", group.split(".")[1]]},
                   "versions": [{"name": "v1alpha1", "served": True, "storage": True, "subresources": {"status": {}},
-@@ -3002,7 +3091,7 @@
+@@ -3002,7 +3105,7 @@
                                     {"name": "Age", "type": "date", "jsonPath": ".metadata.creationTimestamp"}],
                                 "schema": {"openAPIV3Schema": {
                                     "type": "object",
@@ -179,7 +204,7 @@
                                     "properties": {
                                         "apiVersion": {"type": "string"}, "kind": {"type": "string"}, "metadata": {"type": "object"},
                                         "spec": spec_schema,
-@@ -3149,8 +3238,11 @@
+@@ -3149,8 +3252,11 @@
      is_fo = lambda k: f"{k['kind']}.{k['group']}" in fo or f"{k['kind']}." in fo
      nfo = sum(1 for k in kinds if is_fo(k))
      tf_cov = sorted({t for k in kinds for t in k["terraform"]})
@@ -192,7 +217,7 @@
               "Readiness `fake`: proven against the fake API built from these descriptors only; not yet run against the real API."
               + (f" Readiness `live` ({nlive}): passed create, update, drift repair and delete against the real API too (`hack/live/records.json`)."
                  if (nlive := sum(k["readiness"] == "live" for k in kinds)) else "")
-@@ -3166,7 +3258,8 @@
+@@ -3166,7 +3272,8 @@
              api = f"`{k['read']['path']}`" + (f" GraphQL `{k['read']['graphql']['operation']}`" if k["read"].get("graphql") else "")
          if k.get("sql"):
              api = "`SQL: " + " ".join(w for w in (k["sql"].get("create") or sql_set_words(k["sql"])).split()[:4] if re.fullmatch(r"[A-Z][A-Z0-9_]*", w)) + "`"

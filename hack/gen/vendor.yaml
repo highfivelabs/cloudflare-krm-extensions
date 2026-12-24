@@ -27,7 +27,33 @@ handwritten:
   dir: kinds
 overrides:
   # These OpenAPI endpoints have no Terraform resource in the tracked inventory.
+  readQuery:
+    /accounts/{account_id}/tags: {resource_id: "{resource_id}", resource_type: "{resource_type}"}
+    /zones/{zone_id}/tags: {resource_id: "{resource_id}", resource_type: "{resource_type}"}
+  deleteQuery:
+    /accounts/{account_id}/tags: {resource_id: "{resource_id}", resource_type: "{resource_type}"}
+    /zones/{zone_id}/tags: {resource_id: "{resource_id}", resource_type: "{resource_type}"}
   apiKinds:
+    /accounts/{account_id}/billing/spend-policies/{policy_id}: SpendPolicy
+    /accounts/{account_id}/artifacts/namespaces/{namespace}: ArtifactsNamespace
+    /accounts/{account_id}/artifacts/namespaces/{namespace}/repos/{name}: ArtifactsRepository
+    /accounts/{account_id}/builds/workers/{script_tag}: WorkersBuildConfiguration
+    /accounts/{account_id}/workers/workers/{worker_id}/previews/{preview_id}: WorkerPreview
+    /accounts/{account_id}/triggers/{script_name}: WorkersEventTrigger
+    /accounts/{account_id}/workers/observability/issues/automations/{automationId}: WorkersIssueAutomation
+    /accounts/{account_id}/shares/{share_id}/excluded-recipients/{excluded_recipient_id}: ShareExcludedRecipient
+    /accounts/{account_id}/gateway/audit_ssh_settings: ZeroTrustSshLogSettings
+    /accounts/{account_id}/gateway/apps/review_status: ZeroTrustGatewayAppReviewStatus
+    /accounts/{account_id}/zerotrust/subnets/initial_resolved_ip/{address_family}: ZeroTrustInitialResolvedIpSubnet
+    /accounts/{account_id}/zerotrust/subnets/cloudflare_source/{address_family}: ZeroTrustCloudflareSourceSubnet
+    /accounts/{account_id}/dlp/document_fingerprints/{document_fingerprint_id}: ZeroTrustDlpDocumentFingerprint
+    /accounts/{account_id}/ai-search/namespaces/{namespace}/instances/{id}: AiSearchNamespaceInstance
+    /zones/{zone_id}/email/auth/dmarc-reports: EmailDmarcReporting
+    /zones/{zone_id}/images/v1/flows: ImageTransformationFlow
+    /zones/{zone_id}/intel/sinkholes/{sinkhole_id}/ingresses/{ingress_id}: IntelSinkholeIngress
+    /zones/{zone_id}/web3/hostnames/{identifier}/ipfs_universal_path/content_list: Web3ContentList
+    /accounts/{account_id}/tags: AccountResourceTagSet
+    /zones/{zone_id}/tags: ZoneResourceTagSet
     # An account's own, where the Terraform type names the zone's or both.
     /accounts/{account_id}/logpush/jobs/{job_id}: AccountLogpushJob
     /accounts/{account_id}/load_balancers/{load_balancer_id}: AccountLoadBalancer
@@ -103,6 +129,19 @@ overrides:
     /zones/{zone_id}/web3/hostnames/{identifier}/ipfs_universal_path/content_list/entries/{content_list_entry_identifier}: Web3ContentListEntry
     /accounts/{account_id}/custom_csrs/{custom_csr_id}: AccountCustomCsr
   apiSamples:
+    /accounts/{account_id}/tags: {resource_type: worker, tags: {team: payments}}
+    /zones/{zone_id}/tags: {resource_type: dns_record, tags: {team: payments}}
+    /accounts/{account_id}/billing/spend-policies/{policy_id}: {name: Workers monthly limit, product_id: workers, enabled: true, threshold_cents: 50000, action: notification, notification_email: billing@example.com}
+    /accounts/{account_id}/artifacts/namespaces/{namespace}: {namespace: builds, jurisdiction: unrestricted}
+    /accounts/{account_id}/artifacts/namespaces/{namespace}/repos/{name}: {name: website, default_branch: main, description: The website's source}
+    /accounts/{account_id}/triggers/{script_name}: {triggers: [{type: example.created, targets: [{type: workflow, script_name: checkout, workflow_name: fulfil}]}]}
+    /accounts/{account_id}/workers/observability/issues/automations/{automationId}: {name: Page on ten, enabled: true, policyId: example-policy-id, afterOccurrences: 10}
+    /accounts/{account_id}/shares/{share_id}/excluded-recipients/{excluded_recipient_id}: {account_id: 023e105f4ecef8ad9ca31a8372d0c353}
+    /accounts/{account_id}/zerotrust/subnets/initial_resolved_ip/{address_family}: {name: initial-resolved, network: 100.80.0.0/16}
+    /accounts/{account_id}/dlp/document_fingerprints/{document_fingerprint_id}: {name: offer-letter, match_percent: 80}
+    /zones/{zone_id}/email/auth/dmarc-reports: {enabled: true}
+    /zones/{zone_id}/web3/hostnames/{identifier}/ipfs_universal_path/content_list: {action: block, entries: [{type: cid, content: QmPZ9gcCEpqKTo6aq61g2nXGUhM4iCL3ewB6LDXZCtioEB}]}
+    /zones/{zone_id}/intel/sinkholes/{sinkhole_id}/ingresses/{ingress_id}: {cidr: 192.0.2.0/24}
     /zones/{zone_id}/access/certificates/{certificate_id}: {name: office-devices, certificate: "-----BEGIN CERTIFICATE-----\nexample\n-----END CERTIFICATE-----", associated_hostnames: [admin.example.com]}
     /accounts/{account_id}/logpush/jobs/{job_id}: {name: gateway-http, dataset: gateway_http, destination_conf: "r2://logs/gateway?account-id=example", enabled: true}
     /accounts/{account_id}/load_balancers/{load_balancer_id}: {name: internal.example.com, default_pools: [example-pool-id], fallback_pool: example-pool-id, enabled: true}
@@ -172,6 +211,13 @@ overrides:
       name: primary-group
       members: [{id: example-tunnel-id, type: gre}]
   extraFields:
+    # Which resource the tags are on; every call needs it.
+    /accounts/{account_id}/tags:
+      resource_id: {type: string}
+      resource_type: {type: string, enum: [access_application, access_group, access_service_token, account, account_ruleset, ai_gateway, ai_search_instance, ai_search_namespace, alerting_policy, alerting_webhook, app_library_application, cloudflared_tunnel, cws_deployment, cws_policy, cws_policy_set, cws_workload, d1_database, device, durable_object_namespace, gateway_list, gateway_rule, image, infrastructure_target, kv_namespace, load_balancer_monitor, load_balancer_pool, namespace_worker, pages_project, queue, r2_bucket, resource_share, stream_live_input, stream_video, vectorize_index, worker]}
+    /zones/{zone_id}/tags:
+      resource_id: {type: string}
+      resource_type: {type: string, enum: [api_gateway_operation, custom_certificate, custom_hostname, dns_record, healthcheck, load_balancer, managed_client_certificate, worker_route, zone, zone_ruleset]}
     # A plain ID is read back as the policy's object, which never compares equal.
     /accounts/{account_id}/access/apps/{app_id}:
       policies: {type: array, items: {type: object, additionalProperties: true}}
@@ -427,6 +473,7 @@ overrides:
   - /zones/{zone_id}/observability/tracing/settings
   - /zones/{zone_id}/managed_headers
   postUpdates:
+  - /accounts/{account_id}/dlp/document_fingerprints/{document_fingerprint_id}
   - /zones/{zone_id}/leaked-credential-checks
   - /zones/{zone_id}/acm/total_tls
   - /zones/{zone_id}/logs/control/retention/flag
@@ -521,13 +568,13 @@ overrides:
   # inside {"schedules": [...]}, as the read does: the array is at
   # result/schedules, and is compared there.
   envelope:
+    /accounts/{account_id}/workers/observability/issues/automations/{automationId}: {response: result/automation}
+    /accounts/{account_id}/triggers/{script_name}: {response: result/triggers}
     /accounts/{account_id}/workers/scripts/{script_name}/schedules:
       response: result/schedules
     # RealtimeKit answers the object in data, not result.
     /accounts/{account_id}/realtime/kit/{app_id}/presets/{preset_id}: {response: data}
     /accounts/{account_id}/realtime/kit/{app_id}/webhooks/{webhook_id}: {response: data}
-  readable:
-    /accounts/{account_id}/workers/scripts/{script_name}/schedules: [schedules]
   # What a read answers, with 200, when there is none: a zone with no hold
   # reads hold: false (zones-0-hold-get).
   absent:
@@ -543,6 +590,11 @@ overrides:
   # Cloudflare takes an empty list and keeps the items it has, so an address
   # taken off the list would stay on it.
   rules:
+    # The PUT takes the whole list, and may empty one it is not given.
+    /zones/{zone_id}/web3/hostnames/{identifier}/ipfs_universal_path/content_list: {entries: {required: true}}
+    # With another resource named, the first one would keep its tags.
+    /accounts/{account_id}/tags: {resource_id: {required: true, rule: self == oldSelf, message: "this names the resource that has the tags: make a new object for another"}, resource_type: {required: true, rule: self == oldSelf, message: "this names the resource that has the tags: make a new object for another"}}
+    /zones/{zone_id}/tags: {resource_id: {required: true, rule: self == oldSelf, message: "this names the resource that has the tags: make a new object for another"}, resource_type: {required: true, rule: self == oldSelf, message: "this names the resource that has the tags: make a new object for another"}}
     # Neither taken by the update nor read back as sent, so a new CA would be
     # accepted here and never trusted there. One in a Secret would get past the
     # rule when the Secret changes (literal).
@@ -552,6 +604,12 @@ overrides:
       items: {rule: size(self) > 0, message: "Cloudflare keeps a list's items when it is sent none: delete the list instead"}
   # Fields a kind does not offer.
   leaveOut:
+    # Only to refuse an update over someone else's.
+    /zones/{zone_id}/images/v1/flows: [etag]
+    # A Worker version's tags and an Access policy's need a third name in
+    # every read, which the other types do not take.
+    /accounts/{account_id}/tags: [worker_id]
+    /zones/{zone_id}/tags: [access_application_id]
     # Turning SCIM on answers its token once; every later read answers it
     # masked, which would replace the one saved. carry keeps what is set.
     /accounts/{account_id}/access/identity_providers/{identity_provider_id}: [id, scim_config]
@@ -570,12 +628,17 @@ overrides:
   serverNamed:
     /zones/{zone_id}/rulesets/{ruleset_id}: id
     /accounts/{account_id}/rulesets/{ruleset_id}: id
+  # An update takes null for a variable to delete it.
+  nullable:
+    /accounts/{account_id}/builds/workers/{script_tag}: ["previews_base_config.environment_variables{}", "production_settings.environment_variables{}"]
   optional:
+    /accounts/{account_id}/builds/workers/{script_tag}: ["previews_base_config.environment_variables{}.value", "production_settings.environment_variables{}.value"]
     /accounts/{account_id}/cfd_tunnel/{tunnel_id}/configurations: ["config.ingress[].hostname"]
     /accounts/{account_id}/pages/projects/{project_name}: ["deployment_configs.preview.env_vars{}.value", "deployment_configs.production.env_vars{}.value"]
   # A tunnel's create answers its token (cloudflared's cfapi/tunnel.go), and has
   # answered its credentials file; the spec leaves both out.
   secretOutputs:
+    /accounts/{account_id}/artifacts/namespaces/{namespace}/repos/{name}: [token]
     # Answered when it is made, never after.
     /accounts/{account_id}/access/apps/{app_id}: [saas_app.client_secret]
     /zones/{zone_id}/access/apps/{app_id}: [saas_app.client_secret]
@@ -586,6 +649,7 @@ overrides:
   # The spec's own secrets, inside objects: an answer that repeats one stays
   # out of the status.
   hide:
+    /accounts/{account_id}/builds/workers/{script_tag}: [previews_base_config.environment_variables, production_settings.environment_variables]
     # The create answers the secret's text where a read answers whether there is one.
     /accounts/{account_id}/dlp/datasets/{dataset_id}: [secret]
     /zones/{zone_id}/settings/zaraz/config: [debugKey, variables]
@@ -607,6 +671,8 @@ overrides:
     /accounts/{account_id}/zerotrust/routes/hostname/{hostname_route_id}: [deleted_at]
     /accounts/{account_id}/zerotrust/subnets/warp/{subnet_id}: [deleted_at]
   headers:
+    # Only over the version last read, which Cloudflare counts up.
+    /accounts/{account_id}/billing/spend-policies/{policy_id}: {update: {If-Match: "{current.version}"}, delete: {If-Match: "{current.version}"}}
     /accounts/{account_id}/r2/buckets/{bucket_name}: {create: {cf-r2-jurisdiction: "{jurisdiction}"}, read: {cf-r2-jurisdiction: "{jurisdiction}"}, update: {cf-r2-jurisdiction: "{jurisdiction}", cf-r2-storage-class: "{storageClass}"}, delete: {cf-r2-jurisdiction: "{jurisdiction}"}}
     /accounts/{account_id}/r2/buckets/{bucket_name}/domains/custom/{domain}: {create: {cf-r2-jurisdiction: "{jurisdiction}"}, read: {cf-r2-jurisdiction: "{jurisdiction}"}, update: {cf-r2-jurisdiction: "{jurisdiction}"}, delete: {cf-r2-jurisdiction: "{jurisdiction}"}}
     /accounts/{account_id}/event_notifications/r2/{bucket_name}/configuration/queues/{queue_id}: {read: {cf-r2-jurisdiction: "{jurisdiction}"}, update: {cf-r2-jurisdiction: "{jurisdiction}"}, delete: {cf-r2-jurisdiction: "{jurisdiction}"}}
@@ -623,6 +689,10 @@ overrides:
   # Deleting one of these loses what Cloudflare keeps no copy of, so it waits
   # for the deletion annotation.
   protect:
+    /accounts/{account_id}/dlp/document_fingerprints/{document_fingerprint_id}: Deleting this fingerprint deletes the document uploaded to it.
+    /accounts/{account_id}/ai-search/namespaces/{namespace}/instances/{id}: Deleting this instance deletes the items uploaded to it.
+    /accounts/{account_id}/artifacts/namespaces/{namespace}: Deleting this namespace deletes every repository in it.
+    /accounts/{account_id}/artifacts/namespaces/{namespace}/repos/{name}: Deleting this repository deletes its history.
     /accounts/{account_id}/vectorize/v2/indexes/{index_name}: Deleting this index deletes every vector in it.
     /accounts/{account_id}/workers/subdomain: Deleting the subdomain takes every Worker's workers.dev address offline, and another account may take the name.
     /zones/{zone_id}: Deleting this zone deletes its DNS records, rules, certificates and settings, and takes the domain off Cloudflare.
@@ -646,6 +716,9 @@ overrides:
   # Where a create's response keeps the new object's ID, when it is not "id"
   # (found by the live run).
   idFrom:
+    /accounts/{account_id}/artifacts/namespaces/{namespace}: namespace
+    /accounts/{account_id}/artifacts/namespaces/{namespace}/repos/{name}: name
+    /accounts/{account_id}/builds/workers/{script_tag}: script_tag
     # Named by the caller: the answers have no id.
     /accounts/{account_id}/vectorize/v2/indexes/{index_name}: name
     /accounts/{account_id}/custom_pages/assets/{asset_name}: name
@@ -680,11 +753,16 @@ overrides:
     /accounts/{account_id}/workers/scripts/{script_name}/secrets/{secret_name}: {path: "/accounts/{account_id}/workers/scripts/{script_name}/secrets", method: put}
     /accounts/{account_id}/workers/dispatch/namespaces/{dispatch_namespace}/scripts/{script_name}/secrets/{secret_name}: {path: "/accounts/{account_id}/workers/dispatch/namespaces/{dispatch_namespace}/scripts/{script_name}/secrets", method: put}
   paramFields:
+    # The body's account_id is the account to leave out.
+    /accounts/{account_id}/shares/{share_id}/excluded-recipients/{excluded_recipient_id}: {account_id: accountID}
     /accounts/{account_id}/workers/scripts/{script_name}/secrets/{secret_name}: {secret_name: name}
     /accounts/{account_id}/workers/dispatch/namespaces/{dispatch_namespace}/scripts/{script_name}/secrets/{secret_name}: {secret_name: name}
   # Sent but never read back as sent (the live run): a certificate is read
   # back re-encoded, a CSR and a version's module source not at all.
   writeOnly:
+    /accounts/{account_id}/builds/workers/{script_tag}: [previews_base_config.environment_variables, production_settings.environment_variables]
+    # The read answers the action; the entries have a list of their own.
+    /zones/{zone_id}/web3/hostnames/{identifier}/ipfs_universal_path/content_list: [entries]
     /accounts/{account_id}/workers/scripts/{script_name}/secrets/{secret_name}: [key_base64, key_jwk, text]
     /accounts/{account_id}/workers/dispatch/namespaces/{dispatch_namespace}/scripts/{script_name}/secrets/{secret_name}: [key_base64, key_jwk, text]
     # As the zone's job.
@@ -707,6 +785,8 @@ overrides:
   # Fields only the create takes: the PATCH refuses them (the live run:
   # D1 7400 "Unrecognized key 'name'"; Flagship 400 "Unrecognized keys").
   createOnly:
+    /accounts/{account_id}/ai-search/namespaces/{namespace}/instances/{id}: [hybrid_search_enabled, id, type]
+    /accounts/{account_id}/builds/workers/{script_tag}: [script_tag, git_repository.grant_id, git_repository.provider_account_id, git_repository.provider_account_name, git_repository.provider_type, git_repository.repo_id, git_repository.repo_name]
     # The update requests do not take these.
     /accounts/{account_id}/logpush/jobs/{job_id}: [dataset]
     /accounts/{account_id}/access/certificates/{certificate_id}: [certificate]
@@ -751,6 +831,9 @@ overrides:
   # The bulk POST .../api_gateway/operations takes an array; leaving it out
   # pairs the single-operation POST .../operations/item (overrides.creates).
   excludeOperationIdPrefixes:
+  # Moves an instance to another namespace; uploads a fingerprint's document.
+  - ai-search-move-instance
+  - dlp-document-fingerprints-upload
   # The PATCH of a list adds and removes items, and a Gateway rule's takes four
   # of its fields: both are updated with PUT.
   - zero-trust-lists-patch-zero-trust-list
@@ -769,6 +852,7 @@ overrides:
   # POST .../asset is the asset list (page, per_page); the upload is .../asset/new.
   - cloudforce-one-request-asset-list
   bodyField:
+    /accounts/{account_id}/triggers/{script_name}: triggers
     /zones/{zone_id}/cloud_connector/rules: rules
     /accounts/{account_id}/devices/policy/fallback_domains: domains
     /accounts/{account_id}/devices/policy/{policy_id}/fallback_domains: domains
@@ -812,6 +896,31 @@ hardBlocks:
     destination); the provider's resource has no read, update or delete.
 # What a user needs to know and the schema can't say.
 describe:
+  AiSearchInstance:
+    spec.id: An AiSearchNamespaceInstance in this instance's namespace reaches the same instance. Use one of the two. Deleting this object deletes the uploaded items, without waiting for the deletion annotation.
+  AiSearchNamespaceInstance:
+    spec.id: An AiSearchInstance with this ID reaches the same instance if it is in that kind's namespace. Use one of the two.
+  AccountResourceTagSet:
+    spec.resource_id: The ID of the resource that has the tags. Fixed once the object exists, as is resource_type.
+    spec.tags: Every tag the resource has. One that is not here is removed.
+  ArtifactsRepository:
+    spec.name: Fixed once the repository exists, as is everything else about it. Its token is saved with spec.writeSecretRef when it is made.
+  ShareExcludedRecipient:
+    spec.account_id: The account to leave out of the share. spec.accountID is the account that shares.
+  SpendPolicy:
+    spec.action: usage_block stops the product for the account at the threshold. notification sends an email.
+  Web3ContentList:
+    spec.entries: Every entry of the list. Compared only when the spec changes, as a read leaves the entries out. Do not use this kind beside Web3ContentListEntry objects.
+  WorkersBuildConfiguration:
+    spec.previews_base_config.environment_variables: Compared only when the spec changes, as Cloudflare never returns a secret's value. Fill a secret one's value through spec.secretRefs, under previews_base_config.environment_variables.NAME.value. Set a variable to null to remove it, with kubectl apply --server-side or kubectl replace. A plain kubectl apply or edit drops the null, and the variable stays.
+    spec.production_settings.environment_variables: Compared only when the spec changes, as Cloudflare never returns a secret's value. Fill a secret one's value through spec.secretRefs, under production_settings.environment_variables.NAME.value. Set a variable to null to remove it, with kubectl apply --server-side or kubectl replace. A plain kubectl apply or edit drops the null, and the variable stays.
+  WorkersEventTrigger:
+    spec.triggers: Every trigger of the script. One that is not here is removed.
+  WorkersIssueAutomation:
+    spec.policyId: Compared only when the spec changes, as are afterOccurrences and afterInactivitySeconds. Cloudflare answers them under other names.
+  ZoneResourceTagSet:
+    spec.resource_id: The ID of the resource that has the tags. Fixed once the object exists, as is resource_type.
+    spec.tags: Every tag the resource has. One that is not here is removed.
   ContainersApplication:
     spec.scheduling_policy: durable_object for an application whose Durable Objects start its containers, default for one Cloudflare schedules. Fixed once the application exists, as are its name, instances, image and the rest of its configuration. Give new ones with a rollout or a new object.
   SmartShield:
@@ -860,8 +969,8 @@ describe:
   OriginCaCertificate:
     spec.csr: A certificate signing request for a key you hold. Deleting the object revokes the certificate.
   PagesProject:
-    spec.deployment_configs.preview.env_vars: Compared only when the spec changes, as Cloudflare never returns a secret's value. Fill a secret_text value through spec.secretRefs, under deployment_configs.preview.env_vars.NAME.value. Set a variable to null to remove it.
-    spec.deployment_configs.production.env_vars: Compared only when the spec changes, as Cloudflare never returns a secret's value. Fill a secret_text value through spec.secretRefs, under deployment_configs.production.env_vars.NAME.value. Set a variable to null to remove it.
+    spec.deployment_configs.preview.env_vars: Compared only when the spec changes, as Cloudflare never returns a secret's value. Fill a secret_text value through spec.secretRefs, under deployment_configs.preview.env_vars.NAME.value. Set a variable to null to remove it, with kubectl apply --server-side or kubectl replace. A plain kubectl apply or edit drops the null, and the variable stays.
+    spec.deployment_configs.production.env_vars: Compared only when the spec changes, as Cloudflare never returns a secret's value. Fill a secret_text value through spec.secretRefs, under deployment_configs.production.env_vars.NAME.value. Set a variable to null to remove it, with kubectl apply --server-side or kubectl replace. A plain kubectl apply or edit drops the null, and the variable stays.
   R2Bucket:
     spec.jurisdiction: Fixed once the bucket exists. A domain or notification of the bucket needs the same one.
     spec.locationHint: Counts only when the bucket is made.

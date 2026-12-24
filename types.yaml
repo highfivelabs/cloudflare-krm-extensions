@@ -6768,12 +6768,6 @@ kinds:
     accountID: example-account-id
     scriptName: example-script-name
     schedules: []
-  serverFields:
-    errors: []
-    messages: []
-    result:
-      schedules: []
-    success: true
   readiness: fake
 - kind: WorkersCustomDomain
   group: workers.cloudflare.hfl.dev
@@ -10572,6 +10566,53 @@ kinds:
     last_complete: '2000-01-01T00:00:00Z'
     last_error: '2000-01-01T00:00:00Z'
   readiness: fake
+- kind: AccountResourceTagSet
+  group: account.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: accountresourcetagsets
+  shape: upsert
+  read:
+    method: GET
+    path: /accounts/{account_id}/tags
+    query:
+      resource_id: "{resource_id}"
+      resource_type: "{resource_type}"
+  update:
+    method: PUT
+    path: /accounts/{account_id}/tags
+  delete:
+    method: DELETE
+    path: /accounts/{account_id}/tags
+    query:
+      resource_id: "{resource_id}"
+      resource_type: "{resource_type}"
+  params:
+  - name: account_id
+    field: accountID
+  writeOnly:
+  - resource_id
+  - resource_type
+  envelope: result
+  terraform: []
+  sample:
+    accountID: example-account-id
+    resource_id: example-resource-id
+    resource_type: worker
+    tags:
+      team: payments
+  serverFields:
+    access_application_id: f174e90a-fafe-4643-bbbc-4a0ed4fc8415
+    etag: v1:RBNvo1WzZ4oRRq0W9-hkng
+    name: my-worker-script
+    navigation:
+      namespace_id: example-namespace-id
+      namespace_name: example-namespace-name
+      script_name: example-script-name
+    tags_updated_at: '2024-01-15T10:30:00Z'
+    type: access_application
+    worker_id: 3f72a691-44b3-4c11-8642-c18a88ddaa5e
+    zone_id: 023e105f4ecef8ad9ca31a8372d0c353
+  readiness: fake
 - kind: AddressBgpPrefix
   group: address.cloudflare.hfl.dev
   version: v1alpha1
@@ -10919,6 +10960,56 @@ kinds:
     modified_at: '2000-01-01T00:00:00Z'
     secret_preview: example-secret-preview
   readiness: fake
+- kind: AiSearchNamespaceInstance
+  group: ai.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: aisearchnamespaceinstances
+  shape: crud
+  create:
+    method: POST
+    path: /accounts/{account_id}/ai-search/namespaces/{namespace}/instances
+  read:
+    method: GET
+    path: /accounts/{account_id}/ai-search/namespaces/{namespace}/instances/{id}
+  update:
+    method: PUT
+    path: /accounts/{account_id}/ai-search/namespaces/{namespace}/instances/{id}
+  delete:
+    method: DELETE
+    path: /accounts/{account_id}/ai-search/namespaces/{namespace}/instances/{id}
+  params:
+  - name: account_id
+    field: accountID
+  - name: namespace
+    field: namespace
+  id:
+    param: id
+    from: id
+  writeOnly:
+  - chunk
+  createOnly:
+  - hybrid_search_enabled
+  - id
+  - type
+  envelope: result
+  terraform: []
+  sample:
+    accountID: example-account-id
+    namespace: example-namespace
+    id: my-ai-search
+  serverFields:
+    created_at: '2000-01-01T00:00:00Z'
+    created_by: example-created-by
+    enable: true
+    engine_version: 1
+    last_activity: '2000-01-01T00:00:00Z'
+    modified_at: '2000-01-01T00:00:00Z'
+    modified_by: example-modified-by
+    paused: true
+    public_endpoint_id: example-public-endpoint-id
+    status: example-status
+  protect: Deleting this instance deletes the items uploaded to it.
+  readiness: fake
 - kind: ApiShieldUserLabel
   group: api.cloudflare.hfl.dev
   version: v1alpha1
@@ -10955,6 +11046,79 @@ kinds:
     last_updated: '2014-01-01T05:20:00.12345Z'
     mapped_resources: {}
     source: user
+  readiness: fake
+- kind: ArtifactsNamespace
+  group: artifacts.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: artifactsnamespaces
+  shape: crud
+  create:
+    method: POST
+    path: /accounts/{account_id}/artifacts/namespaces
+  read:
+    method: GET
+    path: /accounts/{account_id}/artifacts/namespaces/{namespace}
+  delete:
+    method: DELETE
+    path: /accounts/{account_id}/artifacts/namespaces/{namespace}
+  params:
+  - name: account_id
+    field: accountID
+  id:
+    param: namespace
+    from: namespace
+  envelope: result
+  terraform: []
+  sample:
+    accountID: example-account-id
+    namespace: builds
+    jurisdiction: unrestricted
+  serverFields:
+    created_at: '2000-01-01T00:00:00Z'
+    repo_count: 1
+    updated_at: '2000-01-01T00:00:00Z'
+  protect: Deleting this namespace deletes every repository in it.
+  readiness: fake
+- kind: ArtifactsRepository
+  group: artifacts.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: artifactsrepositories
+  shape: crud
+  create:
+    method: POST
+    path: /accounts/{account_id}/artifacts/namespaces/{namespace}/repos
+  read:
+    method: GET
+    path: /accounts/{account_id}/artifacts/namespaces/{namespace}/repos/{name}
+  delete:
+    method: DELETE
+    path: /accounts/{account_id}/artifacts/namespaces/{namespace}/repos/{name}
+  params:
+  - name: account_id
+    field: accountID
+  - name: namespace
+    field: namespace
+  id:
+    param: name
+    from: name
+  envelope: result
+  terraform: []
+  sample:
+    accountID: example-account-id
+    namespace: example-namespace
+    name: website
+    default_branch: main
+    description: The website's source
+  serverFields:
+    created_at: '2000-01-01T00:00:00Z'
+    id: example-id
+    last_push_at: '2000-01-01T00:00:00Z'
+    remote: example-remote
+    source: example-source
+    updated_at: '2000-01-01T00:00:00Z'
+  secretOutputs:
+  - token
+  protect: Deleting this repository deletes its history.
   readiness: fake
 - kind: BuildsDeployHook
   group: builds.cloudflare.hfl.dev
@@ -11128,6 +11292,37 @@ kinds:
       ip_count: 2
   serverFields:
     created_on: '2026-09-01T12:00:00Z'
+  readiness: fake
+- kind: EmailDmarcReporting
+  group: email.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: emaildmarcreportings
+  shape: settings
+  read:
+    method: GET
+    path: /zones/{zone_id}/email/auth/dmarc-reports
+  update:
+    method: PATCH
+    path: /zones/{zone_id}/email/auth/dmarc-reports
+  params:
+  - name: zone_id
+    field: zoneID
+  envelope: result
+  terraform: []
+  sample:
+    zoneID: example-zone-id
+    enabled: true
+  serverFields:
+    approved_sources: []
+    created: '2024-01-15T10:30:00.12345Z'
+    created_at: '2024-01-15T10:30:00.12345Z'
+    modified: '2024-01-15T11:45:00.12345Z'
+    modified_at: '2024-01-15T11:45:00.12345Z'
+    records: {}
+    rua_prefix: 9233c80fc89f43e3a7b749605f651868
+    status: missing-dmarc-report
+    tag: 023e105f4ecef8ad9ca31a8372d0c353
+    zone_id: 023e105f4ecef8ad9ca31a8372d0c353
   readiness: fake
 - kind: EmailDomain
   group: email.cloudflare.hfl.dev
@@ -11447,6 +11642,29 @@ kinds:
     region: us-east-1
     updatedAt: '2000-01-01T00:00:00Z'
   readiness: fake
+- kind: ImageTransformationFlow
+  group: image.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: imagetransformationflows
+  shape: settings
+  read:
+    method: GET
+    path: /zones/{zone_id}/images/v1/flows
+  update:
+    method: PUT
+    path: /zones/{zone_id}/images/v1/flows
+  params:
+  - name: zone_id
+    field: zoneID
+  envelope: result
+  terraform: []
+  sample:
+    zoneID: example-zone-id
+    version: 2
+    flows: []
+  serverFields:
+    etag: example-etag
+  readiness: fake
 - kind: IntelSinkhole
   group: intel.cloudflare.hfl.dev
   version: v1alpha1
@@ -11481,6 +11699,43 @@ kinds:
     account_tag: example-account-tag
     created_on: '2000-01-01T00:00:00Z'
     modified_on: '2000-01-01T00:00:00Z'
+  readiness: fake
+- kind: IntelSinkholeIngress
+  group: intel.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: intelsinkholeingresses
+  shape: crud
+  create:
+    method: POST
+    path: /zones/{zone_id}/intel/sinkholes/{sinkhole_id}/ingresses
+  read:
+    method: GET
+    path: /zones/{zone_id}/intel/sinkholes/{sinkhole_id}/ingresses/{ingress_id}
+  update:
+    method: PUT
+    path: /zones/{zone_id}/intel/sinkholes/{sinkhole_id}/ingresses/{ingress_id}
+  delete:
+    method: DELETE
+    path: /zones/{zone_id}/intel/sinkholes/{sinkhole_id}/ingresses/{ingress_id}
+  params:
+  - name: zone_id
+    field: zoneID
+  - name: sinkhole_id
+    field: sinkholeID
+  id:
+    param: ingress_id
+    from: id
+  envelope: result
+  terraform: []
+  sample:
+    zoneID: example-zone-id
+    sinkholeID: example-sinkhole-id
+    cidr: 192.0.2.0/24
+  serverFields:
+    created_on: '2000-01-01T00:00:00Z'
+    modified_on: '2000-01-01T00:00:00Z'
+    sinkhole_id: example-sinkhole-id
+    zone_tag: example-zone-tag
   readiness: fake
 - kind: K2Stream
   group: k2.cloudflare.hfl.dev
@@ -12162,6 +12417,38 @@ kinds:
   serverFields:
     operation_id: f174e90a-fafe-4643-bbbc-4a0ed4fc8415
   readiness: fake
+- kind: ShareExcludedRecipient
+  group: share.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: shareexcludedrecipients
+  shape: crud
+  create:
+    method: POST
+    path: /accounts/{account_id}/shares/{share_id}/excluded-recipients
+  read:
+    method: GET
+    path: /accounts/{account_id}/shares/{share_id}/excluded-recipients/{excluded_recipient_id}
+  delete:
+    method: DELETE
+    path: /accounts/{account_id}/shares/{share_id}/excluded-recipients/{excluded_recipient_id}
+  params:
+  - name: account_id
+    field: accountID
+  - name: share_id
+    field: shareID
+  id:
+    param: excluded_recipient_id
+    from: id
+  envelope: result
+  terraform: []
+  sample:
+    accountID: example-account-id
+    shareID: example-share-id
+    account_id: 023e105f4ecef8ad9ca31a8372d0c353
+  serverFields:
+    created: '2023-09-21T18:56:32.624632Z'
+    modified: '2023-09-21T18:56:32.624632Z'
+  readiness: fake
 - kind: SmartShield
   group: smart.cloudflare.hfl.dev
   version: v1alpha1
@@ -12221,6 +12508,59 @@ kinds:
     failure_reason: example-failure-reason
     modified_on: '2014-01-01T05:20:00.12345Z'
     status: healthy
+  readiness: fake
+- kind: SpendPolicy
+  group: spend.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: spendpolicies
+  shape: crud
+  create:
+    method: POST
+    path: /accounts/{account_id}/billing/spend-policies
+  read:
+    method: GET
+    path: /accounts/{account_id}/billing/spend-policies/{policy_id}
+  update:
+    method: PUT
+    path: /accounts/{account_id}/billing/spend-policies/{policy_id}
+    headers:
+      If-Match: "{current.version}"
+  delete:
+    method: DELETE
+    path: /accounts/{account_id}/billing/spend-policies/{policy_id}
+    headers:
+      If-Match: "{current.version}"
+  params:
+  - name: account_id
+    field: accountID
+  id:
+    param: policy_id
+    from: id
+  envelope: result
+  terraform: []
+  sample:
+    accountID: example-account-id
+    name: Workers monthly limit
+    product_id: workers
+    enabled: true
+    threshold_cents: 50000
+    action: notification
+    notification_email: billing@example.com
+  serverFields:
+    account_id: 1234567
+    current_state:
+      status: disabled
+      billing_period_start: example-billing-period-start
+      billing_period_end: example-billing-period-end
+      balance_cents: 1
+      evaluated_at: example-evaluated-at
+      enforcement:
+        desired_state: active
+        delivery_status: pending
+        desired_generation: 1
+        applied_generation: 1
+        expires_at: example-expires-at
+    version: 1
   readiness: fake
 - kind: SqlPipeline
   group: sql.cloudflare.hfl.dev
@@ -12290,6 +12630,34 @@ kinds:
     modified_on: '2022-11-15T18:25:44.442097Z'
   protect: Deleting this index deletes every vector in it.
   readiness: fake
+- kind: Web3ContentList
+  group: web3.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: web3contentlists
+  shape: settings
+  read:
+    method: GET
+    path: /zones/{zone_id}/web3/hostnames/{identifier}/ipfs_universal_path/content_list
+  update:
+    method: PUT
+    path: /zones/{zone_id}/web3/hostnames/{identifier}/ipfs_universal_path/content_list
+  params:
+  - name: zone_id
+    field: zoneID
+  - name: identifier
+    field: identifier
+  writeOnly:
+  - entries
+  envelope: result
+  terraform: []
+  sample:
+    zoneID: example-zone-id
+    identifier: example-identifier
+    action: block
+    entries:
+    - type: cid
+      content: QmPZ9gcCEpqKTo6aq61g2nXGUhM4iCL3ewB6LDXZCtioEB
+  readiness: fake
 - kind: Web3ContentListEntry
   group: web3.cloudflare.hfl.dev
   version: v1alpha1
@@ -12325,6 +12693,48 @@ kinds:
   serverFields:
     created_on: '2014-01-01T05:20:00.12345Z'
     modified_on: '2014-01-01T05:20:00.12345Z'
+  readiness: fake
+- kind: WorkerPreview
+  group: worker.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: workerpreviews
+  shape: crud
+  create:
+    method: POST
+    path: /accounts/{account_id}/workers/workers/{worker_id}/previews
+  read:
+    method: GET
+    path: /accounts/{account_id}/workers/workers/{worker_id}/previews/{preview_id}
+  update:
+    method: PATCH
+    path: /accounts/{account_id}/workers/workers/{worker_id}/previews/{preview_id}
+  delete:
+    method: DELETE
+    path: /accounts/{account_id}/workers/workers/{worker_id}/previews/{preview_id}
+  params:
+  - name: account_id
+    field: accountID
+  - name: worker_id
+    field: workerID
+  id:
+    param: preview_id
+    from: id
+  envelope: result
+  terraform: []
+  sample:
+    accountID: example-account-id
+    workerID: example-worker-id
+    logpush: false
+    name: feature/my-branch
+    observability: {}
+    tags: []
+    tail_consumers: []
+  serverFields:
+    created_on: '2000-01-01T00:00:00Z'
+    deployed_on: '2000-01-01T00:00:00Z'
+    slug: feature-my-branch
+    updated_on: '2000-01-01T00:00:00Z'
+    urls: []
   readiness: fake
 - kind: WorkersAccountConfiguration
   group: workers.cloudflare.hfl.dev
@@ -12371,6 +12781,97 @@ kinds:
     subdomain: my-subdomain
   protect: Deleting the subdomain takes every Worker's workers.dev address offline, and another account may take the name.
   readiness: fake
+- kind: WorkersBuildConfiguration
+  group: workers.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: workersbuildconfigurations
+  shape: crud
+  create:
+    method: POST
+    path: /accounts/{account_id}/builds/workers
+  read:
+    method: GET
+    path: /accounts/{account_id}/builds/workers/{script_tag}
+  update:
+    method: PATCH
+    path: /accounts/{account_id}/builds/workers/{script_tag}
+  delete:
+    method: DELETE
+    path: /accounts/{account_id}/builds/workers/{script_tag}
+  params:
+  - name: account_id
+    field: accountID
+  id:
+    param: script_tag
+    from: script_tag
+  writeOnly:
+  - previews_base_config.environment_variables
+  - production_settings.environment_variables
+  createOnly:
+  - git_repository.grant_id
+  - git_repository.provider_account_id
+  - git_repository.provider_account_name
+  - git_repository.provider_type
+  - git_repository.repo_id
+  - git_repository.repo_name
+  - script_tag
+  envelope: result
+  terraform: []
+  sample:
+    accountID: example-account-id
+    script_tag: 0123456789abcdef0123456789abcdef
+    git_repository:
+      branch: main
+      provider_account_id: cloudflare
+      provider_account_name: Cloudflare
+      provider_type: github
+      repo_id: workers-sdk
+      repo_name: workers-sdk
+    production_settings:
+      build_command: npm run build
+      deploy_command: npx wrangler deploy
+      build_token_uuid: example-build-token-uuid
+    previews_enabled: false
+    previews_base_config:
+      build_command: npm run build
+      deploy_command: npx wrangler deploy
+      build_token_uuid: example-build-token-uuid
+  readiness: fake
+  secretOutputs:
+  - previews_base_config.environment_variables
+  - production_settings.environment_variables
+- kind: WorkersEventTrigger
+  group: workers.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: workerseventtriggers
+  shape: upsert
+  read:
+    method: GET
+    path: /accounts/{account_id}/triggers/{script_name}
+  update:
+    method: PUT
+    path: /accounts/{account_id}/triggers/{script_name}
+  delete:
+    method: DELETE
+    path: /accounts/{account_id}/triggers/{script_name}
+  params:
+  - name: account_id
+    field: accountID
+  - name: script_name
+    field: scriptName
+  envelope: result/triggers
+  bodyField: triggers
+  terraform: []
+  sample:
+    accountID: example-account-id
+    scriptName: example-script-name
+    triggers:
+    - type: example.created
+      targets:
+      - type: workflow
+        script_name: checkout
+        workflow_name: fulfil
+  readiness: fake
 - kind: WorkersForPlatformsScriptSecret
   group: workers.cloudflare.hfl.dev
   version: v1alpha1
@@ -12407,6 +12908,54 @@ kinds:
     scriptName: example-script-name
     name: API_KEY
     type: secret_text
+  readiness: fake
+- kind: WorkersIssueAutomation
+  group: workers.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: workersissueautomations
+  shape: crud
+  create:
+    method: POST
+    path: /accounts/{account_id}/workers/observability/issues/automations
+  read:
+    method: GET
+    path: /accounts/{account_id}/workers/observability/issues/automations/{automationId}
+  update:
+    method: PUT
+    path: /accounts/{account_id}/workers/observability/issues/automations/{automationId}
+  delete:
+    method: DELETE
+    path: /accounts/{account_id}/workers/observability/issues/automations/{automationId}
+  params:
+  - name: account_id
+    field: accountID
+  id:
+    param: automationId
+    from: id
+  writeOnly:
+  - afterInactivitySeconds
+  - afterOccurrences
+  - policyId
+  envelope: result/automation
+  terraform: []
+  sample:
+    accountID: example-account-id
+    policyId: example-policy-id
+    name: Page on ten
+    enabled: true
+    afterOccurrences: 10
+  serverFields:
+    ansPolicyId: example-ansPolicyId
+    created: 1
+    createdByUserId: example-createdByUserId
+    inactivitySeconds: 1
+    revision: 1
+    scope: account
+    serviceType: example-serviceType
+    threshold: 1
+    triggerType: occurrence_threshold
+    updated: 1
+    updatedByUserId: example-updatedByUserId
   readiness: fake
 - kind: WorkersObservabilityQuery
   group: workers.cloudflare.hfl.dev
@@ -12801,6 +13350,35 @@ kinds:
       china_network: false
       client_certificate_forwarding: true
   readiness: fake
+- kind: ZeroTrustCloudflareSourceSubnet
+  group: zerotrust.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: zerotrustcloudflaresourcesubnets
+  shape: settings
+  read:
+    method: GET
+    path: /accounts/{account_id}/zerotrust/subnets/cloudflare_source/{address_family}
+  update:
+    method: PATCH
+    path: /accounts/{account_id}/zerotrust/subnets/cloudflare_source/{address_family}
+  params:
+  - name: account_id
+    field: accountID
+  - name: address_family
+    field: addressFamily
+  envelope: result
+  terraform: []
+  sample:
+    accountID: example-account-id
+    addressFamily: example-address-family
+    comment: example-comment
+  serverFields:
+    capacity: {}
+    created_at: '2021-01-25T18:22:34.317854Z'
+    deleted_at: '2009-11-10T23:00:00Z'
+    is_default_network: false
+    subnet_type: cloudflare_source
+  readiness: fake
 - kind: ZeroTrustDlpCustomPromptTopic
   group: zerotrust.cloudflare.hfl.dev
   version: v1alpha1
@@ -12836,6 +13414,44 @@ kinds:
   serverFields:
     created_at: '2000-01-01T00:00:00Z'
     updated_at: '2000-01-01T00:00:00Z'
+  readiness: fake
+- kind: ZeroTrustDlpDocumentFingerprint
+  group: zerotrust.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: zerotrustdlpdocumentfingerprints
+  shape: crud
+  create:
+    method: POST
+    path: /accounts/{account_id}/dlp/document_fingerprints
+  read:
+    method: GET
+    path: /accounts/{account_id}/dlp/document_fingerprints/{document_fingerprint_id}
+  update:
+    method: POST
+    path: /accounts/{account_id}/dlp/document_fingerprints/{document_fingerprint_id}
+  delete:
+    method: DELETE
+    path: /accounts/{account_id}/dlp/document_fingerprints/{document_fingerprint_id}
+  params:
+  - name: account_id
+    field: accountID
+  id:
+    param: document_fingerprint_id
+    from: id
+  envelope: result
+  terraform: []
+  sample:
+    accountID: example-account-id
+    name: offer-letter
+    match_percent: 80
+  serverFields:
+    created_at: '2000-01-01T00:00:00Z'
+    entry_id: 00000000-0000-0000-0000-000000000000
+    file_name: example-file-name
+    status: empty
+    updated_at: '2000-01-01T00:00:00Z'
+    version: 1
+  protect: Deleting this fingerprint deletes the document uploaded to it.
   readiness: fake
 - kind: ZeroTrustDlpEmailRule
   group: zerotrust.cloudflare.hfl.dev
@@ -12910,6 +13526,61 @@ kinds:
       entry_count: 3
     updated_at: '2000-01-01T00:00:00Z'
   readiness: fake
+- kind: ZeroTrustGatewayAppReviewStatus
+  group: zerotrust.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: zerotrustgatewayappreviewstatuses
+  shape: settings
+  read:
+    method: GET
+    path: /accounts/{account_id}/gateway/apps/review_status
+  update:
+    method: PUT
+    path: /accounts/{account_id}/gateway/apps/review_status
+  params:
+  - name: account_id
+    field: accountID
+  envelope: result
+  terraform: []
+  sample:
+    accountID: example-account-id
+    approved_apps: []
+    unapproved_apps: []
+    in_review_apps: []
+  serverFields:
+    created_at: '2014-01-01T05:20:00.12345Z'
+    updated_at: '2014-01-01T05:20:00.12345Z'
+  readiness: fake
+- kind: ZeroTrustInitialResolvedIpSubnet
+  group: zerotrust.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: zerotrustinitialresolvedipsubnets
+  shape: settings
+  read:
+    method: GET
+    path: /accounts/{account_id}/zerotrust/subnets/initial_resolved_ip/{address_family}
+  update:
+    method: PUT
+    path: /accounts/{account_id}/zerotrust/subnets/initial_resolved_ip/{address_family}
+  params:
+  - name: account_id
+    field: accountID
+  - name: address_family
+    field: addressFamily
+  envelope: result
+  terraform: []
+  sample:
+    accountID: example-account-id
+    addressFamily: example-address-family
+    name: initial-resolved
+    network: 100.80.0.0/16
+  serverFields:
+    capacity: {}
+    created_at: '2021-01-25T18:22:34.317854Z'
+    deleted_at: '2009-11-10T23:00:00Z'
+    is_default_network: false
+    subnet_type: cloudflare_source
+  readiness: fake
 - kind: ZeroTrustOrganizationDohConfiguration
   group: zerotrust.cloudflare.hfl.dev
   version: v1alpha1
@@ -12967,6 +13638,77 @@ kinds:
   sample:
     accountID: example-account-id
     region_key: eu
+  readiness: fake
+- kind: ZeroTrustSshLogSettings
+  group: zerotrust.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: zerotrustsshlogsettingses
+  shape: settings
+  read:
+    method: GET
+    path: /accounts/{account_id}/gateway/audit_ssh_settings
+  update:
+    method: PUT
+    path: /accounts/{account_id}/gateway/audit_ssh_settings
+  params:
+  - name: account_id
+    field: accountID
+  envelope: result
+  terraform: []
+  sample:
+    accountID: example-account-id
+    public_key: 1pyl6I1tL7xfJuFYVzXlUW8uXXlpxegHXBzGCBKaSFA=
+  serverFields:
+    created_at: '2014-01-01T05:20:00.12345Z'
+    seed_id: f174e90a-fafe-4643-bbbc-4a0ed4fc8415
+    updated_at: '2014-01-01T05:20:00.12345Z'
+  readiness: fake
+- kind: ZoneResourceTagSet
+  group: zone.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: zoneresourcetagsets
+  shape: upsert
+  read:
+    method: GET
+    path: /zones/{zone_id}/tags
+    query:
+      resource_id: "{resource_id}"
+      resource_type: "{resource_type}"
+  update:
+    method: PUT
+    path: /zones/{zone_id}/tags
+  delete:
+    method: DELETE
+    path: /zones/{zone_id}/tags
+    query:
+      resource_id: "{resource_id}"
+      resource_type: "{resource_type}"
+  params:
+  - name: zone_id
+    field: zoneID
+  writeOnly:
+  - resource_id
+  - resource_type
+  envelope: result
+  terraform: []
+  sample:
+    zoneID: example-zone-id
+    resource_id: example-resource-id
+    resource_type: dns_record
+    tags:
+      team: payments
+  serverFields:
+    access_application_id: f174e90a-fafe-4643-bbbc-4a0ed4fc8415
+    etag: v1:RBNvo1WzZ4oRRq0W9-hkng
+    name: my-worker-script
+    navigation:
+      namespace_id: example-namespace-id
+      namespace_name: example-namespace-name
+      script_name: example-script-name
+    tags_updated_at: '2024-01-15T10:30:00Z'
+    type: access_application
+    worker_id: 3f72a691-44b3-4c11-8642-c18a88ddaa5e
+    zone_id: 023e105f4ecef8ad9ca31a8372d0c353
   readiness: fake
 - kind: AuthenticatedOriginPulls
   group: authenticated.cloudflare.hfl.dev
