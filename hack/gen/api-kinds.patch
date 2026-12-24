@@ -93,8 +93,8 @@
              if req in bprops and req not in sample:
                  sample[req] = sample_value(sp, req, bprops[req])
 +        for field, value in (api_samples.get(item) or {}).items():
-+            if field not in bprops:
-+                sys.exit(f"overrides.apiSamples: {item} has no body field {field}")
++            if field not in bprops and field not in {p["field"] for p in params}:
++                sys.exit(f"overrides.apiSamples: {item} has no field {field}")
 +            if value is None:  # left out
 +                sample.pop(field, None)
 +            else:

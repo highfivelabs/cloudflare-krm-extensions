@@ -11267,6 +11267,263 @@ kinds:
     external_script_id: 0123456789abcdef0123456789abcdef
     modified_on: '2000-01-01T00:00:00Z'
   readiness: fake
+- kind: CloudforceOneAccountGroup
+  group: cloudforce.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: cloudforceoneaccountgroups
+  shape: crud
+  create:
+    method: POST
+    path: /accounts/{account_id}/cloudforce-one/events/dataset/-/groups
+  read:
+    method: GET
+    path: /accounts/{account_id}/cloudforce-one/events/dataset/-/groups/{group_id}
+  update:
+    method: PUT
+    path: /accounts/{account_id}/cloudforce-one/events/dataset/-/groups/{group_id}
+  delete:
+    method: DELETE
+    path: /accounts/{account_id}/cloudforce-one/events/dataset/-/groups/{group_id}
+  params:
+  - name: account_id
+    field: accountID
+  id:
+    param: group_id
+    from: uuid
+  terraform: []
+  sample:
+    accountID: example-account-id
+    name: subsidiaries
+    description: Accounts of our subsidiaries
+  serverFields:
+    createdAt: '2022-04-01T00:00:00Z'
+    members: []
+    updatedAt: '2022-04-01T00:00:00Z'
+  protect: Deleting this group removes the list of accounts in it.
+  readiness: fake
+- kind: CloudforceOneCollection
+  group: cloudforce.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: cloudforceonecollections
+  shape: crud
+  create:
+    method: POST
+    path: /accounts/{account_id}/cloudforce-one/v2/collections
+  read:
+    method: GET
+    path: /accounts/{account_id}/cloudforce-one/v2/collections/{collection_id}
+  update:
+    method: PATCH
+    path: /accounts/{account_id}/cloudforce-one/v2/collections/{collection_id}
+  delete:
+    method: DELETE
+    path: /accounts/{account_id}/cloudforce-one/v2/collections/{collection_id}
+  params:
+  - name: account_id
+    field: accountID
+  id:
+    param: collection_id
+    from: id
+  writeOnly:
+  - description
+  - project_id
+  - rows
+  - tags
+  createOnly:
+  - columns
+  - description
+  - project_id
+  - rows
+  - tags
+  envelope: result
+  terraform: []
+  sample:
+    accountID: example-account-id
+    name: watched_domains
+    columns:
+    - name: domain
+      type: text
+  serverFields:
+    created_at: example-created-at
+    created_by: example-created-by
+    item_count: 1
+    status: example-status
+    updated_at: example-updated-at
+  protect: Deleting this collection deletes every item in it.
+  readiness: fake
+- kind: CloudforceOneRule
+  group: cloudforce.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: cloudforceonerules
+  shape: crud
+  create:
+    method: POST
+    path: /accounts/{account_id}/cloudforce-one/rules
+  read:
+    method: GET
+    path: /accounts/{account_id}/cloudforce-one/rules/{id}
+  update:
+    method: PUT
+    path: /accounts/{account_id}/cloudforce-one/rules/{id}
+  delete:
+    method: DELETE
+    path: /accounts/{account_id}/cloudforce-one/rules/{id}
+  params:
+  - name: account_id
+    field: accountID
+  id:
+    param: id
+    from: id
+  writeOnly:
+  - commit_message
+  terraform: []
+  sample:
+    accountID: example-account-id
+    name: block-miners
+    path: yara/workers
+    content: "rule miner { strings: $a = \"coinhive\" condition: $a }"
+    enabled: true
+  serverFields:
+    created_at: 1679529600000
+    created_by: user@example.com
+    pending_approval_id: 1
+    pending_change:
+      approval_id: 12345
+      type: update
+      requested_at: 1679529600000
+      requested_by: user@example.com
+    structured_source: example-structured-source
+    updated_at: 1679529600000
+    updated_by: user@example.com
+  readiness: fake
+- kind: CloudforceOneTakedownLetterTemplate
+  group: cloudforce.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: cloudforceonetakedownlettertemplates
+  shape: crud
+  create:
+    method: POST
+    path: /accounts/{account_id}/cloudforce-one/v2/brand-protection/letter/templates
+  read:
+    method: GET
+    path: /accounts/{account_id}/cloudforce-one/v2/brand-protection/letter/templates/{template_id}
+  update:
+    method: PUT
+    path: /accounts/{account_id}/cloudforce-one/v2/brand-protection/letter/templates/{template_id}
+  delete:
+    method: DELETE
+    path: /accounts/{account_id}/cloudforce-one/v2/brand-protection/letter/templates/{template_id}
+  params:
+  - name: account_id
+    field: accountID
+  id:
+    param: template_id
+    from: id
+  terraform: []
+  sample:
+    accountID: example-account-id
+    name: first-notice
+    category: trademark
+    body: Please take down {{domain}}.
+  serverFields:
+    createdAt: example-createdAt
+    source: system
+    updatedAt: example-updatedAt
+  readiness: fake
+- kind: CloudforceOneThreatSignalsFeedSkillSet
+  group: cloudforce.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: cloudforceonethreatsignalsfeedskillsets
+  shape: settings
+  read:
+    method: GET
+    path: /accounts/{account_id}/cloudforce-one/v2/threat-signals/feeds/{feed_id}/skills
+  update:
+    method: PUT
+    path: /accounts/{account_id}/cloudforce-one/v2/threat-signals/feeds/{feed_id}/skills
+  params:
+  - name: account_id
+    field: accountID
+  - name: feed_id
+    field: feedID
+  writeOnly:
+  - skill_ids
+  envelope: result
+  terraform: []
+  sample:
+    accountID: example-account-id
+    feedID: example-feed-id
+    skill_ids:
+    - 6c1c2a4e-1f0b-4e0e-9a53-6b2f6f0a7c11
+  serverFields:
+    feed_id: 00000000-0000-0000-0000-000000000000
+    skills: []
+  readiness: fake
+- kind: CloudforceOneThreatSignalsSkill
+  group: cloudforce.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: cloudforceonethreatsignalsskills
+  shape: crud
+  create:
+    method: POST
+    path: /accounts/{account_id}/cloudforce-one/v2/threat-signals/skills
+  read:
+    method: GET
+    path: /accounts/{account_id}/cloudforce-one/v2/threat-signals/skills/{skill_id}
+  update:
+    method: PATCH
+    path: /accounts/{account_id}/cloudforce-one/v2/threat-signals/skills/{skill_id}
+  delete:
+    method: DELETE
+    path: /accounts/{account_id}/cloudforce-one/v2/threat-signals/skills/{skill_id}
+  params:
+  - name: account_id
+    field: accountID
+  id:
+    param: skill_id
+    from: id
+  createOnly:
+  - type
+  envelope: result
+  terraform: []
+  sample:
+    accountID: example-account-id
+    name: sector-summary
+    prompt: Summarize what matters to a retailer.
+    output_schema: "{\"type\": \"object\"}"
+  serverFields:
+    config: example-config
+    created_at: example-created-at
+    is_active: 1
+    source: default
+    updated_at: example-updated-at
+  readiness: fake
+- kind: CloudforceOneThreatSignalsTagCategorySet
+  group: cloudforce.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: cloudforceonethreatsignalstagcategorysets
+  shape: settings
+  read:
+    method: GET
+    path: /accounts/{account_id}/cloudforce-one/v2/threat-signals/skills/{skill_id}/tag-categories
+  update:
+    method: PUT
+    path: /accounts/{account_id}/cloudforce-one/v2/threat-signals/skills/{skill_id}/tag-categories
+  params:
+  - name: account_id
+    field: accountID
+  - name: skill_id
+    field: skillID
+  envelope: result
+  terraform: []
+  sample:
+    accountID: example-account-id
+    skillID: default-tagging-skill
+    category_uuids:
+    - 6c1c2a4e-1f0b-4e0e-9a53-6b2f6f0a7c11
+  serverFields:
+    skill_id: default-tagging-skill
+  readiness: fake
 - kind: CniConfiguration
   group: cni.cloudflare.hfl.dev
   version: v1alpha1

@@ -63,10 +63,17 @@ resources:
 - certificate.cloudflare.hfl.dev_certificatepacks.yaml
 - client.cloudflare.hfl.dev_clientcertificates.yaml
 - cloud.cloudflare.hfl.dev_cloudconnectorruleses.yaml
+- cloudforce.cloudflare.hfl.dev_cloudforceoneaccountgroups.yaml
+- cloudforce.cloudflare.hfl.dev_cloudforceonecollections.yaml
 - cloudforce.cloudflare.hfl.dev_cloudforceonerequestassets.yaml
 - cloudforce.cloudflare.hfl.dev_cloudforceonerequestmessages.yaml
 - cloudforce.cloudflare.hfl.dev_cloudforceonerequestpriorities.yaml
 - cloudforce.cloudflare.hfl.dev_cloudforceonerequests.yaml
+- cloudforce.cloudflare.hfl.dev_cloudforceonerules.yaml
+- cloudforce.cloudflare.hfl.dev_cloudforceonetakedownlettertemplates.yaml
+- cloudforce.cloudflare.hfl.dev_cloudforceonethreatsignalsfeedskillsets.yaml
+- cloudforce.cloudflare.hfl.dev_cloudforceonethreatsignalsskills.yaml
+- cloudforce.cloudflare.hfl.dev_cloudforceonethreatsignalstagcategorysets.yaml
 - cni.cloudflare.hfl.dev_cniconfigurations.yaml
 - connectivity.cloudflare.hfl.dev_connectivitydirectoryservices.yaml
 - containers.cloudflare.hfl.dev_containersapplications.yaml

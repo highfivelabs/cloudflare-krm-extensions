@@ -5,7 +5,10 @@ package extensions
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
+	"net/http"
+	"path"
 	"slices"
 	"strings"
 	"testing"
@@ -312,4 +315,83 @@ func TestBGPKeyStaysOutOfStatusAfterAnUpdate(t *testing.T) {
 			t.Errorf("%s: the key is in the status: %s", kind, st)
 		}
 	}
+}
+
+// Cloudflare holds some rules for approval and answers no rule for them. The
+// object says so, and asks the reviewers once.
+func TestRuleWaitsForApproval(t *testing.T) {
+	const made = "0f8fad5b-d9cb-469f-a165-70867728950e"
+	h := newHarness(t, "CloudforceOneRule")
+	var approvals []map[string]any
+	held, exists := true, false
+	h.serve = func(w http.ResponseWriter, req *http.Request) bool {
+		code, answer := http.StatusOK, any(nil)
+		switch q := req.URL.Query(); {
+		case strings.HasSuffix(req.URL.Path, "/approvals"):
+			if q.Get("status") != "all" {
+				t.Errorf("approvals read with %s", req.URL.RawQuery)
+			}
+			found := []map[string]any{}
+			for _, a := range approvals {
+				if (q.Get("change_type") == "" || a["change_type"] == q.Get("change_type")) && (q.Get("rule_id") == "" || a["rule_id"] == q.Get("rule_id")) {
+					found = append(found, a)
+				}
+			}
+			answer = map[string]any{"approvals": found, "total": len(found)}
+		case held && (req.Method == http.MethodPost || req.Method == http.MethodPut):
+			change, id := "create", ""
+			if req.Method == http.MethodPut {
+				change, id = "update", path.Base(req.URL.Path)
+			}
+			n := len(approvals) + 1
+			approvals = append(approvals, map[string]any{"id": n, "status": "pending", "change_type": change, "rule_id": id, "rule_name": "block-miners",
+				"proposed_changes": map[string]any{"type": change, "id": made}})
+			code, answer = http.StatusAccepted, map[string]any{"approval_id": n, "message": "pending"}
+		case strings.HasSuffix(req.URL.Path, made) && exists:
+			answer = map[string]any{"id": made}
+		default:
+			return false
+		}
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(code)
+		if err := json.NewEncoder(w).Encode(answer); err != nil {
+			t.Error(err)
+		}
+		return true
+	}
+	asked := func(want int) {
+		t.Helper()
+		if len(approvals) != want {
+			t.Errorf("asked %d times, not %d", len(approvals), want)
+		}
+	}
+	h.create(h.object("held"))
+	h.fails("held", "no \"id\"")
+	h.fails("held", "create waits for approval 1")
+	h.fails("held", "create waits for approval 1")
+	approvals[0]["status"] = "rejected"
+	h.fails("held", "create was rejected")
+	asked(1)
+	approvals[0]["status"], exists = "approved", true
+	h.fails("held", "krm.hfl.dev/adopt-id: "+made)
+	asked(1)
+
+	// A rule applied at once, and a later change to it that is held.
+	approvals, held = nil, false
+	h.create(h.object("rule"))
+	h.sync("rule")
+	held = true
+	o := h.get("rule")
+	o.Object["spec"].(map[string]any)["enabled"] = false
+	if err := h.client.Update(context.Background(), o); err != nil {
+		t.Fatal(err)
+	}
+	h.reconcile("rule")
+	asked(1)
+	h.fails("rule", "update waits for approval 1")
+	approvals[0]["status"] = "cancelled"
+	h.fails("rule", "update was cancelled")
+	asked(1)
+	approvals[0]["status"], held = "approved", false
+	h.sync("rule")
 }

@@ -7,6 +7,7 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
+	"fmt"
 	"io"
 	"net/http"
 	"net/http/httptest"
@@ -43,6 +44,8 @@ type harness struct {
 	answer func(method string, result map[string]any)
 	// reply answers another result in its place.
 	reply func(method string, result any) any
+	// serve answers a request itself when it returns true.
+	serve func(w http.ResponseWriter, req *http.Request) bool
 }
 
 const testNS = "default"
@@ -70,6 +73,9 @@ func newHarness(t *testing.T, kind string) *harness {
 			h.writes = append(h.writes, req.Method+" "+req.URL.Path)
 			h.sent = append(h.sent, string(body))
 			h.match = append(h.match, req.Header.Get("If-Match"))
+		}
+		if h.serve != nil && h.serve(w, req) {
+			return
 		}
 		if h.answer == nil && h.reply == nil {
 			api.ServeHTTP(w, req)
@@ -193,6 +199,15 @@ func (h *harness) reconcile(name string) {
 	h.t.Helper()
 	if _, err := h.r.Reconcile(context.Background(), ctrl.Request{NamespacedName: types.NamespacedName{Namespace: testNS, Name: name}}); err != nil {
 		h.t.Fatalf("%s: %v", name, err)
+	}
+}
+
+// fails reconciles the object once, which must fail and say want.
+func (h *harness) fails(name, want string) {
+	h.t.Helper()
+	_, err := h.r.Reconcile(context.Background(), ctrl.Request{NamespacedName: types.NamespacedName{Namespace: testNS, Name: name}})
+	if status := fmt.Sprint(h.get(name).Object["status"]); err == nil || !strings.Contains(status, want) {
+		h.t.Errorf("%s: the status does not say %q (%v): %s", h.kind.Kind, want, err, status)
 	}
 }
 
