@@ -514,10 +514,10 @@ above). All have run on the fake only. What to know before using some of them:
 - `SpendPolicy` with `action: usage_block` stops the product for the whole account at the threshold. Cloudflare changes or deletes a policy only over its current version. If someone changes one while its object is being deleted, the deletion fails with a 412 until the policy is deleted in Cloudflare.
 - `Web3ContentList` sets the whole list. Use it or `Web3ContentListEntry` objects, not both.
 - `ShareExcludedRecipient`: `spec.account_id` is the account to leave out, `spec.accountID` the one that shares.
-- `WorkersBuildConfiguration`: fill a secret build variable through `spec.secretRefs`, under `production_settings.environment_variables.NAME.value`. A variable dropped from the object stays in Cloudflare: set it to null to remove it.
+- `WorkersBuildConfiguration`: fill a secret build variable through `spec.secretRefs`, under `production_settings.environment_variables.NAME.value`. A variable dropped from the object stays in Cloudflare. To remove it, set it to null with `kubectl apply --server-side` or `kubectl replace`: a plain `kubectl apply` or `kubectl edit` drops the null, and the variable stays.
 - `ZeroTrustDlpDocumentFingerprint` makes the fingerprint; its sample document is uploaded outside Kubernetes.
 - Deleting an `ArtifactsNamespace`, an `ArtifactsRepository`, an `AiSearchNamespaceInstance` or a `ZeroTrustDlpDocumentFingerprint` waits for the deletion annotation.
-- `AiSearchInstance` and `AiSearchNamespaceInstance` can reach the same instance. Use one of the two. Deleting either waits for the deletion annotation.
+- `AiSearchInstance` and `AiSearchNamespaceInstance` can reach the same instance. Use one of the two. Deleting an `AiSearchInstance` deletes its uploaded items at once; only an `AiSearchNamespaceInstance` waits for the deletion annotation.
 - `SmartShield` sets what `TieredCache`, `RegionalTieredCache`, `ZoneCacheReserve` and `ArgoSmartRouting` set one at a time. Use it or them for a zone, not both.
 - Deleting a `VectorizeIndex` or the `WorkersAccountSubdomain` waits for the deletion annotation too.
 - `ZeroTrustDlpDataset` makes a dataset and does not upload to it. The secret an exact-match dataset needs is answered again by the upload call.
