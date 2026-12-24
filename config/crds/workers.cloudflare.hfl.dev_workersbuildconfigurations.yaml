@@ -100,7 +100,7 @@ spec:
                       required:
                       - is_secret
                       nullable: true
-                    description: Compared only when the spec changes, as Cloudflare never returns a secret's value. Fill a secret one's value through spec.secretRefs, under previews_base_config.environment_variables.NAME.value. Set a variable to null to remove it.
+                    description: Compared only when the spec changes, as Cloudflare never returns a secret's value. Fill a secret one's value through spec.secretRefs, under previews_base_config.environment_variables.NAME.value. Set a variable to null to remove it, with kubectl apply --server-side or kubectl replace. A plain kubectl apply or edit drops the null, and the variable stays.
                   path_excludes:
                     type: array
                     items:
@@ -140,7 +140,7 @@ spec:
                       required:
                       - is_secret
                       nullable: true
-                    description: Compared only when the spec changes, as Cloudflare never returns a secret's value. Fill a secret one's value through spec.secretRefs, under production_settings.environment_variables.NAME.value. Set a variable to null to remove it.
+                    description: Compared only when the spec changes, as Cloudflare never returns a secret's value. Fill a secret one's value through spec.secretRefs, under production_settings.environment_variables.NAME.value. Set a variable to null to remove it, with kubectl apply --server-side or kubectl replace. A plain kubectl apply or edit drops the null, and the variable stays.
                   path_excludes:
                     type: array
                     items:
