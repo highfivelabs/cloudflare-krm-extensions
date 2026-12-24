@@ -1,0 +1,96 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "app": "rehearsal-app",
+    "kv": "rehearsal-kv",
+    "list": "rehearsal-list",
+    "smartTopology": "rehearsal-smartTopology",
+    "store": "rehearsal-store",
+    "urlScope": "rehearsal-urlScope",
+    "urlType": "rehearsal-urlType",
+    "version": "rehearsal-version",
+    "worker": "rehearsal-worker"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/user/firewall/access_rules/rules",
+      "body": "{\"configuration\":{\"target\":\"ip\",\"value\":\"198.51.100.4\"},\"mode\":\"challenge\",\"notes\":\"Scanner\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"allowed_modes\":[],\"configuration\":{\"target\":\"ip\",\"value\":\"198.51.100.4\"},\"created_on\":\"2014-01-01T05:20:00.12345Z\",\"id\":270000242,\"mode\":\"challenge\",\"modified_on\":\"2014-01-01T05:20:00.12345Z\",\"notes\":\"Scanner\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/user/firewall/access_rules/rules/270000242",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"allowed_modes\":[],\"configuration\":{\"target\":\"ip\",\"value\":\"198.51.100.4\"},\"created_on\":\"2014-01-01T05:20:00.12345Z\",\"id\":270000242,\"mode\":\"challenge\",\"modified_on\":\"2014-01-01T05:20:00.12345Z\",\"notes\":\"Scanner\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/user/firewall/access_rules/rules/270000242",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"allowed_modes\":[],\"configuration\":{\"target\":\"ip\",\"value\":\"198.51.100.4\"},\"created_on\":\"2014-01-01T05:20:00.12345Z\",\"id\":270000242,\"mode\":\"challenge\",\"modified_on\":\"2014-01-01T05:20:00.12345Z\",\"notes\":\"Scanner\"}}\n"
+    },
+    {
+      "method": "PATCH",
+      "path": "/user/firewall/access_rules/rules/270000242",
+      "body": "{\"mode\":\"changed-mode\",\"notes\":\"Scanner\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"allowed_modes\":[],\"configuration\":{\"target\":\"ip\",\"value\":\"198.51.100.4\"},\"created_on\":\"2014-01-01T05:20:00.12345Z\",\"id\":270000242,\"mode\":\"changed-mode\",\"modified_on\":\"2014-01-01T05:20:00.12345Z\",\"notes\":\"Scanner\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/user/firewall/access_rules/rules/270000242",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"allowed_modes\":[],\"configuration\":{\"target\":\"ip\",\"value\":\"198.51.100.4\"},\"created_on\":\"2014-01-01T05:20:00.12345Z\",\"id\":270000242,\"mode\":\"changed-mode\",\"modified_on\":\"2014-01-01T05:20:00.12345Z\",\"notes\":\"Scanner\"}}\n"
+    },
+    {
+      "method": "PATCH",
+      "path": "/user/firewall/access_rules/rules/270000242",
+      "body": "{\"mode\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"allowed_modes\":[],\"configuration\":{\"target\":\"ip\",\"value\":\"198.51.100.4\"},\"created_on\":\"2014-01-01T05:20:00.12345Z\",\"id\":270000242,\"mode\":\"hfl-live-drift\",\"modified_on\":\"2014-01-01T05:20:00.12345Z\",\"notes\":\"Scanner\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/user/firewall/access_rules/rules/270000242",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"allowed_modes\":[],\"configuration\":{\"target\":\"ip\",\"value\":\"198.51.100.4\"},\"created_on\":\"2014-01-01T05:20:00.12345Z\",\"id\":270000242,\"mode\":\"hfl-live-drift\",\"modified_on\":\"2014-01-01T05:20:00.12345Z\",\"notes\":\"Scanner\"}}\n"
+    },
+    {
+      "method": "PATCH",
+      "path": "/user/firewall/access_rules/rules/270000242",
+      "body": "{\"mode\":\"changed-mode\",\"notes\":\"Scanner\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"allowed_modes\":[],\"configuration\":{\"target\":\"ip\",\"value\":\"198.51.100.4\"},\"created_on\":\"2014-01-01T05:20:00.12345Z\",\"id\":270000242,\"mode\":\"changed-mode\",\"modified_on\":\"2014-01-01T05:20:00.12345Z\",\"notes\":\"Scanner\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/user/firewall/access_rules/rules/270000242",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"allowed_modes\":[],\"configuration\":{\"target\":\"ip\",\"value\":\"198.51.100.4\"},\"created_on\":\"2014-01-01T05:20:00.12345Z\",\"id\":270000242,\"mode\":\"changed-mode\",\"modified_on\":\"2014-01-01T05:20:00.12345Z\",\"notes\":\"Scanner\"}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/user/firewall/access_rules/rules/270000242",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/user/firewall/access_rules/rules/270000242",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

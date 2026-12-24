@@ -1,0 +1,103 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "app": "rehearsal-app",
+    "kv": "rehearsal-kv",
+    "list": "rehearsal-list",
+    "smartTopology": "rehearsal-smartTopology",
+    "store": "rehearsal-store",
+    "urlScope": "rehearsal-urlScope",
+    "urlType": "rehearsal-urlType",
+    "version": "rehearsal-version",
+    "worker": "rehearsal-worker"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/accounts/example-account-id/cni/cnis",
+      "body": "{\"account\":\"example-account-id\",\"interconnect\":\"example-interconnect\",\"magic\":{\"conduit_name\":\"ord-1\",\"description\":\"Chicago\",\"mtu\":1500}}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"account\":\"example-account-id\",\"bgp_mode\":\"dynamic_route_exchange\",\"cust_ip\":\"270000226\",\"id\":270000225,\"interconnect\":\"example-interconnect\",\"magic\":{\"conduit_name\":\"ord-1\",\"description\":\"Chicago\",\"mtu\":1500},\"p2p_ip\":\"270000227\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/cni/cnis/270000225",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"account\":\"example-account-id\",\"bgp_mode\":\"dynamic_route_exchange\",\"cust_ip\":\"270000226\",\"id\":270000225,\"interconnect\":\"example-interconnect\",\"magic\":{\"conduit_name\":\"ord-1\",\"description\":\"Chicago\",\"mtu\":1500},\"p2p_ip\":\"270000227\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/cni/cnis/270000225",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"account\":\"example-account-id\",\"bgp_mode\":\"dynamic_route_exchange\",\"cust_ip\":\"270000226\",\"id\":270000225,\"interconnect\":\"example-interconnect\",\"magic\":{\"conduit_name\":\"ord-1\",\"description\":\"Chicago\",\"mtu\":1500},\"p2p_ip\":\"270000227\"}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/accounts/example-account-id/cni/cnis/270000225",
+      "body": "{\"account\":\"changed-account\",\"cust_ip\":\"270000226\",\"id\":270000225,\"interconnect\":\"example-interconnect\",\"magic\":{\"conduit_name\":\"ord-1\",\"description\":\"Chicago\",\"mtu\":1500},\"p2p_ip\":\"270000227\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"account\":\"changed-account\",\"bgp_mode\":\"dynamic_route_exchange\",\"cust_ip\":\"270000228\",\"id\":270000225,\"interconnect\":\"example-interconnect\",\"magic\":{\"conduit_name\":\"ord-1\",\"description\":\"Chicago\",\"mtu\":1500},\"p2p_ip\":\"270000229\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/cni/cnis/270000225",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"account\":\"changed-account\",\"bgp_mode\":\"dynamic_route_exchange\",\"cust_ip\":\"270000228\",\"id\":270000225,\"interconnect\":\"example-interconnect\",\"magic\":{\"conduit_name\":\"ord-1\",\"description\":\"Chicago\",\"mtu\":1500},\"p2p_ip\":\"270000229\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/cni/cnis/270000225",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"account\":\"changed-account\",\"bgp_mode\":\"dynamic_route_exchange\",\"cust_ip\":\"270000228\",\"id\":270000225,\"interconnect\":\"example-interconnect\",\"magic\":{\"conduit_name\":\"ord-1\",\"description\":\"Chicago\",\"mtu\":1500},\"p2p_ip\":\"270000229\"}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/accounts/example-account-id/cni/cnis/270000225",
+      "body": "{\"account\":\"hfl-live-drift\",\"cust_ip\":\"270000228\",\"id\":270000225,\"p2p_ip\":\"270000229\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"account\":\"hfl-live-drift\",\"bgp_mode\":\"dynamic_route_exchange\",\"cust_ip\":\"270000230\",\"id\":270000225,\"interconnect\":\"example-interconnect\",\"magic\":{\"conduit_name\":\"ord-1\",\"description\":\"Chicago\",\"mtu\":1500},\"p2p_ip\":\"270000231\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/cni/cnis/270000225",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"account\":\"hfl-live-drift\",\"bgp_mode\":\"dynamic_route_exchange\",\"cust_ip\":\"270000230\",\"id\":270000225,\"interconnect\":\"example-interconnect\",\"magic\":{\"conduit_name\":\"ord-1\",\"description\":\"Chicago\",\"mtu\":1500},\"p2p_ip\":\"270000231\"}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/accounts/example-account-id/cni/cnis/270000225",
+      "body": "{\"account\":\"changed-account\",\"cust_ip\":\"270000230\",\"id\":270000225,\"interconnect\":\"example-interconnect\",\"magic\":{\"conduit_name\":\"ord-1\",\"description\":\"Chicago\",\"mtu\":1500},\"p2p_ip\":\"270000231\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"account\":\"changed-account\",\"bgp_mode\":\"dynamic_route_exchange\",\"cust_ip\":\"270000232\",\"id\":270000225,\"interconnect\":\"example-interconnect\",\"magic\":{\"conduit_name\":\"ord-1\",\"description\":\"Chicago\",\"mtu\":1500},\"p2p_ip\":\"270000233\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/cni/cnis/270000225",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"account\":\"changed-account\",\"bgp_mode\":\"dynamic_route_exchange\",\"cust_ip\":\"270000232\",\"id\":270000225,\"interconnect\":\"example-interconnect\",\"magic\":{\"conduit_name\":\"ord-1\",\"description\":\"Chicago\",\"mtu\":1500},\"p2p_ip\":\"270000233\"}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/accounts/example-account-id/cni/cnis/270000225",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/cni/cnis/270000225",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

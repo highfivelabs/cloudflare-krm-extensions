@@ -1,0 +1,106 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "app": "rehearsal-app",
+    "kv": "rehearsal-kv",
+    "list": "rehearsal-list",
+    "smartTopology": "rehearsal-smartTopology",
+    "store": "rehearsal-store",
+    "urlScope": "rehearsal-urlScope",
+    "urlType": "rehearsal-urlType",
+    "version": "rehearsal-version",
+    "worker": "rehearsal-worker"
+  },
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/pay-per-use/operator/configuration",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"non_billable_since\":\"2000-01-01T00:00:00Z\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/pay-per-use/operator/configuration",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"non_billable_since\":\"2000-01-01T00:00:00Z\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/accounts/example-account-id/pay-per-use/operator/configuration",
+      "body": "{\"default_price_usd_microcents\":1000000,\"enabled\":true,\"name\":\"Example Ltd\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"default_price_usd_microcents\":1000000,\"enabled\":true,\"name\":\"Example Ltd\",\"non_billable_since\":\"2000-01-01T00:00:00Z\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/pay-per-use/operator/configuration",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"default_price_usd_microcents\":1000000,\"enabled\":true,\"name\":\"Example Ltd\",\"non_billable_since\":\"2000-01-01T00:00:00Z\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/pay-per-use/operator/configuration",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"default_price_usd_microcents\":1000000,\"enabled\":true,\"name\":\"Example Ltd\",\"non_billable_since\":\"2000-01-01T00:00:00Z\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/accounts/example-account-id/pay-per-use/operator/configuration",
+      "body": "{\"default_price_usd_microcents\":1000000,\"enabled\":true,\"name\":\"changed-name\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"default_price_usd_microcents\":1000000,\"enabled\":true,\"name\":\"changed-name\",\"non_billable_since\":\"2000-01-01T00:00:00Z\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/pay-per-use/operator/configuration",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"default_price_usd_microcents\":1000000,\"enabled\":true,\"name\":\"changed-name\",\"non_billable_since\":\"2000-01-01T00:00:00Z\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/accounts/example-account-id/pay-per-use/operator/configuration",
+      "body": "{\"name\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"default_price_usd_microcents\":1000000,\"enabled\":true,\"name\":\"hfl-live-drift\",\"non_billable_since\":\"2000-01-01T00:00:00Z\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/pay-per-use/operator/configuration",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"default_price_usd_microcents\":1000000,\"enabled\":true,\"name\":\"hfl-live-drift\",\"non_billable_since\":\"2000-01-01T00:00:00Z\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/accounts/example-account-id/pay-per-use/operator/configuration",
+      "body": "{\"default_price_usd_microcents\":1000000,\"enabled\":true,\"name\":\"changed-name\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"default_price_usd_microcents\":1000000,\"enabled\":true,\"name\":\"changed-name\",\"non_billable_since\":\"2000-01-01T00:00:00Z\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/pay-per-use/operator/configuration",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"default_price_usd_microcents\":1000000,\"enabled\":true,\"name\":\"changed-name\",\"non_billable_since\":\"2000-01-01T00:00:00Z\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/accounts/example-account-id/pay-per-use/operator/configuration",
+      "body": "{}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"default_price_usd_microcents\":1000000,\"enabled\":true,\"name\":\"changed-name\",\"non_billable_since\":\"2000-01-01T00:00:00Z\"}}\n"
+    }
+  ]
+}

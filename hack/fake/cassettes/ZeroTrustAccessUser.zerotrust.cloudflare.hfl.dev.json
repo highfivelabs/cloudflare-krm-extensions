@@ -1,0 +1,96 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "app": "rehearsal-app",
+    "kv": "rehearsal-kv",
+    "list": "rehearsal-list",
+    "smartTopology": "rehearsal-smartTopology",
+    "store": "rehearsal-store",
+    "urlScope": "rehearsal-urlScope",
+    "urlType": "rehearsal-urlType",
+    "version": "rehearsal-version",
+    "worker": "rehearsal-worker"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/accounts/example-account-id/access/users",
+      "body": "{\"email\":\"jdoe@example.com\",\"name\":\"Jane Doe\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"access_seat\":false,\"active_device_count\":2,\"created_at\":\"2014-01-01T05:20:00.12345Z\",\"email\":\"jdoe@example.com\",\"gateway_seat\":false,\"id\":270000252,\"last_successful_login\":\"2020-07-01T05:20:00Z\",\"name\":\"Jane Doe\",\"seat_uid\":\"example-seat-uid\",\"uid\":\"example-uid\",\"updated_at\":\"2014-01-01T05:20:00.12345Z\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/access/users/270000252",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"access_seat\":false,\"active_device_count\":2,\"created_at\":\"2014-01-01T05:20:00.12345Z\",\"email\":\"jdoe@example.com\",\"gateway_seat\":false,\"id\":270000252,\"last_successful_login\":\"2020-07-01T05:20:00Z\",\"name\":\"Jane Doe\",\"seat_uid\":\"example-seat-uid\",\"uid\":\"example-uid\",\"updated_at\":\"2014-01-01T05:20:00.12345Z\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/access/users/270000252",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"access_seat\":false,\"active_device_count\":2,\"created_at\":\"2014-01-01T05:20:00.12345Z\",\"email\":\"jdoe@example.com\",\"gateway_seat\":false,\"id\":270000252,\"last_successful_login\":\"2020-07-01T05:20:00Z\",\"name\":\"Jane Doe\",\"seat_uid\":\"example-seat-uid\",\"uid\":\"example-uid\",\"updated_at\":\"2014-01-01T05:20:00.12345Z\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/accounts/example-account-id/access/users/270000252",
+      "body": "{\"email\":\"changed-email\",\"name\":\"Jane Doe\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"access_seat\":false,\"active_device_count\":2,\"created_at\":\"2014-01-01T05:20:00.12345Z\",\"email\":\"changed-email\",\"gateway_seat\":false,\"id\":270000252,\"last_successful_login\":\"2020-07-01T05:20:00Z\",\"name\":\"Jane Doe\",\"seat_uid\":\"example-seat-uid\",\"uid\":\"example-uid\",\"updated_at\":\"2014-01-01T05:20:00.12345Z\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/access/users/270000252",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"access_seat\":false,\"active_device_count\":2,\"created_at\":\"2014-01-01T05:20:00.12345Z\",\"email\":\"changed-email\",\"gateway_seat\":false,\"id\":270000252,\"last_successful_login\":\"2020-07-01T05:20:00Z\",\"name\":\"Jane Doe\",\"seat_uid\":\"example-seat-uid\",\"uid\":\"example-uid\",\"updated_at\":\"2014-01-01T05:20:00.12345Z\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/accounts/example-account-id/access/users/270000252",
+      "body": "{\"email\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"access_seat\":false,\"active_device_count\":2,\"created_at\":\"2014-01-01T05:20:00.12345Z\",\"email\":\"hfl-live-drift\",\"gateway_seat\":false,\"id\":270000252,\"last_successful_login\":\"2020-07-01T05:20:00Z\",\"name\":\"Jane Doe\",\"seat_uid\":\"example-seat-uid\",\"uid\":\"example-uid\",\"updated_at\":\"2014-01-01T05:20:00.12345Z\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/access/users/270000252",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"access_seat\":false,\"active_device_count\":2,\"created_at\":\"2014-01-01T05:20:00.12345Z\",\"email\":\"hfl-live-drift\",\"gateway_seat\":false,\"id\":270000252,\"last_successful_login\":\"2020-07-01T05:20:00Z\",\"name\":\"Jane Doe\",\"seat_uid\":\"example-seat-uid\",\"uid\":\"example-uid\",\"updated_at\":\"2014-01-01T05:20:00.12345Z\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/accounts/example-account-id/access/users/270000252",
+      "body": "{\"email\":\"changed-email\",\"name\":\"Jane Doe\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"access_seat\":false,\"active_device_count\":2,\"created_at\":\"2014-01-01T05:20:00.12345Z\",\"email\":\"changed-email\",\"gateway_seat\":false,\"id\":270000252,\"last_successful_login\":\"2020-07-01T05:20:00Z\",\"name\":\"Jane Doe\",\"seat_uid\":\"example-seat-uid\",\"uid\":\"example-uid\",\"updated_at\":\"2014-01-01T05:20:00.12345Z\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/access/users/270000252",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"access_seat\":false,\"active_device_count\":2,\"created_at\":\"2014-01-01T05:20:00.12345Z\",\"email\":\"changed-email\",\"gateway_seat\":false,\"id\":270000252,\"last_successful_login\":\"2020-07-01T05:20:00Z\",\"name\":\"Jane Doe\",\"seat_uid\":\"example-seat-uid\",\"uid\":\"example-uid\",\"updated_at\":\"2014-01-01T05:20:00.12345Z\"}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/accounts/example-account-id/access/users/270000252",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/access/users/270000252",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

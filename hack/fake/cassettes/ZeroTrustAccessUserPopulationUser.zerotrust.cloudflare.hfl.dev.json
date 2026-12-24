@@ -1,0 +1,96 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "app": "rehearsal-app",
+    "kv": "rehearsal-kv",
+    "list": "rehearsal-list",
+    "smartTopology": "rehearsal-smartTopology",
+    "store": "rehearsal-store",
+    "urlScope": "rehearsal-urlScope",
+    "urlType": "rehearsal-urlType",
+    "version": "rehearsal-version",
+    "worker": "rehearsal-worker"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/accounts/example-account-id/access/user_populations/example-user-population-id/users",
+      "body": "{\"active\":true,\"displayName\":\"Jane Doe\",\"emails\":[{\"primary\":true,\"value\":\"jdoe@example.com\"}],\"userName\":\"jdoe@example.com\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"active\":true,\"displayName\":\"Jane Doe\",\"emails\":[{\"primary\":true,\"value\":\"jdoe@example.com\"}],\"id\":270000254,\"userName\":\"jdoe@example.com\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/access/user_populations/example-user-population-id/users/270000254",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"active\":true,\"displayName\":\"Jane Doe\",\"emails\":[{\"primary\":true,\"value\":\"jdoe@example.com\"}],\"id\":270000254,\"userName\":\"jdoe@example.com\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/access/user_populations/example-user-population-id/users/270000254",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"active\":true,\"displayName\":\"Jane Doe\",\"emails\":[{\"primary\":true,\"value\":\"jdoe@example.com\"}],\"id\":270000254,\"userName\":\"jdoe@example.com\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/accounts/example-account-id/access/user_populations/example-user-population-id/users/270000254",
+      "body": "{\"active\":true,\"displayName\":\"changed-displayName\",\"emails\":[{\"primary\":true,\"value\":\"jdoe@example.com\"}],\"userName\":\"jdoe@example.com\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"active\":true,\"displayName\":\"changed-displayName\",\"emails\":[{\"primary\":true,\"value\":\"jdoe@example.com\"}],\"id\":270000254,\"userName\":\"jdoe@example.com\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/access/user_populations/example-user-population-id/users/270000254",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"active\":true,\"displayName\":\"changed-displayName\",\"emails\":[{\"primary\":true,\"value\":\"jdoe@example.com\"}],\"id\":270000254,\"userName\":\"jdoe@example.com\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/accounts/example-account-id/access/user_populations/example-user-population-id/users/270000254",
+      "body": "{\"displayName\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"active\":true,\"displayName\":\"hfl-live-drift\",\"emails\":[{\"primary\":true,\"value\":\"jdoe@example.com\"}],\"id\":270000254,\"userName\":\"jdoe@example.com\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/access/user_populations/example-user-population-id/users/270000254",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"active\":true,\"displayName\":\"hfl-live-drift\",\"emails\":[{\"primary\":true,\"value\":\"jdoe@example.com\"}],\"id\":270000254,\"userName\":\"jdoe@example.com\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/accounts/example-account-id/access/user_populations/example-user-population-id/users/270000254",
+      "body": "{\"active\":true,\"displayName\":\"changed-displayName\",\"emails\":[{\"primary\":true,\"value\":\"jdoe@example.com\"}],\"userName\":\"jdoe@example.com\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"active\":true,\"displayName\":\"changed-displayName\",\"emails\":[{\"primary\":true,\"value\":\"jdoe@example.com\"}],\"id\":270000254,\"userName\":\"jdoe@example.com\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/access/user_populations/example-user-population-id/users/270000254",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"active\":true,\"displayName\":\"changed-displayName\",\"emails\":[{\"primary\":true,\"value\":\"jdoe@example.com\"}],\"id\":270000254,\"userName\":\"jdoe@example.com\"}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/accounts/example-account-id/access/user_populations/example-user-population-id/users/270000254",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/access/user_populations/example-user-population-id/users/270000254",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

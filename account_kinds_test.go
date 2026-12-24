@@ -109,6 +109,102 @@ func TestRepositoryTokenIsSaved(t *testing.T) {
 	}
 }
 
+// Cloudflare answers a write of these kinds in another shape than a read. Each
+// must still be written once, and again only when its spec changes.
+func TestWritesAnsweredInAnotherShape(t *testing.T) {
+	for _, c := range []struct {
+		kind, field string
+		to          any
+		reply       func(method string, result any) any
+	}{
+		// A list of the ramps made.
+		{kind: "MagicSiteRamp", reply: func(method string, result any) any {
+			if made, ok := result.(map[string]any); ok && method == "POST" {
+				return []any{made}
+			}
+			return result
+		}},
+		{kind: "MagicInterconnect", field: "description", to: "Chicago 2", reply: func(method string, result any) any {
+			if method == "PUT" {
+				return map[string]any{"modified": true, "modified_interconnect": result.(map[string]any)["interconnect"]}
+			}
+			return result
+		}},
+		// Nothing.
+		{kind: "AccountBusinessProfile", field: "business_name", to: "Example Inc", reply: func(method string, result any) any {
+			if method == "PUT" {
+				return map[string]any{}
+			}
+			return result
+		}},
+	} {
+		t.Run(c.kind, func(t *testing.T) {
+			h := newHarness(t, c.kind)
+			h.reply = c.reply
+			o := h.object("one")
+			h.valid(o)
+			h.create(o)
+			h.reconcile("one")
+			h.reconcile("one")
+			first := len(h.writes)
+			if first != 1 {
+				t.Errorf("wrote %v", h.writes)
+			}
+			if c.field == "" {
+				return
+			}
+			o = h.get("one")
+			o.Object["spec"].(map[string]any)[c.field] = c.to
+			if err := h.client.Update(context.Background(), o); err != nil {
+				t.Fatal(err)
+			}
+			h.reconcile("one")
+			h.reconcile("one")
+			if len(h.writes) != first+1 {
+				t.Errorf("after a change wrote %v", h.writes)
+			}
+		})
+	}
+}
+
+// Fields Cloudflare gives a CNI, and requires in its PUT, go back as it gave
+// them.
+func TestCniUpdateSendsItsAddresses(t *testing.T) {
+	h := newHarness(t, "NetworkInterconnectCni")
+	h.create(h.object("ord"))
+	h.sync("ord")
+	o := h.get("ord")
+	o.Object["spec"].(map[string]any)["magic"].(map[string]any)["mtu"] = int64(1400)
+	if err := h.client.Update(context.Background(), o); err != nil {
+		t.Fatal(err)
+	}
+	h.reconcile("ord")
+	last := h.sent[len(h.sent)-1]
+	for _, field := range []string{"id", "cust_ip", "p2p_ip", "account", "interconnect", "magic"} {
+		if !strings.Contains(last, fmt.Sprintf("%q:", field)) {
+			t.Errorf("the PUT has no %s: %s", field, last)
+		}
+	}
+}
+
+// Google Cloud's pairing key comes from a Secret and stays out of the status.
+func TestInterconnectPairingKey(t *testing.T) {
+	h := newHarness(t, "NetworkInterconnect")
+	h.secret("google", map[string][]byte{"key": []byte("s3cret-value")})
+	o := h.object("partner")
+	o.Object["spec"].(map[string]any)["secretRefs"] = map[string]any{"pairing_key": map[string]any{"name": "google", "key": "key"}}
+	h.valid(o)
+	h.create(o)
+	h.sync("partner")
+	h.sync("partner")
+	if len(h.writes) != 1 || !strings.Contains(h.bodies(), "s3cret-value") {
+		t.Errorf("wrote %v: %s", h.writes, h.bodies())
+	}
+	if st := fmt.Sprint(h.get("partner").Object["status"]); strings.Contains(st, "s3cret-value") {
+		t.Errorf("the key is in the status: %s", st)
+	}
+}
+
 // A secret build variable's value comes from a Secret, and null removes one:
 // Cloudflare keeps a variable the update leaves out.
 func TestBuildVariables(t *testing.T) {
@@ -139,5 +235,81 @@ func TestBuildVariables(t *testing.T) {
 	h.reconcile("site")
 	if last := h.sent[len(h.sent)-1]; !strings.Contains(last, `"NPM_TOKEN":null`) {
 		t.Errorf("the update sent %s", last)
+	}
+}
+
+// Cloudflare protects a new dataset and refuses to delete it until an update
+// takes the protection off. A create takes neither field; an update requires
+// enabled, which stays as Cloudflare has it.
+func TestLogDatasetProtection(t *testing.T) {
+	for _, kind := range []string{"AccountLogExplorerDataset", "LogExplorerDataset"} {
+		h := newHarness(t, kind)
+		enabled, protected := false, true
+		h.answer = func(_ string, result map[string]any) {
+			result["enabled"], result["deletion_protection"] = enabled, protected
+		}
+		o := h.object("logs")
+		spec := o.Object["spec"].(map[string]any)
+		spec["deletion_protection"] = false
+		h.valid(o)
+		h.create(o)
+		h.sync("logs")
+		if strings.Contains(h.sent[0], "deletion_protection") || strings.Contains(h.sent[0], "enabled") {
+			t.Errorf("%s: the create sent %s", kind, h.sent[0])
+		}
+		h.reconcile("logs")
+		last := h.sent[len(h.sent)-1]
+		if !strings.HasPrefix(h.writes[len(h.writes)-1], "PUT ") || !strings.Contains(last, `"deletion_protection":false`) || !strings.Contains(last, `"enabled":false`) {
+			t.Errorf("%s: %s sent %s", kind, h.writes[len(h.writes)-1], last)
+		}
+		protected = false
+		n := len(h.writes)
+		h.reconcile("logs")
+		if len(h.writes) != n {
+			t.Errorf("%s: wrote again: %v", kind, h.writes)
+		}
+	}
+}
+
+// Cloudflare answers a tunnel's update under another name than a read, and
+// that answer is the status until the next read: a BGP key from a Secret stays
+// out of it there too.
+func TestBGPKeyStaysOutOfStatusAfterAnUpdate(t *testing.T) {
+	for kind, name := range map[string]string{
+		"MagicWanGreTunnel":   "modified_gre_tunnel",
+		"MagicWanIpsecTunnel": "modified_ipsec_tunnel",
+		"MagicInterconnect":   "modified_interconnect",
+	} {
+		h := newHarness(t, kind)
+		h.secret("bgp", map[string][]byte{"key": []byte("s3cret-value")})
+		h.reply = func(method string, result any) any {
+			m, _ := result.(map[string]any)
+			if inner, ok := m["interconnect"].(map[string]any); ok {
+				m = inner
+			}
+			if method != "PUT" {
+				return result
+			}
+			return map[string]any{"modified": true, name: m}
+		}
+		o := h.object("ord")
+		spec := o.Object["spec"].(map[string]any)
+		spec["bgp"] = map[string]any{"customer_asn": int64(65001)}
+		spec["secretRefs"] = map[string]any{"bgp.md5_key": map[string]any{"name": "bgp", "key": "key"}}
+		h.valid(o)
+		h.create(o)
+		h.reconcile("ord")
+		o = h.get("ord")
+		o.Object["spec"].(map[string]any)["mtu"] = int64(1400)
+		if err := h.client.Update(context.Background(), o); err != nil {
+			t.Fatal(err)
+		}
+		h.reconcile("ord")
+		if last := h.writes[len(h.writes)-1]; !strings.HasPrefix(last, "PUT ") || !strings.Contains(h.sent[len(h.sent)-1], "s3cret-value") {
+			t.Errorf("%s: %s sent %s", kind, last, h.sent[len(h.sent)-1])
+		}
+		if st := fmt.Sprint(h.get("ord").Object["status"]); strings.Contains(st, "s3cret-value") {
+			t.Errorf("%s: the key is in the status: %s", kind, st)
+		}
 	}
 }
