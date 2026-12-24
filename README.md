@@ -576,18 +576,19 @@ cannot tell them from one:
 - `SpendPolicy` with `action: usage_block` stops the product for the whole account at the threshold. Cloudflare changes or deletes a policy only over its current version. If someone changes one while its object is being deleted, the deletion fails with a 412 until the policy is deleted in Cloudflare.
 - `Web3ContentList` sets the whole list. Use it or `Web3ContentListEntry` objects, not both.
 - `ShareExcludedRecipient`: `spec.account_id` is the account to leave out, `spec.accountID` the one that shares.
-- `WorkersBuildConfiguration`: fill a secret build variable through `spec.secretRefs`, under `production_settings.environment_variables.NAME.value`. A variable dropped from the object stays in Cloudflare: set it to null to remove it.
+- `WorkersBuildConfiguration`: fill a secret build variable through `spec.secretRefs`, under `production_settings.environment_variables.NAME.value`. A variable dropped from the object stays in Cloudflare. To remove it, set it to null with `kubectl apply --server-side` or `kubectl replace`: a plain `kubectl apply` or `kubectl edit` drops the null, and the variable stays.
 - `ZeroTrustDlpDocumentFingerprint` makes the fingerprint; its sample document is uploaded outside Kubernetes.
 - Deleting an `ArtifactsNamespace`, an `ArtifactsRepository`, an `AiSearchNamespaceInstance` or a `ZeroTrustDlpDocumentFingerprint` waits for the deletion annotation.
 - `WorkersForPlatformsScript` uploads a script to a dispatch namespace, as `WorkersScript` does for an account. A read answers neither its files nor its metadata, so a change made elsewhere is not noticed.
   An upload replaces the script's bindings and tags. Beside a `WorkersForPlatformsScriptSecret`, set its `metadata.keep_bindings` to `[secret_text, secret_key]`. Set its tags there or in a `WorkersForPlatformsScriptTagSet`, not both.
 - **To delete an `AccountLogExplorerDataset` or a `LogExplorerDataset`**, first set `spec.deletion_protection` to false and wait for the object to be ready. Cloudflare protects every new dataset and refuses to delete one until then. The deletion annotation is needed too, because its logs go with it.
-- `AiSearchInstance` and `AiSearchNamespaceInstance` can reach the same instance. Use one of the two. Deleting either waits for the deletion annotation.
+- `AiSearchInstance` and `AiSearchNamespaceInstance` can reach the same instance. Use one of the two. Deleting an `AiSearchInstance` deletes its uploaded items at once; only an `AiSearchNamespaceInstance` waits for the deletion annotation.
 - `MagicInterconnect` sets the tunnel on an interconnect that exists. `NetworkInterconnect` orders the interconnect, and `NetworkInterconnectCni` connects it.
 - `UserAccessRule`, `UserLoadBalancerMonitor` and `UserLoadBalancerPool` belong to the user the API token belongs to, not to an account. Prefer the account's kinds.
 - `AccountUniqueTransformationsBilling` cannot be turned off again, and `AccountBusinessProfile` is shared by every account on the profile.
 - Deleting a `WorkersForPlatformsScript`, a `ZeroTrustAccessUser`, a `ZeroTrustAccessUserPopulationUser`, a `NetworkInterconnect` or a `NetworkInterconnectCni` waits for the deletion annotation.
 - A `CloudforceOneCollection` manages the collection and its first rows. A `CloudforceOneCollectionItem` is one item added later. Deleting a collection waits for the deletion annotation.
+- A `CloudforceOneAccountGroup` makes the group; its accounts are added in Cloudflare. Deleting one loses that list, so it waits for the deletion annotation too.
 - Cloudflare applies a customer's `CloudforceOneRule` at once, unless it is a rule for email, which its reviewers approve first.
   - While a rule or a change waits, the object is not ready and names the approval. Nothing is sent again while it waits. After the reviewers turn it down, or you cancel it, change `spec.commit_message` to ask again.
   - Once a new rule is approved, annotate its object with `krm.hfl.dev/adopt-id: <the rule's ID>`. The object's condition gives the ID.

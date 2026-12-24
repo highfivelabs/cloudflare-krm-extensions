@@ -766,8 +766,8 @@ overrides:
   # for the deletion annotation.
   protect:
     /accounts/{account_id}/cloudforce-one/v2/collections/{collection_id}: Deleting this collection deletes every item in it.
+    /accounts/{account_id}/cloudforce-one/events/dataset/-/groups/{group_id}: Deleting this group removes the list of accounts in it.
     /zones/{zone_id}/logs/explorer/datasets/{dataset_id}: Deleting this dataset deletes the logs in it.
-    /accounts/{account_id}/ai-search/instances/{id}: Deleting this instance deletes the items uploaded to it.
     /accounts/{account_id}/workers/dispatch/namespaces/{dispatch_namespace}/scripts/{script_name}: Deleting this script takes a customer's Worker offline.
     /accounts/{account_id}/access/users/{user_id}: Deleting this user revokes their seats and tokens.
     /accounts/{account_id}/access/user_populations/{user_population_id}/users/{user_id}: Deleting this user takes away their access.
@@ -1072,7 +1072,7 @@ describe:
   CloudforceOneThreatSignalsFeedSkillSet:
     spec.skill_ids: Every custom skill of the feed, in order. Compared only when the spec changes, as a read mixes in the managed ones.
   AiSearchInstance:
-    spec.id: An AiSearchNamespaceInstance in this instance's namespace reaches the same instance. Use one of the two.
+    spec.id: An AiSearchNamespaceInstance in this instance's namespace reaches the same instance. Use one of the two. Deleting this object deletes the uploaded items, without waiting for the deletion annotation.
   AiSearchNamespaceInstance:
     spec.id: An AiSearchInstance with this ID reaches the same instance if it is in that kind's namespace. Use one of the two.
   AccountLogExplorerDataset:
@@ -1105,8 +1105,8 @@ describe:
   Web3ContentList:
     spec.entries: Every entry of the list. Compared only when the spec changes, as a read leaves the entries out. Do not use this kind beside Web3ContentListEntry objects.
   WorkersBuildConfiguration:
-    spec.previews_base_config.environment_variables: Compared only when the spec changes, as Cloudflare never returns a secret's value. Fill a secret one's value through spec.secretRefs, under previews_base_config.environment_variables.NAME.value. Set a variable to null to remove it.
-    spec.production_settings.environment_variables: Compared only when the spec changes, as Cloudflare never returns a secret's value. Fill a secret one's value through spec.secretRefs, under production_settings.environment_variables.NAME.value. Set a variable to null to remove it.
+    spec.previews_base_config.environment_variables: Compared only when the spec changes, as Cloudflare never returns a secret's value. Fill a secret one's value through spec.secretRefs, under previews_base_config.environment_variables.NAME.value. Set a variable to null to remove it, with kubectl apply --server-side or kubectl replace. A plain kubectl apply or edit drops the null, and the variable stays.
+    spec.production_settings.environment_variables: Compared only when the spec changes, as Cloudflare never returns a secret's value. Fill a secret one's value through spec.secretRefs, under production_settings.environment_variables.NAME.value. Set a variable to null to remove it, with kubectl apply --server-side or kubectl replace. A plain kubectl apply or edit drops the null, and the variable stays.
   WorkersEventTrigger:
     spec.triggers: Every trigger of the script. One that is not here is removed.
   WorkersIssueAutomation:
@@ -1162,8 +1162,8 @@ describe:
   OriginCaCertificate:
     spec.csr: A certificate signing request for a key you hold. Deleting the object revokes the certificate.
   PagesProject:
-    spec.deployment_configs.preview.env_vars: Compared only when the spec changes, as Cloudflare never returns a secret's value. Fill a secret_text value through spec.secretRefs, under deployment_configs.preview.env_vars.NAME.value. Set a variable to null to remove it.
-    spec.deployment_configs.production.env_vars: Compared only when the spec changes, as Cloudflare never returns a secret's value. Fill a secret_text value through spec.secretRefs, under deployment_configs.production.env_vars.NAME.value. Set a variable to null to remove it.
+    spec.deployment_configs.preview.env_vars: Compared only when the spec changes, as Cloudflare never returns a secret's value. Fill a secret_text value through spec.secretRefs, under deployment_configs.preview.env_vars.NAME.value. Set a variable to null to remove it, with kubectl apply --server-side or kubectl replace. A plain kubectl apply or edit drops the null, and the variable stays.
+    spec.deployment_configs.production.env_vars: Compared only when the spec changes, as Cloudflare never returns a secret's value. Fill a secret_text value through spec.secretRefs, under deployment_configs.production.env_vars.NAME.value. Set a variable to null to remove it, with kubectl apply --server-side or kubectl replace. A plain kubectl apply or edit drops the null, and the variable stays.
   R2Bucket:
     spec.jurisdiction: Fixed once the bucket exists. A domain or notification of the bucket needs the same one.
     spec.locationHint: Counts only when the bucket is made.

@@ -406,7 +406,6 @@ kinds:
     paused: true
     public_endpoint_id: example-public-endpoint-id
     status: example-status
-  protect: Deleting this instance deletes the items uploaded to it.
   readiness: fake
 - kind: AiSearchNamespace
   group: ai.cloudflare.hfl.dev
@@ -11300,6 +11299,7 @@ kinds:
     createdAt: '2022-04-01T00:00:00Z'
     members: []
     updatedAt: '2022-04-01T00:00:00Z'
+  protect: Deleting this group removes the list of accounts in it.
   readiness: fake
 - kind: CloudforceOneCollection
   group: cloudforce.cloudflare.hfl.dev
