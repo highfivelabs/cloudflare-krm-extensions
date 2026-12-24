@@ -555,6 +555,7 @@ above). All have run on the fake only. What to know before using some of them:
 - `AccountUniqueTransformationsBilling` cannot be turned off again, and `AccountBusinessProfile` is shared by every account on the profile.
 - Deleting a `WorkersForPlatformsScript`, a `ZeroTrustAccessUser`, a `ZeroTrustAccessUserPopulationUser`, a `NetworkInterconnect` or a `NetworkInterconnectCni` waits for the deletion annotation.
 - A `CloudforceOneCollection` manages the collection and its first rows, not items added later. Deleting one waits for the deletion annotation.
+- A `CloudforceOneAccountGroup` makes the group; its accounts are added in Cloudflare. Deleting one loses that list, so it waits for the deletion annotation too.
 - Cloudflare applies a customer's `CloudforceOneRule` at once, unless it is a rule for email, which its reviewers approve first.
   - While a rule or a change waits, the object is not ready and names the approval. Nothing is sent again, nor after the reviewers turn it down.
   - Once a new rule is approved, annotate its object with `krm.hfl.dev/adopt-id: <the rule's ID>`. The object's condition gives the ID.

@@ -11299,6 +11299,7 @@ kinds:
     createdAt: '2022-04-01T00:00:00Z'
     members: []
     updatedAt: '2022-04-01T00:00:00Z'
+  protect: Deleting this group removes the list of accounts in it.
   readiness: fake
 - kind: CloudforceOneCollection
   group: cloudforce.cloudflare.hfl.dev

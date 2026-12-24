@@ -761,6 +761,7 @@ overrides:
   # for the deletion annotation.
   protect:
     /accounts/{account_id}/cloudforce-one/v2/collections/{collection_id}: Deleting this collection deletes every item in it.
+    /accounts/{account_id}/cloudforce-one/events/dataset/-/groups/{group_id}: Deleting this group removes the list of accounts in it.
     /zones/{zone_id}/logs/explorer/datasets/{dataset_id}: Deleting this dataset deletes the logs in it.
     /accounts/{account_id}/workers/dispatch/namespaces/{dispatch_namespace}/scripts/{script_name}: Deleting this script takes a customer's Worker offline.
     /accounts/{account_id}/access/users/{user_id}: Deleting this user revokes their seats and tokens.
