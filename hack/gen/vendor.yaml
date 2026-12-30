@@ -125,7 +125,6 @@ overrides:
     /accounts/{account_id}/email-security/settings/content_policies/{policy_id}: EmailSecurityContentPolicy
     /accounts/{account_id}/email-security/settings/sending_domain_restrictions/{sending_domain_restriction_id}: EmailSecuritySendingDomainRestriction
     /accounts/{account_id}/email-security/settings/url_ignore_patterns/{pattern_id}: EmailSecurityUrlIgnorePattern
-    /accounts/{account_id}/email/domains/{email_domain_id}: EmailDomain
     /accounts/{account_id}/email/sending/suppressions/{suppression_id}: EmailSendingSuppression
     /accounts/{account_id}/event_subscriptions/subscriptions/{subscription_id}: EventSubscription
     /accounts/{account_id}/iam/resource_groups/{resource_group_id}: IamResourceGroup
