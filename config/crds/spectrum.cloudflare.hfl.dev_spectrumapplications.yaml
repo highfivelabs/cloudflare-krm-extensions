@@ -63,6 +63,10 @@ spec:
                     enum:
                     - CNAME
                     - ADDRESS
+              edge_alpn_protocols:
+                type: array
+                items:
+                  type: string
               edge_ips:
                 type: object
                 properties:

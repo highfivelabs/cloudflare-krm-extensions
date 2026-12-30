@@ -75,6 +75,10 @@ spec:
                 type: string
               origin_connection_limit:
                 type: integer
+              startup_options:
+                type: object
+                additionalProperties:
+                  type: string
               integration:
                 nullable: true
                 type: object

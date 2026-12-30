@@ -97,6 +97,18 @@ spec:
                     properties:
                       allow_email_alias:
                         type: boolean
+                      capabilities:
+                        nullable: true
+                        type: object
+                        properties:
+                          exec:
+                            type: boolean
+                          local_port_forwarding:
+                            type: boolean
+                          sftp:
+                            type: boolean
+                          shell:
+                            type: boolean
                       usernames:
                         type: array
                         items:

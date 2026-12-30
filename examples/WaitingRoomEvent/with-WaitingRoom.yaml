@@ -19,8 +19,8 @@ metadata:
 spec:
   zoneID: example-zone-id
   name: production_webinar_event
-  event_start_time: '2021-09-28T15:30:00Z'
-  event_end_time: '2021-09-28T17:00:00Z'
+  event_start_time: '2021-09-28T15:30:00.000Z'
+  event_end_time: '2021-09-28T17:00:00.000Z'
   fieldRefs:
     waitingRoomID:
       kind: WaitingRoom

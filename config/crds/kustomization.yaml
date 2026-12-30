@@ -101,7 +101,6 @@ resources:
 - dns.cloudflare.hfl.dev_dnszonetransferspeers.yaml
 - dns.cloudflare.hfl.dev_dnszonetransferstsigs.yaml
 - email.cloudflare.hfl.dev_emaildmarcreportings.yaml
-- email.cloudflare.hfl.dev_emaildomains.yaml
 - email.cloudflare.hfl.dev_emailroutingaddresses.yaml
 - email.cloudflare.hfl.dev_emailroutingcatchalls.yaml
 - email.cloudflare.hfl.dev_emailroutingdnses.yaml
@@ -194,7 +193,6 @@ resources:
 - page.cloudflare.hfl.dev_pageshields.yaml
 - pages.cloudflare.hfl.dev_pagesdomains.yaml
 - pages.cloudflare.hfl.dev_pagesprojects.yaml
-- pay.cloudflare.hfl.dev_payperuseoperators.yaml
 - pipeline.cloudflare.hfl.dev_pipelines.yaml
 - pipeline.cloudflare.hfl.dev_pipelinesinks.yaml
 - pipeline.cloudflare.hfl.dev_pipelinestreams.yaml
@@ -407,7 +405,6 @@ resources:
 - zone.cloudflare.hfl.dev_zonednssettingses.yaml
 - zone.cloudflare.hfl.dev_zoneholds.yaml
 - zone.cloudflare.hfl.dev_zonelockdowns.yaml
-- zone.cloudflare.hfl.dev_zonepayperuses.yaml
 - zone.cloudflare.hfl.dev_zoneresourcetagsets.yaml
 - zone.cloudflare.hfl.dev_zones.yaml
 - zone.cloudflare.hfl.dev_zonesettings.yaml

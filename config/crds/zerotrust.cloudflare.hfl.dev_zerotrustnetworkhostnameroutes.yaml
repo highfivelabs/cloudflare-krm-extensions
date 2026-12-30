@@ -55,6 +55,11 @@ spec:
                 type: string
               hostname:
                 type: string
+              match_type:
+                type: string
+                enum:
+                - suffix
+                - exact
               tunnel_id:
                 type: string
               connectionRef:

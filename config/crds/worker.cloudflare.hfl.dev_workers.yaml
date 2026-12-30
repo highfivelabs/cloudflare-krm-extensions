@@ -59,20 +59,6 @@ spec:
               observability:
                 type: object
                 properties:
-                  agents:
-                    nullable: true
-                    type: object
-                    properties:
-                      destinations:
-                        type: array
-                        items:
-                          type: string
-                      enabled:
-                        type: boolean
-                      head_sampling_rate:
-                        type: number
-                      persist:
-                        type: boolean
                   enabled:
                     type: boolean
                   head_sampling_rate:
@@ -148,20 +134,6 @@ spec:
                   observability:
                     type: object
                     properties:
-                      agents:
-                        nullable: true
-                        type: object
-                        properties:
-                          destinations:
-                            type: array
-                            items:
-                              type: string
-                          enabled:
-                            type: boolean
-                          head_sampling_rate:
-                            type: number
-                          persist:
-                            type: boolean
                       enabled:
                         type: boolean
                       head_sampling_rate:

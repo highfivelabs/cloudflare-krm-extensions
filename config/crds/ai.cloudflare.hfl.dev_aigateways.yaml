@@ -290,6 +290,8 @@ spec:
               logpush_public_key:
                 nullable: true
                 type: string
+              multiprovider_enabled:
+                type: boolean
               otel:
                 nullable: true
                 type: array

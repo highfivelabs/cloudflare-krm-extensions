@@ -51,6 +51,8 @@ spec:
               accountID:
                 type: string
                 description: Fills {account_id} in /accounts/{account_id}/access/keys.
+              enable_post_quantum_keys:
+                type: boolean
               key_rotation_interval_days:
                 type: number
               connectionRef:
@@ -95,8 +97,6 @@ spec:
             x-kubernetes-validations:
             - rule: has(self.accountID) || (has(self.fieldRefs) && 'accountID' in self.fieldRefs)
               message: spec.accountID is required (or set it from spec.fieldRefs.accountID)
-            - rule: has(self.key_rotation_interval_days) || (has(self.fieldRefs) && 'key_rotation_interval_days' in self.fieldRefs) || (has(self.secretRefs) && 'key_rotation_interval_days' in self.secretRefs)
-              message: spec.key_rotation_interval_days is required (or set it from spec.fieldRefs.key_rotation_interval_days or spec.secretRefs.key_rotation_interval_days)
           status:
             type: object
             x-kubernetes-preserve-unknown-fields: true

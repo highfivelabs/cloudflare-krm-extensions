@@ -5,4 +5,4 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 mkdir -p specs
-[ -s specs/cloudflare.json ] || curl -fsSL -o specs/cloudflare.json "https://raw.githubusercontent.com/cloudflare/api-schemas/8b1a451819bc546d410e41cca71a86bcc2779808/openapi.json"
+[ -s specs/cloudflare.json ] || curl -fsSL -o specs/cloudflare.json "https://raw.githubusercontent.com/cloudflare/api-schemas/e4aa4bb26d48b0433245e61b439c281206375992/openapi.json"

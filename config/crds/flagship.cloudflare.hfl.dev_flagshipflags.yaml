@@ -68,6 +68,8 @@ spec:
                 type: object
                 additionalProperties:
                   x-kubernetes-preserve-unknown-fields: true
+              public:
+                type: boolean
               rules:
                 type: array
                 items:
@@ -80,6 +82,8 @@ spec:
                         properties:
                           attribute:
                             type: string
+                          case_sensitive:
+                            type: boolean
                           operator:
                             type: string
                             enum:
@@ -104,6 +108,8 @@ spec:
                               type: object
                               properties:
                                 attribute:
+                                  x-kubernetes-preserve-unknown-fields: true
+                                case_sensitive:
                                   x-kubernetes-preserve-unknown-fields: true
                                 operator:
                                   x-kubernetes-preserve-unknown-fields: true

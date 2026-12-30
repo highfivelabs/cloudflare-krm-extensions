@@ -57,8 +57,10 @@ spec:
                   type: object
                   properties:
                     description:
+                      nullable: true
                       type: string
                     dns_server:
+                      nullable: true
                       type: array
                       items:
                         type: string
@@ -108,8 +110,6 @@ spec:
             x-kubernetes-validations:
             - rule: has(self.accountID) || (has(self.fieldRefs) && 'accountID' in self.fieldRefs)
               message: spec.accountID is required (or set it from spec.fieldRefs.accountID)
-            - rule: has(self.domains) || (has(self.fieldRefs) && 'domains' in self.fieldRefs) || (has(self.secretRefs) && 'domains' in self.secretRefs)
-              message: spec.domains is required (or set it from spec.fieldRefs.domains or spec.secretRefs.domains)
           status:
             type: object
             x-kubernetes-preserve-unknown-fields: true

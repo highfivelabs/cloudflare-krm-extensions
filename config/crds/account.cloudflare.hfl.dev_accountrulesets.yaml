@@ -129,6 +129,10 @@ spec:
                               type: string
                             content_type:
                               type: string
+                            headers:
+                              type: array
+                              items:
+                                x-kubernetes-preserve-unknown-fields: true
                             status_code:
                               type: integer
                           required:
@@ -280,22 +284,7 @@ spec:
                           required:
                           - target_url
                         headers:
-                          type: object
-                          additionalProperties:
-                            type: object
-                            properties:
-                              operation:
-                                type: string
-                                enum:
-                                - add
-                                - set
-                                - remove
-                              value:
-                                type: string
-                              expression:
-                                type: string
-                            required:
-                            - operation
+                          x-kubernetes-preserve-unknown-fields: true
                         uri:
                           type: object
                           properties:
@@ -715,6 +704,8 @@ spec:
                           type: boolean
                         disable_apps:
                           type: boolean
+                        disable_google_tag_gateway:
+                          type: boolean
                         disable_pay_per_crawl:
                           type: boolean
                         disable_rum:
@@ -773,6 +764,8 @@ spec:
                           - strict
                           - origin_pull
                         sxg:
+                          type: boolean
+                        webmcp_default_packs:
                           type: boolean
                         webmcp_enabled:
                           type: boolean

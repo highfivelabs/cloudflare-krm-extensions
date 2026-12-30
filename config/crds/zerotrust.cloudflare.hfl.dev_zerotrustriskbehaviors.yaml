@@ -58,6 +58,9 @@ spec:
                   properties:
                     enabled:
                       type: boolean
+                    points:
+                      nullable: true
+                      type: integer
                     risk_level:
                       type: string
                       enum:
@@ -67,7 +70,6 @@ spec:
                       - high
                   required:
                   - enabled
-                  - risk_level
               connectionRef:
                 type: object
                 description: The Connection to use; default "default" in the same namespace.

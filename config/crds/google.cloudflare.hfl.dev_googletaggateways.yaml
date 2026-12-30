@@ -55,6 +55,8 @@ spec:
                 type: boolean
               endpoint:
                 type: string
+              forwardClientIpHeaders:
+                type: boolean
               hideOriginalIp:
                 type: boolean
               measurementId:
@@ -106,8 +108,6 @@ spec:
               message: spec.enabled is required (or set it from spec.fieldRefs.enabled or spec.secretRefs.enabled)
             - rule: has(self.endpoint) || (has(self.fieldRefs) && 'endpoint' in self.fieldRefs) || (has(self.secretRefs) && 'endpoint' in self.secretRefs)
               message: spec.endpoint is required (or set it from spec.fieldRefs.endpoint or spec.secretRefs.endpoint)
-            - rule: has(self.hideOriginalIp) || (has(self.fieldRefs) && 'hideOriginalIp' in self.fieldRefs) || (has(self.secretRefs) && 'hideOriginalIp' in self.secretRefs)
-              message: spec.hideOriginalIp is required (or set it from spec.fieldRefs.hideOriginalIp or spec.secretRefs.hideOriginalIp)
             - rule: has(self.measurementId) || (has(self.fieldRefs) && 'measurementId' in self.fieldRefs) || (has(self.secretRefs) && 'measurementId' in self.secretRefs)
               message: spec.measurementId is required (or set it from spec.fieldRefs.measurementId or spec.secretRefs.measurementId)
             - rule: has(self.zoneID) || (has(self.fieldRefs) && 'zoneID' in self.fieldRefs)

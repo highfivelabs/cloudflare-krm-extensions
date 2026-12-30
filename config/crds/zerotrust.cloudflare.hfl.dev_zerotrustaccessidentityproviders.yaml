@@ -59,6 +59,10 @@ spec:
                   client_secret:
                     type: string
                     description: Supply it through spec.secretRefs, under config.client_secret. Compared only when the spec changes.
+                  scopes:
+                    type: array
+                    items:
+                      type: string
                   claims:
                     type: array
                     items:
@@ -92,10 +96,8 @@ spec:
                     type: string
                   pkce_enabled:
                     type: boolean
-                  scopes:
-                    type: array
-                    items:
-                      type: string
+                  public_client:
+                    type: boolean
                   token_url:
                     type: string
                   issuer_url:

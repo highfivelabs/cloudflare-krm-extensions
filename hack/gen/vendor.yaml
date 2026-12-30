@@ -14,7 +14,7 @@ terraform:
   gaps: terraform-gaps.json
 specs:
 - file: specs/cloudflare.json
-  url: https://raw.githubusercontent.com/cloudflare/api-schemas/8b1a451819bc546d410e41cca71a86bcc2779808/openapi.json
+  url: https://raw.githubusercontent.com/cloudflare/api-schemas/e4aa4bb26d48b0433245e61b439c281206375992/openapi.json
 envelope:
   response:
   - result

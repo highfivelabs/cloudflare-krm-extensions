@@ -57,6 +57,18 @@ spec:
                 type: boolean
               allowed_to_leave:
                 type: boolean
+              always_exclude:
+                nullable: true
+                type: array
+                items:
+                  type: object
+                  x-kubernetes-preserve-unknown-fields: true
+              always_include:
+                nullable: true
+                type: array
+                items:
+                  type: object
+                  x-kubernetes-preserve-unknown-fields: true
               auto_connect:
                 type: number
               browser_extension_config:
@@ -118,8 +130,10 @@ spec:
                   type: object
                   properties:
                     description:
+                      nullable: true
                       type: string
                     dns_server:
+                      nullable: true
                       type: array
                       items:
                         type: string
@@ -195,6 +209,10 @@ spec:
                     type: string
                   port:
                     type: number
+              speed_test_settings:
+                nullable: true
+                type: object
+                x-kubernetes-preserve-unknown-fields: true
               support_url:
                 type: string
               switch_locked:

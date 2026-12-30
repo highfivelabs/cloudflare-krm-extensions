@@ -194,6 +194,28 @@ spec:
                       enabled:
                         nullable: true
                         type: boolean
+                  regions:
+                    nullable: true
+                    type: object
+                    additionalProperties:
+                      type: object
+                      properties:
+                        certificate:
+                          nullable: true
+                          type: object
+                          properties:
+                            id:
+                              type: string
+                          required:
+                          - id
+                        tls_decrypt:
+                          nullable: true
+                          type: object
+                          properties:
+                            enabled:
+                              type: boolean
+                      required:
+                      - tls_decrypt
                   sandbox:
                     nullable: true
                     type: object

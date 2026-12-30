@@ -75,6 +75,7 @@ spec:
                   type:
                     type: string
                     enum:
+                    - browserRun
                     - images
                     - kv
                     - r2

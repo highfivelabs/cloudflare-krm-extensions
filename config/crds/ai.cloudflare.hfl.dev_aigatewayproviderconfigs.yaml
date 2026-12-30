@@ -55,6 +55,23 @@ spec:
                 description: Fills {gateway_id} in /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/provider_configs/{id}.
               alias:
                 type: string
+              aws_role:
+                type: object
+                properties:
+                  identity_tracking:
+                    type: boolean
+                  role_arn:
+                    type: string
+                  source_identity:
+                    type: string
+                    enum:
+                    - uuid
+                    - email
+                  sts_region:
+                    type: string
+                required:
+                - role_arn
+                - sts_region
               default_config:
                 type: boolean
               provider_slug:
