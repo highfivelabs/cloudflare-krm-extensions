@@ -55,8 +55,6 @@ overrides:
     /accounts/{account_id}/profile: AccountBusinessProfile
     /accounts/{account_id}/reporting/industry: AccountIndustry
     /accounts/{account_id}/settings/ut-billing: AccountUniqueTransformationsBilling
-    /accounts/{account_id}/pay-per-use/operator/configuration: PayPerUseOperator
-    /zones/{zone_id}/pay-per-use/configuration: ZonePayPerUse
     /user/firewall/access_rules/rules/{rule_id}: UserAccessRule
     /user/load_balancers/monitors/{monitor_id}: UserLoadBalancerMonitor
     /user/load_balancers/pools/{pool_id}: UserLoadBalancerPool
@@ -174,8 +172,6 @@ overrides:
     /accounts/{account_id}/cni/interconnects/{icon}: {account: example-account-id, type: direct, slot_id: 6c1c2a4e-1f0b-4e0e-9a53-6b2f6f0a7c11, speed: 10G}
     /accounts/{account_id}/cni/cnis/{cni}: {account: example-account-id, interconnect: example-interconnect, magic: {conduit_name: ord-1, description: Chicago, mtu: 1500}}
     /accounts/{account_id}/profile: {business_name: Example Ltd, business_email: network@example.com}
-    /accounts/{account_id}/pay-per-use/operator/configuration: {name: Example Ltd, enabled: true, default_price_usd_microcents: 1000000}
-    /zones/{zone_id}/pay-per-use/configuration: {enabled: true}
     /user/firewall/access_rules/rules/{rule_id}: {mode: challenge, configuration: {target: ip, value: 198.51.100.4}, notes: Scanner}
     /user/load_balancers/monitors/{monitor_id}: {type: https, path: /health, expected_codes: 2xx}
     /user/load_balancers/pools/{pool_id}: {name: primary-dc-1, origins: [{name: app-1, address: 192.0.2.10, enabled: true}]}
@@ -837,8 +833,6 @@ overrides:
     /accounts/{account_id}/agent-memory/namespaces/{namespace_name}: name
   # A Worker's secret is written to the list and read by its name.
   updates:
-    # The PATCH changes a configuration that is there; the PUT makes one too.
-    /accounts/{account_id}/pay-per-use/operator/configuration: {path: "/accounts/{account_id}/pay-per-use/operator/configuration", method: put}
     # The PATCH takes SCIM operations, not fields.
     /accounts/{account_id}/access/user_populations/{user_population_id}/users/{user_id}: {path: "/accounts/{account_id}/access/user_populations/{user_population_id}/users/{user_id}", method: put}
     /accounts/{account_id}/workers/scripts/{script_name}/secrets/{secret_name}: {path: "/accounts/{account_id}/workers/scripts/{script_name}/secrets", method: put}
