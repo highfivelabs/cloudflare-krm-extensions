@@ -7,13 +7,13 @@ metadata:
 spec:
   name: example-name
 ---
-apiVersion: r2.cloudflare.hfl.dev/v1alpha1
-kind: R2BucketLifecycle
+apiVersion: zerotrust.cloudflare.hfl.dev/v1alpha1
+kind: ZeroTrustTunnelCloudflared
 metadata:
-  name: example-r2bucketlifecycle
+  name: example-zerotrusttunnelcloudflared
   namespace: default
 spec:
-  bucketName: example-bucket-name
+  name: blog
   fieldRefs:
     accountID:
       kind: Account

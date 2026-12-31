@@ -8,13 +8,29 @@ spec:
   name: example-name
 ---
 apiVersion: r2.cloudflare.hfl.dev/v1alpha1
-kind: R2BucketLock
+kind: R2Bucket
 metadata:
-  name: example-r2bucketlock
+  name: example-r2bucket
   namespace: default
 spec:
-  bucketName: example-bucket-name
+  name: example-bucket
+  jurisdiction: default
+  storageClass: Standard
   fieldRefs:
     accountID:
       kind: Account
       name: example-account
+---
+apiVersion: r2.cloudflare.hfl.dev/v1alpha1
+kind: R2BucketCors
+metadata:
+  name: example-r2bucketcors
+  namespace: default
+spec:
+  fieldRefs:
+    accountID:
+      kind: Account
+      name: example-account
+    bucketName:
+      kind: R2Bucket
+      name: example-r2bucket
