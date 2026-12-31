@@ -38,14 +38,12 @@ overrides:
     /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/policies/{id}: AiGatewayPolicy
     /accounts/{account_id}/d1/insights/settings: D1InsightsSettings
     /accounts/{account_id}/gateway/profiles/{profile_id}: ZeroTrustGatewayProfile
-    /accounts/{account_id}/images/v1/config: ImagesConfiguration
+    /accounts/{account_id}/images/v1/config: ImageConfiguration
     /accounts/{account_id}/networkquality/settings: NetworkQualitySettings
     /accounts/{account_id}/observability/config/datasets/{dataset}: ObservabilityDatasetConfig
-    /accounts/{account_id}/registrar/registrations/{domain_name}/contacts: RegistrarRegistrationContacts
     /accounts/{account_id}/settings/transformations/workers/{script_name}: ImageTransformationWorker
     /accounts/{account_id}/warp/{tunnel_id}/hostnames/{hostname_id}: ZeroTrustTunnelHostname
     /accounts/{account_id}/warp_connector/{tunnel_id}/hostnames/{hostname_id}: ZeroTrustTunnelWarpConnectorHostname
-    /zones/{zone_id}/session_identifier: ZoneSessionIdentifier
     /accounts/{account_id}/pay-per-use/buyer/configuration: PayPerUseBuyer
     /accounts/{account_id}/pay-per-use/publisher/suggested-pricing: PayPerUseSuggestedPricing
     /accounts/{account_id}/cloudforce-one/rules/{id}: CloudforceOneRule
@@ -647,6 +645,8 @@ overrides:
   # What a read answers, with 200, when there is none: a zone with no hold
   # reads hold: false (zones-0-hold-get).
   absent:
+    # A setting that is off is left out of the read.
+    /accounts/{account_id}/images/v1/config: {flexible_variants: false, preserve_content_credentials: false}
     /zones/{zone_id}/hold: {hold: false}
   deleteBody:
     /zones/{zone_id}/waiting_rooms/{waiting_room_id}/rules:
@@ -846,6 +846,8 @@ overrides:
     /accounts/{account_id}/agent-memory/namespaces/{namespace_name}: name
   # A Worker's secret is written to the list and read by its name.
   updates:
+    # PATCH only renames a buyer that exists; PUT also makes one.
+    /accounts/{account_id}/pay-per-use/buyer/configuration: {path: "/accounts/{account_id}/pay-per-use/buyer/configuration", method: put}
     # The PATCH takes SCIM operations, not fields.
     /accounts/{account_id}/access/user_populations/{user_population_id}/users/{user_id}: {path: "/accounts/{account_id}/access/user_populations/{user_population_id}/users/{user_id}", method: put}
     /accounts/{account_id}/workers/scripts/{script_name}/secrets/{secret_name}: {path: "/accounts/{account_id}/workers/scripts/{script_name}/secrets", method: put}
@@ -884,6 +886,8 @@ overrides:
   # Fields only the create takes: the PATCH refuses them (the live run:
   # D1 7400 "Unrecognized key 'name'"; Flagship 400 "Unrecognized keys").
   createOnly:
+    # The PUT takes `policies`, which this kind has no field for.
+    /organizations/{organization_id}/members/{member_id}: [member]
     /accounts/{account_id}/cloudforce-one/v2/collections/{collection_id}: [columns, description, project_id, rows, tags]
     /accounts/{account_id}/cloudforce-one/v2/threat-signals/skills/{skill_id}: [type]
     /accounts/{account_id}/logs/explorer/datasets/{dataset_id}: [dataset]
@@ -1024,11 +1028,11 @@ overrides:
   - /accounts/{account_id}/workers/scripts/{script_name}/usage-model   # WorkersScript
   - /accounts/{account_id}/workers/services/   # WorkersScript
   - /accounts/{account_id}/workers/workers/{worker_id}/versions/latest   # WorkerVersion
-  - /accounts/{account_id}/browser-isolation/watermarks/   # browser/watermarks
+  - /accounts/{account_id}/browser-isolation/watermarks/   # the README row for browser/watermarks
   - /accounts/{account_id}/media/   # Stream
   - /accounts/{account_id}/realtime/sfu_apps/   # CallsSfuApp
   - /accounts/{account_id}/realtime/turn_keys/   # CallsTurnApp
-  - /accounts/{account_id}/registrar-sandbox/   # RegistrarRegistrationContacts
+  - /accounts/{account_id}/registrar-sandbox/   # the registrar's test environment
   - /accounts/{account_id}/zt_risk_scoring/behaviors/   # ZeroTrustRiskBehavior
   # A job or a run: it starts, ends, and is not kept in a state.
   - /accounts/{account_id}/browser-rendering/crawl/

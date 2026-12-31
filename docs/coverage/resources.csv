@@ -171,7 +171,7 @@ accounts,/accounts/{account_id}/hyperdrive/configs/{hyperdrive_id},crud,cloudfla
 accounts,/accounts/{account_id}/iam/resource_groups/{resource_group_id},crud,,,IamResourceGroup
 accounts,/accounts/{account_id}/iam/user_groups/{user_group_id},crud,cloudflare_user_group,,UserGroup
 accounts,/accounts/{account_id}/iam/user_groups/{user_group_id}/members/{member_id},crud,cloudflare_user_group_members,,UserGroupMembers
-accounts,/accounts/{account_id}/images/v1/config,settings,,,ImagesConfiguration
+accounts,/accounts/{account_id}/images/v1/config,settings,,,ImageConfiguration
 accounts,/accounts/{account_id}/images/v1/variants/{variant_id},crud,cloudflare_image_variant,,ImageVariant
 accounts,/accounts/{account_id}/images/v1/{image_id},crud,cloudflare_image,,Image
 accounts,/accounts/{account_id}/images/v2/sourcingkit/sources/{source_id},crud,,,ImageSourcingkitSource
@@ -241,7 +241,7 @@ accounts,/accounts/{account_id}/r2/buckets/{bucket_name}/sippy,upsert,cloudflare
 accounts,/accounts/{account_id}/realtime/kit/{app_id}/meetings/{meeting_id}/participants/{participant_id},crud,,,
 accounts,/accounts/{account_id}/realtime/kit/{app_id}/presets/{preset_id},crud,,,RealtimeKitPreset
 accounts,/accounts/{account_id}/realtime/kit/{app_id}/webhooks/{webhook_id},crud,,,RealtimeKitWebhook
-accounts,/accounts/{account_id}/registrar/registrations/{domain_name}/contacts,settings,,,RegistrarRegistrationContacts
+accounts,/accounts/{account_id}/registrar/registrations/{domain_name}/contacts,settings,,,
 accounts,/accounts/{account_id}/reporting/industry,settings,,,AccountIndustry
 accounts,/accounts/{account_id}/resource-library/applications/{id},crud,cloudflare_zero_trust_resource_library_application,,ZeroTrustResourceLibraryApplication
 accounts,/accounts/{account_id}/rules/lists/{list_id},crud,cloudflare_list,,List
@@ -419,7 +419,7 @@ zones,/zones/{zone_id}/schema_validation/settings/operations/{operation_id},upse
 zones,/zones/{zone_id}/secondary_dns/incoming,upsert,cloudflare_dns_zone_transfers_incoming,,DnsZoneTransfersIncoming
 zones,/zones/{zone_id}/secondary_dns/outgoing,upsert,cloudflare_dns_zone_transfers_outgoing,,DnsZoneTransfersOutgoing
 zones,/zones/{zone_id}/security-center/securitytxt,upsert,cloudflare_security_txt,,SecurityTxt
-zones,/zones/{zone_id}/session_identifier,upsert,,,ZoneSessionIdentifier
+zones,/zones/{zone_id}/session_identifier,upsert,,,
 zones,/zones/{zone_id}/settings,settings,,,
 zones,/zones/{zone_id}/settings/auto_origin_tls_kex,settings,cloudflare_zone_auto_origin_tls_kex,,ZoneAutoOriginTlsKex
 zones,/zones/{zone_id}/settings/google-tag-gateway/config,settings,cloudflare_google_tag_gateway,,GoogleTagGateway

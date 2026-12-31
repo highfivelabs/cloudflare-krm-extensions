@@ -11,26 +11,33 @@
       "path": "/accounts/example-account-id/images/v1/config",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"result\":{}}\n"
+      "response": "{\"result\":{\"flexible_variants\":false,\"preserve_content_credentials\":false}}\n"
     },
     {
       "method": "GET",
       "path": "/accounts/example-account-id/images/v1/config",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"result\":{}}\n"
-    },
-    {
-      "method": "GET",
-      "path": "/accounts/example-account-id/images/v1/config",
-      "status": 200,
-      "contentType": "application/json",
-      "response": "{\"result\":{}}\n"
+      "response": "{\"result\":{\"flexible_variants\":false,\"preserve_content_credentials\":false}}\n"
     },
     {
       "method": "PATCH",
       "path": "/accounts/example-account-id/images/v1/config",
       "body": "{}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/images/v1/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/images/v1/config",
       "status": 200,
       "contentType": "application/json",
       "response": "{\"result\":{}}\n"

@@ -129,12 +129,12 @@ resources:
 - hostname.cloudflare.hfl.dev_hostnametlssettings.yaml
 - hyperdrive.cloudflare.hfl.dev_hyperdriveconfigs.yaml
 - iam.cloudflare.hfl.dev_iamresourcegroups.yaml
+- image.cloudflare.hfl.dev_imageconfigurations.yaml
 - image.cloudflare.hfl.dev_images.yaml
 - image.cloudflare.hfl.dev_imagesourcingkitsources.yaml
 - image.cloudflare.hfl.dev_imagetransformationflows.yaml
 - image.cloudflare.hfl.dev_imagetransformationworkers.yaml
 - image.cloudflare.hfl.dev_imagevariants.yaml
-- images.cloudflare.hfl.dev_imagesconfigurations.yaml
 - intel.cloudflare.hfl.dev_intelsinkholeingresses.yaml
 - intel.cloudflare.hfl.dev_intelsinkholes.yaml
 - k2.cloudflare.hfl.dev_k2streams.yaml
@@ -222,7 +222,6 @@ resources:
 - realtime.cloudflare.hfl.dev_realtimekitwebhooks.yaml
 - regional.cloudflare.hfl.dev_regionalhostnames.yaml
 - regional.cloudflare.hfl.dev_regionaltieredcaches.yaml
-- registrar.cloudflare.hfl.dev_registrarregistrationcontactses.yaml
 - ruleset.cloudflare.hfl.dev_rulesets.yaml
 - schema.cloudflare.hfl.dev_schemavalidationoperationoverrides.yaml
 - schema.cloudflare.hfl.dev_schemavalidationoperationsettingses.yaml
@@ -420,7 +419,6 @@ resources:
 - zone.cloudflare.hfl.dev_zonelockdowns.yaml
 - zone.cloudflare.hfl.dev_zoneresourcetagsets.yaml
 - zone.cloudflare.hfl.dev_zones.yaml
-- zone.cloudflare.hfl.dev_zonesessionidentifiers.yaml
 - zone.cloudflare.hfl.dev_zonesettings.yaml
 - zone.cloudflare.hfl.dev_zonesubscriptions.yaml
 - zone.cloudflare.hfl.dev_zonetracingruleses.yaml

@@ -44,10 +44,9 @@ held. Nothing replaces the other two.
 
 ### Added
 
-- **14 kinds:** `AiGatewayModelAlias`, `AiGatewayPolicy`, `D1InsightsSettings`,
-  `ImageTransformationWorker`, `ImagesConfiguration`, `NetworkQualitySettings`,
+- **12 kinds:** `AiGatewayModelAlias`, `AiGatewayPolicy`, `D1InsightsSettings`,
+  `ImageConfiguration`, `ImageTransformationWorker`, `NetworkQualitySettings`,
   `ObservabilityDatasetConfig`, `PayPerUseBuyer`, `PayPerUseSuggestedPricing`,
-  `RegistrarRegistrationContacts`, `ZeroTrustGatewayProfile`,
-  `ZeroTrustTunnelHostname`, `ZeroTrustTunnelWarpConnectorHostname` and
-  `ZoneSessionIdentifier`. They have run on the fake API only.
+  `ZeroTrustGatewayProfile`, `ZeroTrustTunnelHostname` and
+  `ZeroTrustTunnelWarpConnectorHostname`. They have run on the fake API only.
 - New fields and accepted values on existing kinds.

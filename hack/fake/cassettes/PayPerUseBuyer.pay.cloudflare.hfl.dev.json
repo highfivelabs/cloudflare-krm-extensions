@@ -21,7 +21,7 @@
       "response": "{\"result\":{\"billing_method\":\"manual\",\"cf_verified\":true,\"enabled\":true}}\n"
     },
     {
-      "method": "PATCH",
+      "method": "PUT",
       "path": "/accounts/example-account-id/pay-per-use/buyer/configuration",
       "body": "{\"name\":\"example-name\"}",
       "status": 200,
@@ -43,7 +43,7 @@
       "response": "{\"result\":{\"billing_method\":\"manual\",\"cf_verified\":true,\"enabled\":true,\"name\":\"example-name\"}}\n"
     },
     {
-      "method": "PATCH",
+      "method": "PUT",
       "path": "/accounts/example-account-id/pay-per-use/buyer/configuration",
       "body": "{\"name\":\"changed-name\"}",
       "status": 200,
@@ -58,7 +58,7 @@
       "response": "{\"result\":{\"billing_method\":\"manual\",\"cf_verified\":true,\"enabled\":true,\"name\":\"changed-name\"}}\n"
     },
     {
-      "method": "PATCH",
+      "method": "PUT",
       "path": "/accounts/example-account-id/pay-per-use/buyer/configuration",
       "body": "{\"name\":\"hfl-live-drift\"}",
       "status": 200,
@@ -73,7 +73,7 @@
       "response": "{\"result\":{\"billing_method\":\"manual\",\"cf_verified\":true,\"enabled\":true,\"name\":\"hfl-live-drift\"}}\n"
     },
     {
-      "method": "PATCH",
+      "method": "PUT",
       "path": "/accounts/example-account-id/pay-per-use/buyer/configuration",
       "body": "{\"name\":\"changed-name\"}",
       "status": 200,
@@ -88,7 +88,7 @@
       "response": "{\"result\":{\"billing_method\":\"manual\",\"cf_verified\":true,\"enabled\":true,\"name\":\"changed-name\"}}\n"
     },
     {
-      "method": "PATCH",
+      "method": "PUT",
       "path": "/accounts/example-account-id/pay-per-use/buyer/configuration",
       "body": "{}",
       "status": 200,

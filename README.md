@@ -2,7 +2,7 @@
 
 Kubernetes kinds for the Cloudflare configuration that Terraform's
 `cloudflare/cloudflare` provider manages and Cloudflare's operators do not, and
-for 130 API resources with no Terraform type. Cloudflare publishes no Kubernetes operator for its configuration. Community operators (StringKe's, adyanth's) cover part of it; this repository has kinds for zones, DNS records, rulesets, R2, Pages, tunnels and Zero Trust too, so one operator can manage them all. Do not manage one resource with both.
+for 128 API resources with no Terraform type. Cloudflare publishes no Kubernetes operator for its configuration. Community operators (StringKe's, adyanth's) cover part of it; this repository has kinds for zones, DNS records, rulesets, R2, Pages, tunnels and Zero Trust too, so one operator can manage them all. Do not manage one resource with both.
 
 The [generated kind report](zz_generated.report.md) counts Terraform equivalents
 from the tracked inventory, including resource names added on provider main
@@ -187,12 +187,12 @@ and pass `--groups` to the manager.
 | `hostname.cloudflare.hfl.dev/v1alpha1` `HostnameTlsSetting` | `cloudflare_hostname_tls_setting` | upsert | `GET /zones/{zone_id}/hostnames/settings/{setting_id}/{hostname}` |
 | `hyperdrive.cloudflare.hfl.dev/v1alpha1` `HyperdriveConfig` | `cloudflare_hyperdrive_config` | crud | `GET /accounts/{account_id}/hyperdrive/configs/{hyperdrive_id}` |
 | `iam.cloudflare.hfl.dev/v1alpha1` `IamResourceGroup` | — | crud | `GET /accounts/{account_id}/iam/resource_groups/{resource_group_id}` |
+| `image.cloudflare.hfl.dev/v1alpha1` `ImageConfiguration` | — | settings | `GET /accounts/{account_id}/images/v1/config` |
 | `image.cloudflare.hfl.dev/v1alpha1` `ImageSourcingkitSource` | — | crud | `GET /accounts/{account_id}/images/v2/sourcingkit/sources/{source_id}` |
 | `image.cloudflare.hfl.dev/v1alpha1` `ImageTransformationFlow` | — | settings | `GET /zones/{zone_id}/images/v1/flows` |
 | `image.cloudflare.hfl.dev/v1alpha1` `Image` | `cloudflare_image` | crud | `GET /accounts/{account_id}/images/v1/{image_id}` |
 | `image.cloudflare.hfl.dev/v1alpha1` `ImageTransformationWorker` | — | upsert | `GET /accounts/{account_id}/settings/transformations/workers/{script_name}` |
 | `image.cloudflare.hfl.dev/v1alpha1` `ImageVariant` | `cloudflare_image_variant` | crud | `GET /accounts/{account_id}/images/v1/variants/{variant_id}` |
-| `images.cloudflare.hfl.dev/v1alpha1` `ImagesConfiguration` | — | settings | `GET /accounts/{account_id}/images/v1/config` |
 | `intel.cloudflare.hfl.dev/v1alpha1` `IntelSinkhole` | — | crud | `GET /accounts/{account_id}/intel/sinkholes/{sinkhole_id}` |
 | `intel.cloudflare.hfl.dev/v1alpha1` `IntelSinkholeIngress` | — | crud | `GET /zones/{zone_id}/intel/sinkholes/{sinkhole_id}/ingresses/{ingress_id}` |
 | `k2.cloudflare.hfl.dev/v1alpha1` `K2Stream` | — | crud | `GET /accounts/{account_id}/k2/streams/{stream_id}` |
@@ -280,7 +280,6 @@ and pass `--groups` to the manager.
 | `realtime.cloudflare.hfl.dev/v1alpha1` `RealtimeKitWebhook` | — | crud | `GET /accounts/{account_id}/realtime/kit/{app_id}/webhooks/{webhook_id}` |
 | `regional.cloudflare.hfl.dev/v1alpha1` `RegionalHostname` | `cloudflare_regional_hostname` | crud | `GET /zones/{zone_id}/addressing/regional_hostnames/{hostname}` |
 | `regional.cloudflare.hfl.dev/v1alpha1` `RegionalTieredCache` | `cloudflare_regional_tiered_cache` | settings | `GET /zones/{zone_id}/cache/regional_tiered_cache` |
-| `registrar.cloudflare.hfl.dev/v1alpha1` `RegistrarRegistrationContacts` | — | settings | `GET /accounts/{account_id}/registrar/registrations/{domain_name}/contacts` |
 | `ruleset.cloudflare.hfl.dev/v1alpha1` `Ruleset` | `cloudflare_ruleset` | crud | `GET /zones/{zone_id}/rulesets/{ruleset_id}` |
 | `schema.cloudflare.hfl.dev/v1alpha1` `SchemaValidationOperationOverride` | — | upsert | `GET /zones/{zone_id}/schema_validation/settings/operations/{operation_id}` |
 | `schema.cloudflare.hfl.dev/v1alpha1` `SchemaValidationOperationSettings` | `cloudflare_schema_validation_operation_settings` | settings | `GET /zones/{zone_id}/schema_validation/settings/operations` |
@@ -478,7 +477,6 @@ and pass `--groups` to the manager.
 | `zone.cloudflare.hfl.dev/v1alpha1` `ZoneDnssec` | `cloudflare_zone_dnssec` | upsert | `GET /zones/{zone_id}/dnssec` |
 | `zone.cloudflare.hfl.dev/v1alpha1` `ZoneHold` | `cloudflare_zone_hold` | upsert | `GET /zones/{zone_id}/hold` |
 | `zone.cloudflare.hfl.dev/v1alpha1` `ZoneLockdown` | `cloudflare_zone_lockdown` | crud | `GET /zones/{zone_id}/firewall/lockdowns/{lock_downs_id}` |
-| `zone.cloudflare.hfl.dev/v1alpha1` `ZoneSessionIdentifier` | — | upsert | `GET /zones/{zone_id}/session_identifier` |
 | `zone.cloudflare.hfl.dev/v1alpha1` `ZoneSetting` | `cloudflare_zone_setting` | settings | `GET /zones/{zone_id}/settings/{setting_id}` |
 | `zone.cloudflare.hfl.dev/v1alpha1` `ZoneSubscription` | `cloudflare_zone_subscription` | upsert | `GET /zones/{zone_id}/subscription` |
 | `zone.cloudflare.hfl.dev/v1alpha1` `ZoneTracing` | `cloudflare_zone_tracing` | upsert | `GET /zones/{zone_id}/observability/tracing/settings` |
@@ -486,7 +484,7 @@ and pass `--groups` to the manager.
 
 ## Kinds without a Terraform type
 
-130 kinds cover API resources Terraform has no type for (a dash in the table
+128 kinds cover API resources Terraform has no type for (a dash in the table
 above). All have run on the fake only. What to know before using some of them:
 
 - **Secrets**: `AiGatewayProviderConfig` `secret` and `IntelSinkhole`
@@ -515,6 +513,10 @@ above). All have run on the fake only. What to know before using some of them:
 - **No update at all**: `ZeroTrustAccessIdpFederationGrant`,
   `AccountCustomCsr`, `AddressPrefixBinding`, `ArtifactsNamespace`, `ArtifactsRepository`, `MagicSiteRamp`, `NetworkInterconnect`, `ShareExcludedRecipient`, `AgentMemoryNamespace`, `AiGatewayCustomDomain`,
   `AiGatewayEvaluation` and `OrganizationMember`.
+- **Write lowercase**: a `ZeroTrustTunnelHostname` or
+  `ZeroTrustTunnelWarpConnectorHostname`'s `hostname` is read back in
+  lowercase, so another case is written again on every resync. A tunnel's first
+  hostname is its canonical one, and `canonical: false` on it fails.
 - **Sent but not checked for drift**, because a read leaves them out: a
   `LogpushTransformer`'s `code`, a `MagicRedundancyGroup`'s `members`, an
   `AiGatewayCustomProviderCost`'s `token_pricing`, a `Web3ContentList`'s
@@ -553,6 +555,8 @@ cannot tell them from one:
 | Path | Why it has no kind |
 | --- | --- |
 | `alerting/v3/silences/{silence_id}` | The create answers no ID. |
+| `registrar/registrations/{domain_name}/contacts` | A registrant change waits for approval by email while a read shows the old contacts, so it would be sent again. |
+| `zones/{zone_id}/session_identifier` | Header names are read back in lowercase, and each write resets the zone's rate limiting recommendations. |
 | `cloudforce-one/v2/priority-intelligence/{priority_id}` and `.../profile` | Cloudflare's document does not say what the calls answer. |
 | `cloudforce-one/rules/structured/{id}` | Reviewers approve most writes and a read leaves out the main fields, so a held change would look applied. |
 | `cloudforce-one/events/datasets/preferences` | One path holds both a user's defaults and the account's. |
