@@ -34,6 +34,20 @@ overrides:
     /accounts/{account_id}/tags: {resource_id: "{resource_id}", resource_type: "{resource_type}"}
     /zones/{zone_id}/tags: {resource_id: "{resource_id}", resource_type: "{resource_type}"}
   apiKinds:
+    /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/model_aliases/{id}: AiGatewayModelAlias
+    /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/policies/{id}: AiGatewayPolicy
+    /accounts/{account_id}/d1/insights/settings: D1InsightsSettings
+    /accounts/{account_id}/gateway/profiles/{profile_id}: ZeroTrustGatewayProfile
+    /accounts/{account_id}/images/v1/config: ImagesConfiguration
+    /accounts/{account_id}/networkquality/settings: NetworkQualitySettings
+    /accounts/{account_id}/observability/config/datasets/{dataset}: ObservabilityDatasetConfig
+    /accounts/{account_id}/registrar/registrations/{domain_name}/contacts: RegistrarRegistrationContacts
+    /accounts/{account_id}/settings/transformations/workers/{script_name}: ImageTransformationWorker
+    /accounts/{account_id}/warp/{tunnel_id}/hostnames/{hostname_id}: ZeroTrustTunnelHostname
+    /accounts/{account_id}/warp_connector/{tunnel_id}/hostnames/{hostname_id}: ZeroTrustTunnelWarpConnectorHostname
+    /zones/{zone_id}/session_identifier: ZoneSessionIdentifier
+    /accounts/{account_id}/pay-per-use/buyer/configuration: PayPerUseBuyer
+    /accounts/{account_id}/pay-per-use/publisher/suggested-pricing: PayPerUseSuggestedPricing
     /accounts/{account_id}/cloudforce-one/rules/{id}: CloudforceOneRule
     /accounts/{account_id}/cloudforce-one/v2/threat-signals/skills/{skill_id}: CloudforceOneThreatSignalsSkill
     /accounts/{account_id}/cloudforce-one/v2/threat-signals/feeds/{feed_id}/skills: CloudforceOneThreatSignalsFeedSkillSet
@@ -1010,8 +1024,17 @@ overrides:
   - /accounts/{account_id}/workers/scripts/{script_name}/usage-model   # WorkersScript
   - /accounts/{account_id}/workers/services/   # WorkersScript
   - /accounts/{account_id}/workers/workers/{worker_id}/versions/latest   # WorkerVersion
+  - /accounts/{account_id}/browser-isolation/watermarks/   # browser/watermarks
+  - /accounts/{account_id}/media/   # Stream
+  - /accounts/{account_id}/realtime/sfu_apps/   # CallsSfuApp
+  - /accounts/{account_id}/realtime/turn_keys/   # CallsTurnApp
+  - /accounts/{account_id}/registrar-sandbox/   # RegistrarRegistrationContacts
+  - /accounts/{account_id}/zt_risk_scoring/behaviors/   # ZeroTrustRiskBehavior
   # A job or a run: it starts, ends, and is not kept in a state.
   - /accounts/{account_id}/browser-rendering/crawl/
+  - /accounts/{account_id}/browser-rendering/batch/
+  - /accounts/{account_id}/browser-run/batch/
+  - /accounts/{account_id}/browser-run/crawl/
   - /accounts/{account_id}/email-security/investigate/bulk/
   - /accounts/{account_id}/images/v2/sourcingkit/migrations/
   - /accounts/{account_id}/pages/projects/{project_name}/deployments/

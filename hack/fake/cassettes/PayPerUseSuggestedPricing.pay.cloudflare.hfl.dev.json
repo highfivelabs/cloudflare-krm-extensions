@@ -1,0 +1,47 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "version": "rehearsal-version",
+    "worker": "rehearsal-worker"
+  },
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/pay-per-use/publisher/suggested-pricing",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/pay-per-use/publisher/suggested-pricing",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/accounts/example-account-id/pay-per-use/publisher/suggested-pricing",
+      "body": "{\"prices\":[]}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"prices\":[]}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/pay-per-use/publisher/suggested-pricing",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"prices\":[]}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/accounts/example-account-id/pay-per-use/publisher/suggested-pricing",
+      "body": "{}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"prices\":[]}}\n"
+    }
+  ]
+}

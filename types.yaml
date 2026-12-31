@@ -11036,6 +11036,83 @@ kinds:
     results: []
     total_logs: 1
   readiness: fake
+- kind: AiGatewayModelAlias
+  group: ai.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: aigatewaymodelaliases
+  shape: crud
+  create:
+    method: POST
+    path: /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/model_aliases
+  read:
+    method: GET
+    path: /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/model_aliases/{id}
+  update:
+    method: PUT
+    path: /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/model_aliases/{id}
+  delete:
+    method: DELETE
+    path: /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/model_aliases/{id}
+  params:
+  - name: account_id
+    field: accountID
+  - name: gateway_id
+    field: gatewayID
+  id:
+    param: id
+    from: id
+  envelope: result
+  terraform: []
+  sample:
+    accountID: example-account-id
+    gatewayID: example-gateway-id
+    name: example-name
+    models: []
+  serverFields:
+    created_at: 1
+    gateway_id: example-gateway-id
+    updated_at: 1
+  readiness: fake
+- kind: AiGatewayPolicy
+  group: ai.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: aigatewaypolicies
+  shape: crud
+  create:
+    method: POST
+    path: /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/policies
+  read:
+    method: GET
+    path: /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/policies/{id}
+  update:
+    method: PATCH
+    path: /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/policies/{id}
+  delete:
+    method: DELETE
+    path: /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/policies/{id}
+  params:
+  - name: account_id
+    field: accountID
+  - name: gateway_id
+    field: gatewayID
+  id:
+    param: id
+    from: id
+  envelope: result
+  terraform: []
+  sample:
+    accountID: example-account-id
+    gatewayID: example-gateway-id
+    name: example-name
+    actor: example-actor
+    resource: {}
+    condition: example-condition
+    action:
+      type: no-limit
+  serverFields:
+    created_at: '2000-01-01T00:00:00Z'
+    modified_at: '2000-01-01T00:00:00Z'
+  readiness: fake
 - kind: AiGatewayProviderConfig
   group: ai.cloudflare.hfl.dev
   version: v1alpha1
@@ -11650,6 +11727,26 @@ kinds:
     updated_at: '2021-04-01T12:32:41.488Z'
     version: 1
   readiness: fake
+- kind: D1InsightsSettings
+  group: d1.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: d1insightssettingses
+  shape: settings
+  read:
+    method: GET
+    path: /accounts/{account_id}/d1/insights/settings
+  update:
+    method: PUT
+    path: /accounts/{account_id}/d1/insights/settings
+  params:
+  - name: account_id
+    field: accountID
+  envelope: result
+  terraform: []
+  sample:
+    accountID: example-account-id
+    ai_enabled: true
+  readiness: fake
 - kind: DnsFirewallReverseDns
   group: dns.cloudflare.hfl.dev
   version: v1alpha1
@@ -12040,6 +12137,51 @@ kinds:
     flows: []
   serverFields:
     etag: example-etag
+  readiness: fake
+- kind: ImageTransformationWorker
+  group: image.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: imagetransformationworkers
+  shape: upsert
+  read:
+    method: GET
+    path: /accounts/{account_id}/settings/transformations/workers/{script_name}
+  update:
+    method: PUT
+    path: /accounts/{account_id}/settings/transformations/workers/{script_name}
+  delete:
+    method: DELETE
+    path: /accounts/{account_id}/settings/transformations/workers/{script_name}
+  params:
+  - name: account_id
+    field: accountID
+  - name: script_name
+    field: scriptName
+  envelope: result
+  terraform: []
+  sample:
+    accountID: example-account-id
+    scriptName: example-script-name
+    enabled: true
+  readiness: fake
+- kind: ImagesConfiguration
+  group: images.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: imagesconfigurations
+  shape: settings
+  read:
+    method: GET
+    path: /accounts/{account_id}/images/v1/config
+  update:
+    method: PATCH
+    path: /accounts/{account_id}/images/v1/config
+  params:
+  - name: account_id
+    field: accountID
+  envelope: result
+  terraform: []
+  sample:
+    accountID: example-account-id
   readiness: fake
 - kind: IntelSinkhole
   group: intel.cloudflare.hfl.dev
@@ -12716,6 +12858,55 @@ kinds:
   readiness: fake
   secretOutputs:
   - bgp.md5_key
+- kind: NetworkQualitySettings
+  group: network.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: networkqualitysettingses
+  shape: settings
+  read:
+    method: GET
+    path: /accounts/{account_id}/networkquality/settings
+  update:
+    method: PUT
+    path: /accounts/{account_id}/networkquality/settings
+  params:
+  - name: account_id
+    field: accountID
+  envelope: result
+  terraform: []
+  sample:
+    accountID: example-account-id
+    enabled: true
+  serverFields:
+    updated_at: '2026-01-01T00:00:00.000Z'
+  readiness: fake
+- kind: ObservabilityDatasetConfig
+  group: observability.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: observabilitydatasetconfigs
+  shape: upsert
+  read:
+    method: GET
+    path: /accounts/{account_id}/observability/config/datasets/{dataset}
+  update:
+    method: PUT
+    path: /accounts/{account_id}/observability/config/datasets/{dataset}
+  delete:
+    method: DELETE
+    path: /accounts/{account_id}/observability/config/datasets/{dataset}
+  params:
+  - name: account_id
+    field: accountID
+  - name: dataset
+    field: dataset
+  envelope: result
+  terraform: []
+  sample:
+    accountID: example-account-id
+    dataset: example-dataset
+    enabled: true
+    send_to: []
+  readiness: fake
 - kind: OrganizationMember
   group: organization.cloudflare.hfl.dev
   version: v1alpha1
@@ -12782,6 +12973,50 @@ kinds:
     use_cloudflare_reporting_endpoint: true
   serverFields:
     updated_at: '2022-10-12T17:56:52.083582+01:00'
+  readiness: fake
+- kind: PayPerUseBuyer
+  group: pay.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: payperusebuyers
+  shape: settings
+  read:
+    method: GET
+    path: /accounts/{account_id}/pay-per-use/buyer/configuration
+  update:
+    method: PATCH
+    path: /accounts/{account_id}/pay-per-use/buyer/configuration
+  params:
+  - name: account_id
+    field: accountID
+  envelope: result
+  terraform: []
+  sample:
+    accountID: example-account-id
+    name: example-name
+  serverFields:
+    billing_method: manual
+    cf_verified: true
+    enabled: true
+  readiness: fake
+- kind: PayPerUseSuggestedPricing
+  group: pay.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: payperusesuggestedpricings
+  shape: settings
+  read:
+    method: GET
+    path: /accounts/{account_id}/pay-per-use/publisher/suggested-pricing
+  update:
+    method: PUT
+    path: /accounts/{account_id}/pay-per-use/publisher/suggested-pricing
+  params:
+  - name: account_id
+    field: accountID
+  envelope: result
+  terraform: []
+  sample:
+    accountID: example-account-id
+    prices: []
   readiness: fake
 - kind: R2BucketLocalUploadConfiguration
   group: r2.cloudflare.hfl.dev
@@ -12962,6 +13197,29 @@ kinds:
   serverFields:
     created_at: '2022-05-28T07:01:53.075Z'
     updated_at: '2022-05-28T07:01:53.075Z'
+  readiness: fake
+- kind: RegistrarRegistrationContacts
+  group: registrar.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: registrarregistrationcontactses
+  shape: settings
+  read:
+    method: GET
+    path: /accounts/{account_id}/registrar/registrations/{domain_name}/contacts
+  update:
+    method: PATCH
+    path: /accounts/{account_id}/registrar/registrations/{domain_name}/contacts
+  params:
+  - name: account_id
+    field: accountID
+  - name: domain_name
+    field: domainName
+  envelope: result
+  terraform: []
+  sample:
+    accountID: example-account-id
+    domainName: example-domain-name
+    contacts: {}
   readiness: fake
 - kind: SchemaValidationOperationOverride
   group: schema.cloudflare.hfl.dev
@@ -14373,6 +14631,43 @@ kinds:
     created_at: '2014-01-01T05:20:00.12345Z'
     updated_at: '2014-01-01T05:20:00.12345Z'
   readiness: fake
+- kind: ZeroTrustGatewayProfile
+  group: zerotrust.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: zerotrustgatewayprofiles
+  shape: crud
+  create:
+    method: POST
+    path: /accounts/{account_id}/gateway/profiles
+  read:
+    method: GET
+    path: /accounts/{account_id}/gateway/profiles/{profile_id}
+  update:
+    method: PUT
+    path: /accounts/{account_id}/gateway/profiles/{profile_id}
+  delete:
+    method: DELETE
+    path: /accounts/{account_id}/gateway/profiles/{profile_id}
+  params:
+  - name: account_id
+    field: accountID
+  id:
+    param: profile_id
+    from: id
+  envelope: result
+  terraform: []
+  sample:
+    accountID: example-account-id
+    name: Corporate HTTP profile
+    expression: http.request.host == "example.com"
+  serverFields:
+    compatible_filters: []
+    created_at: '2014-01-01T05:20:00.12345Z'
+    referencing_count:
+      rules: 2
+    section: traffic
+    updated_at: '2014-01-01T05:20:00.12345Z'
+  readiness: fake
 - kind: ZeroTrustInitialResolvedIpSubnet
   group: zerotrust.cloudflare.hfl.dev
   version: v1alpha1
@@ -14485,6 +14780,76 @@ kinds:
     seed_id: f174e90a-fafe-4643-bbbc-4a0ed4fc8415
     updated_at: '2014-01-01T05:20:00.12345Z'
   readiness: fake
+- kind: ZeroTrustTunnelHostname
+  group: zerotrust.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: zerotrusttunnelhostnames
+  shape: crud
+  create:
+    method: POST
+    path: /accounts/{account_id}/warp/{tunnel_id}/hostnames
+  read:
+    method: GET
+    path: /accounts/{account_id}/warp/{tunnel_id}/hostnames/{hostname_id}
+  update:
+    method: PATCH
+    path: /accounts/{account_id}/warp/{tunnel_id}/hostnames/{hostname_id}
+  delete:
+    method: DELETE
+    path: /accounts/{account_id}/warp/{tunnel_id}/hostnames/{hostname_id}
+  params:
+  - name: account_id
+    field: accountID
+  - name: tunnel_id
+    field: tunnelID
+  id:
+    param: hostname_id
+    from: id
+  envelope: result
+  terraform: []
+  sample:
+    accountID: example-account-id
+    tunnelID: example-tunnel-id
+    hostname: branch-office-1
+  serverFields:
+    created_at: '2021-01-25T18:22:34.317854Z'
+    tunnel_id: f70ff985-a4ef-4643-bbbc-4a0ed4fc8415
+  readiness: fake
+- kind: ZeroTrustTunnelWarpConnectorHostname
+  group: zerotrust.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: zerotrusttunnelwarpconnectorhostnames
+  shape: crud
+  create:
+    method: POST
+    path: /accounts/{account_id}/warp_connector/{tunnel_id}/hostnames
+  read:
+    method: GET
+    path: /accounts/{account_id}/warp_connector/{tunnel_id}/hostnames/{hostname_id}
+  update:
+    method: PATCH
+    path: /accounts/{account_id}/warp_connector/{tunnel_id}/hostnames/{hostname_id}
+  delete:
+    method: DELETE
+    path: /accounts/{account_id}/warp_connector/{tunnel_id}/hostnames/{hostname_id}
+  params:
+  - name: account_id
+    field: accountID
+  - name: tunnel_id
+    field: tunnelID
+  id:
+    param: hostname_id
+    from: id
+  envelope: result
+  terraform: []
+  sample:
+    accountID: example-account-id
+    tunnelID: example-tunnel-id
+    hostname: branch-office-1
+  serverFields:
+    created_at: '2021-01-25T18:22:34.317854Z'
+    tunnel_id: f70ff985-a4ef-4643-bbbc-4a0ed4fc8415
+  readiness: fake
 - kind: ZoneResourceTagSet
   group: zone.cloudflare.hfl.dev
   version: v1alpha1
@@ -14531,6 +14896,29 @@ kinds:
     type: access_application
     worker_id: 3f72a691-44b3-4c11-8642-c18a88ddaa5e
     zone_id: 023e105f4ecef8ad9ca31a8372d0c353
+  readiness: fake
+- kind: ZoneSessionIdentifier
+  group: zone.cloudflare.hfl.dev
+  version: v1alpha1
+  plural: zonesessionidentifiers
+  shape: upsert
+  read:
+    method: GET
+    path: /zones/{zone_id}/session_identifier
+  update:
+    method: PUT
+    path: /zones/{zone_id}/session_identifier
+  delete:
+    method: DELETE
+    path: /zones/{zone_id}/session_identifier
+  params:
+  - name: zone_id
+    field: zoneID
+  envelope: result
+  terraform: []
+  sample:
+    zoneID: example-zone-id
+    fields: []
   readiness: fake
 - kind: AuthenticatedOriginPulls
   group: authenticated.cloudflare.hfl.dev

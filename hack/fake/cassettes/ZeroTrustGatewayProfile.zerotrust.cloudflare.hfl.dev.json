@@ -1,0 +1,89 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "version": "rehearsal-version",
+    "worker": "rehearsal-worker"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/accounts/example-account-id/gateway/profiles",
+      "body": "{\"expression\":\"http.request.host == \\\"example.com\\\"\",\"name\":\"Corporate HTTP profile\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"compatible_filters\":[],\"created_at\":\"2014-01-01T05:20:00.12345Z\",\"expression\":\"http.request.host == \\\"example.com\\\"\",\"id\":270000006,\"name\":\"Corporate HTTP profile\",\"referencing_count\":{\"rules\":2},\"section\":\"traffic\",\"updated_at\":\"2014-01-01T05:20:00.12345Z\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/gateway/profiles/270000006",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"compatible_filters\":[],\"created_at\":\"2014-01-01T05:20:00.12345Z\",\"expression\":\"http.request.host == \\\"example.com\\\"\",\"id\":270000006,\"name\":\"Corporate HTTP profile\",\"referencing_count\":{\"rules\":2},\"section\":\"traffic\",\"updated_at\":\"2014-01-01T05:20:00.12345Z\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/gateway/profiles/270000006",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"compatible_filters\":[],\"created_at\":\"2014-01-01T05:20:00.12345Z\",\"expression\":\"http.request.host == \\\"example.com\\\"\",\"id\":270000006,\"name\":\"Corporate HTTP profile\",\"referencing_count\":{\"rules\":2},\"section\":\"traffic\",\"updated_at\":\"2014-01-01T05:20:00.12345Z\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/accounts/example-account-id/gateway/profiles/270000006",
+      "body": "{\"expression\":\"changed-expression\",\"name\":\"Corporate HTTP profile\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"compatible_filters\":[],\"created_at\":\"2014-01-01T05:20:00.12345Z\",\"expression\":\"changed-expression\",\"id\":270000006,\"name\":\"Corporate HTTP profile\",\"referencing_count\":{\"rules\":2},\"section\":\"traffic\",\"updated_at\":\"2014-01-01T05:20:00.12345Z\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/gateway/profiles/270000006",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"compatible_filters\":[],\"created_at\":\"2014-01-01T05:20:00.12345Z\",\"expression\":\"changed-expression\",\"id\":270000006,\"name\":\"Corporate HTTP profile\",\"referencing_count\":{\"rules\":2},\"section\":\"traffic\",\"updated_at\":\"2014-01-01T05:20:00.12345Z\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/accounts/example-account-id/gateway/profiles/270000006",
+      "body": "{\"expression\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"compatible_filters\":[],\"created_at\":\"2014-01-01T05:20:00.12345Z\",\"expression\":\"hfl-live-drift\",\"id\":270000006,\"name\":\"Corporate HTTP profile\",\"referencing_count\":{\"rules\":2},\"section\":\"traffic\",\"updated_at\":\"2014-01-01T05:20:00.12345Z\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/gateway/profiles/270000006",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"compatible_filters\":[],\"created_at\":\"2014-01-01T05:20:00.12345Z\",\"expression\":\"hfl-live-drift\",\"id\":270000006,\"name\":\"Corporate HTTP profile\",\"referencing_count\":{\"rules\":2},\"section\":\"traffic\",\"updated_at\":\"2014-01-01T05:20:00.12345Z\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/accounts/example-account-id/gateway/profiles/270000006",
+      "body": "{\"expression\":\"changed-expression\",\"name\":\"Corporate HTTP profile\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"compatible_filters\":[],\"created_at\":\"2014-01-01T05:20:00.12345Z\",\"expression\":\"changed-expression\",\"id\":270000006,\"name\":\"Corporate HTTP profile\",\"referencing_count\":{\"rules\":2},\"section\":\"traffic\",\"updated_at\":\"2014-01-01T05:20:00.12345Z\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/gateway/profiles/270000006",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"compatible_filters\":[],\"created_at\":\"2014-01-01T05:20:00.12345Z\",\"expression\":\"changed-expression\",\"id\":270000006,\"name\":\"Corporate HTTP profile\",\"referencing_count\":{\"rules\":2},\"section\":\"traffic\",\"updated_at\":\"2014-01-01T05:20:00.12345Z\"}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/accounts/example-account-id/gateway/profiles/270000006",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/gateway/profiles/270000006",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}
