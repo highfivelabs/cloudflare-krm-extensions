@@ -10,10 +10,10 @@
  },
  "join": "types.yaml terraform",
  "counts": {
-  "ours": 258,
-  "matched": 106,
-  "references": 121,
-  "referencesOur": 65,
+  "ours": 292,
+  "matched": 121,
+  "references": 140,
+  "referencesOur": 140,
   "handExamples": 0,
   "notTested": 0
  },
@@ -76,6 +76,9 @@
    "targetsOurs": {
     "cloudflare_account": [
      "account.cloudflare.hfl.dev/Account"
+    ],
+    "cloudflare_zone": [
+     "zone.cloudflare.hfl.dev/Zone"
     ]
    }
   },
@@ -156,6 +159,74 @@
    "targetsOurs": {
     "cloudflare_account": [
      "account.cloudflare.hfl.dev/Account"
+    ]
+   }
+  },
+  {
+   "ours": {
+    "kind": "AccountRuleset",
+    "group": "account.cloudflare.hfl.dev"
+   },
+   "facts": {
+    "terraform": "cloudflare_ruleset",
+    "group": "firewall.cloudflare.crossplane.io",
+    "version": "v1alpha1",
+    "kind": "Ruleset",
+    "tested": true,
+    "generated": true,
+    "externalName": {
+     "style": "provider",
+     "expr": "config.IdentifierFromProvider",
+     "at": "config/external_name.go:82"
+    },
+    "references": [
+     {
+      "field": "account_id",
+      "target": "cloudflare_account",
+      "targetKind": "account.cloudflare.crossplane.io/Account",
+      "source": "both",
+      "at": "config/cluster/firewall/config.go:82"
+     },
+     {
+      "field": "zone_id",
+      "target": "cloudflare_zone",
+      "targetKind": "zone.cloudflare.crossplane.io/Zone",
+      "source": "both",
+      "at": "config/cluster/firewall/config.go:79"
+     }
+    ],
+    "examples": [
+     {
+      "id": "firewall/v1alpha1/ruleset",
+      "at": "examples-generated/cluster/firewall/v1alpha1/ruleset.yaml",
+      "origin": "generated",
+      "fields": [
+       "description",
+       "kind",
+       "name",
+       "phase",
+       "rules",
+       "rules.action",
+       "rules.description",
+       "rules.expression",
+       "rules.ref"
+      ],
+      "refFields": [
+       "zone_id"
+      ]
+     }
+    ],
+    "renamed": {
+     "kind": "Ruleset",
+     "at": "config/cluster/firewall/config.go:77"
+    }
+   },
+   "targetsOurs": {
+    "cloudflare_account": [
+     "account.cloudflare.hfl.dev/Account"
+    ],
+    "cloudflare_zone": [
+     "zone.cloudflare.hfl.dev/Zone"
     ]
    }
   },
@@ -357,6 +428,11 @@
      "kind": "APIShield",
      "at": "config/cluster/apishield/config.go:11"
     }
+   },
+   "targetsOurs": {
+    "cloudflare_zone": [
+     "zone.cloudflare.hfl.dev/Zone"
+    ]
    }
   },
   {
@@ -404,6 +480,11 @@
      "kind": "APIShieldOperation",
      "at": "config/cluster/apishield/config.go:19"
     }
+   },
+   "targetsOurs": {
+    "cloudflare_zone": [
+     "zone.cloudflare.hfl.dev/Zone"
+    ]
    }
   },
   {
@@ -450,6 +531,11 @@
      "kind": "APIShieldOperationSchemaValidationSettings",
      "at": "config/cluster/apishield/config.go:35"
     }
+   },
+   "targetsOurs": {
+    "cloudflare_zone": [
+     "zone.cloudflare.hfl.dev/Zone"
+    ]
    }
   },
   {
@@ -498,6 +584,11 @@
      "kind": "APIShieldSchema",
      "at": "config/cluster/apishield/config.go:27"
     }
+   },
+   "targetsOurs": {
+    "cloudflare_zone": [
+     "zone.cloudflare.hfl.dev/Zone"
+    ]
    }
   },
   {
@@ -544,6 +635,11 @@
      "kind": "APIShieldSchemaValidationSettings",
      "at": "config/cluster/apishield/config.go:43"
     }
+   },
+   "targetsOurs": {
+    "cloudflare_zone": [
+     "zone.cloudflare.hfl.dev/Zone"
+    ]
    }
   },
   {
@@ -640,6 +736,11 @@
      "kind": "AuthenticatedOriginPulls",
      "at": "config/cluster/certificate/config.go:88"
     }
+   },
+   "targetsOurs": {
+    "cloudflare_zone": [
+     "zone.cloudflare.hfl.dev/Zone"
+    ]
    }
   },
   {
@@ -685,6 +786,11 @@
      "kind": "AuthenticatedOriginPullsCertificate",
      "at": "config/cluster/certificate/config.go:96"
     }
+   },
+   "targetsOurs": {
+    "cloudflare_zone": [
+     "zone.cloudflare.hfl.dev/Zone"
+    ]
    }
   },
   {
@@ -735,6 +841,11 @@
      "kind": "BotManagement",
      "at": "config/cluster/firewall/config.go:121"
     }
+   },
+   "targetsOurs": {
+    "cloudflare_zone": [
+     "zone.cloudflare.hfl.dev/Zone"
+    ]
    }
   },
   {
@@ -939,6 +1050,11 @@
      "kind": "CertificatePack",
      "at": "config/cluster/certificate/config.go:40"
     }
+   },
+   "targetsOurs": {
+    "cloudflare_zone": [
+     "zone.cloudflare.hfl.dev/Zone"
+    ]
    }
   },
   {
@@ -990,6 +1106,11 @@
      "kind": "CloudConnectorRules",
      "at": "config/cluster/misc/config.go:250"
     }
+   },
+   "targetsOurs": {
+    "cloudflare_zone": [
+     "zone.cloudflare.hfl.dev/Zone"
+    ]
    }
   },
   {
@@ -1245,6 +1366,11 @@
      "kind": "ContentScanning",
      "at": "config/cluster/misc/config.go:233"
     }
+   },
+   "targetsOurs": {
+    "cloudflare_zone": [
+     "zone.cloudflare.hfl.dev/Zone"
+    ]
    }
   },
   {
@@ -1291,6 +1417,11 @@
      "kind": "ContentScanningExpression",
      "at": "config/cluster/misc/config.go:241"
     }
+   },
+   "targetsOurs": {
+    "cloudflare_zone": [
+     "zone.cloudflare.hfl.dev/Zone"
+    ]
    }
   },
   {
@@ -1353,6 +1484,11 @@
      "kind": "CustomHostname",
      "at": "config/cluster/certificate/config.go:11"
     }
+   },
+   "targetsOurs": {
+    "cloudflare_zone": [
+     "zone.cloudflare.hfl.dev/Zone"
+    ]
    }
   },
   {
@@ -1398,6 +1534,11 @@
      "kind": "CustomHostnameFallbackOrigin",
      "at": "config/cluster/certificate/config.go:19"
     }
+   },
+   "targetsOurs": {
+    "cloudflare_zone": [
+     "zone.cloudflare.hfl.dev/Zone"
+    ]
    }
   },
   {
@@ -1448,6 +1589,11 @@
      "kind": "CustomSSL",
      "at": "config/cluster/certificate/config.go:27"
     }
+   },
+   "targetsOurs": {
+    "cloudflare_zone": [
+     "zone.cloudflare.hfl.dev/Zone"
+    ]
    }
   },
   {
@@ -1564,6 +1710,65 @@
   },
   {
    "ours": {
+    "kind": "DnsRecord",
+    "group": "dns.cloudflare.hfl.dev"
+   },
+   "facts": {
+    "terraform": "cloudflare_dns_record",
+    "group": "dns.cloudflare.crossplane.io",
+    "version": "v1alpha1",
+    "kind": "DNSRecord",
+    "tested": true,
+    "generated": true,
+    "externalName": {
+     "style": "provider",
+     "expr": "config.IdentifierFromProvider",
+     "at": "config/external_name.go:36"
+    },
+    "references": [
+     {
+      "field": "zone_id",
+      "target": "cloudflare_zone",
+      "targetKind": "zone.cloudflare.crossplane.io/Zone",
+      "source": "both",
+      "at": "config/cluster/dns/config.go:12"
+     }
+    ],
+    "examples": [
+     {
+      "id": "dns/v1alpha1/dnsrecord",
+      "at": "examples-generated/cluster/dns/v1alpha1/dnsrecord.yaml",
+      "origin": "generated",
+      "fields": [
+       "comment",
+       "content",
+       "name",
+       "proxied",
+       "settings",
+       "settings.ipv4_only",
+       "settings.ipv6_only",
+       "tags",
+       "ttl",
+       "type"
+      ],
+      "refFields": [
+       "zone_id"
+      ]
+     }
+    ],
+    "renamed": {
+     "kind": "DNSRecord",
+     "at": "config/cluster/dns/config.go:11"
+    }
+   },
+   "targetsOurs": {
+    "cloudflare_zone": [
+     "zone.cloudflare.hfl.dev/Zone"
+    ]
+   }
+  },
+  {
+   "ours": {
     "kind": "EmailRoutingAddress",
     "group": "email.cloudflare.hfl.dev"
    },
@@ -1661,6 +1866,11 @@
      "kind": "EmailRoutingCatchAll",
      "at": "config/cluster/email/config.go:19"
     }
+   },
+   "targetsOurs": {
+    "cloudflare_zone": [
+     "zone.cloudflare.hfl.dev/Zone"
+    ]
    }
   },
   {
@@ -1706,6 +1916,11 @@
      "kind": "EmailRoutingDNS",
      "at": "config/cluster/email/config.go:27"
     }
+   },
+   "targetsOurs": {
+    "cloudflare_zone": [
+     "zone.cloudflare.hfl.dev/Zone"
+    ]
    }
   },
   {
@@ -1760,6 +1975,11 @@
      "kind": "EmailRoutingRule",
      "at": "config/cluster/email/config.go:35"
     }
+   },
+   "targetsOurs": {
+    "cloudflare_zone": [
+     "zone.cloudflare.hfl.dev/Zone"
+    ]
    }
   },
   {
@@ -1802,6 +2022,11 @@
      "kind": "EmailRoutingSettings",
      "at": "config/cluster/email/config.go:43"
     }
+   },
+   "targetsOurs": {
+    "cloudflare_zone": [
+     "zone.cloudflare.hfl.dev/Zone"
+    ]
    }
   },
   {
@@ -1869,6 +2094,11 @@
      "kind": "Healthcheck",
      "at": "config/cluster/healthcheck/config.go:11"
     }
+   },
+   "targetsOurs": {
+    "cloudflare_zone": [
+     "zone.cloudflare.hfl.dev/Zone"
+    ]
    }
   },
   {
@@ -1916,6 +2146,11 @@
      "kind": "HostnameTLSSetting",
      "at": "config/cluster/certificate/config.go:72"
     }
+   },
+   "targetsOurs": {
+    "cloudflare_zone": [
+     "zone.cloudflare.hfl.dev/Zone"
+    ]
    }
   },
   {
@@ -2030,6 +2265,11 @@
      "kind": "KeylessCertificate",
      "at": "config/cluster/certificate/config.go:48"
     }
+   },
+   "targetsOurs": {
+    "cloudflare_zone": [
+     "zone.cloudflare.hfl.dev/Zone"
+    ]
    }
   },
   {
@@ -2075,6 +2315,11 @@
      "kind": "LeakedCredentialCheck",
      "at": "config/cluster/firewall/config.go:129"
     }
+   },
+   "targetsOurs": {
+    "cloudflare_zone": [
+     "zone.cloudflare.hfl.dev/Zone"
+    ]
    }
   },
   {
@@ -2121,6 +2366,11 @@
      "kind": "LeakedCredentialCheckRule",
      "at": "config/cluster/firewall/config.go:137"
     }
+   },
+   "targetsOurs": {
+    "cloudflare_zone": [
+     "zone.cloudflare.hfl.dev/Zone"
+    ]
    }
   },
   {
@@ -2360,6 +2610,9 @@
    "targetsOurs": {
     "cloudflare_load_balancer_pool": [
      "load.cloudflare.hfl.dev/LoadBalancerPool"
+    ],
+    "cloudflare_zone": [
+     "zone.cloudflare.hfl.dev/Zone"
     ]
    }
   },
@@ -2562,6 +2815,11 @@
      "kind": "LogpullRetention",
      "at": "config/cluster/logpush/config.go:22"
     }
+   },
+   "targetsOurs": {
+    "cloudflare_zone": [
+     "zone.cloudflare.hfl.dev/Zone"
+    ]
    }
   },
   {
@@ -2641,6 +2899,9 @@
    "targetsOurs": {
     "cloudflare_account": [
      "account.cloudflare.hfl.dev/Account"
+    ],
+    "cloudflare_zone": [
+     "zone.cloudflare.hfl.dev/Zone"
     ]
    }
   },
@@ -3091,6 +3352,47 @@
      "kind": "ObservatoryScheduledTest",
      "at": "config/cluster/misc/config.go:156"
     }
+   },
+   "targetsOurs": {
+    "cloudflare_zone": [
+     "zone.cloudflare.hfl.dev/Zone"
+    ]
+   }
+  },
+  {
+   "ours": {
+    "kind": "OriginCaCertificate",
+    "group": "origin.cloudflare.hfl.dev"
+   },
+   "facts": {
+    "terraform": "cloudflare_origin_ca_certificate",
+    "group": "certificate.cloudflare.crossplane.io",
+    "version": "v1alpha1",
+    "kind": "OriginCACertificate",
+    "tested": true,
+    "generated": true,
+    "externalName": {
+     "style": "provider",
+     "expr": "config.IdentifierFromProvider",
+     "at": "config/external_name.go:50"
+    },
+    "examples": [
+     {
+      "id": "certificate/v1alpha1/origincacertificate",
+      "at": "examples-generated/cluster/certificate/v1alpha1/origincacertificate.yaml",
+      "origin": "generated",
+      "fields": [
+       "csr",
+       "hostnames",
+       "request_type",
+       "requested_validity"
+      ]
+     }
+    ],
+    "renamed": {
+     "kind": "OriginCACertificate",
+     "at": "config/cluster/certificate/config.go:35"
+    }
    }
   },
   {
@@ -3142,6 +3444,195 @@
      "kind": "PageRule",
      "at": "config/cluster/firewall/config.go:113"
     }
+   },
+   "targetsOurs": {
+    "cloudflare_zone": [
+     "zone.cloudflare.hfl.dev/Zone"
+    ]
+   }
+  },
+  {
+   "ours": {
+    "kind": "PagesDomain",
+    "group": "pages.cloudflare.hfl.dev"
+   },
+   "facts": {
+    "terraform": "cloudflare_pages_domain",
+    "group": "workers.cloudflare.crossplane.io",
+    "version": "v1alpha1",
+    "kind": "PagesDomain",
+    "tested": true,
+    "generated": true,
+    "externalName": {
+     "style": "provider",
+     "expr": "config.IdentifierFromProvider",
+     "at": "config/external_name.go:209"
+    },
+    "references": [
+     {
+      "field": "account_id",
+      "target": "cloudflare_account",
+      "targetKind": "account.cloudflare.crossplane.io/Account",
+      "source": "both",
+      "at": "config/cluster/workers/config.go:100"
+     },
+     {
+      "field": "project_name",
+      "target": "cloudflare_pages_project",
+      "targetKind": "workers.cloudflare.crossplane.io/PagesProject",
+      "source": "both",
+      "at": "config/cluster/workers/config.go:103"
+     }
+    ],
+    "examples": [
+     {
+      "id": "workers/v1alpha1/pagesdomain",
+      "at": "examples-generated/cluster/workers/v1alpha1/pagesdomain.yaml",
+      "origin": "generated",
+      "fields": [
+       "name"
+      ],
+      "refFields": [
+       "account_id",
+       "project_name"
+      ]
+     }
+    ],
+    "renamed": {
+     "kind": "PagesDomain",
+     "at": "config/cluster/workers/config.go:99"
+    }
+   },
+   "targetsOurs": {
+    "cloudflare_account": [
+     "account.cloudflare.hfl.dev/Account"
+    ],
+    "cloudflare_pages_project": [
+     "pages.cloudflare.hfl.dev/PagesProject"
+    ]
+   }
+  },
+  {
+   "ours": {
+    "kind": "PagesProject",
+    "group": "pages.cloudflare.hfl.dev"
+   },
+   "facts": {
+    "terraform": "cloudflare_pages_project",
+    "group": "workers.cloudflare.crossplane.io",
+    "version": "v1alpha1",
+    "kind": "PagesProject",
+    "tested": true,
+    "generated": true,
+    "externalName": {
+     "style": "name",
+     "expr": "config.NameAsIdentifier",
+     "at": "config/external_name.go:207"
+    },
+    "references": [
+     {
+      "field": "account_id",
+      "target": "cloudflare_account",
+      "targetKind": "account.cloudflare.crossplane.io/Account",
+      "source": "both",
+      "at": "config/cluster/workers/config.go:92"
+     }
+    ],
+    "examples": [
+     {
+      "id": "workers/v1alpha1/pagesproject",
+      "at": "examples-generated/cluster/workers/v1alpha1/pagesproject.yaml",
+      "origin": "generated",
+      "fields": [
+       "build_config",
+       "build_config.build_caching",
+       "build_config.build_command",
+       "build_config.destination_dir",
+       "build_config.root_dir",
+       "build_config.web_analytics_tag",
+       "deployment_configs",
+       "deployment_configs.preview",
+       "deployment_configs.preview.ai_bindings",
+       "deployment_configs.preview.always_use_latest_compatibility_date",
+       "deployment_configs.preview.analytics_engine_datasets",
+       "deployment_configs.preview.browsers",
+       "deployment_configs.preview.build_image_major_version",
+       "deployment_configs.preview.compatibility_date",
+       "deployment_configs.preview.compatibility_flags",
+       "deployment_configs.preview.d1_databases",
+       "deployment_configs.preview.durable_object_namespaces",
+       "deployment_configs.preview.env_vars",
+       "deployment_configs.preview.fail_open",
+       "deployment_configs.preview.hyperdrive_bindings",
+       "deployment_configs.preview.kv_namespaces",
+       "deployment_configs.preview.limits",
+       "deployment_configs.preview.limits.cpu_ms",
+       "deployment_configs.preview.mtls_certificates",
+       "deployment_configs.preview.placement",
+       "deployment_configs.preview.placement.mode",
+       "deployment_configs.preview.queue_producers",
+       "deployment_configs.preview.r2_buckets",
+       "deployment_configs.preview.services",
+       "deployment_configs.preview.usage_model",
+       "deployment_configs.preview.vectorize_bindings",
+       "deployment_configs.preview.wrangler_config_hash",
+       "deployment_configs.production",
+       "deployment_configs.production.ai_bindings",
+       "deployment_configs.production.always_use_latest_compatibility_date",
+       "deployment_configs.production.analytics_engine_datasets",
+       "deployment_configs.production.browsers",
+       "deployment_configs.production.build_image_major_version",
+       "deployment_configs.production.compatibility_date",
+       "deployment_configs.production.compatibility_flags",
+       "deployment_configs.production.d1_databases",
+       "deployment_configs.production.durable_object_namespaces",
+       "deployment_configs.production.env_vars",
+       "deployment_configs.production.fail_open",
+       "deployment_configs.production.hyperdrive_bindings",
+       "deployment_configs.production.kv_namespaces",
+       "deployment_configs.production.limits",
+       "deployment_configs.production.limits.cpu_ms",
+       "deployment_configs.production.mtls_certificates",
+       "deployment_configs.production.placement",
+       "deployment_configs.production.placement.mode",
+       "deployment_configs.production.queue_producers",
+       "deployment_configs.production.r2_buckets",
+       "deployment_configs.production.services",
+       "deployment_configs.production.usage_model",
+       "deployment_configs.production.vectorize_bindings",
+       "deployment_configs.production.wrangler_config_hash",
+       "production_branch",
+       "source",
+       "source.config",
+       "source.config.deployments_enabled",
+       "source.config.owner",
+       "source.config.owner_id",
+       "source.config.path_excludes",
+       "source.config.path_includes",
+       "source.config.pr_comments_enabled",
+       "source.config.preview_branch_excludes",
+       "source.config.preview_branch_includes",
+       "source.config.preview_deployment_setting",
+       "source.config.production_branch",
+       "source.config.production_deployments_enabled",
+       "source.config.repo_id",
+       "source.config.repo_name",
+       "source.type"
+      ],
+      "refFields": [
+       "account_id"
+      ]
+     }
+    ],
+    "renamed": {
+     "kind": "PagesProject",
+     "at": "config/cluster/workers/config.go:91"
+    }
+   },
+   "targetsOurs": {
+    "cloudflare_account": [
+     "account.cloudflare.hfl.dev/Account"
+    ]
    }
   },
   {
@@ -3265,6 +3756,57 @@
   },
   {
    "ours": {
+    "kind": "R2Bucket",
+    "group": "r2.cloudflare.hfl.dev"
+   },
+   "facts": {
+    "terraform": "cloudflare_r2_bucket",
+    "group": "r2.cloudflare.crossplane.io",
+    "version": "v1alpha1",
+    "kind": "R2Bucket",
+    "tested": true,
+    "generated": true,
+    "externalName": {
+     "style": "name",
+     "expr": "config.NameAsIdentifier",
+     "at": "config/external_name.go:213"
+    },
+    "references": [
+     {
+      "field": "account_id",
+      "target": "cloudflare_account",
+      "targetKind": "account.cloudflare.crossplane.io/Account",
+      "source": "both",
+      "at": "config/cluster/r2/config.go:12"
+     }
+    ],
+    "examples": [
+     {
+      "id": "r2/v1alpha1/r2bucket",
+      "at": "examples-generated/cluster/r2/v1alpha1/r2bucket.yaml",
+      "origin": "generated",
+      "fields": [
+       "location",
+       "storage_class"
+      ],
+      "refFields": [
+       "account_id"
+      ]
+     }
+    ],
+    "renamed": {
+     "kind": "R2Bucket",
+     "at": "config/cluster/r2/config.go:11"
+    }
+   },
+   "targetsOurs": {
+    "cloudflare_account": [
+     "account.cloudflare.hfl.dev/Account"
+    ]
+   }
+  },
+  {
+   "ours": {
     "kind": "R2BucketCors",
     "group": "r2.cloudflare.hfl.dev"
    },
@@ -3325,6 +3867,9 @@
    "targetsOurs": {
     "cloudflare_account": [
      "account.cloudflare.hfl.dev/Account"
+    ],
+    "cloudflare_r2_bucket": [
+     "r2.cloudflare.hfl.dev/R2Bucket"
     ]
    }
   },
@@ -3400,6 +3945,9 @@
    "targetsOurs": {
     "cloudflare_account": [
      "account.cloudflare.hfl.dev/Account"
+    ],
+    "cloudflare_r2_bucket": [
+     "r2.cloudflare.hfl.dev/R2Bucket"
     ]
    }
   },
@@ -3464,6 +4012,9 @@
    "targetsOurs": {
     "cloudflare_account": [
      "account.cloudflare.hfl.dev/Account"
+    ],
+    "cloudflare_r2_bucket": [
+     "r2.cloudflare.hfl.dev/R2Bucket"
     ]
    }
   },
@@ -3529,6 +4080,74 @@
    "targetsOurs": {
     "cloudflare_account": [
      "account.cloudflare.hfl.dev/Account"
+    ],
+    "cloudflare_r2_bucket": [
+     "r2.cloudflare.hfl.dev/R2Bucket"
+    ]
+   }
+  },
+  {
+   "ours": {
+    "kind": "R2CustomDomain",
+    "group": "r2.cloudflare.hfl.dev"
+   },
+   "facts": {
+    "terraform": "cloudflare_r2_custom_domain",
+    "group": "r2.cloudflare.crossplane.io",
+    "version": "v1alpha1",
+    "kind": "R2CustomDomain",
+    "tested": true,
+    "generated": true,
+    "externalName": {
+     "style": "provider",
+     "expr": "config.IdentifierFromProvider",
+     "at": "config/external_name.go:215"
+    },
+    "references": [
+     {
+      "field": "account_id",
+      "target": "cloudflare_account",
+      "targetKind": "account.cloudflare.crossplane.io/Account",
+      "source": "both",
+      "at": "config/cluster/r2/config.go:20"
+     },
+     {
+      "field": "bucket_name",
+      "target": "cloudflare_r2_bucket",
+      "targetKind": "r2.cloudflare.crossplane.io/R2Bucket",
+      "source": "both",
+      "at": "config/cluster/r2/config.go:23"
+     }
+    ],
+    "examples": [
+     {
+      "id": "r2/v1alpha1/r2customdomain",
+      "at": "examples-generated/cluster/r2/v1alpha1/r2customdomain.yaml",
+      "origin": "generated",
+      "fields": [
+       "ciphers",
+       "domain",
+       "enabled",
+       "min_tls",
+       "zone_id"
+      ],
+      "refFields": [
+       "account_id",
+       "bucket_name"
+      ]
+     }
+    ],
+    "renamed": {
+     "kind": "R2CustomDomain",
+     "at": "config/cluster/r2/config.go:19"
+    }
+   },
+   "targetsOurs": {
+    "cloudflare_account": [
+     "account.cloudflare.hfl.dev/Account"
+    ],
+    "cloudflare_r2_bucket": [
+     "r2.cloudflare.hfl.dev/R2Bucket"
     ]
    }
   },
@@ -3587,6 +4206,9 @@
    "targetsOurs": {
     "cloudflare_account": [
      "account.cloudflare.hfl.dev/Account"
+    ],
+    "cloudflare_r2_bucket": [
+     "r2.cloudflare.hfl.dev/R2Bucket"
     ]
    }
   },
@@ -3635,6 +4257,11 @@
      "kind": "RegionalHostname",
      "at": "config/cluster/misc/config.go:39"
     }
+   },
+   "targetsOurs": {
+    "cloudflare_zone": [
+     "zone.cloudflare.hfl.dev/Zone"
+    ]
    }
   },
   {
@@ -3680,6 +4307,79 @@
      "kind": "RegionalTieredCache",
      "at": "config/cluster/argo/config.go:35"
     }
+   },
+   "targetsOurs": {
+    "cloudflare_zone": [
+     "zone.cloudflare.hfl.dev/Zone"
+    ]
+   }
+  },
+  {
+   "ours": {
+    "kind": "Ruleset",
+    "group": "ruleset.cloudflare.hfl.dev"
+   },
+   "facts": {
+    "terraform": "cloudflare_ruleset",
+    "group": "firewall.cloudflare.crossplane.io",
+    "version": "v1alpha1",
+    "kind": "Ruleset",
+    "tested": true,
+    "generated": true,
+    "externalName": {
+     "style": "provider",
+     "expr": "config.IdentifierFromProvider",
+     "at": "config/external_name.go:82"
+    },
+    "references": [
+     {
+      "field": "account_id",
+      "target": "cloudflare_account",
+      "targetKind": "account.cloudflare.crossplane.io/Account",
+      "source": "both",
+      "at": "config/cluster/firewall/config.go:82"
+     },
+     {
+      "field": "zone_id",
+      "target": "cloudflare_zone",
+      "targetKind": "zone.cloudflare.crossplane.io/Zone",
+      "source": "both",
+      "at": "config/cluster/firewall/config.go:79"
+     }
+    ],
+    "examples": [
+     {
+      "id": "firewall/v1alpha1/ruleset",
+      "at": "examples-generated/cluster/firewall/v1alpha1/ruleset.yaml",
+      "origin": "generated",
+      "fields": [
+       "description",
+       "kind",
+       "name",
+       "phase",
+       "rules",
+       "rules.action",
+       "rules.description",
+       "rules.expression",
+       "rules.ref"
+      ],
+      "refFields": [
+       "zone_id"
+      ]
+     }
+    ],
+    "renamed": {
+     "kind": "Ruleset",
+     "at": "config/cluster/firewall/config.go:77"
+    }
+   },
+   "targetsOurs": {
+    "cloudflare_account": [
+     "account.cloudflare.hfl.dev/Account"
+    ],
+    "cloudflare_zone": [
+     "zone.cloudflare.hfl.dev/Zone"
+    ]
    }
   },
   {
@@ -3730,6 +4430,11 @@
      "kind": "Snippet",
      "at": "config/cluster/misc/config.go:48"
     }
+   },
+   "targetsOurs": {
+    "cloudflare_zone": [
+     "zone.cloudflare.hfl.dev/Zone"
+    ]
    }
   },
   {
@@ -3779,6 +4484,11 @@
      "kind": "SnippetRules",
      "at": "config/cluster/misc/config.go:56"
     }
+   },
+   "targetsOurs": {
+    "cloudflare_zone": [
+     "zone.cloudflare.hfl.dev/Zone"
+    ]
    }
   },
   {
@@ -3841,6 +4551,11 @@
      "kind": "SpectrumApplication",
      "at": "config/cluster/spectrum/config.go:11"
     }
+   },
+   "targetsOurs": {
+    "cloudflare_zone": [
+     "zone.cloudflare.hfl.dev/Zone"
+    ]
    }
   },
   {
@@ -4247,6 +4962,11 @@
      "kind": "TieredCache",
      "at": "config/cluster/argo/config.go:27"
     }
+   },
+   "targetsOurs": {
+    "cloudflare_zone": [
+     "zone.cloudflare.hfl.dev/Zone"
+    ]
    }
   },
   {
@@ -4293,6 +5013,11 @@
      "kind": "TotalTLS",
      "at": "config/cluster/certificate/config.go:64"
     }
+   },
+   "targetsOurs": {
+    "cloudflare_zone": [
+     "zone.cloudflare.hfl.dev/Zone"
+    ]
    }
   },
   {
@@ -4396,6 +5121,11 @@
      "kind": "URLNormalizationSettings",
      "at": "config/cluster/firewall/config.go:97"
     }
+   },
+   "targetsOurs": {
+    "cloudflare_zone": [
+     "zone.cloudflare.hfl.dev/Zone"
+    ]
    }
   },
   {
@@ -4446,6 +5176,11 @@
      "kind": "UserAgentBlockingRule",
      "at": "config/cluster/firewall/config.go:105"
     }
+   },
+   "targetsOurs": {
+    "cloudflare_zone": [
+     "zone.cloudflare.hfl.dev/Zone"
+    ]
    }
   },
   {
@@ -4515,6 +5250,11 @@
      "kind": "WaitingRoom",
      "at": "config/cluster/waitingroom/config.go:11"
     }
+   },
+   "targetsOurs": {
+    "cloudflare_zone": [
+     "zone.cloudflare.hfl.dev/Zone"
+    ]
    }
   },
   {
@@ -4586,6 +5326,9 @@
    "targetsOurs": {
     "cloudflare_waiting_room": [
      "waiting.cloudflare.hfl.dev/WaitingRoom"
+    ],
+    "cloudflare_zone": [
+     "zone.cloudflare.hfl.dev/Zone"
     ]
    }
   },
@@ -4648,6 +5391,9 @@
    "targetsOurs": {
     "cloudflare_waiting_room": [
      "waiting.cloudflare.hfl.dev/WaitingRoom"
+    ],
+    "cloudflare_zone": [
+     "zone.cloudflare.hfl.dev/Zone"
     ]
    }
   },
@@ -4694,6 +5440,11 @@
      "kind": "WaitingRoomSettings",
      "at": "config/cluster/waitingroom/config.go:41"
     }
+   },
+   "targetsOurs": {
+    "cloudflare_zone": [
+     "zone.cloudflare.hfl.dev/Zone"
+    ]
    }
   },
   {
@@ -4848,6 +5599,11 @@
      "kind": "Web3Hostname",
      "at": "config/cluster/misc/config.go:12"
     }
+   },
+   "targetsOurs": {
+    "cloudflare_zone": [
+     "zone.cloudflare.hfl.dev/Zone"
+    ]
    }
   },
   {
@@ -5115,6 +5871,9 @@
    "targetsOurs": {
     "cloudflare_account": [
      "account.cloudflare.hfl.dev/Account"
+    ],
+    "cloudflare_zone": [
+     "zone.cloudflare.hfl.dev/Zone"
     ]
    }
   },
@@ -5220,6 +5979,68 @@
     "renamed": {
      "kind": "ZeroTrustDevicePostureIntegration",
      "at": "config/cluster/zerotrust/config.go:73"
+    }
+   },
+   "targetsOurs": {
+    "cloudflare_account": [
+     "account.cloudflare.hfl.dev/Account"
+    ]
+   }
+  },
+  {
+   "ours": {
+    "kind": "ZeroTrustDevicePostureRule",
+    "group": "zerotrust.cloudflare.hfl.dev"
+   },
+   "facts": {
+    "terraform": "cloudflare_zero_trust_device_posture_rule",
+    "group": "zerotrust.cloudflare.crossplane.io",
+    "version": "v1alpha1",
+    "kind": "ZeroTrustDevicePostureRule",
+    "tested": true,
+    "generated": true,
+    "externalName": {
+     "style": "provider",
+     "expr": "config.IdentifierFromProvider",
+     "at": "config/external_name.go:140"
+    },
+    "references": [
+     {
+      "field": "account_id",
+      "target": "cloudflare_account",
+      "targetKind": "account.cloudflare.crossplane.io/Account",
+      "source": "both",
+      "at": "config/cluster/zerotrust/config.go:66"
+     }
+    ],
+    "examples": [
+     {
+      "id": "zerotrust/v1alpha1/zerotrustdeviceposturerule",
+      "at": "examples-generated/cluster/zerotrust/v1alpha1/zerotrustdeviceposturerule.yaml",
+      "origin": "generated",
+      "fields": [
+       "description",
+       "expiration",
+       "input",
+       "input.exists",
+       "input.operating_system",
+       "input.path",
+       "input.sha256",
+       "input.thumbprint",
+       "match",
+       "match.platform",
+       "name",
+       "schedule",
+       "type"
+      ],
+      "refFields": [
+       "account_id"
+      ]
+     }
+    ],
+    "renamed": {
+     "kind": "ZeroTrustDevicePostureRule",
+     "at": "config/cluster/zerotrust/config.go:65"
     }
    },
    "targetsOurs": {
@@ -5512,6 +6333,302 @@
   },
   {
    "ours": {
+    "kind": "ZeroTrustGatewayPolicy",
+    "group": "zerotrust.cloudflare.hfl.dev"
+   },
+   "facts": {
+    "terraform": "cloudflare_zero_trust_gateway_policy",
+    "group": "zerotrust.cloudflare.crossplane.io",
+    "version": "v1alpha1",
+    "kind": "ZeroTrustGatewayPolicy",
+    "tested": true,
+    "generated": true,
+    "externalName": {
+     "style": "provider",
+     "expr": "config.IdentifierFromProvider",
+     "at": "config/external_name.go:130"
+    },
+    "references": [
+     {
+      "field": "account_id",
+      "target": "cloudflare_account",
+      "targetKind": "account.cloudflare.crossplane.io/Account",
+      "source": "both",
+      "at": "config/cluster/zerotrust/config.go:20"
+     }
+    ],
+    "examples": [
+     {
+      "id": "zerotrust/v1alpha1/zerotrustgatewaypolicy",
+      "at": "examples-generated/cluster/zerotrust/v1alpha1/zerotrustgatewaypolicy.yaml",
+      "origin": "generated",
+      "fields": [
+       "action",
+       "description",
+       "device_posture",
+       "enabled",
+       "expiration",
+       "expiration.duration",
+       "expiration.expires_at",
+       "filters",
+       "identity",
+       "name",
+       "precedence",
+       "rule_settings",
+       "rule_settings.add_headers",
+       "rule_settings.allow_child_bypass",
+       "rule_settings.audit_ssh",
+       "rule_settings.audit_ssh.command_logging",
+       "rule_settings.biso_admin_controls",
+       "rule_settings.biso_admin_controls.copy",
+       "rule_settings.biso_admin_controls.dcp",
+       "rule_settings.biso_admin_controls.dd",
+       "rule_settings.biso_admin_controls.dk",
+       "rule_settings.biso_admin_controls.download",
+       "rule_settings.biso_admin_controls.dp",
+       "rule_settings.biso_admin_controls.du",
+       "rule_settings.biso_admin_controls.keyboard",
+       "rule_settings.biso_admin_controls.paste",
+       "rule_settings.biso_admin_controls.printing",
+       "rule_settings.biso_admin_controls.upload",
+       "rule_settings.biso_admin_controls.version",
+       "rule_settings.block_page",
+       "rule_settings.block_page.include_context",
+       "rule_settings.block_page.target_uri",
+       "rule_settings.block_page_enabled",
+       "rule_settings.block_reason",
+       "rule_settings.bypass_parent_rule",
+       "rule_settings.check_session",
+       "rule_settings.check_session.duration",
+       "rule_settings.check_session.enforce",
+       "rule_settings.dns_resolvers",
+       "rule_settings.dns_resolvers.ipv4",
+       "rule_settings.dns_resolvers.ipv4.ip",
+       "rule_settings.dns_resolvers.ipv4.port",
+       "rule_settings.dns_resolvers.ipv4.route_through_private_network",
+       "rule_settings.dns_resolvers.ipv4.vnet_id",
+       "rule_settings.dns_resolvers.ipv6",
+       "rule_settings.dns_resolvers.ipv6.ip",
+       "rule_settings.dns_resolvers.ipv6.port",
+       "rule_settings.dns_resolvers.ipv6.route_through_private_network",
+       "rule_settings.dns_resolvers.ipv6.vnet_id",
+       "rule_settings.egress",
+       "rule_settings.egress.ipv4",
+       "rule_settings.egress.ipv4_fallback",
+       "rule_settings.egress.ipv6",
+       "rule_settings.forensic_copy",
+       "rule_settings.forensic_copy.enabled",
+       "rule_settings.ignore_cname_category_matches",
+       "rule_settings.insecure_disable_dnssec_validation",
+       "rule_settings.ip_categories",
+       "rule_settings.ip_indicator_feeds",
+       "rule_settings.l4override",
+       "rule_settings.l4override.ip",
+       "rule_settings.l4override.port",
+       "rule_settings.notification_settings",
+       "rule_settings.notification_settings.enabled",
+       "rule_settings.notification_settings.include_context",
+       "rule_settings.notification_settings.msg",
+       "rule_settings.notification_settings.support_url",
+       "rule_settings.override_host",
+       "rule_settings.override_ips",
+       "rule_settings.payload_log",
+       "rule_settings.payload_log.enabled",
+       "rule_settings.quarantine",
+       "rule_settings.quarantine.file_types",
+       "rule_settings.redirect",
+       "rule_settings.redirect.include_context",
+       "rule_settings.redirect.preserve_path_and_query",
+       "rule_settings.redirect.target_uri",
+       "rule_settings.resolve_dns_internally",
+       "rule_settings.resolve_dns_internally.fallback",
+       "rule_settings.resolve_dns_internally.view_id",
+       "rule_settings.resolve_dns_through_cloudflare",
+       "rule_settings.untrusted_cert",
+       "rule_settings.untrusted_cert.action",
+       "schedule",
+       "schedule.fri",
+       "schedule.mon",
+       "schedule.sat",
+       "schedule.sun",
+       "schedule.thu",
+       "schedule.time_zone",
+       "schedule.tue",
+       "schedule.wed",
+       "traffic"
+      ],
+      "refFields": [
+       "account_id"
+      ]
+     }
+    ],
+    "renamed": {
+     "kind": "ZeroTrustGatewayPolicy",
+     "at": "config/cluster/zerotrust/config.go:19"
+    }
+   },
+   "targetsOurs": {
+    "cloudflare_account": [
+     "account.cloudflare.hfl.dev/Account"
+    ]
+   }
+  },
+  {
+   "ours": {
+    "kind": "ZeroTrustGatewaySettings",
+    "group": "zerotrust.cloudflare.hfl.dev"
+   },
+   "facts": {
+    "terraform": "cloudflare_zero_trust_gateway_settings",
+    "group": "zerotrust.cloudflare.crossplane.io",
+    "version": "v1alpha1",
+    "kind": "ZeroTrustGatewaySettings",
+    "tested": true,
+    "generated": true,
+    "externalName": {
+     "style": "provider",
+     "expr": "config.IdentifierFromProvider",
+     "at": "config/external_name.go:132"
+    },
+    "references": [
+     {
+      "field": "account_id",
+      "target": "cloudflare_account",
+      "targetKind": "account.cloudflare.crossplane.io/Account",
+      "source": "both",
+      "at": "config/cluster/zerotrust/config.go:28"
+     }
+    ],
+    "examples": [
+     {
+      "id": "zerotrust/v1alpha1/zerotrustgatewaysettings",
+      "at": "examples-generated/cluster/zerotrust/v1alpha1/zerotrustgatewaysettings.yaml",
+      "origin": "generated",
+      "fields": [
+       "settings",
+       "settings.activity_log",
+       "settings.activity_log.enabled",
+       "settings.antivirus",
+       "settings.antivirus.enabled_download_phase",
+       "settings.antivirus.enabled_upload_phase",
+       "settings.antivirus.fail_closed",
+       "settings.antivirus.notification_settings",
+       "settings.antivirus.notification_settings.enabled",
+       "settings.antivirus.notification_settings.include_context",
+       "settings.antivirus.notification_settings.msg",
+       "settings.antivirus.notification_settings.support_url",
+       "settings.block_page",
+       "settings.block_page.background_color",
+       "settings.block_page.enabled",
+       "settings.block_page.footer_text",
+       "settings.block_page.header_text",
+       "settings.block_page.include_context",
+       "settings.block_page.logo_path",
+       "settings.block_page.mailto_address",
+       "settings.block_page.mailto_subject",
+       "settings.block_page.mode",
+       "settings.block_page.name",
+       "settings.block_page.suppress_footer",
+       "settings.block_page.target_uri",
+       "settings.body_scanning",
+       "settings.body_scanning.inspection_mode",
+       "settings.browser_isolation",
+       "settings.browser_isolation.non_identity_enabled",
+       "settings.browser_isolation.url_browser_isolation_enabled",
+       "settings.certificate",
+       "settings.certificate.id",
+       "settings.custom_certificate",
+       "settings.custom_certificate.enabled",
+       "settings.custom_certificate.id",
+       "settings.extended_email_matching",
+       "settings.extended_email_matching.enabled",
+       "settings.fips",
+       "settings.fips.tls",
+       "settings.host_selector",
+       "settings.host_selector.enabled",
+       "settings.inspection",
+       "settings.inspection.mode",
+       "settings.protocol_detection",
+       "settings.protocol_detection.enabled",
+       "settings.sandbox",
+       "settings.sandbox.enabled",
+       "settings.sandbox.fallback_action",
+       "settings.tls_decrypt",
+       "settings.tls_decrypt.enabled"
+      ],
+      "refFields": [
+       "account_id"
+      ]
+     }
+    ],
+    "renamed": {
+     "kind": "ZeroTrustGatewaySettings",
+     "at": "config/cluster/zerotrust/config.go:27"
+    }
+   },
+   "targetsOurs": {
+    "cloudflare_account": [
+     "account.cloudflare.hfl.dev/Account"
+    ]
+   }
+  },
+  {
+   "ours": {
+    "kind": "ZeroTrustList",
+    "group": "zerotrust.cloudflare.hfl.dev"
+   },
+   "facts": {
+    "terraform": "cloudflare_zero_trust_list",
+    "group": "zerotrust.cloudflare.crossplane.io",
+    "version": "v1alpha1",
+    "kind": "ZeroTrustList",
+    "tested": true,
+    "generated": true,
+    "externalName": {
+     "style": "provider",
+     "expr": "config.IdentifierFromProvider",
+     "at": "config/external_name.go:128"
+    },
+    "references": [
+     {
+      "field": "account_id",
+      "target": "cloudflare_account",
+      "targetKind": "account.cloudflare.crossplane.io/Account",
+      "source": "both",
+      "at": "config/cluster/zerotrust/config.go:12"
+     }
+    ],
+    "examples": [
+     {
+      "id": "zerotrust/v1alpha1/zerotrustlist",
+      "at": "examples-generated/cluster/zerotrust/v1alpha1/zerotrustlist.yaml",
+      "origin": "generated",
+      "fields": [
+       "description",
+       "items",
+       "items.description",
+       "items.value",
+       "name",
+       "type"
+      ],
+      "refFields": [
+       "account_id"
+      ]
+     }
+    ],
+    "renamed": {
+     "kind": "ZeroTrustList",
+     "at": "config/cluster/zerotrust/config.go:11"
+    }
+   },
+   "targetsOurs": {
+    "cloudflare_account": [
+     "account.cloudflare.hfl.dev/Account"
+    ]
+   }
+  },
+  {
+   "ours": {
     "kind": "ZeroTrustRiskBehavior",
     "group": "zerotrust.cloudflare.hfl.dev"
    },
@@ -5614,6 +6731,209 @@
   },
   {
    "ours": {
+    "kind": "ZeroTrustTunnelCloudflared",
+    "group": "zerotrust.cloudflare.hfl.dev"
+   },
+   "facts": {
+    "terraform": "cloudflare_zero_trust_tunnel_cloudflared",
+    "group": "zerotrust.cloudflare.crossplane.io",
+    "version": "v1alpha1",
+    "kind": "ZeroTrustTunnelCloudflared",
+    "tested": true,
+    "generated": true,
+    "externalName": {
+     "style": "provider",
+     "expr": "config.IdentifierFromProvider",
+     "at": "config/external_name.go:134"
+    },
+    "references": [
+     {
+      "field": "account_id",
+      "target": "cloudflare_account",
+      "targetKind": "account.cloudflare.crossplane.io/Account",
+      "source": "both",
+      "at": "config/cluster/zerotrust/config.go:36"
+     }
+    ],
+    "examples": [
+     {
+      "id": "zerotrust/v1alpha1/zerotrusttunnelcloudflared",
+      "at": "examples-generated/cluster/zerotrust/v1alpha1/zerotrusttunnelcloudflared.yaml",
+      "origin": "generated",
+      "fields": [
+       "config_src",
+       "name"
+      ],
+      "refFields": [
+       "account_id"
+      ]
+     }
+    ],
+    "renamed": {
+     "kind": "ZeroTrustTunnelCloudflared",
+     "at": "config/cluster/zerotrust/config.go:35"
+    }
+   },
+   "targetsOurs": {
+    "cloudflare_account": [
+     "account.cloudflare.hfl.dev/Account"
+    ]
+   }
+  },
+  {
+   "ours": {
+    "kind": "ZeroTrustTunnelCloudflaredConfig",
+    "group": "zerotrust.cloudflare.hfl.dev"
+   },
+   "facts": {
+    "terraform": "cloudflare_zero_trust_tunnel_cloudflared_config",
+    "group": "zerotrust.cloudflare.crossplane.io",
+    "version": "v1alpha1",
+    "kind": "ZeroTrustTunnelCloudflaredConfig",
+    "tested": true,
+    "generated": true,
+    "externalName": {
+     "style": "provider",
+     "expr": "config.IdentifierFromProvider",
+     "at": "config/external_name.go:136"
+    },
+    "references": [
+     {
+      "field": "account_id",
+      "target": "cloudflare_account",
+      "targetKind": "account.cloudflare.crossplane.io/Account",
+      "source": "both",
+      "at": "config/cluster/zerotrust/config.go:44"
+     },
+     {
+      "field": "tunnel_id",
+      "target": "cloudflare_zero_trust_tunnel_cloudflared",
+      "targetKind": "zerotrust.cloudflare.crossplane.io/ZeroTrustTunnelCloudflared",
+      "source": "both",
+      "at": "config/cluster/zerotrust/config.go:47"
+     }
+    ],
+    "examples": [
+     {
+      "id": "zerotrust/v1alpha1/zerotrusttunnelcloudflaredconfig",
+      "at": "examples-generated/cluster/zerotrust/v1alpha1/zerotrusttunnelcloudflaredconfig.yaml",
+      "origin": "generated",
+      "fields": [
+       "config",
+       "config.ingress",
+       "config.ingress.hostname",
+       "config.ingress.origin_request",
+       "config.ingress.origin_request.access",
+       "config.ingress.origin_request.access.aud_tag",
+       "config.ingress.origin_request.access.required",
+       "config.ingress.origin_request.access.team_name",
+       "config.ingress.origin_request.ca_pool",
+       "config.ingress.origin_request.connect_timeout",
+       "config.ingress.origin_request.disable_chunked_encoding",
+       "config.ingress.origin_request.http2_origin",
+       "config.ingress.origin_request.http_host_header",
+       "config.ingress.origin_request.keep_alive_connections",
+       "config.ingress.origin_request.keep_alive_timeout",
+       "config.ingress.origin_request.match_sn_ito_host",
+       "config.ingress.origin_request.no_happy_eyeballs",
+       "config.ingress.origin_request.no_tls_verify",
+       "config.ingress.origin_request.origin_server_name",
+       "config.ingress.origin_request.proxy_type",
+       "config.ingress.origin_request.tcp_keep_alive",
+       "config.ingress.origin_request.tls_timeout",
+       "config.ingress.path",
+       "config.ingress.service",
+       "config.origin_request",
+       "config.origin_request.access",
+       "config.origin_request.access.aud_tag",
+       "config.origin_request.access.required",
+       "config.origin_request.access.team_name",
+       "config.origin_request.ca_pool",
+       "config.origin_request.connect_timeout",
+       "config.origin_request.disable_chunked_encoding",
+       "config.origin_request.http2_origin",
+       "config.origin_request.http_host_header",
+       "config.origin_request.keep_alive_connections",
+       "config.origin_request.keep_alive_timeout",
+       "config.origin_request.match_sn_ito_host",
+       "config.origin_request.no_happy_eyeballs",
+       "config.origin_request.no_tls_verify",
+       "config.origin_request.origin_server_name",
+       "config.origin_request.proxy_type",
+       "config.origin_request.tcp_keep_alive",
+       "config.origin_request.tls_timeout"
+      ],
+      "refFields": [
+       "account_id",
+       "tunnel_id"
+      ]
+     }
+    ],
+    "renamed": {
+     "kind": "ZeroTrustTunnelCloudflaredConfig",
+     "at": "config/cluster/zerotrust/config.go:43"
+    }
+   },
+   "targetsOurs": {
+    "cloudflare_account": [
+     "account.cloudflare.hfl.dev/Account"
+    ],
+    "cloudflare_zero_trust_tunnel_cloudflared": [
+     "zerotrust.cloudflare.hfl.dev/ZeroTrustTunnelCloudflared"
+    ]
+   }
+  },
+  {
+   "ours": {
+    "kind": "Zone",
+    "group": "zone.cloudflare.hfl.dev"
+   },
+   "facts": {
+    "terraform": "cloudflare_zone",
+    "group": "zone.cloudflare.crossplane.io",
+    "version": "v1alpha1",
+    "kind": "Zone",
+    "tested": true,
+    "generated": true,
+    "externalName": {
+     "style": "provider",
+     "expr": "config.IdentifierFromProvider",
+     "at": "config/external_name.go:22"
+    },
+    "references": [
+     {
+      "field": "account_id",
+      "target": "cloudflare_account",
+      "source": "config",
+      "at": "config/cluster/zone/config.go:12"
+     }
+    ],
+    "examples": [
+     {
+      "id": "zone/v1alpha1/zone",
+      "at": "examples-generated/cluster/zone/v1alpha1/zone.yaml",
+      "origin": "generated",
+      "fields": [
+       "account",
+       "account.id",
+       "name",
+       "type"
+      ]
+     }
+    ],
+    "renamed": {
+     "kind": "Zone",
+     "at": "config/cluster/zone/config.go:11"
+    }
+   },
+   "targetsOurs": {
+    "cloudflare_account": [
+     "account.cloudflare.hfl.dev/Account"
+    ]
+   }
+  },
+  {
+   "ours": {
     "kind": "ZoneCacheReserve",
     "group": "zone.cloudflare.hfl.dev"
    },
@@ -5655,6 +6975,11 @@
      "kind": "ZoneCacheReserve",
      "at": "config/cluster/zone/config.go:51"
     }
+   },
+   "targetsOurs": {
+    "cloudflare_zone": [
+     "zone.cloudflare.hfl.dev/Zone"
+    ]
    }
   },
   {
@@ -5711,6 +7036,11 @@
      "kind": "ZoneCacheVariants",
      "at": "config/cluster/zone/config.go:59"
     }
+   },
+   "targetsOurs": {
+    "cloudflare_zone": [
+     "zone.cloudflare.hfl.dev/Zone"
+    ]
    }
   },
   {
@@ -5759,6 +7089,11 @@
      "kind": "ZoneDNSSEC",
      "at": "config/cluster/zone/config.go:27"
     }
+   },
+   "targetsOurs": {
+    "cloudflare_zone": [
+     "zone.cloudflare.hfl.dev/Zone"
+    ]
    }
   },
   {
@@ -5801,6 +7136,11 @@
      "kind": "ZoneHold",
      "at": "config/cluster/zone/config.go:43"
     }
+   },
+   "targetsOurs": {
+    "cloudflare_zone": [
+     "zone.cloudflare.hfl.dev/Zone"
+    ]
    }
   },
   {
@@ -5852,6 +7192,11 @@
      "kind": "ZoneLockdown",
      "at": "config/cluster/zone/config.go:35"
     }
+   },
+   "targetsOurs": {
+    "cloudflare_zone": [
+     "zone.cloudflare.hfl.dev/Zone"
+    ]
    }
   },
   {
@@ -5898,6 +7243,11 @@
      "kind": "ZoneSetting",
      "at": "config/cluster/zone/config.go:19"
     }
+   },
+   "targetsOurs": {
+    "cloudflare_zone": [
+     "zone.cloudflare.hfl.dev/Zone"
+    ]
    }
   }
  ],
@@ -5967,12 +7317,15 @@
   "pipeline.cloudflare.hfl.dev/PipelineSink",
   "pipeline.cloudflare.hfl.dev/PipelineStream",
   "precursor.cloudflare.hfl.dev/Precursor",
+  "r2.cloudflare.hfl.dev/R2BucketEventNotification",
   "r2.cloudflare.hfl.dev/R2DataCatalog",
   "schema.cloudflare.hfl.dev/SchemaValidationOperationSettings",
   "schema.cloudflare.hfl.dev/SchemaValidationSchemas",
   "schema.cloudflare.hfl.dev/SchemaValidationSettings",
   "secrets.cloudflare.hfl.dev/SecretsStore",
   "secrets.cloudflare.hfl.dev/SecretsStoreSecret",
+  "security.cloudflare.hfl.dev/SecurityInsightsConfiguration",
+  "security.cloudflare.hfl.dev/SecurityTxt",
   "share.cloudflare.hfl.dev/Share",
   "share.cloudflare.hfl.dev/ShareRecipient",
   "share.cloudflare.hfl.dev/ShareResource",
@@ -5987,6 +7340,8 @@
   "vulnerability.cloudflare.hfl.dev/VulnerabilityScannerCredential",
   "vulnerability.cloudflare.hfl.dev/VulnerabilityScannerCredentialSet",
   "vulnerability.cloudflare.hfl.dev/VulnerabilityScannerTargetEnvironment",
+  "waf.cloudflare.hfl.dev/WafAccountPayloadLoggingKey",
+  "waf.cloudflare.hfl.dev/WafZonePayloadLoggingKey",
   "worker.cloudflare.hfl.dev/Worker",
   "worker.cloudflare.hfl.dev/WorkerVersion",
   "workers.cloudflare.hfl.dev/WorkersCronTrigger",
@@ -5998,12 +7353,21 @@
   "workflow.cloudflare.hfl.dev/Workflow",
   "zerotrust.cloudflare.hfl.dev/ZeroTrustAccessAiControlsMcpPortal",
   "zerotrust.cloudflare.hfl.dev/ZeroTrustAccessAiControlsMcpServer",
+  "zerotrust.cloudflare.hfl.dev/ZeroTrustAccessApplication",
   "zerotrust.cloudflare.hfl.dev/ZeroTrustAccessCustomPage",
+  "zerotrust.cloudflare.hfl.dev/ZeroTrustAccessGroup",
+  "zerotrust.cloudflare.hfl.dev/ZeroTrustAccessIdentityProvider",
   "zerotrust.cloudflare.hfl.dev/ZeroTrustAccessInfrastructureTarget",
   "zerotrust.cloudflare.hfl.dev/ZeroTrustAccessKeyConfiguration",
   "zerotrust.cloudflare.hfl.dev/ZeroTrustAccessMtlsCertificate",
   "zerotrust.cloudflare.hfl.dev/ZeroTrustAccessMtlsHostnameSettings",
+  "zerotrust.cloudflare.hfl.dev/ZeroTrustAccessPolicy",
+  "zerotrust.cloudflare.hfl.dev/ZeroTrustAccessServiceToken",
   "zerotrust.cloudflare.hfl.dev/ZeroTrustAccessTag",
+  "zerotrust.cloudflare.hfl.dev/ZeroTrustAccessZoneApplication",
+  "zerotrust.cloudflare.hfl.dev/ZeroTrustAccessZoneGroup",
+  "zerotrust.cloudflare.hfl.dev/ZeroTrustAccessZoneIdentityProvider",
+  "zerotrust.cloudflare.hfl.dev/ZeroTrustAccessZoneServiceToken",
   "zerotrust.cloudflare.hfl.dev/ZeroTrustCasbFindingType",
   "zerotrust.cloudflare.hfl.dev/ZeroTrustCasbIntegration",
   "zerotrust.cloudflare.hfl.dev/ZeroTrustCasbPolicy",
@@ -6020,7 +7384,9 @@
   "zerotrust.cloudflare.hfl.dev/ZeroTrustCwsTenantStructure",
   "zerotrust.cloudflare.hfl.dev/ZeroTrustCwsTenantStructureNode",
   "zerotrust.cloudflare.hfl.dev/ZeroTrustCwsWorkload",
+  "zerotrust.cloudflare.hfl.dev/ZeroTrustDeviceCustomProfile",
   "zerotrust.cloudflare.hfl.dev/ZeroTrustDeviceCustomProfileLocalDomainFallback",
+  "zerotrust.cloudflare.hfl.dev/ZeroTrustDeviceDefaultProfile",
   "zerotrust.cloudflare.hfl.dev/ZeroTrustDeviceDefaultProfileCertificates",
   "zerotrust.cloudflare.hfl.dev/ZeroTrustDeviceDefaultProfileLocalDomainFallback",
   "zerotrust.cloudflare.hfl.dev/ZeroTrustDeviceDeploymentGroups",
@@ -6048,6 +7414,9 @@
   "zerotrust.cloudflare.hfl.dev/ZeroTrustOrganization",
   "zerotrust.cloudflare.hfl.dev/ZeroTrustOrganizationTrustSettings",
   "zerotrust.cloudflare.hfl.dev/ZeroTrustResourceLibraryApplication",
+  "zerotrust.cloudflare.hfl.dev/ZeroTrustTunnelCloudflaredRoute",
+  "zerotrust.cloudflare.hfl.dev/ZeroTrustTunnelCloudflaredVirtualNetwork",
+  "zerotrust.cloudflare.hfl.dev/ZeroTrustTunnelWarpConnector",
   "zerotrust.cloudflare.hfl.dev/ZeroTrustTunnelWarpConnectorConfig",
   "zone.cloudflare.hfl.dev/ZoneAutoOriginTlsKex",
   "zone.cloudflare.hfl.dev/ZoneDnsSettings",
