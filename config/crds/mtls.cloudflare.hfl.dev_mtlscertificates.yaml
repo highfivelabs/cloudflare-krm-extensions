@@ -55,6 +55,16 @@ spec:
                 type: boolean
               certificates:
                 type: string
+              geo_key_policy:
+                type: object
+                properties:
+                  region:
+                    type: string
+                  use_case:
+                    type: string
+                required:
+                - region
+                - use_case
               name:
                 type: string
               private_key:

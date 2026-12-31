@@ -53,6 +53,39 @@ spec:
               member:
                 type: object
                 properties:
+                  policies:
+                    nullable: true
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: string
+                        roles:
+                          type: array
+                          items:
+                            type: object
+                            properties:
+                              id:
+                                type: string
+                            required:
+                            - id
+                        scopes:
+                          type: array
+                          items:
+                            type: object
+                            properties:
+                              key:
+                                type: string
+                              subset_of:
+                                type: array
+                                items:
+                                  x-kubernetes-preserve-unknown-fields: true
+                            required:
+                            - key
+                      required:
+                      - roles
+                      - scopes
                   user:
                     type: object
                     properties:

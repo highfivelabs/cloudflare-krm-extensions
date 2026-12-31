@@ -51,6 +51,20 @@ spec:
               accountID:
                 type: string
                 description: Fills {account_id} in /accounts/{account_id}/alerting/v3/destinations/webhooks/{webhook_id}.
+              headers:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    name:
+                      type: string
+                    secret:
+                      type: boolean
+                    value:
+                      type: string
+                  required:
+                  - name
+                  - value
               name:
                 type: string
               secret:

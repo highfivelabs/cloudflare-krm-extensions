@@ -59,6 +59,8 @@ spec:
                 - oauth
                 - bearer
                 - unauthenticated
+              automatic_xaa_enabled:
+                type: boolean
               client_secret:
                 type: string
               description:
@@ -104,6 +106,12 @@ spec:
                       type: string
                   required:
                   - name
+              xaa_mode:
+                type: string
+                enum:
+                - automatic
+                - allow_unadvertised
+                - "off"
               connectionRef:
                 type: object
                 description: The Connection to use; default "default" in the same namespace.

@@ -105,6 +105,11 @@ spec:
                   type: string
               app_launcher_visible:
                 type: boolean
+              assertion_alg:
+                type: string
+                enum:
+                - RS256
+                - ML-DSA-44
               auto_redirect_to_identity:
                 type: boolean
               cors_headers:

@@ -1,7 +1,7 @@
 service,resources_total,resources_official,resources_ours_beyond,pct_covered
-accounts,305,0,289,94.8
+accounts,319,0,299,93.7
 certificates,1,0,1,100.0
-organizations,3,0,3,100.0
+organizations,5,0,3,60.0
 subscriptions,1,0,0,0.0
-user,6,0,5,83.3
-zones,118,0,113,95.8
+user,7,0,5,71.4
+zones,118,0,112,94.9

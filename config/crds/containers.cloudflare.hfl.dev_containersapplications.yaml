@@ -96,6 +96,17 @@ spec:
                         properties:
                           enabled:
                             type: boolean
+                  disk:
+                    type: object
+                    properties:
+                      size_mb:
+                        type: integer
+                    required:
+                    - size_mb
+                  memory_mib:
+                    type: integer
+                  vcpu:
+                    type: number
                   wrangler_ssh:
                     type: object
                     properties:

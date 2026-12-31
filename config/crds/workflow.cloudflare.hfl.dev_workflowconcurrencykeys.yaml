@@ -50,6 +50,8 @@ spec:
               accountID:
                 type: string
                 description: Fills {account_id} in /accounts/{account_id}/workflows/concurrency/{key_id}.
+              grouped:
+                type: boolean
               limit:
                 type: integer
               name:

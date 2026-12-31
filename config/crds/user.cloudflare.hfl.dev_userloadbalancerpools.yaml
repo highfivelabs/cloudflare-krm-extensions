@@ -94,12 +94,20 @@ spec:
                     enum:
                     - random
                     - hash
+                  mode:
+                    type: string
+                    enum:
+                    - dynamic
+                  scaling_factor:
+                    type: number
                   session_percent:
                     type: number
                   session_policy:
                     type: string
                     enum:
                     - hash
+                  target_load:
+                    type: number
               longitude:
                 type: number
               minimum_origins:

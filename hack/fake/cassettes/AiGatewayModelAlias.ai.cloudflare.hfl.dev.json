@@ -1,0 +1,89 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "version": "rehearsal-version",
+    "worker": "rehearsal-worker"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/accounts/example-account-id/ai-gateway/gateways/example-gateway-id/model_aliases",
+      "body": "{\"models\":[],\"name\":\"example-name\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"created_at\":1,\"gateway_id\":\"example-gateway-id\",\"id\":270000004,\"models\":[],\"name\":\"example-name\",\"updated_at\":1}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/ai-gateway/gateways/example-gateway-id/model_aliases/270000004",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"created_at\":1,\"gateway_id\":\"example-gateway-id\",\"id\":270000004,\"models\":[],\"name\":\"example-name\",\"updated_at\":1}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/ai-gateway/gateways/example-gateway-id/model_aliases/270000004",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"created_at\":1,\"gateway_id\":\"example-gateway-id\",\"id\":270000004,\"models\":[],\"name\":\"example-name\",\"updated_at\":1}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/accounts/example-account-id/ai-gateway/gateways/example-gateway-id/model_aliases/270000004",
+      "body": "{\"models\":[],\"name\":\"changed-name\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"created_at\":1,\"gateway_id\":\"example-gateway-id\",\"id\":270000004,\"models\":[],\"name\":\"changed-name\",\"updated_at\":1}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/ai-gateway/gateways/example-gateway-id/model_aliases/270000004",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"created_at\":1,\"gateway_id\":\"example-gateway-id\",\"id\":270000004,\"models\":[],\"name\":\"changed-name\",\"updated_at\":1}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/accounts/example-account-id/ai-gateway/gateways/example-gateway-id/model_aliases/270000004",
+      "body": "{\"name\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"created_at\":1,\"gateway_id\":\"example-gateway-id\",\"id\":270000004,\"models\":[],\"name\":\"hfl-live-drift\",\"updated_at\":1}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/ai-gateway/gateways/example-gateway-id/model_aliases/270000004",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"created_at\":1,\"gateway_id\":\"example-gateway-id\",\"id\":270000004,\"models\":[],\"name\":\"hfl-live-drift\",\"updated_at\":1}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/accounts/example-account-id/ai-gateway/gateways/example-gateway-id/model_aliases/270000004",
+      "body": "{\"models\":[],\"name\":\"changed-name\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"created_at\":1,\"gateway_id\":\"example-gateway-id\",\"id\":270000004,\"models\":[],\"name\":\"changed-name\",\"updated_at\":1}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/ai-gateway/gateways/example-gateway-id/model_aliases/270000004",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"created_at\":1,\"gateway_id\":\"example-gateway-id\",\"id\":270000004,\"models\":[],\"name\":\"changed-name\",\"updated_at\":1}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/accounts/example-account-id/ai-gateway/gateways/example-gateway-id/model_aliases/270000004",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/ai-gateway/gateways/example-gateway-id/model_aliases/270000004",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

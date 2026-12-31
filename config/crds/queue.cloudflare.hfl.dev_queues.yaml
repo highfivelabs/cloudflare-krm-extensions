@@ -59,6 +59,15 @@ spec:
                 - fedramp
               queue_name:
                 type: string
+              settings:
+                type: object
+                properties:
+                  delivery_delay:
+                    type: integer
+                  delivery_paused:
+                    type: boolean
+                  message_retention_period:
+                    type: integer
               connectionRef:
                 type: object
                 description: The Connection to use; default "default" in the same namespace.

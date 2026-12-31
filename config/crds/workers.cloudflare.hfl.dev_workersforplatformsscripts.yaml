@@ -157,6 +157,8 @@ spec:
                           - vpc_service
                           - vpc_network
                           - worker_loader
+                          - oidc_token
+                          - federated_credential
                         instance_name:
                           type: string
                         namespace:
@@ -299,6 +301,56 @@ spec:
                         network_id:
                           type: string
                         tunnel_id:
+                          type: string
+                        alg:
+                          type: string
+                          enum:
+                          - ES256
+                          - RS256
+                        audience:
+                          type: string
+                        typ:
+                          type: string
+                          enum:
+                          - JWT
+                          - oauth-wag+jwt
+                        provider:
+                          type: string
+                          enum:
+                          - aws
+                          - gcp
+                          - anthropic
+                          - openai
+                          - azure
+                        region:
+                          type: string
+                        role_arn:
+                          type: string
+                        scopes:
+                          type: array
+                          items:
+                            type: string
+                        service_account:
+                          type: string
+                        subject:
+                          type: string
+                        workload_identity_provider:
+                          type: string
+                        target_url:
+                          type: string
+                        federation_rule_id:
+                          type: string
+                        organization_id:
+                          type: string
+                        service_account_id:
+                          type: string
+                        workspace_id:
+                          type: string
+                        identity_provider_id:
+                          type: string
+                        client_id:
+                          type: string
+                        tenant_id:
                           type: string
                       required:
                       - name
@@ -633,21 +685,6 @@ spec:
                   observability:
                     type: object
                     properties:
-                      agents:
-                        nullable: true
-                        type: object
-                        properties:
-                          destinations:
-                            type: array
-                            items:
-                              type: string
-                          enabled:
-                            type: boolean
-                          head_sampling_rate:
-                            nullable: true
-                            type: number
-                          persist:
-                            type: boolean
                       enabled:
                         type: boolean
                       head_sampling_rate:

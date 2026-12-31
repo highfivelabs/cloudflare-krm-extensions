@@ -151,6 +151,8 @@ spec:
                 properties:
                   autoInjectScript:
                     type: boolean
+                  botScoreThreshold:
+                    type: integer
                   contextEnricher:
                     type: object
                     properties:

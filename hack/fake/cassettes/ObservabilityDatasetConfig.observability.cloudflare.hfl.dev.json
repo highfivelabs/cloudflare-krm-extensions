@@ -1,0 +1,44 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "version": "rehearsal-version",
+    "worker": "rehearsal-worker"
+  },
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/observability/config/datasets/example-dataset",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/accounts/example-account-id/observability/config/datasets/example-dataset",
+      "body": "{\"enabled\":true,\"send_to\":[]}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"enabled\":true,\"send_to\":[]}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/observability/config/datasets/example-dataset",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"enabled\":true,\"send_to\":[]}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/accounts/example-account-id/observability/config/datasets/example-dataset",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/observability/config/datasets/example-dataset",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

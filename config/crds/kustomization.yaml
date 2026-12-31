@@ -30,6 +30,8 @@ resources:
 - ai.cloudflare.hfl.dev_aigatewaydatasets.yaml
 - ai.cloudflare.hfl.dev_aigatewaydynamicroutings.yaml
 - ai.cloudflare.hfl.dev_aigatewayevaluations.yaml
+- ai.cloudflare.hfl.dev_aigatewaymodelaliases.yaml
+- ai.cloudflare.hfl.dev_aigatewaypolicies.yaml
 - ai.cloudflare.hfl.dev_aigatewayproviderconfigs.yaml
 - ai.cloudflare.hfl.dev_aigateways.yaml
 - ai.cloudflare.hfl.dev_aisearchinstances.yaml
@@ -90,6 +92,7 @@ resources:
 - custom.cloudflare.hfl.dev_custompageses.yaml
 - custom.cloudflare.hfl.dev_customssls.yaml
 - d1.cloudflare.hfl.dev_d1databases.yaml
+- d1.cloudflare.hfl.dev_d1insightssettingses.yaml
 - dls.cloudflare.hfl.dev_dlsprefixbindings.yaml
 - dns.cloudflare.hfl.dev_dnsfirewallreversednses.yaml
 - dns.cloudflare.hfl.dev_dnsfirewalls.yaml
@@ -101,7 +104,6 @@ resources:
 - dns.cloudflare.hfl.dev_dnszonetransferspeers.yaml
 - dns.cloudflare.hfl.dev_dnszonetransferstsigs.yaml
 - email.cloudflare.hfl.dev_emaildmarcreportings.yaml
-- email.cloudflare.hfl.dev_emaildomains.yaml
 - email.cloudflare.hfl.dev_emailroutingaddresses.yaml
 - email.cloudflare.hfl.dev_emailroutingcatchalls.yaml
 - email.cloudflare.hfl.dev_emailroutingdnses.yaml
@@ -127,9 +129,11 @@ resources:
 - hostname.cloudflare.hfl.dev_hostnametlssettings.yaml
 - hyperdrive.cloudflare.hfl.dev_hyperdriveconfigs.yaml
 - iam.cloudflare.hfl.dev_iamresourcegroups.yaml
+- image.cloudflare.hfl.dev_imageconfigurations.yaml
 - image.cloudflare.hfl.dev_images.yaml
 - image.cloudflare.hfl.dev_imagesourcingkitsources.yaml
 - image.cloudflare.hfl.dev_imagetransformationflows.yaml
+- image.cloudflare.hfl.dev_imagetransformationworkers.yaml
 - image.cloudflare.hfl.dev_imagevariants.yaml
 - intel.cloudflare.hfl.dev_intelsinkholeingresses.yaml
 - intel.cloudflare.hfl.dev_intelsinkholes.yaml
@@ -179,9 +183,11 @@ resources:
 - nel.cloudflare.hfl.dev_nelsettings.yaml
 - network.cloudflare.hfl.dev_networkinterconnectcnis.yaml
 - network.cloudflare.hfl.dev_networkinterconnects.yaml
+- network.cloudflare.hfl.dev_networkqualitysettingses.yaml
 - notification.cloudflare.hfl.dev_notificationpolicies.yaml
 - notification.cloudflare.hfl.dev_notificationpolicywebhookses.yaml
 - oauth.cloudflare.hfl.dev_oauthclients.yaml
+- observability.cloudflare.hfl.dev_observabilitydatasetconfigs.yaml
 - observatory.cloudflare.hfl.dev_observatoryscheduledtests.yaml
 - organization.cloudflare.hfl.dev_organizationmembers.yaml
 - organization.cloudflare.hfl.dev_organizationprofiles.yaml
@@ -194,7 +200,8 @@ resources:
 - page.cloudflare.hfl.dev_pageshields.yaml
 - pages.cloudflare.hfl.dev_pagesdomains.yaml
 - pages.cloudflare.hfl.dev_pagesprojects.yaml
-- pay.cloudflare.hfl.dev_payperuseoperators.yaml
+- pay.cloudflare.hfl.dev_payperusebuyers.yaml
+- pay.cloudflare.hfl.dev_payperusesuggestedpricings.yaml
 - pipeline.cloudflare.hfl.dev_pipelines.yaml
 - pipeline.cloudflare.hfl.dev_pipelinesinks.yaml
 - pipeline.cloudflare.hfl.dev_pipelinestreams.yaml
@@ -381,6 +388,7 @@ resources:
 - zerotrust.cloudflare.hfl.dev_zerotrustgatewayloggings.yaml
 - zerotrust.cloudflare.hfl.dev_zerotrustgatewaypacfiles.yaml
 - zerotrust.cloudflare.hfl.dev_zerotrustgatewaypolicies.yaml
+- zerotrust.cloudflare.hfl.dev_zerotrustgatewayprofiles.yaml
 - zerotrust.cloudflare.hfl.dev_zerotrustgatewayproxyendpoints.yaml
 - zerotrust.cloudflare.hfl.dev_zerotrustgatewaysettingses.yaml
 - zerotrust.cloudflare.hfl.dev_zerotrustinitialresolvedipsubnets.yaml
@@ -398,7 +406,9 @@ resources:
 - zerotrust.cloudflare.hfl.dev_zerotrusttunnelcloudflaredroutes.yaml
 - zerotrust.cloudflare.hfl.dev_zerotrusttunnelcloudflareds.yaml
 - zerotrust.cloudflare.hfl.dev_zerotrusttunnelcloudflaredvirtualnetworks.yaml
+- zerotrust.cloudflare.hfl.dev_zerotrusttunnelhostnames.yaml
 - zerotrust.cloudflare.hfl.dev_zerotrusttunnelwarpconnectorconfigs.yaml
+- zerotrust.cloudflare.hfl.dev_zerotrusttunnelwarpconnectorhostnames.yaml
 - zerotrust.cloudflare.hfl.dev_zerotrusttunnelwarpconnectors.yaml
 - zone.cloudflare.hfl.dev_zoneautoorigintlskexes.yaml
 - zone.cloudflare.hfl.dev_zonecachereserves.yaml
@@ -407,7 +417,6 @@ resources:
 - zone.cloudflare.hfl.dev_zonednssettingses.yaml
 - zone.cloudflare.hfl.dev_zoneholds.yaml
 - zone.cloudflare.hfl.dev_zonelockdowns.yaml
-- zone.cloudflare.hfl.dev_zonepayperuses.yaml
 - zone.cloudflare.hfl.dev_zoneresourcetagsets.yaml
 - zone.cloudflare.hfl.dev_zones.yaml
 - zone.cloudflare.hfl.dev_zonesettings.yaml

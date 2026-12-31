@@ -118,6 +118,8 @@ spec:
                 nullable: true
                 type: object
                 properties:
+                  file_summary:
+                    type: boolean
                   keyword_tokenizer:
                     type: string
                     enum:
@@ -229,6 +231,19 @@ spec:
                 type: boolean
               score_threshold:
                 type: number
+              search_for_agents:
+                nullable: true
+                type: object
+                properties:
+                  hostname:
+                    type: string
+                  zone_id:
+                    type: string
+                  zone_name:
+                    type: string
+                required:
+                - hostname
+                - zone_name
               source:
                 nullable: true
                 type: string
@@ -287,6 +302,13 @@ spec:
                       parse_options:
                         type: object
                         properties:
+                          browser_rendering_wait_until:
+                            type: string
+                            enum:
+                            - load
+                            - domcontentloaded
+                            - networkidle0
+                            - networkidle2
                           content_selector:
                             type: array
                             items:
@@ -367,6 +389,8 @@ spec:
               message: spec.accountID is required (or set it from spec.fieldRefs.accountID)
             - rule: has(self.id) || (has(self.fieldRefs) && 'id' in self.fieldRefs) || (has(self.secretRefs) && 'id' in self.secretRefs)
               message: spec.id is required (or set it from spec.fieldRefs.id or spec.secretRefs.id)
+            - rule: "!has(self.search_for_agents) || has(self.search_for_agents.zone_id) || (has(self.fieldRefs) && 'search_for_agents.zone_id' in self.fieldRefs)"
+              message: spec.search_for_agents.zone_id is required (or set it from spec.fieldRefs.search_for_agents.zone_id)
           status:
             type: object
             x-kubernetes-preserve-unknown-fields: true

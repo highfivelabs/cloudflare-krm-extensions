@@ -2,18 +2,18 @@
 apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
-  name: emaildomains.email.cloudflare.hfl.dev
+  name: zerotrusttunnelwarpconnectorhostnames.zerotrust.cloudflare.hfl.dev
   annotations:
-    hfl.dev/api-path: /accounts/{account_id}/email/domains/{email_domain_id}
+    hfl.dev/api-path: /accounts/{account_id}/warp_connector/{tunnel_id}/hostnames/{hostname_id}
     hfl.dev/readiness: fake
 spec:
-  group: email.cloudflare.hfl.dev
+  group: zerotrust.cloudflare.hfl.dev
   scope: Namespaced
   names:
-    kind: EmailDomain
-    listKind: EmailDomainList
-    plural: emaildomains
-    singular: emaildomain
+    kind: ZeroTrustTunnelWarpConnectorHostname
+    listKind: ZeroTrustTunnelWarpConnectorHostnameList
+    plural: zerotrusttunnelwarpconnectorhostnames
+    singular: zerotrusttunnelwarpconnectorhostname
     categories:
     - hfl
     - cloudflare
@@ -36,7 +36,7 @@ spec:
     schema:
       openAPIV3Schema:
         type: object
-        description: "EmailDomain: crud resource at /accounts/{account_id}/email/domains/{email_domain_id}. Fields keep the API's own names."
+        description: "ZeroTrustTunnelWarpConnectorHostname: crud resource at /accounts/{account_id}/warp_connector/{tunnel_id}/hostnames/{hostname_id}. Fields keep the API's own names."
         properties:
           apiVersion:
             type: string
@@ -49,9 +49,12 @@ spec:
             properties:
               accountID:
                 type: string
-                description: Fills {account_id} in /accounts/{account_id}/email/domains/{email_domain_id}.
-              client_reference:
+                description: Fills {account_id} in /accounts/{account_id}/warp_connector/{tunnel_id}/hostnames/{hostname_id}.
+              tunnelID:
                 type: string
+                description: Fills {tunnel_id} in /accounts/{account_id}/warp_connector/{tunnel_id}/hostnames/{hostname_id}.
+              canonical:
+                type: boolean
               hostname:
                 type: string
               connectionRef:
@@ -98,6 +101,8 @@ spec:
               message: spec.accountID is required (or set it from spec.fieldRefs.accountID)
             - rule: has(self.hostname) || (has(self.fieldRefs) && 'hostname' in self.fieldRefs) || (has(self.secretRefs) && 'hostname' in self.secretRefs)
               message: spec.hostname is required (or set it from spec.fieldRefs.hostname or spec.secretRefs.hostname)
+            - rule: has(self.tunnelID) || (has(self.fieldRefs) && 'tunnelID' in self.fieldRefs)
+              message: spec.tunnelID is required (or set it from spec.fieldRefs.tunnelID)
           status:
             type: object
             x-kubernetes-preserve-unknown-fields: true

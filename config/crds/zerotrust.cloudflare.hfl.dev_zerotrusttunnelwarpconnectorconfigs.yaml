@@ -63,6 +63,8 @@ spec:
                 - disabled
                 - aws
                 - local
+              nat_mode:
+                type: boolean
               connectionRef:
                 type: object
                 description: The Connection to use; default "default" in the same namespace.

@@ -52,8 +52,10 @@ spec:
                 type: string
                 description: Fills {account_id} in /accounts/{account_id}/stream/live_inputs/{live_input_identifier}.
               defaultCreator:
+                nullable: true
                 type: string
               deleteRecordingAfterDays:
+                nullable: true
                 type: number
               enabled:
                 type: boolean

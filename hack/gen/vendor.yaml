@@ -14,7 +14,7 @@ terraform:
   gaps: terraform-gaps.json
 specs:
 - file: specs/cloudflare.json
-  url: https://raw.githubusercontent.com/cloudflare/api-schemas/8b1a451819bc546d410e41cca71a86bcc2779808/openapi.json
+  url: https://raw.githubusercontent.com/cloudflare/api-schemas/e4aa4bb26d48b0433245e61b439c281206375992/openapi.json
 envelope:
   response:
   - result
@@ -34,6 +34,18 @@ overrides:
     /accounts/{account_id}/tags: {resource_id: "{resource_id}", resource_type: "{resource_type}"}
     /zones/{zone_id}/tags: {resource_id: "{resource_id}", resource_type: "{resource_type}"}
   apiKinds:
+    /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/model_aliases/{id}: AiGatewayModelAlias
+    /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/policies/{id}: AiGatewayPolicy
+    /accounts/{account_id}/d1/insights/settings: D1InsightsSettings
+    /accounts/{account_id}/gateway/profiles/{profile_id}: ZeroTrustGatewayProfile
+    /accounts/{account_id}/images/v1/config: ImageConfiguration
+    /accounts/{account_id}/networkquality/settings: NetworkQualitySettings
+    /accounts/{account_id}/observability/config/datasets/{dataset}: ObservabilityDatasetConfig
+    /accounts/{account_id}/settings/transformations/workers/{script_name}: ImageTransformationWorker
+    /accounts/{account_id}/warp/{tunnel_id}/hostnames/{hostname_id}: ZeroTrustTunnelHostname
+    /accounts/{account_id}/warp_connector/{tunnel_id}/hostnames/{hostname_id}: ZeroTrustTunnelWarpConnectorHostname
+    /accounts/{account_id}/pay-per-use/buyer/configuration: PayPerUseBuyer
+    /accounts/{account_id}/pay-per-use/publisher/suggested-pricing: PayPerUseSuggestedPricing
     /accounts/{account_id}/cloudforce-one/rules/{id}: CloudforceOneRule
     /accounts/{account_id}/cloudforce-one/v2/threat-signals/skills/{skill_id}: CloudforceOneThreatSignalsSkill
     /accounts/{account_id}/cloudforce-one/v2/threat-signals/feeds/{feed_id}/skills: CloudforceOneThreatSignalsFeedSkillSet
@@ -55,8 +67,6 @@ overrides:
     /accounts/{account_id}/profile: AccountBusinessProfile
     /accounts/{account_id}/reporting/industry: AccountIndustry
     /accounts/{account_id}/settings/ut-billing: AccountUniqueTransformationsBilling
-    /accounts/{account_id}/pay-per-use/operator/configuration: PayPerUseOperator
-    /zones/{zone_id}/pay-per-use/configuration: ZonePayPerUse
     /user/firewall/access_rules/rules/{rule_id}: UserAccessRule
     /user/load_balancers/monitors/{monitor_id}: UserLoadBalancerMonitor
     /user/load_balancers/pools/{pool_id}: UserLoadBalancerPool
@@ -127,7 +137,6 @@ overrides:
     /accounts/{account_id}/email-security/settings/content_policies/{policy_id}: EmailSecurityContentPolicy
     /accounts/{account_id}/email-security/settings/sending_domain_restrictions/{sending_domain_restriction_id}: EmailSecuritySendingDomainRestriction
     /accounts/{account_id}/email-security/settings/url_ignore_patterns/{pattern_id}: EmailSecurityUrlIgnorePattern
-    /accounts/{account_id}/email/domains/{email_domain_id}: EmailDomain
     /accounts/{account_id}/email/sending/suppressions/{suppression_id}: EmailSendingSuppression
     /accounts/{account_id}/event_subscriptions/subscriptions/{subscription_id}: EventSubscription
     /accounts/{account_id}/iam/resource_groups/{resource_group_id}: IamResourceGroup
@@ -174,8 +183,6 @@ overrides:
     /accounts/{account_id}/cni/interconnects/{icon}: {account: example-account-id, type: direct, slot_id: 6c1c2a4e-1f0b-4e0e-9a53-6b2f6f0a7c11, speed: 10G}
     /accounts/{account_id}/cni/cnis/{cni}: {account: example-account-id, interconnect: example-interconnect, magic: {conduit_name: ord-1, description: Chicago, mtu: 1500}}
     /accounts/{account_id}/profile: {business_name: Example Ltd, business_email: network@example.com}
-    /accounts/{account_id}/pay-per-use/operator/configuration: {name: Example Ltd, enabled: true, default_price_usd_microcents: 1000000}
-    /zones/{zone_id}/pay-per-use/configuration: {enabled: true}
     /user/firewall/access_rules/rules/{rule_id}: {mode: challenge, configuration: {target: ip, value: 198.51.100.4}, notes: Scanner}
     /user/load_balancers/monitors/{monitor_id}: {type: https, path: /health, expected_codes: 2xx}
     /user/load_balancers/pools/{pool_id}: {name: primary-dc-1, origins: [{name: app-1, address: 192.0.2.10, enabled: true}]}
@@ -638,6 +645,8 @@ overrides:
   # What a read answers, with 200, when there is none: a zone with no hold
   # reads hold: false (zones-0-hold-get).
   absent:
+    # A setting that is off is left out of the read.
+    /accounts/{account_id}/images/v1/config: {flexible_variants: false, preserve_content_credentials: false}
     /zones/{zone_id}/hold: {hold: false}
   deleteBody:
     /zones/{zone_id}/waiting_rooms/{waiting_room_id}/rules:
@@ -837,8 +846,8 @@ overrides:
     /accounts/{account_id}/agent-memory/namespaces/{namespace_name}: name
   # A Worker's secret is written to the list and read by its name.
   updates:
-    # The PATCH changes a configuration that is there; the PUT makes one too.
-    /accounts/{account_id}/pay-per-use/operator/configuration: {path: "/accounts/{account_id}/pay-per-use/operator/configuration", method: put}
+    # PATCH only renames a buyer that exists; PUT also makes one.
+    /accounts/{account_id}/pay-per-use/buyer/configuration: {path: "/accounts/{account_id}/pay-per-use/buyer/configuration", method: put}
     # The PATCH takes SCIM operations, not fields.
     /accounts/{account_id}/access/user_populations/{user_population_id}/users/{user_id}: {path: "/accounts/{account_id}/access/user_populations/{user_population_id}/users/{user_id}", method: put}
     /accounts/{account_id}/workers/scripts/{script_name}/secrets/{secret_name}: {path: "/accounts/{account_id}/workers/scripts/{script_name}/secrets", method: put}
@@ -877,6 +886,8 @@ overrides:
   # Fields only the create takes: the PATCH refuses them (the live run:
   # D1 7400 "Unrecognized key 'name'"; Flagship 400 "Unrecognized keys").
   createOnly:
+    # The PUT takes `policies`, which this kind has no field for.
+    /organizations/{organization_id}/members/{member_id}: [member]
     /accounts/{account_id}/cloudforce-one/v2/collections/{collection_id}: [columns, description, project_id, rows, tags]
     /accounts/{account_id}/cloudforce-one/v2/threat-signals/skills/{skill_id}: [type]
     /accounts/{account_id}/logs/explorer/datasets/{dataset_id}: [dataset]
@@ -988,6 +999,9 @@ overrides:
   - /zones/{zone_id}/cache/origin_cloud_regions   # OriginCloudRegion
   - /zones/{zone_id}/custom_ns   # ZoneDnsSettings
   # A second name for something that has a kind. Two kinds would undo each other.
+  # One path for both scopes, which Cloudflare added beside every /zones/ and
+  # /accounts/ path it stands for.
+  - /{account_or_zone}/
   - /zones/{zone_id}/settings/automatic_platform_optimization   # ZoneSetting
   - /zones/{zone_id}/settings/binary_ast   # ZoneSetting
   - /zones/{zone_id}/settings/csam_scanner_third_party   # ZoneSetting
@@ -1014,8 +1028,17 @@ overrides:
   - /accounts/{account_id}/workers/scripts/{script_name}/usage-model   # WorkersScript
   - /accounts/{account_id}/workers/services/   # WorkersScript
   - /accounts/{account_id}/workers/workers/{worker_id}/versions/latest   # WorkerVersion
+  - /accounts/{account_id}/browser-isolation/watermarks/   # the README row for browser/watermarks
+  - /accounts/{account_id}/media/   # Stream
+  - /accounts/{account_id}/realtime/sfu_apps/   # CallsSfuApp
+  - /accounts/{account_id}/realtime/turn_keys/   # CallsTurnApp
+  - /accounts/{account_id}/registrar-sandbox/   # the registrar's test environment
+  - /accounts/{account_id}/zt_risk_scoring/behaviors/   # ZeroTrustRiskBehavior
   # A job or a run: it starts, ends, and is not kept in a state.
   - /accounts/{account_id}/browser-rendering/crawl/
+  - /accounts/{account_id}/browser-rendering/batch/
+  - /accounts/{account_id}/browser-run/batch/
+  - /accounts/{account_id}/browser-run/crawl/
   - /accounts/{account_id}/email-security/investigate/bulk/
   - /accounts/{account_id}/images/v2/sourcingkit/migrations/
   - /accounts/{account_id}/pages/projects/{project_name}/deployments/

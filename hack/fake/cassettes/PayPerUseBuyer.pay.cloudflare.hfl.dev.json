@@ -1,0 +1,99 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "version": "rehearsal-version",
+    "worker": "rehearsal-worker"
+  },
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/pay-per-use/buyer/configuration",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"billing_method\":\"manual\",\"cf_verified\":true,\"enabled\":true}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/pay-per-use/buyer/configuration",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"billing_method\":\"manual\",\"cf_verified\":true,\"enabled\":true}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/accounts/example-account-id/pay-per-use/buyer/configuration",
+      "body": "{\"name\":\"example-name\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"billing_method\":\"manual\",\"cf_verified\":true,\"enabled\":true,\"name\":\"example-name\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/pay-per-use/buyer/configuration",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"billing_method\":\"manual\",\"cf_verified\":true,\"enabled\":true,\"name\":\"example-name\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/pay-per-use/buyer/configuration",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"billing_method\":\"manual\",\"cf_verified\":true,\"enabled\":true,\"name\":\"example-name\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/accounts/example-account-id/pay-per-use/buyer/configuration",
+      "body": "{\"name\":\"changed-name\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"billing_method\":\"manual\",\"cf_verified\":true,\"enabled\":true,\"name\":\"changed-name\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/pay-per-use/buyer/configuration",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"billing_method\":\"manual\",\"cf_verified\":true,\"enabled\":true,\"name\":\"changed-name\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/accounts/example-account-id/pay-per-use/buyer/configuration",
+      "body": "{\"name\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"billing_method\":\"manual\",\"cf_verified\":true,\"enabled\":true,\"name\":\"hfl-live-drift\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/pay-per-use/buyer/configuration",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"billing_method\":\"manual\",\"cf_verified\":true,\"enabled\":true,\"name\":\"hfl-live-drift\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/accounts/example-account-id/pay-per-use/buyer/configuration",
+      "body": "{\"name\":\"changed-name\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"billing_method\":\"manual\",\"cf_verified\":true,\"enabled\":true,\"name\":\"changed-name\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/pay-per-use/buyer/configuration",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"billing_method\":\"manual\",\"cf_verified\":true,\"enabled\":true,\"name\":\"changed-name\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/accounts/example-account-id/pay-per-use/buyer/configuration",
+      "body": "{}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"billing_method\":\"manual\",\"cf_verified\":true,\"enabled\":true,\"name\":\"changed-name\"}}\n"
+    }
+  ]
+}

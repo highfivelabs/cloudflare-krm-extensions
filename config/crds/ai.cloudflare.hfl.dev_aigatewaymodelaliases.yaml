@@ -2,18 +2,18 @@
 apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
-  name: payperuseoperators.pay.cloudflare.hfl.dev
+  name: aigatewaymodelaliases.ai.cloudflare.hfl.dev
   annotations:
-    hfl.dev/api-path: /accounts/{account_id}/pay-per-use/operator/configuration
+    hfl.dev/api-path: /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/model_aliases/{id}
     hfl.dev/readiness: fake
 spec:
-  group: pay.cloudflare.hfl.dev
+  group: ai.cloudflare.hfl.dev
   scope: Namespaced
   names:
-    kind: PayPerUseOperator
-    listKind: PayPerUseOperatorList
-    plural: payperuseoperators
-    singular: payperuseoperator
+    kind: AiGatewayModelAlias
+    listKind: AiGatewayModelAliasList
+    plural: aigatewaymodelaliases
+    singular: aigatewaymodelalias
     categories:
     - hfl
     - cloudflare
@@ -36,7 +36,7 @@ spec:
     schema:
       openAPIV3Schema:
         type: object
-        description: "PayPerUseOperator: settings resource at /accounts/{account_id}/pay-per-use/operator/configuration. Fields keep the API's own names."
+        description: "AiGatewayModelAlias: crud resource at /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/model_aliases/{id}. Fields keep the API's own names."
         properties:
           apiVersion:
             type: string
@@ -49,13 +49,39 @@ spec:
             properties:
               accountID:
                 type: string
-                description: Fills {account_id} in /accounts/{account_id}/pay-per-use/operator/configuration.
-              default_price_usd_microcents:
-                type: integer
-              enabled:
-                type: boolean
+                description: Fills {account_id} in /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/model_aliases/{id}.
+              gatewayID:
+                type: string
+                description: Fills {gateway_id} in /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/model_aliases/{id}.
+              models:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    model:
+                      type: string
+                    providers:
+                      type: array
+                      items:
+                        type: string
+                  required:
+                  - model
               name:
                 type: string
+              routing:
+                nullable: true
+                type: object
+                properties:
+                  algorithm:
+                    type: string
+                    enum:
+                    - preferred
+                    - smart
+                  mode:
+                    type: string
+                    enum:
+                    - cost
+                    - best
               connectionRef:
                 type: object
                 description: The Connection to use; default "default" in the same namespace.
@@ -98,10 +124,10 @@ spec:
             x-kubernetes-validations:
             - rule: has(self.accountID) || (has(self.fieldRefs) && 'accountID' in self.fieldRefs)
               message: spec.accountID is required (or set it from spec.fieldRefs.accountID)
-            - rule: has(self.default_price_usd_microcents) || (has(self.fieldRefs) && 'default_price_usd_microcents' in self.fieldRefs) || (has(self.secretRefs) && 'default_price_usd_microcents' in self.secretRefs)
-              message: spec.default_price_usd_microcents is required (or set it from spec.fieldRefs.default_price_usd_microcents or spec.secretRefs.default_price_usd_microcents)
-            - rule: has(self.enabled) || (has(self.fieldRefs) && 'enabled' in self.fieldRefs) || (has(self.secretRefs) && 'enabled' in self.secretRefs)
-              message: spec.enabled is required (or set it from spec.fieldRefs.enabled or spec.secretRefs.enabled)
+            - rule: has(self.gatewayID) || (has(self.fieldRefs) && 'gatewayID' in self.fieldRefs)
+              message: spec.gatewayID is required (or set it from spec.fieldRefs.gatewayID)
+            - rule: has(self.models) || (has(self.fieldRefs) && 'models' in self.fieldRefs) || (has(self.secretRefs) && 'models' in self.secretRefs)
+              message: spec.models is required (or set it from spec.fieldRefs.models or spec.secretRefs.models)
             - rule: has(self.name) || (has(self.fieldRefs) && 'name' in self.fieldRefs) || (has(self.secretRefs) && 'name' in self.secretRefs)
               message: spec.name is required (or set it from spec.fieldRefs.name or spec.secretRefs.name)
           status:

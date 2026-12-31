@@ -1,0 +1,47 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "version": "rehearsal-version",
+    "worker": "rehearsal-worker"
+  },
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/d1/insights/settings",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/d1/insights/settings",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/accounts/example-account-id/d1/insights/settings",
+      "body": "{\"ai_enabled\":true}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"ai_enabled\":true}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/example-account-id/d1/insights/settings",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"ai_enabled\":true}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/accounts/example-account-id/d1/insights/settings",
+      "body": "{}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"result\":{\"ai_enabled\":true}}\n"
+    }
+  ]
+}

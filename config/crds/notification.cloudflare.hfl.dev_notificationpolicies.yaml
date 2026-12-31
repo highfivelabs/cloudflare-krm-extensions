@@ -179,6 +179,29 @@ spec:
                     type: array
                     items:
                       type: string
+                  alert_trigger_preferences_long_window:
+                    type: array
+                    items:
+                      type: string
+                  alert_trigger_preferences_minimum_threshold:
+                    type: array
+                    items:
+                      type: string
+                  alert_trigger_preferences_operator:
+                    type: array
+                    items:
+                      type: string
+                      enum:
+                      - <
+                      - ">"
+                      - <=
+                      - ">="
+                      - ==
+                      - "!="
+                  alert_trigger_preferences_short_window:
+                    type: array
+                    items:
+                      type: string
                   alert_trigger_preferences_value:
                     type: array
                     items:
@@ -204,6 +227,10 @@ spec:
                     items:
                       type: string
                   event_type:
+                    type: array
+                    items:
+                      type: string
+                  execution_interval:
                     type: array
                     items:
                       type: string
@@ -300,6 +327,13 @@ spec:
                     type: array
                     items:
                       type: string
+                  source:
+                    type: array
+                    items:
+                      type: string
+                      enum:
+                      - workers_analytics_engine
+                      - sql_api
                   status:
                     type: array
                     items:

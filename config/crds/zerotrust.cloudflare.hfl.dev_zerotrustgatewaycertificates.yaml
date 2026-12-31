@@ -51,6 +51,8 @@ spec:
               accountID:
                 type: string
                 description: Fills {account_id} in /accounts/{account_id}/gateway/certificates/{certificate_id}.
+              region:
+                type: string
               validity_period_days:
                 type: integer
               connectionRef:

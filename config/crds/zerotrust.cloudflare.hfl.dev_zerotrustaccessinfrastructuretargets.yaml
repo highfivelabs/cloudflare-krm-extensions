@@ -75,6 +75,11 @@ spec:
                 type: object
                 additionalProperties:
                   type: string
+              target_type:
+                type: string
+                enum:
+                - ip
+                - hostname
               connectionRef:
                 type: object
                 description: The Connection to use; default "default" in the same namespace.
@@ -119,8 +124,6 @@ spec:
               message: spec.accountID is required (or set it from spec.fieldRefs.accountID)
             - rule: has(self.hostname) || (has(self.fieldRefs) && 'hostname' in self.fieldRefs) || (has(self.secretRefs) && 'hostname' in self.secretRefs)
               message: spec.hostname is required (or set it from spec.fieldRefs.hostname or spec.secretRefs.hostname)
-            - rule: has(self.ip) || (has(self.fieldRefs) && 'ip' in self.fieldRefs) || (has(self.secretRefs) && 'ip' in self.secretRefs)
-              message: spec.ip is required (or set it from spec.fieldRefs.ip or spec.secretRefs.ip)
           status:
             type: object
             x-kubernetes-preserve-unknown-fields: true
