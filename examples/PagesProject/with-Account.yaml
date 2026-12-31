@@ -7,13 +7,14 @@ metadata:
 spec:
   name: example-name
 ---
-apiVersion: r2.cloudflare.hfl.dev/v1alpha1
-kind: R2BucketCors
+apiVersion: pages.cloudflare.hfl.dev/v1alpha1
+kind: PagesProject
 metadata:
-  name: example-r2bucketcors
+  name: example-pagesproject
   namespace: default
 spec:
-  bucketName: example-bucket-name
+  name: my-pages-app
+  production_branch: main
   fieldRefs:
     accountID:
       kind: Account
